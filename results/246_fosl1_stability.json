@@ -1,0 +1,66 @@
+{
+  "source": "/raid/jupyter-alz.ee09/Tonsil_to_MCL/results/150_chai_raw_n20.csv",
+  "n_boot": 10000,
+  "rule": "S3 的 z(設計品) ≤ z(天然) 與兩個 z 共用分母，因此等價於 mean_iptm(設計品) ≤ mean_iptm(天然)",
+  "P1_positive_control": {
+    "rule": "D2_second 在 FOS 上（全盤最大違反 +8.71 z）必須 p < 0.001",
+    "result": {
+      "n_design": 20,
+      "n_natural": 20,
+      "mean_design": 0.5433416321873665,
+      "mean_natural": 0.36732214242219924,
+      "mean_diff": 0.1760194897651673,
+      "ci95": [
+        0.15638965088874102,
+        0.19094146456569433
+      ],
+      "pooled_sd": 0.028397084542269933,
+      "cohens_d": 6.19850567769226,
+      "mannwhitney_p_greater": 3.397807564086679e-08
+    },
+    "pass": true
+  },
+  "P2_negative_control": {
+    "rule": "D1_best 在 JUND 上（低於天然 2.85 z）的『超出』檢定必須不顯著",
+    "result": {
+      "n_design": 20,
+      "n_natural": 20,
+      "mean_design": 0.31502688080072405,
+      "mean_natural": 0.5733725816011429,
+      "mean_diff": -0.25834570080041885,
+      "ci95": [
+        -0.27022224247455595,
+        -0.24526359099894765
+      ],
+      "pooled_sd": 0.020791307644949644,
+      "cohens_d": -12.425659088507253,
+      "mannwhitney_p_greater": 0.9999999707854003
+    },
+    "pass": true
+  },
+  "P3_primary": {
+    "rule": "D1_best vs 天然 NRF2 在 FOSL1 上的單側 Mann-Whitney",
+    "result": {
+      "n_design": 20,
+      "n_natural": 20,
+      "mean_design": 0.5335076406598092,
+      "mean_natural": 0.508081367611885,
+      "mean_diff": 0.02542627304792411,
+      "ci95": [
+        0.012689647078514013,
+        0.03262385897338386
+      ],
+      "pooled_sd": 0.019043175056173162,
+      "cohens_d": 1.335190847793092,
+      "mannwhitney_p_greater": 6.004440969211716e-07
+    },
+    "breach_is_real": true
+  },
+  "P4_power": {
+    "observed_cohens_d": 1.335190847793092,
+    "n_per_group_for_80pct_power": 7,
+    "current_n": 20,
+    "more_sampling_would_resolve": true
+  },
+  "verdict": "breach_confirmed_redesign_required"
+}
