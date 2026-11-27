@@ -24,7 +24,12 @@ OUTDIR="${6:-results/150_chai_n20}"   # 輸出目錄要可傳入：改取樣數�
 Q=results/DAEMON_queue.txt
 ST=results/DAEMON_status.txt
 
-CRASH='Traceback|CUDA out of memory|OutOfMemoryError|torch.cuda.OutOfMemoryError|RuntimeError|rc=[1-9]'
+# rc=143（SIGTERM）與 rc=130（SIGINT）代表**有人刻意停掉**，不是崩潰。
+# 第一版用 rc=[1-9] 一網打盡，結果把我自己下的 kill 當崩潰回報（實測 04:10:16）。
+# 假警報會訓練人忽略看守，等於把看守廢掉，所以兩者分開。
+CRASH='Traceback|CUDA out of memory|OutOfMemoryError|torch\.cuda\.OutOfMemoryError|RuntimeError'
+RC_BAD='rc=([1-9][0-9]?|1[0-2][0-9]|1[3-9][1-9]|[2-9][0-9][0-9])\b'
+RC_SIGNAL='rc=(143|130)\b'
 
 base_log=$(wc -l < "$LOG" 2>/dev/null || echo 0)
 base_st=$(wc -l < "$ST" 2>/dev/null || echo 0)
@@ -53,7 +58,12 @@ for i in $(seq 1 "$MAX_MIN"); do
 
   # ---------- A) 崩潰訊號 ----------
   newlog=$(tail -n +$((base_log + 1)) "$LOG" 2>/dev/null | grep -E "$CRASH" | head -12)
-  newst=$(tail -n +$((base_st + 1)) "$ST" 2>/dev/null | grep -E 'rc=[1-9]' | head -8)
+  newst=$(tail -n +$((base_st + 1)) "$ST" 2>/dev/null \
+            | grep -E "$RC_BAD" | grep -vE "$RC_SIGNAL" | head -8)
+  sigst=$(tail -n +$((base_st + 1)) "$ST" 2>/dev/null | grep -cE "$RC_SIGNAL")
+  if [ "${sigst:-0}" -gt 0 ]; then
+    say "注意：日誌裡有 $sigst 筆 rc=143/130（被人為停掉，非崩潰）—— 記錄但不當崩潰回報"
+  fi
   if [ -n "$newlog" ] || [ -n "$newst" ]; then
     say "!!! 崩潰訊號 !!!"
     [ -n "$newst" ] && { say "--- DAEMON_status 的非零 rc ---"; echo "$newst"; }
