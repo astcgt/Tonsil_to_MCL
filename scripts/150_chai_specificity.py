@@ -34,6 +34,9 @@ AUX = f"{BASE}/data/aux/uniprot"
 OUT = f"{RES}/150_chai"
 UP, DOWN = 28, 7
 TARGETS = ["MAFG", "MAFF", "MAFK", "BACH1", "NFE2L2", "JUN", "FOS"]
+# D-007 決議 A 把規格改成「不得交叉反應到 AP-1」，而 AP-1 只有 JUN/FOS 測過。
+# 擴充成員（步驟 239 補齊 UniProt 記錄）：
+AP1_EXTRA = ["JUNB", "JUND", "FOSL1", "FOSL2"]
 NRF2 = ("HLTRDELRAKALHIPFPVEKIINLPVVDFNEMMSKEQFNEAQLALIRDIRRRRGKNKVAAQNCRKRK"
         "LENNIVELEQDLDHLKDEKEKLLKEKGENDKSLHLLKKQLS")
 
@@ -58,12 +61,24 @@ def main():
     ap.add_argument("--tag", default="",
                     help="輸出加後綴（例如 _n20）。提高取樣數重跑時用，\n                         以免覆蓋已發表的 n=5 結果與 MD 的起始結構。")
     ap.add_argument("--score_only", action="store_true")
+    ap.add_argument("--targets", default="",
+                    help="只跑這些 target（逗號分隔）。用來把同一個 tag 的工作"
+                         "切給多個 worker —— 腳本本來就會跳過已有 scores 的複合體，"
+                         "所以同 tag 平行不會重算。全部跑完後再用 --score_only "
+                         "搭配完整 target 清單收一次，才是權威的彙總檔。")
     a = ap.parse_args()
     global OUT
     OUT = f"{RES}/150_chai{a.tag}"
     os.environ["CUDA_VISIBLE_DEVICES"] = a.gpu
     os.makedirs(OUT, exist_ok=True)
 
+    global TARGETS
+    if a.targets:
+        want = [t.strip() for t in a.targets.split(",") if t.strip()]
+        miss = [t for t in want if not os.path.exists(f"{AUX}/{t}.json")]
+        if miss:
+            raise SystemExit("缺 UniProt 記錄：%s（先跑 scripts/239_fetch_ap1.py）" % miss)
+        TARGETS = want
     tseq = {g: frag(g) for g in TARGETS}
     meta87 = json.load(open(f"{RES}/87_meta.json"))
     D1 = meta87["R1_mafg_dna_block_90_2_model_1_m4"]["seq"]
