@@ -19,7 +19,8 @@ EXPECT="${2:-32}"           # 8 個 target × 4 個 binder
 PER_COMPLEX="${5:-40}"      # 每個複合體應有的 scores.model_idx_*.npz 個數（= --samples）
 IDLE_LIMIT="${3:-15}"       # 分鐘
 MAX_MIN="${4:-300}"
-OUTDIR=results/150_chai_n40
+OUTDIR="${6:-results/150_chai_n20}"   # 輸出目錄要可傳入：改取樣數就會換 tag，
+                                      # 寫死會讓看守盯著空目錄然後誤報停滯
 Q=results/DAEMON_queue.txt
 ST=results/DAEMON_status.txt
 
@@ -28,7 +29,7 @@ CRASH='Traceback|CUDA out of memory|OutOfMemoryError|torch.cuda.OutOfMemoryError
 base_log=$(wc -l < "$LOG" 2>/dev/null || echo 0)
 base_st=$(wc -l < "$ST" 2>/dev/null || echo 0)
 say() { echo "[241] $(date +%H:%M:%S) $*"; }
-say "開始看守：log=$LOG（基準 $base_log 行）、status 基準 $base_st 行"
+say "開始看守：log=$LOG（基準 $base_log 行）、輸出目錄 $OUTDIR"
 say "預期 $EXPECT 個複合體 × 每個 $PER_COMPLEX 個取樣｜空轉上限 $IDLE_LIMIT 分｜總上限 $MAX_MIN 分"
 
 # 完成 = 該複合體有 PER_COMPLEX 個 score 檔。
