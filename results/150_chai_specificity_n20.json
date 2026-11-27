@@ -20,12 +20,48 @@
     },
     {
       "binder": "CTRLNEG_scram",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.2234,
+      "iptm_sd": 0.0292,
+      "agg_mean": 0.2669,
+      "ptm_mean": 0.441
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "FOSL2",
+      "n": 20,
+      "iptm_mean": 0.2083,
+      "iptm_sd": 0.0328,
+      "agg_mean": 0.2555,
+      "ptm_mean": 0.4442
+    },
+    {
+      "binder": "CTRLNEG_scram",
       "target": "JUN",
       "n": 20,
       "iptm_mean": 0.5389,
       "iptm_sd": 0.0451,
       "agg_mean": 0.5558,
       "ptm_mean": 0.6233
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "JUNB",
+      "n": 20,
+      "iptm_mean": 0.3856,
+      "iptm_sd": 0.0705,
+      "agg_mean": 0.4167,
+      "ptm_mean": 0.5411
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "JUND",
+      "n": 20,
+      "iptm_mean": 0.3185,
+      "iptm_sd": 0.0906,
+      "agg_mean": 0.3535,
+      "ptm_mean": 0.4934
     },
     {
       "binder": "CTRLNEG_scram",
@@ -83,12 +119,48 @@
     },
     {
       "binder": "CTRLPOS_NRF2",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.5081,
+      "iptm_sd": 0.0012,
+      "agg_mean": 0.5301,
+      "ptm_mean": 0.6184
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "FOSL2",
+      "n": 20,
+      "iptm_mean": 0.3475,
+      "iptm_sd": 0.0071,
+      "agg_mean": 0.3802,
+      "ptm_mean": 0.511
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
       "target": "JUN",
       "n": 20,
       "iptm_mean": 0.5729,
       "iptm_sd": 0.002,
       "agg_mean": 0.5922,
       "ptm_mean": 0.6694
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "JUNB",
+      "n": 20,
+      "iptm_mean": 0.566,
+      "iptm_sd": 0.0017,
+      "agg_mean": 0.586,
+      "ptm_mean": 0.6659
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "JUND",
+      "n": 20,
+      "iptm_mean": 0.5734,
+      "iptm_sd": 0.0026,
+      "agg_mean": 0.5927,
+      "ptm_mean": 0.67
     },
     {
       "binder": "CTRLPOS_NRF2",
@@ -146,12 +218,48 @@
     },
     {
       "binder": "D1_best",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.5335,
+      "iptm_sd": 0.0269,
+      "agg_mean": 0.5531,
+      "ptm_mean": 0.6315
+    },
+    {
+      "binder": "D1_best",
+      "target": "FOSL2",
+      "n": 20,
+      "iptm_mean": 0.2718,
+      "iptm_sd": 0.0363,
+      "agg_mean": 0.3099,
+      "ptm_mean": 0.4622
+    },
+    {
+      "binder": "D1_best",
       "target": "JUN",
       "n": 20,
       "iptm_mean": 0.4674,
       "iptm_sd": 0.0335,
       "agg_mean": 0.4932,
       "ptm_mean": 0.5964
+    },
+    {
+      "binder": "D1_best",
+      "target": "JUNB",
+      "n": 20,
+      "iptm_mean": 0.3697,
+      "iptm_sd": 0.063,
+      "agg_mean": 0.4031,
+      "ptm_mean": 0.537
+    },
+    {
+      "binder": "D1_best",
+      "target": "JUND",
+      "n": 20,
+      "iptm_mean": 0.315,
+      "iptm_sd": 0.0293,
+      "agg_mean": 0.3531,
+      "ptm_mean": 0.5055
     },
     {
       "binder": "D1_best",
@@ -209,12 +317,48 @@
     },
     {
       "binder": "D2_second",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.328,
+      "iptm_sd": 0.056,
+      "agg_mean": 0.3632,
+      "ptm_mean": 0.504
+    },
+    {
+      "binder": "D2_second",
+      "target": "FOSL2",
+      "n": 20,
+      "iptm_mean": 0.4296,
+      "iptm_sd": 0.0389,
+      "agg_mean": 0.4564,
+      "ptm_mean": 0.5634
+    },
+    {
+      "binder": "D2_second",
       "target": "JUN",
       "n": 20,
       "iptm_mean": 0.2946,
       "iptm_sd": 0.0295,
       "agg_mean": 0.3327,
       "ptm_mean": 0.4853
+    },
+    {
+      "binder": "D2_second",
+      "target": "JUNB",
+      "n": 20,
+      "iptm_mean": 0.3361,
+      "iptm_sd": 0.0632,
+      "agg_mean": 0.37,
+      "ptm_mean": 0.5058
+    },
+    {
+      "binder": "D2_second",
+      "target": "JUND",
+      "n": 20,
+      "iptm_mean": 0.2508,
+      "iptm_sd": 0.018,
+      "agg_mean": 0.2929,
+      "ptm_mean": 0.4613
     },
     {
       "binder": "D2_second",
