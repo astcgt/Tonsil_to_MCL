@@ -1,0 +1,87 @@
+{
+  "diagnostic_1_ECN": {
+    "this_project": {
+      "cells_per_donor": {
+        "M413": 790,
+        "M102": 29
+      },
+      "n_cells": 819,
+      "n_donors_reported": 2,
+      "ECN": 1.0733189213061713,
+      "measured_rho_pooled_vs_largest_donor": [
+        0.995,
+        0.999
+      ],
+      "note": "ρ 來自步驟 223 D2（四個方法的範圍）"
+    },
+    "V1_pass": true,
+    "ecn_reference_table": {
+      "790/29": 1.0733189213061713,
+      "600/219": 1.644179223013965,
+      "410/409": 1.9999970183164821,
+      "5_balanced": 4.999999999999999,
+      "10_balanced": 9.999999999999996
+    }
+  },
+  "diagnostic_2_RD": {
+    "n_samples": 19,
+    "reference_genes": [
+      "RPL13A",
+      "RPS6",
+      "ACTB",
+      "GAPDH",
+      "TMSB4X",
+      "EEF1A1",
+      "RPLP0",
+      "PPIA",
+      "HPRT1",
+      "YWHAZ"
+    ],
+    "real_contrast": {
+      "n_ref_genes": 10,
+      "RD_spread": 0.1551765850557871,
+      "RD_maxabs": 0.5550105571746826,
+      "RD_meanabs": 0.3401017464697361,
+      "n_positive": 10,
+      "n_negative": 0,
+      "sign_split": false,
+      "per_gene": {
+        "RPL13A": 0.42828989028930664,
+        "RPS6": 0.4122498035430908,
+        "ACTB": 0.3841085433959961,
+        "GAPDH": 0.35035067796707153,
+        "TMSB4X": 0.5550105571746826,
+        "EEF1A1": 0.38727903366088867,
+        "RPLP0": 0.3868980407714844,
+        "PPIA": 0.3540306091308594,
+        "HPRT1": 0.014403082430362701,
+        "YWHAZ": 0.12839722633361816
+      }
+    },
+    "null_random_split": {
+      "n_ref_genes": 10,
+      "RD_spread": 0.008256026745833908,
+      "RD_maxabs": 0.02268695831298828,
+      "RD_meanabs": 0.010287495702505112,
+      "n_positive": 2,
+      "n_negative": 8,
+      "sign_split": true,
+      "per_gene": {
+        "RPL13A": -0.02268695831298828,
+        "RPS6": -0.008058309555053711,
+        "ACTB": -0.01492452621459961,
+        "GAPDH": -0.00849902629852295,
+        "TMSB4X": -0.002986431121826172,
+        "EEF1A1": -0.017421245574951172,
+        "RPLP0": -0.012459754943847656,
+        "PPIA": 0.00351870059967041,
+        "HPRT1": 0.0015731677412986755,
+        "YWHAZ": -0.01074683666229248
+      }
+    },
+    "V2_rule": "隨機半切的 RD_maxabs < 0.05",
+    "V2_pass": true,
+    "discrimination_ratio": 24.463859346756905
+  },
+  "verdict": "both_diagnostics_validated"
+}
