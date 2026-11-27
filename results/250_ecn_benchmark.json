@@ -1,0 +1,61 @@
+{
+  "n_candidates": 323,
+  "n_datasets_read": 323,
+  "n_groups": 965,
+  "n_failed": 0,
+  "failures": [],
+  "C0_bounds": {
+    "rule": "1 ≤ ECN ≤ D",
+    "n_violations": 0,
+    "pass": true
+  },
+  "C1_single_donor": {
+    "rule": "單一捐贈者群組的 ECN 必須恰為 1",
+    "n_single_donor_groups": 87,
+    "pass": true
+  },
+  "H1_ecn_over_d": {
+    "prediction": "中位 0.6–0.8",
+    "median": 0.7643328242048795,
+    "iqr": [
+      0.5843202424836014,
+      0.8801537241276778
+    ],
+    "confirmed": true
+  },
+  "H2_many_reported_few_effective": {
+    "prediction": "D≥5 的對照組中 ECN<3 的比例 25–50%",
+    "n_with_d_ge_5": 263,
+    "frac": 0.0076045627376425855,
+    "confirmed": false
+  },
+  "H3_effectively_one_donor": {
+    "prediction": "對照組 ECN<1.5 的比例 10–25%",
+    "frac": 0.043343653250773995,
+    "n": 14,
+    "confirmed": false
+  },
+  "H4_independent_of_cell_count": {
+    "prediction": "|Spearman(N_cells, ECN)| < 0.3",
+    "spearman_r": 0.5422170152172433,
+    "pvalue": 4.4078758277230666e-26,
+    "confirmed": false
+  },
+  "descriptives": {
+    "normal_groups": 323,
+    "median_cells": 31644.0,
+    "median_donors": 19.0,
+    "median_ECN": 11.53554285796807,
+    "frac_ecn_lt_2": 0.07120743034055728,
+    "frac_ecn_lt_1_5": 0.043343653250773995,
+    "frac_ecn_lt_1_2": 0.03715170278637771,
+    "median_max_donor_frac": 0.15577406268862032
+  },
+  "verdict": {
+    "H1": true,
+    "H2": false,
+    "H3": false,
+    "H4": false,
+    "n_confirmed": 1
+  }
+}
