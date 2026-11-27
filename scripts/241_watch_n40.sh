@@ -16,6 +16,7 @@ cd /raid/jupyter-alz.ee09/Tonsil_to_MCL
 
 LOG="${1:-logs/199_pack_20261128_0320.log}"
 EXPECT="${2:-32}"           # 8 個 target × 4 個 binder
+PER_COMPLEX="${5:-40}"      # 每個複合體應有的 scores.model_idx_*.npz 個數（= --samples）
 IDLE_LIMIT="${3:-15}"       # 分鐘
 MAX_MIN="${4:-300}"
 OUTDIR=results/150_chai_n40
@@ -28,10 +29,19 @@ base_log=$(wc -l < "$LOG" 2>/dev/null || echo 0)
 base_st=$(wc -l < "$ST" 2>/dev/null || echo 0)
 say() { echo "[241] $(date +%H:%M:%S) $*"; }
 say "開始看守：log=$LOG（基準 $base_log 行）、status 基準 $base_st 行"
-say "預期完成 $EXPECT 個複合體｜空轉上限 $IDLE_LIMIT 分｜總上限 $MAX_MIN 分"
+say "預期 $EXPECT 個複合體 × 每個 $PER_COMPLEX 個取樣｜空轉上限 $IDLE_LIMIT 分｜總上限 $MAX_MIN 分"
 
+# 完成 = 該複合體有 PER_COMPLEX 個 score 檔。
+# **不可以只看 scores.model_idx_0.npz 存在** —— 實測它在 CPU 尾段最前面就出現，
+# 距真正完成還有 7 分鐘以上（跑完的有 40 個檔，正在寫的只有 32–34 個）。
+# 用它當成功標記會提前宣告完成，而 --score_only 合併會把取樣不完整的複合體算進平均，
+# 安靜地產生錯誤的 iptm_mean —— 這是「錯的成功標記」比「沒有標記」更危險的例子。
 done_count() { ls -d "$OUTDIR"/*__*/ 2>/dev/null | while read d; do
-    [ -f "$d/scores.model_idx_0.npz" ] && echo x; done | wc -l; }
+    c=$(ls "$d"/scores.model_idx_*.npz 2>/dev/null | wc -l)
+    [ "$c" -ge "$PER_COMPLEX" ] && echo x; done | wc -l; }
+partial_count() { ls -d "$OUTDIR"/*__*/ 2>/dev/null | while read d; do
+    c=$(ls "$d"/scores.model_idx_*.npz 2>/dev/null | wc -l)
+    [ "$c" -gt 0 ] && [ "$c" -lt "$PER_COMPLEX" ] && echo x; done | wc -l; }
 
 # pgrep 樣式切開，避免匹配到這支腳本自己
 chai_running() { pgrep -cf '150_chai_spec''ificity.py' 2>/dev/null || echo 0; }
@@ -63,6 +73,18 @@ for i in $(seq 1 "$MAX_MIN"); do
     exit 0
   fi
 
+  # ---------- B') 行程全沒了 → 無論完成數多少都回報 ----------
+  if [ "$q" -eq 0 ] && [ "$run" -eq 0 ] && [ "$dn" -lt "$EXPECT" ]; then
+    idle_min=$((idle_min + 1))
+    if [ "$idle_min" -ge 3 ]; then
+      say "!!! 所有 chai 行程都結束了，但只有 $dn/$EXPECT 個複合體達到 $PER_COMPLEX 個取樣 !!!"
+      say "另有 $(partial_count) 個複合體取樣不完整 —— 這些不可以算進平均。"
+      say "--- 守衛日誌最後 20 行 ---"; tail -20 "$LOG"
+      say "N40_INCOMPLETE"
+      exit 5
+    fi
+  fi
+
   # ---------- B) 空轉但沒產出 ----------
   if [ "$q" -eq 0 ] && [ "$run" -eq 0 ]; then
     idle_min=$((idle_min + 1))
@@ -77,7 +99,7 @@ for i in $(seq 1 "$MAX_MIN"); do
     idle_min=0
   fi
 
-  [ $((i % 10)) -eq 1 ] && say "進度 $dn/$EXPECT｜佇列 $q｜chai 行程 $run｜空轉計數 $idle_min｜已看守 $i 分"
+  [ $((i % 10)) -eq 1 ] && say "進度 $dn/$EXPECT 完整（另 $(partial_count) 個在寫）｜佇列 $q｜chai 行程 $run｜已看守 $i 分"
 done
 
 say "達到時間上限 $MAX_MIN 分，完成 $(done_count)/$EXPECT"
