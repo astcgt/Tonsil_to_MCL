@@ -27,8 +27,9 @@ from scipy.stats import spearmanr
 BASE = "/raid/jupyter-alz.ee09/Tonsil_to_MCL"
 RES = f"{BASE}/results"
 DL = "/var/tmp/cxg_tilt"
-CACHE = "/var/tmp/cxg_tilt_cache"
-SEL = "/var/tmp/tilt_selected.csv"
+CACHE = "/var/tmp/cxg_tilt_cache" + os.environ.get("TILT_TAG", "")
+SEL = os.environ.get("TILT_SEL", "/var/tmp/tilt_selected.csv")
+TAG = os.environ.get("TILT_TAG", "")
 MIN_DETECT = 0.02
 N_DEC = 10
 C0_MAX_NULL, H1_MIN, H2_MIN_RATIO = 3, 15, 5.0
@@ -91,24 +92,31 @@ def process(row, rng):
     if is_count:
         sc.pp.normalize_total(B, target_sum=1e4)
         sc.pp.log1p(B)
-    X = B.X
-    X = X.toarray() if sp.issparse(X) else np.asarray(X)
-    det = (X > 0).mean(0)
+    # **全程稀疏**：保留集有 10 萬細胞級的資料集，densify 會吃掉數 GB 甚至 OOM。
+    # 稀疏的 axis-0 平均與 (X>0) 計數都很便宜，所以不需要 toarray()。
+    X = sp.csr_matrix(B.X)
+
+    def cmean(Xs, rows=None):
+        Y = Xs[rows] if rows is not None else Xs
+        return np.asarray(Y.mean(axis=0)).ravel()
+
+    det = np.asarray((X > 0).sum(axis=0)).ravel() / X.shape[0]
     ok = det >= MIN_DETECT
     X = X[:, ok]
-    abund = X.mean(0)
-    d_real = X[m_d].mean(0) - X[m_n].mean(0)
-    idx = np.where(m_d)[0]
+    abund = cmean(X)
+    i_n, i_d = np.where(m_n)[0], np.where(m_d)[0]
+    d_real = cmean(X, i_d) - cmean(X, i_n)
+    idx = i_d.copy()
     rng.shuffle(idx)
     nb = int(m_n.sum())
     if len(idx) < nb + 50:
         nb = max(len(idx) // 2, 50)
     hb, ha = idx[:nb], idx[nb:]
-    d_null = X[ha].mean(0) - X[hb].mean(0)
+    d_null = cmean(X, ha) - cmean(X, hb)
     r_real, med_real = decile_trend(abund, d_real)
     r_null, med_null = decile_trend(abund, d_null)
-    tot_n = float(X[m_n].sum(1).mean())
-    tot_d = float(X[m_d].sum(1).mean())
+    tot_n = float(np.asarray(X[i_n].sum(axis=1)).ravel().mean())
+    tot_d = float(np.asarray(X[i_d].sum(axis=1)).ravel().mean())
     res = {"dataset_id": did, "disease": tgt, "is_count": is_count,
            "n_normal": int(m_n.sum()), "n_disease": int(m_d.sum()),
            "n_genes": int(ok.sum()),
@@ -158,14 +166,14 @@ def main():
     D = pd.DataFrame([{k: v for k, v in r.items()
                        if k not in ("decile_real", "decile_null")} for r in rows])
     if len(D):
-        D.to_csv(f"{RES}/255_tilt_per_dataset.csv", index=False)
+        D.to_csv(f"{RES}/255_tilt_per_dataset{TAG}.csv", index=False)
     log("\n成功 %d／失敗 %d（耗時 %.1f 分）" % (len(rows), len(failed),
                                               (time.time() - t0) / 60))
     out = {"n_selected": int(len(S)), "n_ok": len(rows), "n_failed": len(failed),
            "failures": failed, "per_dataset": rows}
     if len(rows) < 10:
         out["verdict"] = "VOID_too_few_datasets"
-        json.dump(out, open(f"{RES}/255_tilt_generality.json", "w"),
+        json.dump(out, open(f"{RES}/255_tilt_generality{TAG}.json", "w"),
                   indent=2, ensure_ascii=False)
         log("可用資料集不足 10 個 → 作廢")
         return 1
@@ -184,7 +192,7 @@ def main():
         % (n_null_bad, len(rows), "過" if c0 else "**不過，整支作廢**"))
     if not c0:
         out["verdict"] = "VOID_statistic_creates_trend"
-        json.dump(out, open(f"{RES}/255_tilt_generality.json", "w"),
+        json.dump(out, open(f"{RES}/255_tilt_generality{TAG}.json", "w"),
                   indent=2, ensure_ascii=False)
         return 1
 
@@ -233,9 +241,9 @@ def main():
         log("    事先註冊、20 個獨立公開資料集、跨八種組織。")
     elif out["verdict"].startswith("tilt_is_specific"):
         log("    傾斜只在本專案那個對比上成立 → 方法學故事線只剩篩檢工具，照實寫。")
-    json.dump(out, open(f"{RES}/255_tilt_generality.json", "w"),
+    json.dump(out, open(f"{RES}/255_tilt_generality{TAG}.json", "w"),
               indent=2, ensure_ascii=False)
-    log("\n→ results/255_tilt_generality.json、255_tilt_per_dataset.csv")
+    log("\n→ results/255_tilt_generality%s.json、255_tilt_per_dataset%s.csv" % (TAG, TAG))
     return 0
 
 
