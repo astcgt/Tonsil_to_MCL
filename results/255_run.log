@@ -1,0 +1,6 @@
+[_compat] 已為 csr_array, csc_array, coo_array, lil_array, dia_array, bsr_array, dok_array 補上 getnnz()
+[_compat] 已修補 scanpy 的 kNN 連續性問題
+[255] 母體 20 個資料集（事先固定，見 255_PREREGISTRATION.md）
+[255]   下載 bdacc907（9 MB）…
+[255]   [ 1/20] Alzheimer disease            |r| 真實 1.000｜虛無 0.042｜幅度 0.1502 vs -0.0021
+[255]   下載 94423ec1（20 MB）…
