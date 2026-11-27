@@ -1,0 +1,41 @@
+{
+  "n_heldout": 20,
+  "prereg": "results/256_PREREGISTRATION.md",
+  "note": "宣告集（步驟 255 的 20 個）只用來訂統計量與門檻，不支持結論",
+  "C0_null_sanity": {
+    "rule": "真實幅度中位 ÷ 虛無幅度中位 > 2",
+    "median_range_real": 0.04578594677150245,
+    "median_range_null": 0.00290673226118085,
+    "ratio_of_medians": 15.751690440488685,
+    "pass": true
+  },
+  "H1_most_datasets": {
+    "rule": "R > 5 的資料集 ≥ 12/20",
+    "n_above": 17,
+    "n_total": 20,
+    "confirmed": true
+  },
+  "H2_median_ratio": {
+    "rule": "保留集 R 中位 > 5",
+    "median_R": 17.871335329604427,
+    "iqr": [
+      6.934324218097466,
+      42.754539682695366
+    ],
+    "confirmed": true
+  },
+  "H3_monotonicity_useless": {
+    "rule": "虛無 |Spearman| 中位 > 0.5（重現單調性沒有區辨力）",
+    "median_null_abs_spearman": 0.8424242424242423,
+    "median_real_abs_spearman": 0.9575757575757575,
+    "n_null_monotone_gt_08": 11,
+    "n_real_monotone_gt_08": 12,
+    "confirmed": true
+  },
+  "declare_set_for_reference": {
+    "n": 20,
+    "median_R": 9.557292003061821,
+    "n_R_gt_5": 14
+  },
+  "verdict": "tilt_general_on_heldout"
+}
