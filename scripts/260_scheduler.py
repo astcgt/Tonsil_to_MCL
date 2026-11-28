@@ -172,7 +172,8 @@ def add(args):
     job = {"id": uuid.uuid4().hex[:8], "name": args.name, "res": args.res,
            "threads": args.threads, "vram": args.vram, "cmd": args.cmd,
            "done_check": args.done, "added": time.time(),
-           "priority": args.priority}
+           "priority": args.priority,
+           "ok_codes": [int(x) for x in str(args.ok_codes).split(",") if x.strip()]}
     with Flock():
         with open(Q, "a") as fh:
             fh.write(json.dumps(job, ensure_ascii=False) + "\n")
@@ -278,10 +279,14 @@ def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None):
         mins = (time.time() - t0) / 60
         # 坑 3：rc=0 不等於產出完整
         status = "ok"
+        ok_codes = job.get("ok_codes") or [0]
         if rc in (143, 130, -15, -2):
             status = "stopped_by_signal"          # 坑 4：人為停止，不是崩潰
-        elif rc != 0:
+        elif rc not in ok_codes:
             status = "crashed"
+        elif rc != 0:
+            # 事先註冊的守門擋下 → 合法結果，不是崩潰（實測 q3_redundancy 被誤標）
+            status = "gated_void"
         elif job.get("done_check"):
             dc = subprocess.run(["bash", "-c", job["done_check"]], cwd=BASE,
                                 capture_output=True)
@@ -357,6 +362,10 @@ def status(args):
             c = Counter(x.get("status") for x in d)
             print("\n=== 已完成 %d 項：%s ===" % (len(d), dict(c)))
             bad = [x for x in d if x.get("status") in ("crashed", "rc0_but_incomplete")]
+            voids = [x for x in d if x.get("status") == "gated_void"]
+            for x in voids[-4:]:
+                print("  ⓘ %-18s rc=%-4s 事先註冊的守門擋下（合法結果）"
+                      % (x["name"], x["rc"]))
             for x in bad[-6:]:
                 print("  ⚠ %-18s rc=%-4s %s" % (x["name"], x["rc"], x["status"]))
     return 0
@@ -390,6 +399,11 @@ def main():
     a.add_argument("--vram", type=int, default=0)
     a.add_argument("--done", default="")
     a.add_argument("--priority", type=int, default=0)
+    a.add_argument("--ok-codes", default="0",
+                   help="視為正常結束的 exit code，逗號分隔。"
+                        "本專案的腳本在**事先註冊的守門擋下時**會以 rc=1 退出 —— "
+                        "那是合法結果不是崩潰，所以這種工作要寫 --ok-codes 0,1。"
+                        "假警報會訓練人忽略回報，等於把看守廢掉。")
     a.set_defaults(fn=add)
     s = sub.add_parser("status")
     s.set_defaults(fn=status)

@@ -1,7 +1,65 @@
 [_compat] 已為 csr_array, csc_array, coo_array, lil_array, dia_array, bsr_array, dok_array 補上 getnnz()
 [_compat] 已修補 scanpy 的 kNN 連續性問題
-[265]   [ 1/20] pilocytic astrocytoma        真實 cx 1.118 幅度 +0.0345｜隨機 +0.0051｜曲線 7 點
-[265]   [ 2/20] Crohn disease                真實 cx 1.008 幅度 +0.0039｜隨機 -0.0041｜曲線 7 點
-[265]   [ 3/20] plasma cell myeloma          真實 cx 1.260 幅度 +0.2252｜隨機 +0.0012｜曲線 7 點
-[265]   [ 4/20] obstructive nephropathy      真實 cx 0.833 幅度 -0.0271｜隨機 +0.0001｜曲線 7 點
-[265]   [ 5/20] rheumatoid arthritis         真實 cx 1.016 幅度 +0.0224｜隨機 -0.0010｜曲線 7 點
+[265]   [ 5/20] rheumatoid arthritis         真實 cx 1.016 幅度 +0.0224｜隨機 +0.0018｜曲線 7 點
+[265]   [ 6/20] atrial fibrillation || mitra 真實 cx 1.141 幅度 +0.0576｜隨機 -0.0004｜曲線 7 點
+[265]   [ 7/20] Lewy body dementia           真實 cx 0.865 幅度 -0.1793｜隨機 +0.0022｜曲線 7 點
+[265]   [ 8/20] injury                       真實 cx 1.225 幅度 +0.0436｜隨機 -0.0027｜曲線 7 點
+[265]   [ 9/20] clonal hematopoiesis         真實 cx 0.935 幅度 -0.0226｜隨機 -0.0003｜曲線 7 點
+[265]   [10/20] gastric cancer               真實 cx 0.630 幅度 -0.0684｜隨機 +0.0023｜曲線 7 點
+[265]   [11/20] Sjogren syndrome             真實 cx 1.319 幅度 +0.1302｜隨機 +0.0046｜曲線 7 點
+[265]   [12/20] lung adenocarcinoma          真實 cx 1.538 幅度 +0.0798｜隨機 +0.0144｜曲線 7 點
+[265]   [13/20] inclusion body myositis      真實 cx 1.057 幅度 -0.0328｜隨機 -0.0011｜曲線 7 點
+[265]   [14/20] ulcerative colitis           真實 cx 1.338 幅度 +0.0937｜隨機 +0.0019｜曲線 7 點
+[265]   [15/20] colorectal carcinoma || meta 真實 cx 1.225 幅度 -0.0229｜隨機 -0.0027｜曲線 7 點
+[265]   [16/20] aortic aneurysm              真實 cx 1.054 幅度 -0.0023｜隨機 +0.0044｜曲線 7 點
+[265]   [17/20] cognitive disorder           真實 cx 1.316 幅度 +0.0480｜隨機 +0.0033｜曲線 7 點
+[265]   [18/20] osteoarthritis               真實 cx 1.278 幅度 +0.0559｜隨機 +0.0022｜曲線 7 點
+[265]   [19/20] B-cell non-Hodgkin lymphoma  真實 cx 0.831 幅度 +0.0017｜隨機 +0.0025｜曲線 7 點
+[265]   [20/20] periodontitis                真實 cx 1.093 幅度 -0.0949｜隨機 +0.0025｜曲線 7 點
+[265] 
+成功 20／失敗 0（5.3 分）
+[265] 
+C0 隨機切夠平（幅度 ≤ 最極端複雜度切的 1/5）：20/20 → 過
+[265] C1 曲線單調（|Spearman| > 0.7）：20/20，中位 1.000 → 過
+[265] 
+=== 事先註冊的假設 ===
+[265]   H1 真實點落在曲線 ±50% 內：**4/20**（門檻 ≥12，我猜 12–18）→ 判否
+[265]   H2 觀測 vs 曲線預測 Spearman = **+0.439**（p=0.0528，門檻 >0.5）→ 判否
+[265]   H3 殘差中位 **-0.0078**，為正者 8/20
+[265] 
+=== 逐資料集 ===
+[265] 疾病                                真實 cx        觀測幅度        曲線預測         殘差    落線上
+[265] gastric cancer                    0.630     -0.0684     -0.0507    -0.0178      是
+[265] B-cell non-Hodgkin lymphoma       0.831     +0.0017     -0.0462    +0.0479       
+[265] obstructive nephropathy           0.833     -0.0271     -0.1066    +0.0795       
+[265] Lewy body dementia                0.865     -0.1793     -0.0948    -0.0845       
+[265] clonal hematopoiesis              0.935     -0.0226     -0.0582    +0.0356       
+[265] Crohn disease                     1.008     +0.0039     +0.0112    -0.0073       
+[265] rheumatoid arthritis              1.016     +0.0224     +0.0599    -0.0375       
+[265] aortic aneurysm                   1.054     -0.0023     +0.0060    -0.0083       
+[265] inclusion body myositis           1.057     -0.0328     +0.0375    -0.0703       
+[265] periodontitis                     1.093     -0.0949     +0.0804    -0.1753       
+[265] pilocytic astrocytoma             1.118     +0.0345     -0.0610    +0.0955       
+[265] atrial fibrillation || mitral     1.141     +0.0576     +0.0044    +0.0532       
+[265] colorectal carcinoma || metast    1.225     -0.0229     +0.1575    -0.1804       
+[265] injury                            1.225     +0.0436     +0.0445    -0.0009      是
+[265] plasma cell myeloma               1.260     +0.2252     +0.0887    +0.1365       
+[265] osteoarthritis                    1.278     +0.0559     +0.1539    -0.0981       
+[265] cognitive disorder                1.316     +0.0480     +0.1828    -0.1348       
+[265] Sjogren syndrome                  1.319     +0.1302     +0.1116    +0.0186      是
+[265] ulcerative colitis                1.338     +0.0937     +0.0836    +0.0101      是
+[265] lung adenocarcinoma               1.538     +0.0798     +0.2525    -0.1727       
+[265] 
+*** 判定：complexity_insufficient ***
+[265]     複雜度解釋不了全部。殘差方向決定下一步：
+[265]     系統性為正 → 假象與真實訊號混在一起，那是更重要也更難的結論。
+[265] 
+→ results/265_dose_response.json、265_dose_response.csv
+      1.338     +0.0937     +0.0836    +0.0101      是
+[265] lung adenocarcinoma               1.538     +0.0798     +0.2525    -0.1727       
+[265] 
+*** 判定：complexity_insufficient ***
+[265]     複雜度解釋不了全部。殘差方向決定下一步：
+[265]     系統性為正 → 假象與真實訊號混在一起，那是更重要也更難的結論。
+[265] 
+→ results/265_dose_response.json、265_dose_response.csv

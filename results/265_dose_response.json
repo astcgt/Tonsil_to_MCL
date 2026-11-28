@@ -40,25 +40,25 @@
     "pass": true
   },
   "C1_curve_monotone": {
-    "n_pass": 19,
+    "n_pass": 20,
     "n": 20,
     "median_spearman": 1.0,
     "pass": true
   },
   "H1_real_point_on_curve": {
     "rule": "真實幅度在曲線預測值的 ±50% 內者 ≥ 12/20",
-    "n_explained": 7,
+    "n_explained": 4,
     "n": 20,
     "confirmed": false
   },
   "H2_correlation": {
-    "spearman_r": 0.5383458646616541,
-    "pvalue": 0.01433546239679361,
-    "confirmed": true
+    "spearman_r": 0.43909774436090226,
+    "pvalue": 0.052750717433839675,
+    "confirmed": false
   },
   "H3_residual_direction": {
-    "median_residual": -0.02448144657525935,
-    "n_positive": 6,
+    "median_residual": -0.007801103447586933,
+    "n_positive": 8,
     "n": 20,
     "note": "系統性為正 → 複雜度之外還有東西（可能是生物）"
   },

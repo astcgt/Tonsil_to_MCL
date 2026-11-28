@@ -1,0 +1,268 @@
+{
+  "n_selected": 16,
+  "n_ok": 16,
+  "n_failed": 0,
+  "failures": [],
+  "per_dataset": [
+    {
+      "dataset_id": "f5af510b-86d5-4f98-946f-b2d6d3e28de9",
+      "tumour": "colon adenocarcinoma",
+      "n_normal": 1119,
+      "n_tumour": 2715,
+      "n_ref": 896,
+      "n_held": 223,
+      "n_celltypes_normal": 1,
+      "recovery_heldout": 1.0,
+      "ect_heldout_normal": 1.0,
+      "ect_tumour": 1.0,
+      "is_count": true,
+      "narrowing_ratio": 1.0
+    },
+    {
+      "dataset_id": "14363b6e-3428-45b0-8704-10fd5d6316df",
+      "tumour": "basal cell carcinoma",
+      "n_normal": 7101,
+      "n_tumour": 2740,
+      "n_ref": 5681,
+      "n_held": 1420,
+      "n_celltypes_normal": 5,
+      "recovery_heldout": 0.7246478873239437,
+      "ect_heldout_normal": 1.4550923179727426,
+      "ect_tumour": 1.3865367276359177,
+      "is_count": true,
+      "narrowing_ratio": 1.0494437608253724
+    },
+    {
+      "dataset_id": "6a270451-b4d9-43e0-aa89-e33aac1ac74b",
+      "tumour": "colorectal cancer",
+      "n_normal": 3918,
+      "n_tumour": 2309,
+      "n_ref": 3135,
+      "n_held": 783,
+      "n_celltypes_normal": 7,
+      "recovery_heldout": 0.9859514687100894,
+      "ect_heldout_normal": 3.831542831430338,
+      "ect_tumour": 4.408671175547851,
+      "is_count": true,
+      "narrowing_ratio": 0.869092449598309
+    },
+    {
+      "dataset_id": "be884a28-0eac-4eca-9c23-1294a93cf56e",
+      "tumour": "pilocytic astrocytoma",
+      "n_normal": 1346,
+      "n_tumour": 34291,
+      "n_ref": 1077,
+      "n_held": 269,
+      "n_celltypes_normal": 9,
+      "recovery_heldout": 0.8736059479553904,
+      "ect_heldout_normal": 2.5689991834416164,
+      "ect_tumour": 3.0825984657950256,
+      "is_count": true,
+      "narrowing_ratio": 0.8333875501294171
+    },
+    {
+      "dataset_id": "e22482ee-19e8-40bc-9f6e-541dc3c82c20",
+      "tumour": "plasma cell myeloma",
+      "n_normal": 6701,
+      "n_tumour": 40000,
+      "n_ref": 5361,
+      "n_held": 1340,
+      "n_celltypes_normal": 6,
+      "recovery_heldout": 0.9835820895522388,
+      "ect_heldout_normal": 1.060260542081526,
+      "ect_tumour": 1.0566329924776183,
+      "is_count": true,
+      "narrowing_ratio": 1.0034331216512573
+    },
+    {
+      "dataset_id": "40a0ade8-6067-4e22-9224-4d3c5e9bfc0d",
+      "tumour": "gastric cancer",
+      "n_normal": 35047,
+      "n_tumour": 8018,
+      "n_ref": 28038,
+      "n_held": 7009,
+      "n_celltypes_normal": 15,
+      "recovery_heldout": 0.8513339991439578,
+      "ect_heldout_normal": 3.9437998608762395,
+      "ect_tumour": 3.7182623087581157,
+      "is_count": true,
+      "narrowing_ratio": 1.060656708265817
+    },
+    {
+      "dataset_id": "d4cfefa0-3a35-44eb-b848-d7a725b481e7",
+      "tumour": "lung adenocarcinoma",
+      "n_normal": 843,
+      "n_tumour": 7433,
+      "n_ref": 675,
+      "n_held": 168,
+      "n_celltypes_normal": 9,
+      "recovery_heldout": 0.7857142857142857,
+      "ect_heldout_normal": 2.431007751937985,
+      "ect_tumour": 2.372160063420769,
+      "is_count": true,
+      "narrowing_ratio": 1.0248076381626434
+    },
+    {
+      "dataset_id": "e3ed2ba4-edf5-40ac-8750-8a417ad1eefe",
+      "tumour": "colorectal carcinoma || metastatic malignant neoplasm",
+      "n_normal": 40000,
+      "n_tumour": 31536,
+      "n_ref": 32000,
+      "n_held": 8000,
+      "n_celltypes_normal": 14,
+      "recovery_heldout": 0.9865,
+      "ect_heldout_normal": 4.284794776406688,
+      "ect_tumour": 4.6642804523906864,
+      "is_count": true,
+      "narrowing_ratio": 0.9186400389390196
+    },
+    {
+      "dataset_id": "965386e9-1e4f-466d-bf59-ebdca4b66b9b",
+      "tumour": "B-cell non-Hodgkin lymphoma",
+      "n_normal": 32930,
+      "n_tumour": 40000,
+      "n_ref": 26344,
+      "n_held": 6586,
+      "n_celltypes_normal": 17,
+      "recovery_heldout": 0.9574855754631035,
+      "ect_heldout_normal": 2.530780781481634,
+      "ect_tumour": 2.335055387061364,
+      "is_count": true,
+      "narrowing_ratio": 1.0838204504718785
+    },
+    {
+      "dataset_id": "99950e99-2758-41d2-b2c9-643edcdf6d82",
+      "tumour": "follicular lymphoma",
+      "n_normal": 14445,
+      "n_tumour": 40000,
+      "n_ref": 11556,
+      "n_held": 2889,
+      "n_celltypes_normal": 17,
+      "recovery_heldout": 0.8965039806161301,
+      "ect_heldout_normal": 3.2978500788474308,
+      "ect_tumour": 1.778150928677331,
+      "is_count": true,
+      "narrowing_ratio": 1.854651382883747
+    },
+    {
+      "dataset_id": "ec6ceff8-c8bc-488d-b6bf-30df2fa92169",
+      "tumour": "blastoma",
+      "n_normal": 9665,
+      "n_tumour": 40000,
+      "n_ref": 7732,
+      "n_held": 1933,
+      "n_celltypes_normal": 8,
+      "recovery_heldout": 0.9906880496637351,
+      "ect_heldout_normal": 1.9159310662740272,
+      "ect_tumour": 3.866272683814504,
+      "is_count": true,
+      "narrowing_ratio": 0.4955499063205625
+    },
+    {
+      "dataset_id": "b6b5ea88-e092-46e4-b9c5-e93b52d5c195",
+      "tumour": "oropharynx squamous cell carcinoma",
+      "n_normal": 31644,
+      "n_tumour": 40000,
+      "n_ref": 25316,
+      "n_held": 6328,
+      "n_celltypes_normal": 15,
+      "recovery_heldout": 0.9720290771175727,
+      "ect_heldout_normal": 5.579278152839034,
+      "ect_tumour": 6.238102962946074,
+      "is_count": true,
+      "narrowing_ratio": 0.8943869932861936
+    },
+    {
+      "dataset_id": "576f193c-75d0-4a11-bd25-8676587e6dc2",
+      "tumour": "small cell lung carcinoma",
+      "n_normal": 12315,
+      "n_tumour": 40000,
+      "n_ref": 9852,
+      "n_held": 2463,
+      "n_celltypes_normal": 10,
+      "recovery_heldout": 0.9866017052375152,
+      "ect_heldout_normal": 2.6366403786517267,
+      "ect_tumour": 3.272779280165288,
+      "is_count": true,
+      "narrowing_ratio": 0.8056273133453002
+    },
+    {
+      "dataset_id": "5af90777-6760-4003-9dba-8f945fec6fdf",
+      "tumour": "nonpapillary renal cell carcinoma",
+      "n_normal": 40000,
+      "n_tumour": 40000,
+      "n_ref": 32000,
+      "n_held": 8000,
+      "n_celltypes_normal": 44,
+      "recovery_heldout": 0.831,
+      "ect_heldout_normal": 9.595869937578865,
+      "ect_tumour": 4.929864633743318,
+      "is_count": true,
+      "narrowing_ratio": 1.946477368140752
+    },
+    {
+      "dataset_id": "b617ee1b-f8c8-4de9-b82b-e803ab93550d",
+      "tumour": "uveal melanoma",
+      "n_normal": 40000,
+      "n_tumour": 40000,
+      "n_ref": 32000,
+      "n_held": 8000,
+      "n_celltypes_normal": 10,
+      "recovery_heldout": 0.75975,
+      "ect_heldout_normal": 4.742181661420381,
+      "ect_tumour": 1.8476406809839094,
+      "is_count": true,
+      "narrowing_ratio": 2.566614661729068
+    },
+    {
+      "dataset_id": "4568ebb2-468c-4381-9ce7-81cd97abcd22",
+      "tumour": "myeloid leukemia",
+      "n_normal": 40000,
+      "n_tumour": 40000,
+      "n_ref": 32000,
+      "n_held": 8000,
+      "n_celltypes_normal": 14,
+      "recovery_heldout": 0.9535,
+      "ect_heldout_normal": 5.653245802244162,
+      "ect_tumour": 6.43927535550394,
+      "is_count": true,
+      "narrowing_ratio": 0.8779319861530811
+    }
+  ],
+  "C0_C1_gates": {
+    "rule": "留出回收率 ≥ 0.50 且留出 ECT ≥ 1.5",
+    "n_usable": 13,
+    "n_total": 16,
+    "excluded": [
+      {
+        "tumour": "colon adenocarcinoma",
+        "recovery_heldout": 1.0,
+        "ect_heldout_normal": 1.0
+      },
+      {
+        "tumour": "basal cell carcinoma",
+        "recovery_heldout": 0.7246478873239437,
+        "ect_heldout_normal": 1.4550923179727426
+      },
+      {
+        "tumour": "plasma cell myeloma",
+        "recovery_heldout": 0.9835820895522388,
+        "ect_heldout_normal": 1.060260542081526
+      }
+    ]
+  },
+  "H1_tumour_narrower": {
+    "n_narrower": 6,
+    "n_usable": 13,
+    "confirmed": false
+  },
+  "H2_magnitude": {
+    "median_narrowing_ratio": 0.9186400389390196,
+    "iqr": [
+      0.869092449598309,
+      1.0838204504718785
+    ],
+    "confirmed": false
+  },
+  "verdict": "narrowing_not_general"
+}

@@ -1,0 +1,170 @@
+{
+  "cutoff_angstrom": 5.0,
+  "n_models_per_target": 20,
+  "binder": "D1_best",
+  "targets": [
+    "FOSL1",
+    "MAFG",
+    "MAFK",
+    "FOS",
+    "JUN"
+  ],
+  "picked_for_mutation": [
+    {
+      "resnum": 70,
+      "resname": "ARG",
+      "freq_FOSL1": 1.0,
+      "freq_MAFG": 0.25,
+      "freq_MAFK": 0.05,
+      "freq_FOS": 0.65,
+      "freq_JUN": 0.75,
+      "keep_max": 0.25,
+      "selectivity": 0.75
+    },
+    {
+      "resnum": 67,
+      "resname": "GLU",
+      "freq_FOSL1": 1.0,
+      "freq_MAFG": 0.4,
+      "freq_MAFK": 0.0,
+      "freq_FOS": 0.9,
+      "freq_JUN": 0.85,
+      "keep_max": 0.4,
+      "selectivity": 0.6
+    },
+    {
+      "resnum": 86,
+      "resname": "ARG",
+      "freq_FOSL1": 0.8,
+      "freq_MAFG": 0.05,
+      "freq_MAFK": 0.3,
+      "freq_FOS": 0.6,
+      "freq_JUN": 0.25,
+      "keep_max": 0.3,
+      "selectivity": 0.5
+    },
+    {
+      "resnum": 89,
+      "resname": "PRO",
+      "freq_FOSL1": 0.55,
+      "freq_MAFG": 0.0,
+      "freq_MAFK": 0.05,
+      "freq_FOS": 0.6,
+      "freq_JUN": 0.5,
+      "keep_max": 0.05,
+      "selectivity": 0.5
+    },
+    {
+      "resnum": 82,
+      "resname": "LEU",
+      "freq_FOSL1": 0.7,
+      "freq_MAFG": 0.15,
+      "freq_MAFK": 0.2,
+      "freq_FOS": 0.75,
+      "freq_JUN": 0.9,
+      "keep_max": 0.2,
+      "selectivity": 0.49999999999999994
+    },
+    {
+      "resnum": 87,
+      "resname": "ARG",
+      "freq_FOSL1": 0.5,
+      "freq_MAFG": 0.05,
+      "freq_MAFK": 0.05,
+      "freq_FOS": 0.7,
+      "freq_JUN": 0.1,
+      "keep_max": 0.05,
+      "selectivity": 0.45
+    },
+    {
+      "resnum": 88,
+      "resname": "ARG",
+      "freq_FOSL1": 0.4,
+      "freq_MAFG": 0.05,
+      "freq_MAFK": 0.05,
+      "freq_FOS": 0.85,
+      "freq_JUN": 1.0,
+      "keep_max": 0.05,
+      "selectivity": 0.35000000000000003
+    },
+    {
+      "resnum": 64,
+      "resname": "SER",
+      "freq_FOSL1": 0.3,
+      "freq_MAFG": 0.0,
+      "freq_MAFK": 0.0,
+      "freq_FOS": 0.15,
+      "freq_JUN": 0.3,
+      "keep_max": 0.0,
+      "selectivity": 0.3
+    }
+  ],
+  "do_not_touch": [
+    {
+      "resnum": 8,
+      "resname": "ASP",
+      "freq_FOSL1": 1.0,
+      "freq_MAFG": 1.0,
+      "freq_MAFK": 0.75,
+      "freq_FOS": 1.0,
+      "freq_JUN": 1.0,
+      "keep_max": 1.0,
+      "selectivity": 0.0
+    },
+    {
+      "resnum": 12,
+      "resname": "LEU",
+      "freq_FOSL1": 1.0,
+      "freq_MAFG": 1.0,
+      "freq_MAFK": 1.0,
+      "freq_FOS": 1.0,
+      "freq_JUN": 1.0,
+      "keep_max": 1.0,
+      "selectivity": 0.0
+    },
+    {
+      "resnum": 15,
+      "resname": "LEU",
+      "freq_FOSL1": 1.0,
+      "freq_MAFG": 1.0,
+      "freq_MAFK": 1.0,
+      "freq_FOS": 1.0,
+      "freq_JUN": 1.0,
+      "keep_max": 1.0,
+      "selectivity": 0.0
+    },
+    {
+      "resnum": 19,
+      "resname": "LEU",
+      "freq_FOSL1": 1.0,
+      "freq_MAFG": 1.0,
+      "freq_MAFK": 1.0,
+      "freq_FOS": 1.0,
+      "freq_JUN": 1.0,
+      "keep_max": 1.0,
+      "selectivity": 0.0
+    },
+    {
+      "resnum": 22,
+      "resname": "MET",
+      "freq_FOSL1": 1.0,
+      "freq_MAFG": 1.0,
+      "freq_MAFK": 1.0,
+      "freq_FOS": 1.0,
+      "freq_JUN": 1.0,
+      "keep_max": 1.0,
+      "selectivity": 0.0
+    },
+    {
+      "resnum": 23,
+      "resname": "GLU",
+      "freq_FOSL1": 1.0,
+      "freq_MAFG": 1.0,
+      "freq_MAFK": 1.0,
+      "freq_FOS": 1.0,
+      "freq_JUN": 1.0,
+      "keep_max": 1.0,
+      "selectivity": 0.0
+    }
+  ]
+}

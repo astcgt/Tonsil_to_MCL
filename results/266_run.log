@@ -12,3 +12,40 @@
 [266]   [ 9/16] B-cell non-Hodgkin lymphoma        回收 0.96｜ECT 正常 2.53 vs 腫瘤 2.34｜收窄 1.08×
 [266]   [10/16] follicular lymphoma                回收 0.90｜ECT 正常 3.30 vs 腫瘤 1.78｜收窄 1.85×
 [266]   [11/16] blastoma                           回收 0.99｜ECT 正常 1.92 vs 腫瘤 3.87｜收窄 0.50×
+[266]   [12/16] oropharynx squamous cell carcinoma 回收 0.97｜ECT 正常 5.58 vs 腫瘤 6.24｜收窄 0.89×
+[266]   [13/16] small cell lung carcinoma          回收 0.99｜ECT 正常 2.64 vs 腫瘤 3.27｜收窄 0.81×
+[266]   [14/16] nonpapillary renal cell carcinoma  回收 0.83｜ECT 正常 9.60 vs 腫瘤 4.93｜收窄 1.95×
+[266]   [15/16] uveal melanoma                     回收 0.76｜ECT 正常 4.74 vs 腫瘤 1.85｜收窄 2.57×
+[266]   [16/16] myeloid leukemia                   回收 0.95｜ECT 正常 5.65 vs 腫瘤 6.44｜收窄 0.88×
+[266] 
+成功 16／失敗 0（12.0 分）
+[266] 
+C0/C1 守門：可用 13/16
+[266]   排除 colon adenocarcinoma             回收 1.00｜ECT 1.00
+[266]   排除 basal cell carcinoma             回收 0.72｜ECT 1.46
+[266]   排除 plasma cell myeloma              回收 0.98｜ECT 1.06
+[266] 
+=== 事先註冊的假設 ===
+[266]   H1 腫瘤 ECT 更小：**6/13** → 判否
+[266]   H2 收窄比中位 **0.92×**（IQR 0.87–1.08，門檻 >1.3）→ 判否
+[266] 
+=== 逐癌種（可用）===
+[266] 癌種                                       回收     ECT 正常     ECT 腫瘤       收窄
+[266] uveal melanoma                         0.76       4.74       1.85     2.57
+[266] nonpapillary renal cell carcinoma      0.83       9.60       4.93     1.95
+[266] follicular lymphoma                    0.90       3.30       1.78     1.85
+[266] B-cell non-Hodgkin lymphoma            0.96       2.53       2.34     1.08
+[266] gastric cancer                         0.85       3.94       3.72     1.06
+[266] lung adenocarcinoma                    0.79       2.43       2.37     1.02
+[266] colorectal carcinoma || metastatic     0.99       4.28       4.66     0.92
+[266] oropharynx squamous cell carcinoma     0.97       5.58       6.24     0.89
+[266] myeloid leukemia                       0.95       5.65       6.44     0.88
+[266] colorectal cancer                      0.99       3.83       4.41     0.87
+[266] pilocytic astrocytoma                  0.87       2.57       3.08     0.83
+[266] small cell lung carcinoma              0.99       2.64       3.27     0.81
+[266] blastoma                               0.99       1.92       3.87     0.50
+[266] 
+*** 判定：narrowing_not_general ***
+[266]     MCL 的收窄是該病特有，不是癌化通性 → 2.x 節降級為單一癌種觀察。
+[266] 
+→ results/266_narrowing.json、266_narrowing.csv

@@ -1,0 +1,117 @@
+[269] binder 11 個（含 8 個突變體）｜target ['FOSL1']
+[269] binder 11 個（含 8 個突變體）｜target ['MAFG']
+[269] binder 11 個（含 8 個突變體）｜target ['MAFK']
+/raid/jupyter-alz.ee09/Tonsil_to_MCL/env/protdes/lib/python3.12/site-packages/chai_lab/data/parsing/restraints.py:27: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  class PairwiseConstraintDataframeModel(pa.DataFrameModel):
+[269] binder 11 個（含 8 個突變體）｜target ['FOS']
+[269] [ 1/11] FOSL1__CTRLNEG_scram …
+/raid/jupyter-alz.ee09/Tonsil_to_MCL/env/protdes/lib/python3.12/site-packages/chai_lab/data/parsing/restraints.py:27: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  class PairwiseConstraintDataframeModel(pa.DataFrameModel):
+/raid/jupyter-alz.ee09/Tonsil_to_MCL/env/protdes/lib/python3.12/site-packages/chai_lab/data/parsing/restraints.py:27: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  class PairwiseConstraintDataframeModel(pa.DataFrameModel):
+/raid/jupyter-alz.ee09/Tonsil_to_MCL/env/protdes/lib/python3.12/site-packages/chai_lab/data/parsing/restraints.py:27: FutureWarning: Importing pandas-specific classes and functions from the
+top-level pandera module will be **removed in a future version of pandera**.
+If you're using pandera to validate pandas objects, we highly recommend updating
+your import:
+
+```
+# old import
+import pandera as pa
+
+# new import
+import pandera.pandas as pa
+```
+
+If you're using pandera to validate objects from other compatible libraries
+like pyspark or polars, see the supported libraries section of the documentation
+for more information on how to import pandera:
+
+https://pandera.readthedocs.io/en/stable/supported_libraries.html
+
+To disable this warning, set the environment variable:
+
+```
+export DISABLE_PANDERA_IMPORT_WARNING=True
+```
+
+  class PairwiseConstraintDataframeModel(pa.DataFrameModel):
+[269] [ 1/11] MAFG__CTRLNEG_scram …
+[269] [ 1/11] MAFK__CTRLNEG_scram …
+[269] [ 1/11] FOS__CTRLNEG_scram …
+Trunk recycles:   0%|          | 0/3 [00:00<?, ?it/s]Trunk recycles:   0%|          | 0/3 [00:00<?, ?it/s]Trunk recycles:   0%|          | 0/3 [00:00<?, ?it/s]Trunk recycles:   0%|          | 0/3 [00:00<?, ?it/s]Trunk recycles:  33%|███▎      | 1/3 [00:03<00:06,  3.26s/it]Trunk recycles:  33%|███▎      | 1/3 [00:03<00:06,  3.12s/it]Trunk recycles:  33%|███▎      | 1/3 [00:03<00:06,  3.49s/it]Trunk recycles:  67%|██████▋   | 2/3 [00:04<00:01,  1.86s/it]Trunk recycles:  67%|██████▋   | 2/3 [00:04<00:01,  1.99s/it]Trunk recycles:  33%|███▎      | 1/3 [00:04<00:08,  4.40s/it]Trunk recycles:  67%|██████▋   | 2/3 [00:04<00:02,  2.08s/it]Trunk recycles: 100%|██████████| 3/3 [00:05<00:00,  1.45s/it]Trunk recycles: 100%|██████████| 3/3 [00:05<00:00,  1.69s/it]
+Trunk recycles: 100%|██████████| 3/3 [00:05<00:00,  1.55s/it]Trunk recycles: 100%|██████████| 3/3 [00:05<00:00,  1.80s/it]
+Trunk recycles:  67%|██████▋   | 2/3 [00:05<00:02,  2.45s/it]Trunk recycles: 100%|██████████| 3/3 [00:05<00:00,  1.61s/it]Trunk recycles: 100%|██████████| 3/3 [00:05<00:00,  1.88s/it]
+Trunk recycles: 100%|██████████| 3/3 [00:06<00:00,  1.79s/it]Trunk recycles: 100%|██████████| 3/3 [00:06<00:00,  2.17s/it]
+Diffusion steps:   0%|          | 0/199 [00:00<?, ?it/s]Diffusion steps:   0%|          | 0/199 [00:00<?, ?it/s]Diffusion steps:   1%|          | 1/199 [00:00<02:19,  1.42it/s]Diffusion steps:   0%|          | 0/199 [00:00<?, ?it/s]Diffusion steps:   1%|          | 1/199 [00:00<02:23,  1.38it/s]Diffusion steps:   1%|          | 2/199 [00:01<02:01,  1.63it/s]Diffusion steps:   1%|          | 2/199 [00:01<02:02,  1.61it/s]Diffusion steps:   1%|          | 1/199 [00:00<02:16,  1.45it/s]Diffusion steps:   2%|▏         | 3/199 [00:01<01:54,  1.71it/s]Diffusion steps:   2%|▏         | 3/199 [00:01<01:55,  1.70it/s]Diffusion steps:   1%|          | 2/199 [00:01<01:59,  1.65it/s]Diffusion steps:   0%|          | 0/199 [00:00<?, ?it/s]Diffusion steps:   2%|▏         | 4/199 [00:02<01:51,  1.75it/s]Diffusion steps:   2%|▏         | 4/199 [00:02<01:51,  1.75it/s]Diffusion steps:   2%|▏         | 3/199 [00:01<01:53,  1.72it/s]Diffusion steps:   1%|          | 1/199 [00:00<02:18,  1.43it/s]Diffusion steps:   3%|▎         | 5/199 [00:02<01:49,  1.77it/s]Diffusion steps:   3%|▎         | 5/199 [00:02<01:49,  1.77it/s]Diffusion steps:   2%|▏         | 4/199 [00:02<01:50,  1.76it/s]Diffusion steps:   1%|          | 2/199 [00:01<02:00,  1.64it/s]Diffusion steps:   3%|▎         | 6/199 [00:03<01:47,  1.79it/s]Diffusion steps:   3%|▎         | 6/199 [00:03<01:47,  1.79it/s]Diffusion steps:   3%|▎         | 5/199 [00:02<01:49,  1.78it/s]Diffusion steps:   2%|▏         | 3/199 [00:01<01:54,  1.72it/s]Diffusion steps:   4%|▎         | 7/199 [00:04<01:46,  1.80it/s]Diffusion steps:   4%|▎         | 7/199 [00:04<01:46,  1.80it/s]Diffusion steps:   3%|▎         | 6/199 [00:03<01:47,  1.79it/s]Diffusion steps:   2%|▏         | 4/199 [00:02<01:50,  1.76it/s]Diffusion steps:   4%|▍         | 8/199 [00:04<01:45,  1.80it/s]Diffusion steps:   4%|▍         | 8/199 [00:04<01:45,  1.81it/s]Diffusion steps:   4%|▎         | 7/199 [00:03<01:46,  1.80it/s]Diffusion steps:   3%|▎         | 5/199 [00:02<01:48,  1.78it/s]Diffusion steps:   5%|▍         | 9/199 [00:05<01:45,  1.81it/s]Diffusion steps:   5%|▍         | 9/199 [00:05<01:44,  1.81it/s]Diffusion steps:   4%|▍         | 8/199 [00:04<01:45,  1.81it/s]Diffusion steps:   3%|▎         | 6/199 [00:03<01:47,  1.80it/s]Diffusion steps:   5%|▌         | 10/199 [00:05<01:44,  1.81it/s]Diffusion steps:   5%|▌         | 10/199 [00:05<01:44,  1.82it/s]Diffusion steps:   5%|▍         | 9/199 [00:05<01:44,  1.81it/s]Diffusion steps:   4%|▎         | 7/199 [00:03<01:46,  1.81it/s]Diffusion steps:   6%|▌         | 11/199 [00:06<01:43,  1.81it/s]Diffusion steps:   6%|▌         | 11/199 [00:06<01:43,  1.82it/s]Diffusion steps:   5%|▌         | 10/199 [00:05<01:44,  1.82it/s]Diffusion steps:   4%|▍         | 8/199 [00:04<01:45,  1.81it/s]Diffusion steps:   6%|▌         | 12/199 [00:06<01:43,  1.82it/s]Diffusion steps:   6%|▌         | 12/199 [00:06<01:42,  1.82it/s]Diffusion steps:   6%|▌         | 11/199 [00:06<01:43,  1.82it/s]Diffusion steps:   5%|▍         | 9/199 [00:05<01:44,  1.82it/s]Diffusion steps:   7%|▋         | 13/199 [00:07<01:42,  1.82it/s]Diffusion steps:   7%|▋         | 13/199 [00:07<01:42,  1.82it/s]Diffusion steps:   6%|▌         | 12/199 [00:06<01:42,  1.82it/s]Diffusion steps:   5%|▌         | 10/199 [00:05<01:43,  1.82it/s]Diffusion steps:   7%|▋         | 14/199 [00:07<01:41,  1.82it/s]Diffusion steps:   7%|▋         | 14/199 [00:07<01:41,  1.82it/s]Diffusion steps:   7%|▋         | 13/199 [00:07<01:42,  1.82it/s]Diffusion steps:   6%|▌         | 11/199 [00:06<01:43,  1.82it/s]Diffusion steps:   8%|▊         | 15/199 [00:08<01:41,  1.82it/s]Diffusion steps:   8%|▊         | 15/199 [00:08<01:40,  1.82it/s]Diffusion steps:   7%|▋         | 14/199 [00:07<01:41,  1.82it/s]Diffusion steps:   6%|▌         | 12/199 [00:06<01:42,  1.82it/s]Diffusion steps:   8%|▊         | 16/199 [00:08<01:40,  1.82it/s]Diffusion steps:   8%|▊         | 16/199 [00:08<01:40,  1.82it/s]Diffusion steps:   8%|▊         | 15/199 [00:08<01:41,  1.82it/s]Diffusion steps:   7%|▋         | 13/199 [00:07<01:42,  1.82it/s]Diffusion steps:   9%|▊         | 17/199 [00:09<01:40,  1.82it/s]Diffusion steps:   9%|▊         | 17/199 [00:09<01:39,  1.82it/s]Diffusion steps:   8%|▊         | 16/199 [00:08<01:40,  1.82it/s]Diffusion steps:   7%|▋         | 14/199 [00:07<01:41,  1.82it/s]Diffusion steps:   9%|▉         | 18/199 [00:10<01:39,  1.82it/s]Diffusion steps:   9%|▉         | 18/199 [00:10<01:39,  1.82it/s]Diffusion steps:   9%|▊         | 17/199 [00:09<01:39,  1.82it/s]Diffusion steps:   8%|▊         | 15/199 [00:08<01:40,  1.82it/s]Diffusion steps:  10%|▉         | 19/199 [00:10<01:38,  1.82it/s]Diffusion steps:  10%|▉         | 19/199 [00:10<01:38,  1.82it/s]Diffusion steps:   9%|▉         | 18/199 [00:10<01:39,  1.82it/s]Diffusion steps:   8%|▊         | 16/199 [00:08<01:40,  1.82it/s]Diffusion steps:  10%|█         | 20/199 [00:11<01:38,  1.82it/s]Diffusion steps:  10%|█         | 20/199 [00:11<01:38,  1.82it/s]Diffusion steps:  10%|▉         | 19/199 [00:10<01:38,  1.82it/s]Diffusion steps:   9%|▊         | 17/199 [00:09<01:39,  1.83it/s]Diffusion steps:  11%|█         | 21/199 [00:11<01:37,  1.82it/s]Diffusion steps:  11%|█         | 21/199 [00:11<01:37,  1.82it/s]Diffusion steps:  10%|█         | 20/199 [00:11<01:38,  1.82it/s]Diffusion steps:   9%|▉         | 18/199 [00:10<01:39,  1.83it/s]Diffusion steps:  11%|█         | 22/199 [00:12<01:37,  1.82it/s]Diffusion steps:  11%|█         | 22/199 [00:12<01:37,  1.82it/s]Diffusion steps:  11%|█         | 21/199 [00:11<01:37,  1.82it/s]Diffusion steps:  10%|▉         | 19/199 [00:10<01:38,  1.83it/s]Diffusion steps:  12%|█▏        | 23/199 [00:12<01:36,  1.82it/s]Diffusion steps:  12%|█▏        | 23/199 [00:12<01:36,  1.82it/s]Diffusion steps:  11%|█         | 22/199 [00:12<01:37,  1.82it/s]Diffusion steps:  10%|█         | 20/199 [00:11<01:38,  1.83it/s]Diffusion steps:  12%|█▏        | 24/199 [00:13<01:36,  1.82it/s]Diffusion steps:  12%|█▏        | 24/199 [00:13<01:35,  1.82it/s]Diffusion steps:  12%|█▏        | 23/199 [00:12<01:36,  1.82it/s]Diffusion steps:  11%|█         | 21/199 [00:11<01:37,  1.83it/s]Diffusion steps:  13%|█▎        | 25/199 [00:13<01:35,  1.82it/s]Diffusion steps:  13%|█▎        | 25/199 [00:13<01:35,  1.82it/s]Diffusion steps:  12%|█▏        | 24/199 [00:13<01:36,  1.82it/s]Diffusion steps:  11%|█         | 22/199 [00:12<01:36,  1.83it/s]Diffusion steps:  13%|█▎        | 26/199 [00:14<01:35,  1.82it/s]Diffusion steps:  13%|█▎        | 26/199 [00:14<01:34,  1.82it/s]Diffusion steps:  13%|█▎        | 25/199 [00:13<01:35,  1.82it/s]Diffusion steps:  12%|█▏        | 23/199 [00:12<01:36,  1.83it/s]Diffusion steps:  14%|█▎        | 27/199 [00:15<01:34,  1.82it/s]Diffusion steps:  14%|█▎        | 27/199 [00:14<01:34,  1.82it/s]Diffusion steps:  13%|█▎        | 26/199 [00:14<01:34,  1.82it/s]Diffusion steps:  12%|█▏        | 24/199 [00:13<01:35,  1.83it/s]Diffusion steps:  14%|█▍        | 28/199 [00:15<01:34,  1.82it/s]Diffusion steps:  14%|█▍        | 28/199 [00:15<01:33,  1.82it/s]Diffusion steps:  14%|█▎        | 27/199 [00:14<01:34,  1.82it/s]Diffusion steps:  13%|█▎        | 25/199 [00:13<01:35,  1.83it/s]Diffusion steps:  15%|█▍        | 29/199 [00:16<01:33,  1.82it/s]Diffusion steps:  15%|█▍        | 29/199 [00:16<01:33,  1.82it/s]Diffusion steps:  14%|█▍        | 28/199 [00:15<01:33,  1.82it/s]Diffusion steps:  13%|█▎        | 26/199 [00:14<01:34,  1.83it/s]Diffusion steps:  15%|█▌        | 30/199 [00:16<01:32,  1.82it/s]Diffusion steps:  15%|█▌        | 30/199 [00:16<01:32,  1.82it/s]Diffusion steps:  15%|█▍        | 29/199 [00:16<01:33,  1.82it/s]Diffusion steps:  14%|█▎        | 27/199 [00:14<01:34,  1.83it/s]Diffusion steps:  16%|█▌        | 31/199 [00:17<01:32,  1.82it/s]Diffusion steps:  16%|█▌        | 31/199 [00:17<01:32,  1.82it/s]Diffusion steps:  15%|█▌        | 30/199 [00:16<01:32,  1.82it/s]Diffusion steps:  14%|█▍        | 28/199 [00:15<01:33,  1.83it/s]Diffusion steps:  16%|█▌        | 32/199 [00:17<01:31,  1.82it/s]Diffusion steps:  16%|█▌        | 32/199 [00:17<01:31,  1.82it/s]Diffusion steps:  16%|█▌        | 31/199 [00:17<01:32,  1.82it/s]Diffusion steps:  15%|█▍        | 29/199 [00:16<01:33,  1.83it/s]Diffusion steps:  17%|█▋        | 33/199 [00:18<01:31,  1.82it/s]Diffusion steps:  17%|█▋        | 33/199 [00:18<01:31,  1.82it/s]Diffusion steps:  16%|█▌        | 32/199 [00:17<01:31,  1.82it/s]Diffusion steps:  15%|█▌        | 30/199 [00:16<01:32,  1.83it/s]Diffusion steps:  17%|█▋        | 34/199 [00:18<01:30,  1.82it/s]Diffusion steps:  17%|█▋        | 34/199 [00:18<01:30,  1.82it/s]Diffusion steps:  17%|█▋        | 33/199 [00:18<01:31,  1.82it/s]Diffusion steps:  16%|█▌        | 31/199 [00:17<01:32,  1.83it/s]Diffusion steps:  18%|█▊        | 35/199 [00:19<01:30,  1.82it/s]Diffusion steps:  18%|█▊        | 35/199 [00:19<01:29,  1.82it/s]Diffusion steps:  17%|█▋        | 34/199 [00:18<01:30,  1.82it/s]Diffusion steps:  16%|█▌        | 32/199 [00:17<01:31,  1.83it/s]Diffusion steps:  18%|█▊        | 36/199 [00:19<01:29,  1.82it/s]Diffusion steps:  18%|█▊        | 36/199 [00:19<01:29,  1.82it/s]Diffusion steps:  18%|█▊        | 35/199 [00:19<01:29,  1.82it/s]Diffusion steps:  17%|█▋        | 33/199 [00:18<01:30,  1.83it/s]Diffusion steps:  19%|█▊        | 37/199 [00:20<01:29,  1.82it/s]Diffusion steps:  19%|█▊        | 37/199 [00:20<01:28,  1.82it/s]Diffusion steps:  18%|█▊        | 36/199 [00:19<01:29,  1.82it/s]Diffusion steps:  17%|█▋        | 34/199 [00:18<01:30,  1.83it/s]Diffusion steps:  19%|█▉        | 38/199 [00:21<01:28,  1.82it/s]Diffusion steps:  19%|█▉        | 38/199 [00:21<01:28,  1.82it/s]Diffusion steps:  19%|█▊        | 37/199 [00:20<01:28,  1.82it/s]Diffusion steps:  18%|█▊        | 35/199 [00:19<01:29,  1.83it/s]Diffusion steps:  20%|█▉        | 39/199 [00:21<01:27,  1.82it/s]Diffusion steps:  20%|█▉        | 39/199 [00:21<01:27,  1.82it/s]Diffusion steps:  19%|█▉        | 38/199 [00:21<01:28,  1.82it/s]Diffusion steps:  18%|█▊        | 36/199 [00:19<01:29,  1.83it/s]Diffusion steps:  20%|██        | 40/199 [00:22<01:27,  1.82it/s]Diffusion steps:  20%|██        | 40/199 [00:22<01:27,  1.82it/s]Diffusion steps:  20%|█▉        | 39/199 [00:21<01:27,  1.82it/s]Diffusion steps:  19%|█▊        | 37/199 [00:20<01:28,  1.83it/s]Diffusion steps:  21%|██        | 41/199 [00:22<01:26,  1.82it/s]Diffusion steps:  21%|██        | 41/199 [00:22<01:26,  1.82it/s]Diffusion steps:  20%|██        | 40/199 [00:22<01:27,  1.82it/s]Diffusion steps:  19%|█▉        | 38/199 [00:20<01:28,  1.83it/s]Diffusion steps:  21%|██        | 42/199 [00:23<01:26,  1.82it/s]Diffusion steps:  21%|██        | 42/199 [00:23<01:26,  1.82it/s]Diffusion steps:  21%|██        | 41/199 [00:22<01:26,  1.82it/s]Diffusion steps:  20%|█▉        | 39/199 [00:21<01:27,  1.83it/s]Diffusion steps:  22%|██▏       | 43/199 [00:23<01:25,  1.82it/s]Diffusion steps:  22%|██▏       | 43/199 [00:23<01:25,  1.82it/s]Diffusion steps:  21%|██        | 42/199 [00:23<01:26,  1.82it/s]Diffusion steps:  20%|██        | 40/199 [00:22<01:27,  1.83it/s]Diffusion steps:  22%|██▏       | 44/199 [00:24<01:25,  1.82it/s]Diffusion steps:  22%|██▏       | 44/199 [00:24<01:24,  1.82it/s]Diffusion steps:  22%|██▏       | 43/199 [00:23<01:25,  1.82it/s]Diffusion steps:  21%|██        | 41/199 [00:22<01:26,  1.83it/s]Diffusion steps:  23%|██▎       | 45/199 [00:24<01:24,  1.82it/s]Diffusion steps:  23%|██▎       | 45/199 [00:24<01:24,  1.82it/s]Diffusion steps:  22%|██▏       | 44/199 [00:24<01:25,  1.82it/s]Diffusion steps:  21%|██        | 42/199 [00:23<01:25,  1.83it/s]Diffusion steps:  23%|██▎       | 46/199 [00:25<01:24,  1.82it/s]Diffusion steps:  23%|██▎       | 46/199 [00:25<01:23,  1.82it/s]Diffusion steps:  23%|██▎       | 45/199 [00:24<01:24,  1.82it/s]Diffusion steps:  22%|██▏       | 43/199 [00:23<01:25,  1.83it/s]Diffusion steps:  24%|██▎       | 47/199 [00:25<01:23,  1.82it/s]Diffusion steps:  24%|██▎       | 47/199 [00:25<01:23,  1.82it/s]Diffusion steps:  23%|██▎       | 46/199 [00:25<01:23,  1.82it/s]Diffusion steps:  22%|██▏       | 44/199 [00:24<01:24,  1.83it/s]Diffusion steps:  24%|██▍       | 48/199 [00:26<01:22,  1.82it/s]Diffusion steps:  24%|██▍       | 48/199 [00:26<01:22,  1.82it/s]Diffusion steps:  24%|██▎       | 47/199 [00:25<01:23,  1.82it/s]Diffusion steps:  23%|██▎       | 45/199 [00:24<01:24,  1.83it/s]Diffusion steps:  25%|██▍       | 49/199 [00:27<01:22,  1.82it/s]Diffusion steps:  25%|██▍       | 49/199 [00:27<01:22,  1.82it/s]Diffusion steps:  24%|██▍       | 48/199 [00:26<01:22,  1.82it/s]Diffusion steps:  23%|██▎       | 46/199 [00:25<01:23,  1.83it/s]Diffusion steps:  25%|██▌       | 50/199 [00:27<01:21,  1.82it/s]Diffusion steps:  25%|██▌       | 50/199 [00:27<01:21,  1.82it/s]Diffusion steps:  25%|██▍       | 49/199 [00:27<01:22,  1.82it/s]Diffusion steps:  24%|██▎       | 47/199 [00:25<01:23,  1.83it/s]Diffusion steps:  26%|██▌       | 51/199 [00:28<01:21,  1.82it/s]Diffusion steps:  26%|██▌       | 51/199 [00:28<01:21,  1.82it/s]Diffusion steps:  25%|██▌       | 50/199 [00:27<01:21,  1.82it/s]Diffusion steps:  24%|██▍       | 48/199 [00:26<01:22,  1.83it/s]Diffusion steps:  26%|██▌       | 52/199 [00:28<01:20,  1.82it/s]Diffusion steps:  26%|██▌       | 52/199 [00:28<01:20,  1.82it/s]Diffusion steps:  26%|██▌       | 51/199 [00:28<01:21,  1.82it/s]Diffusion steps:  25%|██▍       | 49/199 [00:26<01:22,  1.83it/s]Diffusion steps:  27%|██▋       | 53/199 [00:29<01:20,  1.82it/s]Diffusion steps:  27%|██▋       | 53/199 [00:29<01:20,  1.82it/s]Diffusion steps:  26%|██▌       | 52/199 [00:28<01:20,  1.82it/s]Diffusion steps:  25%|██▌       | 50/199 [00:27<01:21,  1.83it/s]Diffusion steps:  27%|██▋       | 54/199 [00:29<01:19,  1.82it/s]Diffusion steps:  27%|██▋       | 54/199 [00:29<01:19,  1.82it/s]Diffusion steps:  27%|██▋       | 53/199 [00:29<01:20,  1.82it/s]Diffusion steps:  26%|██▌       | 51/199 [00:28<01:21,  1.83it/s]Diffusion steps:  28%|██▊       | 55/199 [00:30<01:19,  1.82it/s]Diffusion steps:  28%|██▊       | 55/199 [00:30<01:18,  1.82it/s]Diffusion steps:  27%|██▋       | 54/199 [00:29<01:19,  1.82it/s]Diffusion steps:  26%|██▌       | 52/199 [00:28<01:20,  1.83it/s]Diffusion steps:  28%|██▊       | 56/199 [00:30<01:18,  1.82it/s]Diffusion steps:  28%|██▊       | 56/199 [00:30<01:18,  1.82it/s]Diffusion steps:  28%|██▊       | 55/199 [00:30<01:19,  1.82it/s]Diffusion steps:  27%|██▋       | 53/199 [00:29<01:19,  1.83it/s]Diffusion steps:  29%|██▊       | 57/199 [00:31<01:18,  1.82it/s]Diffusion steps:  29%|██▊       | 57/199 [00:31<01:17,  1.82it/s]Diffusion steps:  28%|██▊       | 56/199 [00:30<01:18,  1.82it/s]Diffusion steps:  27%|██▋       | 54/199 [00:29<01:19,  1.83it/s]Diffusion steps:  29%|██▉       | 58/199 [00:32<01:17,  1.82it/s]Diffusion steps:  29%|██▉       | 58/199 [00:31<01:17,  1.82it/s]Diffusion steps:  29%|██▊       | 57/199 [00:31<01:17,  1.82it/s]Diffusion steps:  28%|██▊       | 55/199 [00:30<01:18,  1.83it/s]Diffusion steps:  30%|██▉       | 59/199 [00:32<01:16,  1.82it/s]Diffusion steps:  30%|██▉       | 59/199 [00:32<01:16,  1.82it/s]Diffusion steps:  29%|██▉       | 58/199 [00:31<01:17,  1.82it/s]Diffusion steps:  28%|██▊       | 56/199 [00:30<01:18,  1.83it/s]Diffusion steps:  30%|███       | 60/199 [00:33<01:16,  1.82it/s]Diffusion steps:  30%|███       | 60/199 [00:33<01:16,  1.82it/s]Diffusion steps:  30%|██▉       | 59/199 [00:32<01:16,  1.82it/s]Diffusion steps:  29%|██▊       | 57/199 [00:31<01:17,  1.83it/s]Diffusion steps:  31%|███       | 61/199 [00:33<01:15,  1.82it/s]Diffusion steps:  31%|███       | 61/199 [00:33<01:15,  1.82it/s]Diffusion steps:  30%|███       | 60/199 [00:33<01:16,  1.82it/s]Diffusion steps:  29%|██▉       | 58/199 [00:31<01:17,  1.83it/s]
