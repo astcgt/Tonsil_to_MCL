@@ -26,7 +26,11 @@ RES = f"{BASE}/results"
 AUX = f"{BASE}/data/aux/uniprot"
 TAG = "_mut"
 OUT = f"{RES}/150_chai{TAG}"
-UP, DOWN = 20, 20
+# **必須與 `scripts/150_chai_specificity.py` 完全一致**（那支是 28, 7）。
+# 2026-11-28 我在這裡寫成 20, 20，整批 44 個複合體量到的是另一個分子，
+# 被守門 C2（同批未突變 D1_best 必須重現缺口）擋下 → VOID_controls_failed。
+# 改這兩個數字等於改變會動到科學結論的分析設定，不要單獨改。
+UP, DOWN = 28, 7
 ALL_TARGETS = ["MAFG", "MAFK", "FOSL1", "FOS"]
 
 # 事先固定的突變（1-based 位置）
@@ -40,7 +44,10 @@ MUTS = {
     "M_RRRtoEEE": [(86, "E"), (87, "E"), (88, "E")],
     "M_R70A_E67A": [(70, "A"), (67, "A")],
 }
-NRF2 = None
+# 與 `scripts/150_chai_specificity.py` 第 40 行逐字相同的天然 NRF2 片段。
+# 不要改成由 UniProt 重新推導 —— 那會換成另一個分子（實測差 99 vs 108 aa）。
+NRF2_150 = ("HLTRDELRAKALHIPFPVEKIINLPVVDFNEMMSKEQFNEAQLALIRDIRRRRGKNKVAAQNCRKRK"
+            "LENNIVELEQDLDHLKDEKEKLLKEKGENDKSLHLLKKQLS")
 
 
 def log(*a):
@@ -69,8 +76,11 @@ def apply_mut(seq, muts):
 def binders():
     meta = json.load(open(f"{RES}/87_meta.json"))
     d1 = meta["R1_mafg_dna_block_90_2_model_1_m4"]["seq"]
-    # 天然 NRF2 片段與步驟 150 用同一段（Neh2 區）
-    nrf2 = frag("NFE2L2")
+    # 天然 NRF2 必須與步驟 150 **逐字相同**。
+    # 2026-11-28：這裡原本寫 frag("NFE2L2")（bZIP 域 99 aa），但 150 用的是
+    # 一段寫死的 108 aa 序列，所以 C1／C2 的參照根本不是同一個分子。
+    # 直接引用 150 的常數，不要重新推導。
+    nrf2 = NRF2_150
     rng = random.Random(1)
     sc = list(d1)
     rng.shuffle(sc)
