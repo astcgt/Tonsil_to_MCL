@@ -267,11 +267,20 @@ def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None):
         log("worker %d ← %s（%s%s）" % (wid, job["name"], job["res"],
                                         "/gpu%d" % gpu if gpu is not None else ""))
         try:
+            # `start_new_session=True`：每個工作自成一個 process group。
+            # 為什麼必須這樣（2026-11-28 實測踩到）：帶輸出重導向的指令
+            # （`python … > log 2>&1`）會讓 bash **留著**管重導向，所以這裡拿到的
+            # pid 是 **bash** 而不是 python。對它送 SIGTERM 只殺掉 bash，
+            # **python 變成孤兒繼續跑** —— 當時一個舊程式碼的孤兒寫出了結果檔、
+            # 又和新執行的實例搶同一批下載檔，造成檔案截斷與 OOM。
+            # 沒有重導向時 bash 會 exec 掉，pid 才是 python（所以現象時好時壞）。
+            # 自成 group 之後，停止工作一律用 `kill --name`（killpg），不要 kill 單一 pid。
             pr = subprocess.Popen(["bash", "-c", cmd], cwd=BASE, env=env,
                                   stdout=subprocess.DEVNULL,
-                                  stderr=subprocess.DEVNULL)
-            json.dump({**job, "pid": pr.pid, "gpu": gpu, "worker": wid,
-                       "started": t0}, open(rf, "w"))
+                                  stderr=subprocess.DEVNULL,
+                                  start_new_session=True)
+            json.dump({**job, "pid": pr.pid, "pgid": pr.pid, "gpu": gpu,
+                       "worker": wid, "started": t0}, open(rf, "w"))
             rc = pr.wait()
         except Exception as e:
             rc = -1
@@ -369,6 +378,36 @@ def run(args):
     return 0
 
 
+def kill_job(args):
+    """停掉一個執行中的工作 —— 殺整個 process group，不是單一 pid。
+
+    直接 kill 排程器記錄的 pid 會在有輸出重導向時只殺到 bash 包裝，
+    留下仍在寫檔的 python 孤兒（2026-11-28 實際造成結果檔被舊程式碼覆寫）。
+    """
+    import signal as _sig
+    hit = 0
+    for j in live_jobs():
+        if args.name and j.get("name") != args.name:
+            continue
+        if not j["_alive"]:
+            continue
+        g = j.get("pgid") or j.get("pid")
+        try:
+            os.killpg(g, _sig.SIGTERM)
+            print("已對 %s 的 process group %d 送 SIGTERM" % (j["name"], g))
+            hit += 1
+        except ProcessLookupError:
+            print("%s 的 group %d 已不存在" % (j["name"], g))
+        except PermissionError as e:
+            print("%s 的 group %d 無法送訊號：%s" % (j["name"], g, e))
+    if not hit:
+        print("沒有符合且存活的工作：%s" % (args.name or "(全部)"))
+        return 1
+    print("注意：舊版排程器啟動的工作沒有自己的 group，"
+          "這個指令對它們只會殺到 bash 包裝 —— 那些要手動確認子行程。")
+    return 0
+
+
 def status(args):
     ensure()
     # 可以有多個池（GPU 池與 CPU 池分開），每個池一個 PID 檔。
@@ -456,6 +495,10 @@ def main():
                    help="卡的使用率超過這個百分比就視為別人在用、不排工作進去。"
                         "共用機器的禮貌規則，預設 25。")
     r.set_defaults(fn=run)
+    k = sub.add_parser("kill")
+    k.add_argument("--name", required=True,
+                   help="要停掉的工作名稱。殺整個 process group，不是單一 pid。")
+    k.set_defaults(fn=kill_job)
     a = sub.add_parser("add")
     a.add_argument("--name", required=True)
     a.add_argument("--res", choices=["cpu", "gpu"], required=True)

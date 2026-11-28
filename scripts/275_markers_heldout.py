@@ -105,18 +105,37 @@ def lists_from(abund, delta, names):
 def process(row, rng):
     did, url, mb = row["dataset_id"], row["url"], row["size_mb"]
     path = f"{DL}/{did}.h5ad"
-    if not os.path.exists(path) or os.path.getsize(path) < mb * 1e6 * 0.7:
+
+    def fetch():
         import urllib.request
+        tmp = path + ".part"
         log("  下載 %s（%.0f MB）…" % (did[:8], mb))
         req = urllib.request.Request(
             url, headers={"User-Agent": "regulatory-genomics-pipeline"})
-        with urllib.request.urlopen(req, timeout=1800) as r, open(path, "wb") as fh:
+        with urllib.request.urlopen(req, timeout=1800) as r, open(tmp, "wb") as fh:
             while True:
                 chunk = r.read(1 << 22)
                 if not chunk:
                     break
                 fh.write(chunk)
-    A = sc.read_h5ad(path)
+        os.replace(tmp, path)        # 只有下載完整才會出現在最終路徑
+
+    # **檔案大小不是完整性的證明**（2026-11-28 實測：被中斷的下載留下 70% 以上
+    # 的檔案，大小檢查放它過關，然後 h5py 以 "truncated file" 失敗）。
+    # 唯一可靠的驗證是真的打開它。失敗就刪掉重抓一次。
+    A = None
+    for attempt in (1, 2):
+        if not os.path.exists(path):
+            fetch()
+        try:
+            A = sc.read_h5ad(path)
+            break
+        except Exception as e:
+            if os.path.exists(path):
+                os.remove(path)
+            if attempt == 2:
+                raise RuntimeError("兩次下載都無法開啟：%s" % e)
+            log("  %s 檔案無法開啟（%s），刪除重抓" % (did[:8], type(e).__name__))
     dis = A.obs["disease"].astype(str).to_numpy()
     tgt = row["disease"]
     m_n, m_d = dis == "normal", dis == tgt
@@ -229,9 +248,16 @@ def main():
                    r["jaccard"], r["ribo_raw"] * 100, r["ribo_z"] * 100))
         except Exception as e:
             msg = "%s: %s" % (type(e).__name__, e)
-            json.dump({"dataset_id": did, "error": msg}, open(cf, "w"))
-            failed.append({"dataset_id": did, "error": msg})
-            log("  %s 失敗：%s" % (did[:8], msg[:120]))
+            # 暫時性的 I/O／網路錯誤**不要**寫進快取 —— 否則一次斷線會被記成
+            # 永久失敗，下次執行直接跳過（2026-11-28 實測踩到）。
+            transient = isinstance(e, (OSError, IOError, TimeoutError)) or \
+                "無法開啟" in str(e) or "truncated" in str(e).lower()
+            if not transient:
+                json.dump({"dataset_id": did, "error": msg}, open(cf, "w"))
+            failed.append({"dataset_id": did, "error": msg,
+                           "transient_not_cached": bool(transient)})
+            log("  %s 失敗%s：%s"
+                % (did[:8], "（暫時性，未快取）" if transient else "", msg[:110]))
         finally:
             if os.path.exists(f"{DL}/{did}.h5ad"):
                 os.remove(f"{DL}/{did}.h5ad")      # 用完即刪，不累積磁碟
