@@ -33,6 +33,8 @@ MIN_DETECT = 0.02
 TOPN, N_BINS = 200, 50
 RIBO_PREFIX = ("RPL", "RPS", "MRPL", "MRPS", "EEF", "EIF")
 G0_MAX_RIBO_NULL = 0.05
+# 修訂 2026-11-28：讓 G0 有可能失敗的前置條件（見 275_PREREGISTRATION.md 修訂節）
+MIN_RIBO_AVAILABLE = 20
 G1_MIN_SD_R = 0.5
 H_MIN_PASS = 12
 H1_MIN_EXPLAINED = 0.50
@@ -123,10 +125,23 @@ def process(row, rng):
     A = A[m_n | m_d].copy()
     dis = A.obs["disease"].astype(str).to_numpy()
     m_n, m_d = dis == "normal", dis == tgt
+    # **基因名必須是符號**。CELLxGENE schema 要求 var 索引是 ENSEMBL／GENCODE 識別碼
+    # （/var/tmp/cxg_schema7.md:283），所以直接用 var_names 會讓所有前綴比對落空 ——
+    # 2026-11-28 第一次執行就是這樣讓 G0 變成永遠通過的假閘門。
+    # `feature_name` 是 CELLxGENE Discover 強制標註的符號欄位。
+    def symbols(frame, fallback):
+        if "feature_name" in frame.columns:
+            v = frame["feature_name"].astype(str).to_numpy()
+            if (np.char.find(np.char.upper(v), "ENSG") != 0).mean() > 0.5:
+                return v
+        return np.asarray(fallback)
+
     if A.raw is not None and A.raw.shape[1] >= A.shape[1]:
-        Xc, names = A.raw.X, np.asarray(A.raw.var_names)
+        Xc = A.raw.X
+        names = symbols(A.raw.var, A.raw.var_names)
     else:
-        Xc, names = A.X, np.asarray(A.var_names)
+        Xc = A.X
+        names = symbols(A.var, A.var_names)
     Xc = sp.csr_matrix(Xc)
     sample = Xc[:200].data[:5000]
     is_count = bool(len(sample) == 0 or np.allclose(sample, np.round(sample)))
@@ -144,6 +159,11 @@ def process(row, rng):
     det = np.asarray((X > 0).sum(axis=0)).ravel() / X.shape[0]
     ok = det >= MIN_DETECT
     X, names = X[:, ok], names[ok]
+    # 前置條件（修訂 2026-11-28）：核糖體統計量必須有機會非零，否則 G0 不可能失敗。
+    n_ribo = int(sum(is_ribo(g) for g in names))
+    if n_ribo < MIN_RIBO_AVAILABLE:
+        raise RuntimeError("可分析基因裡只有 %d 個核糖體／轉譯基因（需 ≥%d）"
+                           "→ H3／G0 不可解讀，排除" % (n_ribo, MIN_RIBO_AVAILABLE))
     abund = cmean(X)
     i_n, i_d = np.where(m_n)[0], np.where(m_d)[0]
     d_real = cmean(X, i_d) - cmean(X, i_n)
@@ -164,7 +184,7 @@ def process(row, rng):
     r_sd, _ = spearmanr(np.where(good)[0], sd[good])
     res = {"dataset_id": did, "disease": tgt, "is_count": is_count,
            "n_normal": int(m_n.sum()), "n_disease": int(m_d.sum()),
-           "n_genes": int(ok.sum()),
+           "n_genes": int(ok.sum()), "n_ribo_available": n_ribo,
            "sd_vs_bin_spearman": float(r_sd),
            "range_real": float(abs(np.nanmax(d_real) - np.nanmin(d_real))),
            **{k: v for k, v in LR.items()},
