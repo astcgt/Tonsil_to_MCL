@@ -1,0 +1,21 @@
+{
+ "prereg": "results/275_PREREGISTRATION.md",
+ "n_selected": 20,
+ "n_ok": 20,
+ "n_failed": 0,
+ "failures": [],
+ "G0_G1": {
+  "n_total": 20,
+  "n_excluded_G0": 1,
+  "n_excluded_G1": 0,
+  "n_usable": 19
+ },
+ "C1_rewriting_tracks_tilt": {
+  "spearman_range_vs_jaccard": -0.38032531911787065,
+  "p": 0.10820937746877647,
+  "n": 19,
+  "rule": "r < 0 且 p < 0.05",
+  "pass": false
+ },
+ "verdict": "VOID_rewriting_unrelated_to_tilt"
+}

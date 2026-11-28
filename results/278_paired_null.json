@@ -1,0 +1,59 @@
+{
+ "prereg": "results/278_PREREGISTRATION.md",
+ "arm": "A",
+ "blind": [
+  "C1_paired",
+  "C2_sign_consistency",
+  "H2_null_not_rewritten"
+ ],
+ "not_blind": [
+  "H1_descriptive",
+  "H3_descriptive"
+ ],
+ "source": "results/275_markers_heldout.csv",
+ "n_total": 20,
+ "n_usable": 19,
+ "C1_paired": {
+  "wilcoxon_statistic": 32.0,
+  "p_one_sided": 0.004726409912109375,
+  "median_real": 0.1764705882352941,
+  "median_null": 0.2232415902140672,
+  "median_diff": -0.04933051444679351,
+  "rule": "單側 p < 0.01",
+  "pass": true
+ },
+ "C2_sign_consistency": {
+  "n_real_lower": 15,
+  "n": 19,
+  "fraction": 0.7894736842105263,
+  "rule": "≥ 0.842",
+  "pass": false
+ },
+ "H2_null_not_rewritten": {
+  "median_null_jaccard": 0.2232415902140672,
+  "iqr": [
+   0.1835977168470077,
+   0.2539184952978056
+  ],
+  "rule": "> 0.5",
+  "confirmed": false
+ },
+ "H1_descriptive": {
+  "median_real_jaccard": 0.1764705882352941,
+  "n_below_0.33": 19,
+  "note": "不計分 —— 這些數值在註冊前已看過"
+ },
+ "H3_descriptive": {
+  "median_ribo_raw": 0.04,
+  "median_ribo_z": 0.0,
+  "median_null_ribo_raw": 0.03,
+  "note": "不計分"
+ },
+ "verdict": {
+  "call": "partial",
+  "C1": true,
+  "C2": false,
+  "H2": false,
+  "arm": "A"
+ }
+}
