@@ -46,6 +46,18 @@ QUOTED = [
     ("README.md", r"含全部 (\d+) 項檢定紀錄（中文）", "total"),
     ("docs/hf_model_card.md", r"test record of (\d+) entries", "total"),
     ("docs/hf_model_card.md", r"(\d+) 項檢定紀錄", "total"),
+    # 故事線文件也引用了判定計數。2026-11-29 發現它停在舊的 84 條
+    # （撤回 24…），與報告的 117 條矛盾 —— 因為它不在這個閘門裡。
+    # 逐類都閘住，不只總數。
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md", r"第六節有 (\d+) 條逐列判定", "total"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md", r"逐列判定（撤回 (\d+)", "撤回"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md", r"逐列判定（撤回 \d+、否決 (\d+)", "否決"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+     r"逐列判定（撤回 \d+、否決 \d+、陷阱 (\d+)", "陷阱"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+     r"逐列判定（撤回 \d+、否決 \d+、陷阱 \d+、維持 (\d+)", "維持"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+     r"逐列判定（撤回 \d+、否決 \d+、陷阱 \d+、維持 \d+、無檢定力 (\d+)", "無檢定力"),
 ]
 
 ONES = ("zero one two three four five six seven eight nine ten eleven twelve "
