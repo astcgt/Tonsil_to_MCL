@@ -1,0 +1,81 @@
+{
+ "prereg": "results/276_PREREGISTRATION.md",
+ "note": "假設為診斷產生，非盲測；現有公開資料已用盡，無法做保留集確認",
+ "n_total": 16,
+ "G0": {
+  "n_excluded": 1,
+  "excluded": [
+   "colon adenocarcinoma"
+  ],
+  "n_usable": 15,
+  "rule": "n_celltypes_normal >= 3 且 narrowing_ratio != 1.0",
+  "underpowered": false
+ },
+ "H2_ranking": [
+  {
+   "candidate": "recovery_heldout",
+   "description": "對照準確度（保留正常細胞的還原率）",
+   "spearman_r": -0.6964285714285713,
+   "p": 0.003921190506879554,
+   "n": 15,
+   "passes": true
+  },
+  {
+   "candidate": "n_celltypes_normal",
+   "description": "標註粒度",
+   "spearman_r": 0.475341102208891,
+   "p": 0.07333525675211339,
+   "n": 15,
+   "passes": false
+  },
+  {
+   "candidate": "imbalance",
+   "description": "細胞數不平衡 log10(腫瘤/正常)",
+   "spearman_r": -0.3440882317116739,
+   "p": 0.20918196011718698,
+   "n": 15,
+   "passes": false
+  },
+  {
+   "candidate": "ect_heldout_normal",
+   "description": "天花板效應（正常參照的多樣度）",
+   "spearman_r": 0.2285714285714285,
+   "p": 0.41256617049636035,
+   "n": 15,
+   "passes": false
+  }
+ ],
+ "H1": {
+  "rule": "至少一個 |r| > 0.5 且 p < 0.0125",
+  "n_passing": 1,
+  "passing": [
+   "recovery_heldout"
+  ],
+  "confirmed": true
+ },
+ "H3_after_removing_best": {
+  "best": "recovery_heldout",
+  "others_vs_residual": [
+   {
+    "candidate": "ect_heldout_normal",
+    "spearman_r_vs_resid": 0.23928571428571427,
+    "p": 0.39037931192023567
+   },
+   {
+    "candidate": "n_celltypes_normal",
+    "spearman_r_vs_resid": 0.6170465628673907,
+    "p": 0.0142671249642267
+   },
+   {
+    "candidate": "imbalance",
+    "spearman_r_vs_resid": -0.21147089240613293,
+    "p": 0.4492961491757659
+   }
+  ],
+  "resid_sd_rank_units": 3.1004991917585207
+ },
+ "verdict": {
+  "call": "cross_cancer_variation_confounded",
+  "scope": "診斷，非獨立檢定；不得因判否再換第五個變數"
+ }
+}
