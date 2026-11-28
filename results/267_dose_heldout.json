@@ -1,0 +1,36 @@
+{
+  "n": 20,
+  "prereg": "results/267_PREREGISTRATION.md",
+  "C0_random_flat": {
+    "n_pass": 20,
+    "rule": "≥16/20",
+    "pass": true
+  },
+  "C1_curve_monotone": {
+    "n_pass": 20,
+    "rule": "≥16/20",
+    "median_spearman": 1.0,
+    "pass": true
+  },
+  "H1_residual_centred": {
+    "rule": "殘差為正者在 6–14 之間且符號檢定 p > 0.05",
+    "n_positive": 11,
+    "n": 20,
+    "binom_p": 0.8238029479980469,
+    "confirmed": true
+  },
+  "H2_fraction_explained": {
+    "rule": "|殘差中位| ÷ |觀測中位| < 0.35",
+    "median_residual": 0.0015204692568309185,
+    "median_abs_observed": 0.045785946771502495,
+    "ratio": 0.033208208283185915,
+    "fraction_explained": 0.9667917917168141,
+    "confirmed": true
+  },
+  "H3_correlation": {
+    "spearman_r": 0.47368421052631576,
+    "pvalue": 0.034879991379496524,
+    "confirmed": false
+  },
+  "verdict": "partial"
+}
