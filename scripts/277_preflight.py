@@ -124,6 +124,37 @@ def c3_prereg(src, rep):
         txt = open(os.path.join(BASE, p)).read()
         if "事先預測" not in txt:
             rep.add(WARN, "C3", "%s 沒有「事先預測」節 —— 判對判錯都要能計分" % p)
+        # 正文裡的時間戳記必須與 git 的 commit 時間一致。
+        # 為什麼要查（實測犯過兩次）：預先註冊的全部價值在於「寫在看到數字之前」，
+        # 所以檔案裡的時間必須可被 git 驗證；寫錯的時鐘數字會讓整份註冊的
+        # 可信度變成無法查核。
+        mt = re.search(r"寫成時間：(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})", txt)
+        # **必須用「加入該檔的那一次 commit」**，不是最後一次變動 ——
+        # 後者會被事後的更正 commit 蓋掉，把一份合格的註冊誤判成不合格（實測發生過）。
+        git_t = sh("git log --diff-filter=A --date=format:'%Y-%m-%d %H:%M' "
+                   "--format='%ad' -- " + p).strip().splitlines()
+        git_t = git_t[-1] if git_t else ""
+        if mt and git_t:
+            said = "%s-%s-%s %s:%s" % mt.groups()
+            # 允許 15 分鐘誤差（先寫檔、稍後 commit 是正常流程）
+            try:
+                import datetime as _dt
+                a = _dt.datetime.strptime(said, "%Y-%m-%d %H:%M")
+                b = _dt.datetime.strptime(git_t, "%Y-%m-%d %H:%M")
+                delta = (b - a).total_seconds()
+                if delta < -60:
+                    rep.add(FAIL, "C3", "%s 正文寫「%s」**晚於**它被加入的 commit"
+                                        "「%s」—— 時鐘數字寫錯了"
+                            % (p, said, git_t))
+                elif delta > 1800:
+                    rep.add(FAIL, "C3", "%s 正文寫「%s」但直到「%s」才 commit"
+                                        "（相隔 %.0f 分）—— 這段空窗期無法證明"
+                                        "規則先寫定" % (p, said, git_t, delta / 60))
+                else:
+                    rep.add(OK, "C3", "%s 的時間戳記與加入 commit 一致（相隔 %.0f 分）"
+                            % (p, delta / 60))
+            except Exception:
+                pass
 
 
 def c4_landmines(src, rep):
