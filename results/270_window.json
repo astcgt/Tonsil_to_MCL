@@ -1,0 +1,78 @@
+{
+ "prereg": "results/270_PREREGISTRATION.md",
+ "n_null_genes": 500,
+ "groups": {
+  "B_expr": 149,
+  "T_expr": 36,
+  "ctl_expr": 1329,
+  "B_eff": 77,
+  "T_eff": 16,
+  "ctl_eff": 1031
+ },
+ "G0": {
+  "markers": [
+   {
+    "n_grp": 149,
+    "n_ctl": 1329,
+    "median_grp": 6.094447221699913,
+    "median_ctl": 0.01435529297707,
+    "median_diff": 6.080091928722843,
+    "mannwhitney_p": 3.236829516735358e-60,
+    "gene": "MS4A1",
+    "expect": "B_higher",
+    "empirical_p": 0.003992015968063872,
+    "null_n": 500,
+    "usable": true,
+    "passes": true
+   },
+   {
+    "n_grp": 149,
+    "n_ctl": 1329,
+    "median_grp": 5.5505928897043,
+    "median_ctl": 0.0426443374084937,
+    "median_diff": 5.507948552295807,
+    "mannwhitney_p": 1.6492231221313386e-47,
+    "gene": "CD19",
+    "expect": "B_higher",
+    "empirical_p": 0.003992015968063872,
+    "null_n": 500,
+    "usable": true,
+    "passes": true
+   },
+   {
+    "n_grp": 149,
+    "n_ctl": 1329,
+    "median_grp": 0.2016338611696504,
+    "median_ctl": 0.1890338243900171,
+    "median_diff": 0.012600036779633311,
+    "mannwhitney_p": 0.26023873051653995,
+    "gene": "ALB",
+    "expect": "B_lower",
+    "empirical_p": 0.6846307385229541,
+    "null_n": 500,
+    "usable": true,
+    "passes": false
+   },
+   {
+    "n_grp": 149,
+    "n_ctl": 1329,
+    "median_grp": 0.3895668117627256,
+    "median_ctl": 0.6507645591169022,
+    "median_diff": -0.2611977473541766,
+    "mannwhitney_p": 3.212741246924489e-06,
+    "gene": "KRT5",
+    "expect": "B_lower",
+    "empirical_p": 0.30538922155688625,
+    "null_n": 500,
+    "usable": true,
+    "passes": false
+   }
+  ],
+  "n_passing": 2,
+  "pass": false
+ },
+ "verdict": {
+  "call": "VOID_controls_failed",
+  "note": "譜系對比在這個資料上不可解讀，依預先註冊不報任何發現"
+ }
+}

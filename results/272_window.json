@@ -1,0 +1,186 @@
+{
+ "prereg": "results/272_PREREGISTRATION.md",
+ "n_null_genes": 500,
+ "groups": {
+  "B_expr": 149,
+  "T_expr": 36,
+  "ctl_expr": 1329,
+  "B_eff": 77,
+  "T_eff": 16,
+  "ctl_eff": 1031
+ },
+ "G0_selected": {
+  "up": [
+   "MS4A1",
+   "CD19"
+  ],
+  "down": [
+   "EPCAM",
+   "KRT18"
+  ],
+  "down_min_ctl_median": 2.0
+ },
+ "G0": {
+  "markers": [
+   {
+    "n_grp": 149,
+    "n_ctl": 1329,
+    "median_grp": 6.094447221699913,
+    "median_ctl": 0.01435529297707,
+    "median_diff": 6.080091928722843,
+    "mannwhitney_p": 3.236829516735358e-60,
+    "gene": "MS4A1",
+    "expect": "B_higher",
+    "empirical_p": 0.001996007984031936,
+    "null_n": 500,
+    "usable": true,
+    "passes": true
+   },
+   {
+    "n_grp": 149,
+    "n_ctl": 1329,
+    "median_grp": 5.5505928897043,
+    "median_ctl": 0.0426443374084937,
+    "median_diff": 5.507948552295807,
+    "mannwhitney_p": 1.6492231221313386e-47,
+    "gene": "CD19",
+    "expect": "B_higher",
+    "empirical_p": 0.001996007984031936,
+    "null_n": 500,
+    "usable": true,
+    "passes": true
+   },
+   {
+    "n_grp": 149,
+    "n_ctl": 1329,
+    "median_grp": 0.6040713236688608,
+    "median_ctl": 5.039577103060678,
+    "median_diff": -4.435505779391817,
+    "mannwhitney_p": 4.6487740090157196e-30,
+    "gene": "EPCAM",
+    "expect": "B_lower",
+    "empirical_p": 0.005988023952095809,
+    "null_n": 500,
+    "usable": true,
+    "passes": true
+   },
+   {
+    "n_grp": 149,
+    "n_ctl": 1329,
+    "median_grp": 1.6461626571578936,
+    "median_ctl": 8.721475197652456,
+    "median_diff": -7.075312540494562,
+    "mannwhitney_p": 1.634922045372454e-67,
+    "gene": "KRT18",
+    "expect": "B_lower",
+    "empirical_p": 0.001996007984031936,
+    "null_n": 500,
+    "usable": true,
+    "passes": true
+   }
+  ],
+  "n_passing": 4,
+  "pass": true
+ },
+ "G1": {
+  "GPX4": {
+   "usable": true,
+   "n_lines": 1178,
+   "frac_non_dependent": 0.29456706281833617,
+   "median_effect": -0.8036837117606515,
+   "passes": true
+  },
+  "SLC7A11": {
+   "usable": true,
+   "n_lines": 1178,
+   "frac_non_dependent": 0.9847198641765704,
+   "median_effect": 0.0858764886634162,
+   "passes": true
+  }
+ },
+ "H1": {
+  "B": {
+   "n_grp": 149,
+   "n_ctl": 1329,
+   "median_grp": 2.543495883425772,
+   "median_ctl": 3.6229303509201767,
+   "median_diff": -1.0794344674944045,
+   "mannwhitney_p": 4.686600062237303e-15,
+   "empirical_p": 0.10578842315369262,
+   "null_n": 500,
+   "passes": false
+  },
+  "T": {
+   "n_grp": 36,
+   "n_ctl": 1329,
+   "median_grp": 2.346659839405787,
+   "median_ctl": 3.6229303509201767,
+   "median_diff": -1.2762705115143897,
+   "mannwhitney_p": 9.208003518811753e-07,
+   "empirical_p": 0.08183632734530938,
+   "null_n": 500,
+   "passes": false
+  }
+ },
+ "H1_scope": "no_lineage_gap",
+ "H2": {
+  "GPX4": {
+   "n_grp": 77,
+   "n_ctl": 1031,
+   "median_grp": -1.0379191433066404,
+   "median_ctl": -0.7523369194126125,
+   "median_diff": -0.2855822238940279,
+   "mannwhitney_p": 6.450263177512414e-11,
+   "empirical_p": 0.005988023952095809,
+   "null_n": 500,
+   "passes": true
+  },
+  "SLC7A11": {
+   "n_grp": 77,
+   "n_ctl": 1031,
+   "median_grp": 0.0152733432436469,
+   "median_ctl": 0.0902859691248151,
+   "median_diff": -0.0750126258811682,
+   "mannwhitney_p": 2.9724533346705177e-08,
+   "empirical_p": 0.05588822355289421,
+   "null_n": 500,
+   "passes": false
+  }
+ },
+ "H3": {
+  "GPX4": {
+   "n": 75,
+   "spearman_r": 0.30463726884779513,
+   "p": 0.00787440886390172,
+   "underpowered": false,
+   "direction_as_predicted": false
+  },
+  "SLC7A11": {
+   "n": 75,
+   "spearman_r": 0.1964722617354196,
+   "p": 0.09113688958173059,
+   "underpowered": false,
+   "direction_as_predicted": false
+  }
+ },
+ "H4": {
+  "n_tissues": 66,
+  "pct_min": 77.69891416665256,
+  "pct_median": 86.20009147426015,
+  "tissue_at_pct_min": "Testis",
+  "tpm_min": 1.11979,
+  "tpm_max": 42.9803,
+  "tpm_median": 10.060500000000001,
+  "tissue_at_tpm_min": "Whole_Blood",
+  "pass_percentile": true
+ },
+ "verdict": {
+  "call": "no_lineage_gap",
+  "targets_with_window": [
+   "GPX4",
+   "SLC7A11"
+  ],
+  "lineage_gap": "no_lineage_gap",
+  "H2_any_passing": true
+ }
+}

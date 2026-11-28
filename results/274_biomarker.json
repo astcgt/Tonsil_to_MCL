@@ -1,0 +1,59 @@
+{
+ "prereg": "results/274_PREREGISTRATION.md",
+ "buffer": "AIFM2",
+ "dependency": "GPX4",
+ "n_null_genes": 500,
+ "direction": "positive Spearman = AIFM2 低則 GPX4 依賴性強",
+ "sets": {
+  "declare_B": {
+   "n": 75,
+   "gpx4_effect_iqr": 0.34849839608560385,
+   "G0_pass": true,
+   "spearman_r": 0.30463726884779513,
+   "p_one_sided": 0.00393720443195086,
+   "ci95": [
+    0.08873987064909497,
+    0.4955601045598532
+   ],
+   "positive_and_sig": true,
+   "null_n": 477,
+   "percentile_among_random": 99.79035639412997,
+   "G1_pass": true
+  },
+  "heldout_A_nonheme": {
+   "n": 961,
+   "gpx4_effect_iqr": 0.6208443962073058,
+   "G0_pass": true,
+   "spearman_r": 0.31687964208508596,
+   "p_one_sided": 3.705123375987889e-24,
+   "ci95": [
+    0.25307704572059087,
+    0.37305147228790414
+   ],
+   "positive_and_sig": true,
+   "null_n": 498,
+   "percentile_among_random": 99.3975903614458,
+   "G1_pass": true
+  },
+  "heldout_B_heme_nonB": {
+   "n": 55,
+   "gpx4_effect_iqr": 0.4403108126290589,
+   "G0_pass": true,
+   "spearman_r": -0.021970489570197607,
+   "p_one_sided": 0.5632499323718108,
+   "ci95": [
+    -0.2778145156118305,
+    0.23724260402839373
+   ],
+   "positive_and_sig": false,
+   "null_n": 476,
+   "percentile_among_random": 41.596638655462186,
+   "G1_pass": false
+  }
+ },
+ "verdict": {
+  "call": "biomarker_replicates_heldout_A",
+  "H1_heldout_A": true,
+  "H2_heldout_B": false
+ }
+}

@@ -219,10 +219,21 @@ def build(tpl, lang):
 
 
 def spell(n):
-    """English words for 0-99, capitalised: the sentence opens with it."""
-    if not 0 <= n < 100:
-        sys.exit("cannot spell %d in words; the report sentence assumes under a hundred" % n)
-    w = ONES[n] if n < 20 else TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+    """English words for 0-999, capitalised: the sentence opens with it.
+
+    The record passed 100 entries on 2026-11-28, so the two-digit assumption
+    this used to make became a build failure rather than a guard.
+    """
+    if not 0 <= n < 1000:
+        sys.exit("cannot spell %d in words; the report sentence assumes under a thousand" % n)
+    if n < 20:
+        w = ONES[n]
+    elif n < 100:
+        w = TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+    else:
+        w = ONES[n // 100] + " hundred"
+        if n % 100:
+            w += " and " + spell(n % 100).lower()
     return w[0].upper() + w[1:]
 
 

@@ -1,0 +1,60 @@
+{
+ "prereg": "results/271_PREREGISTRATION.md",
+ "n_genes": 10466,
+ "top_n": 200,
+ "n_bins": 50,
+ "set": "declare_own_19_samples",
+ "real": {
+  "frac_explained_by_tilt": 0.715,
+  "jaccard": 0.44404332129963897,
+  "n_intersect": 123,
+  "ribo_frac_raw": 0.42,
+  "ribo_frac_corrected": 0.235,
+  "posctl_in_raw": true,
+  "posctl_in_corrected": true
+ },
+ "null": {
+  "frac_explained_by_tilt": 0.0,
+  "jaccard": 0.8604651162790697,
+  "n_intersect": 185,
+  "ribo_frac_raw": 0.005,
+  "ribo_frac_corrected": 0.015,
+  "posctl_in_raw": false,
+  "posctl_in_corrected": false
+ },
+ "G0_null_gate": {
+  "ribo_frac_real": 0.42,
+  "ribo_frac_null": 0.005,
+  "ratio": 84.0,
+  "rule": "真實/虛無的核糖體比例 ≥ 2.0",
+  "pass": true
+ },
+ "G1_positive_control": {
+  "gene": "CCND1",
+  "in_raw_top": true,
+  "in_corrected_top": true,
+  "rank_raw": 1,
+  "rank_corrected": 1,
+  "pass": true
+ },
+ "H1_list_composition": {
+  "frac_explained": 0.715,
+  "rule": "≥ 0.50",
+  "confirmed": true
+ },
+ "H2_list_identity": {
+  "jaccard": 0.44404332129963897,
+  "rule": "< 0.33",
+  "confirmed": false
+ },
+ "H3_list_character": {
+  "ribo_frac_raw": 0.42,
+  "ribo_frac_corrected": 0.235
+ },
+ "verdict": {
+  "call": "partial",
+  "H1": true,
+  "H2": false,
+  "scope": "declare set only —— 普遍性需在步驟 256 的 20 個保留集另行註冊後重跑"
+ }
+}

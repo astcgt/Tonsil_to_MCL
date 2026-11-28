@@ -1,0 +1,44 @@
+{
+ "prereg": "results/273_PREREGISTRATION.md",
+ "n_genes": 10466,
+ "top_n": 200,
+ "n_bins": 50,
+ "set": "declare_own_19_samples",
+ "G0_diagnosis": {
+  "spearman_bin_vs_resid_sd": 0.9820408163265306,
+  "p": 1.996128733709486e-36,
+  "n_bins_usable": 50,
+  "sd_first_bin": 0.007353912912261721,
+  "sd_last_bin": 0.2167081853262781,
+  "rule": "Spearman > 0.5",
+  "pass": true
+ },
+ "G1_null_gate": {
+  "ribo_frac_z_null": 0.005,
+  "jaccard_null": 0.30718954248366015,
+  "rule": "< 0.05",
+  "pass": true
+ },
+ "G2_positive_control": {
+  "gene": "CCND1",
+  "rank_z": 1,
+  "pass": true
+ },
+ "H2_list_identity": {
+  "jaccard": 0.03359173126614987,
+  "n_intersect": 13,
+  "jaccard_raw_resid_271": 0.444,
+  "rule": "< 0.33",
+  "confirmed": true
+ },
+ "H3_list_character": {
+  "ribo_frac_raw": 0.42,
+  "ribo_frac_z": 0.01,
+  "ribo_frac_raw_resid_271": 0.235
+ },
+ "verdict": {
+  "call": "z_correction_rewrites_list",
+  "H2": true,
+  "scope": "declare set only"
+ }
+}

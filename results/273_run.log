@@ -1,0 +1,9 @@
+[273] G0 診斷前提：箱序號 vs 殘差標準差 Spearman = +0.982（p=2e-36）｜最低箱 sd=0.00735、最高箱 sd=0.21671 → 過
+[273] G1 虛無守門：虛無的 z 校正清單核糖體比例 0.5%（門檻 <5%）→ 過
+[273] G2 陽性對照 `CCND1`：z 校正後排名 1 → 過
+[273] 
+H2′ 清單身分：Jaccard 0.034（271 的原始殘差版是 0.444，門檻 <0.33）→ 過
+[273] H3′ 清單性格：核糖體 42.0% → **1.0%**（271 的原始殘差版只降到 23.5%）
+[273]    z 校正後前 20 名：CCND1, APOC2, NSG1, IGLC7, CST3, DNASE1L3, MDK, ALOX5AP, IL17RB, MEF2B, CMTM3, SIT1, MMP11, ZBED1, LILRA4, S100A13, RASA4, SCX, BBC3, COPDA1
+[273] 
+*** 判定：z_correction_rewrites_list ***
