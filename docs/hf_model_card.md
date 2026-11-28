@@ -109,7 +109,7 @@ so a reader can recompute ipSAE, ipTM, pDockQ, pDockQ2 and LIS from them directl
   signal was retracted after peak accessibility explained it, and its gained coupling failed two
   chromatin tests. Of the four interface residues we first called critical, only **L79** is ranked
   critical by two methods.
-- The study's own report carries a test record of 110 entries, each with its verdict, including the
+- The study's own report carries a test record of 114 entries, each with its verdict, including the
   authors' own conclusions that were withdrawn. Read that section before building on any single
   number here.
 
@@ -218,7 +218,7 @@ ipSAE、ipTM、pDockQ、pDockQ2 與 LIS。
   「MafG 為可成藥樞紐」這一主張則較弱：其接觸訊號在被 peak 可及性解釋之後已撤回，
   其獲得的協同性在兩項染色質檢定中均未通過。我們最初認定為關鍵的四個介面殘基中，
   僅 **L79** 被兩種方法同時列為關鍵。
-- 本研究的報告載有 110 項檢定紀錄，每一項都標明判定，其中包含作者自己撤回的結論。
+- 本研究的報告載有 114 項檢定紀錄，每一項都標明判定，其中包含作者自己撤回的結論。
   在引用本倉庫任何單一數字之前，建議先閱讀該節。
 
 ### 原始資料來源
