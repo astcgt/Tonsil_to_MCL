@@ -237,6 +237,38 @@ def spell(n):
     return w[0].upper() + w[1:]
 
 
+# 公開產出不得出現的字樣：作者身分固定，且不得指向任何工作規則／助理設定檔。
+# 2026-11-28 實測踩到：誠實清單第 109 列引用了工作規則的檔名，
+# 而那個檔名本身就是痕跡 —— 手動 grep 當時掃到了，但我已經提交出去。
+# 所以改成建置閘門，讓它不可能再被提交。
+TRACE_FILES = ["REPORT_v3.md", "README.md", "docs/hf_model_card.md",
+               "docs/CONTROL_IS_THE_EXPERIMENT.md"]
+TRACE_PATTERNS = [
+    r"CLAUDE\.md",
+    r"[Cc]o-[Aa]uthored-[Bb]y",
+    r"Generated with",
+    r"\bAnthropic\b",
+    r"\bClaude\b(?!Gen)",
+]
+
+
+def check_no_traces():
+    """公開產出的痕跡掃描 —— 失敗就讓建置停下來。"""
+    bad = []
+    for rel in TRACE_FILES:
+        fp = os.path.join(BASE, rel)
+        if not os.path.exists(fp):
+            continue
+        txt = open(fp, encoding="utf-8").read()
+        for pat in TRACE_PATTERNS:
+            for m in re.finditer(pat, txt):
+                ln = txt[:m.start()].count("\n") + 1
+                bad.append("%s:%d 出現 %r" % (rel, ln, m.group(0)))
+    if bad:
+        sys.exit("公開產出含不應出現的字樣（作者身分／工作規則痕跡）：\n  %s"
+                 % "\n  ".join(bad))
+
+
 def count_verdicts():
     """Tally section 6 of REPORT_v3.md by verdict class: the one maintained count.
 
@@ -287,6 +319,7 @@ def check_quoted(total, tally):
 
 def main():
     tpl = open(TPL).read()
+    check_no_traces()
     total, tally = count_verdicts()
     check_quoted(total, tally)
     subs = [("N_ENTRIES_WORD", spell(total)), ("N_ENTRIES", str(total))]
