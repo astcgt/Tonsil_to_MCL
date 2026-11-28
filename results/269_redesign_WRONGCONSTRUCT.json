@@ -1,0 +1,409 @@
+{
+  "prereg": "results/269_PREREGISTRATION.md",
+  "n_samples": 20,
+  "mutations": {
+    "M_R70A": [
+      [
+        70,
+        "A"
+      ]
+    ],
+    "M_E67A": [
+      [
+        67,
+        "A"
+      ]
+    ],
+    "M_R86A": [
+      [
+        86,
+        "A"
+      ]
+    ],
+    "M_RRRtoAAA": [
+      [
+        86,
+        "A"
+      ],
+      [
+        87,
+        "A"
+      ],
+      [
+        88,
+        "A"
+      ]
+    ],
+    "M_allArgA": [
+      [
+        70,
+        "A"
+      ],
+      [
+        86,
+        "A"
+      ],
+      [
+        87,
+        "A"
+      ],
+      [
+        88,
+        "A"
+      ]
+    ],
+    "M_R70E": [
+      [
+        70,
+        "E"
+      ]
+    ],
+    "M_RRRtoEEE": [
+      [
+        86,
+        "E"
+      ],
+      [
+        87,
+        "E"
+      ],
+      [
+        88,
+        "E"
+      ]
+    ],
+    "M_R70A_E67A": [
+      [
+        70,
+        "A"
+      ],
+      [
+        67,
+        "A"
+      ]
+    ]
+  },
+  "summary": [
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.21359342709183693,
+      "iptm_sd": 0.02544897494064395
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.3112113870680332,
+      "iptm_sd": 0.038187511973149915
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.19344651512801647,
+      "iptm_sd": 0.05292608159884005
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.5141314744949341,
+      "iptm_sd": 0.015255894222371686
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.3983533442020416,
+      "iptm_sd": 0.04457224186396279
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.42085168659687044,
+      "iptm_sd": 0.06779074362711962
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.6111083418130875,
+      "iptm_sd": 0.0018215517301446776
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6065318077802658,
+      "iptm_sd": 0.00244975225770881
+    },
+    {
+      "binder": "D1_best",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.330006967484951,
+      "iptm_sd": 0.07743329292254647
+    },
+    {
+      "binder": "D1_best",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.3592443406581879,
+      "iptm_sd": 0.05655139995396947
+    },
+    {
+      "binder": "D1_best",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.48846824169158937,
+      "iptm_sd": 0.09640735503392343
+    },
+    {
+      "binder": "D1_best",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.4398153513669968,
+      "iptm_sd": 0.10397770448088886
+    },
+    {
+      "binder": "M_E67A",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.2934710308909416,
+      "iptm_sd": 0.005659281755809219
+    },
+    {
+      "binder": "M_E67A",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.44803161174058914,
+      "iptm_sd": 0.05184180362120094
+    },
+    {
+      "binder": "M_E67A",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.3064314603805542,
+      "iptm_sd": 0.010403162383363833
+    },
+    {
+      "binder": "M_E67A",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.3807045206427574,
+      "iptm_sd": 0.009452146098296064
+    },
+    {
+      "binder": "M_R70A",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.413751856982708,
+      "iptm_sd": 0.0788096883194573
+    },
+    {
+      "binder": "M_R70A",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.29809665530920026,
+      "iptm_sd": 0.0641826369961877
+    },
+    {
+      "binder": "M_R70A",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.4997777983546257,
+      "iptm_sd": 0.09863021789103489
+    },
+    {
+      "binder": "M_R70A",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.4848814755678177,
+      "iptm_sd": 0.08988154348697913
+    },
+    {
+      "binder": "M_R70A_E67A",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.2792491212487221,
+      "iptm_sd": 0.023626435228744802
+    },
+    {
+      "binder": "M_R70A_E67A",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.5084579080343247,
+      "iptm_sd": 0.06208367886942783
+    },
+    {
+      "binder": "M_R70A_E67A",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.40456038862466814,
+      "iptm_sd": 0.08082730807772437
+    },
+    {
+      "binder": "M_R70A_E67A",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.44110719859600067,
+      "iptm_sd": 0.12149716549474059
+    },
+    {
+      "binder": "M_R70E",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.2956978753209114,
+      "iptm_sd": 0.018756605351419535
+    },
+    {
+      "binder": "M_R70E",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.36162166148424146,
+      "iptm_sd": 0.06396138945193998
+    },
+    {
+      "binder": "M_R70E",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.5416639089584351,
+      "iptm_sd": 0.07710991555458738
+    },
+    {
+      "binder": "M_R70E",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.5440974667668342,
+      "iptm_sd": 0.09657143658927081
+    },
+    {
+      "binder": "M_R86A",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.42213714569807054,
+      "iptm_sd": 0.07870059671331306
+    },
+    {
+      "binder": "M_R86A",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.3403988853096962,
+      "iptm_sd": 0.0055725677152424205
+    },
+    {
+      "binder": "M_R86A",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.44242751896381377,
+      "iptm_sd": 0.09906184775056785
+    },
+    {
+      "binder": "M_R86A",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.4049720987677574,
+      "iptm_sd": 0.08941252459155691
+    },
+    {
+      "binder": "M_RRRtoAAA",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.2870874352753162,
+      "iptm_sd": 0.04847924808396592
+    },
+    {
+      "binder": "M_RRRtoAAA",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.36076768189668657,
+      "iptm_sd": 0.061707404425308185
+    },
+    {
+      "binder": "M_RRRtoAAA",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.5180142492055893,
+      "iptm_sd": 0.08923583980437687
+    },
+    {
+      "binder": "M_RRRtoAAA",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.5361131146550179,
+      "iptm_sd": 0.0945603068895962
+    },
+    {
+      "binder": "M_RRRtoEEE",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.31043473780155184,
+      "iptm_sd": 0.010746348342109201
+    },
+    {
+      "binder": "M_RRRtoEEE",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.4056578531861305,
+      "iptm_sd": 0.07989015817576381
+    },
+    {
+      "binder": "M_RRRtoEEE",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.580528125166893,
+      "iptm_sd": 0.041576605697899234
+    },
+    {
+      "binder": "M_RRRtoEEE",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.5917028233408927,
+      "iptm_sd": 0.07092884088304119
+    },
+    {
+      "binder": "M_allArgA",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.2775178894400597,
+      "iptm_sd": 0.01684333669538023
+    },
+    {
+      "binder": "M_allArgA",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.3853937551379204,
+      "iptm_sd": 0.08025402891264985
+    },
+    {
+      "binder": "M_allArgA",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.5125227957963944,
+      "iptm_sd": 0.0987231589881563
+    },
+    {
+      "binder": "M_allArgA",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.5079277426004409,
+      "iptm_sd": 0.08966694916327754
+    }
+  ],
+  "C0_scale": {
+    "pass": true
+  },
+  "C1_positive_control": {
+    "z_NRF2_MAFG": 7.891417880711288,
+    "pass": true
+  },
+  "C2_reference_reproduces_gap": {
+    "D1_FOSL1": 0.3592443406581879,
+    "NRF2_FOSL1": 0.42085168659687044,
+    "pass": false
+  },
+  "verdict": "VOID_controls_failed"
+}
