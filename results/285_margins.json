@@ -1,0 +1,113 @@
+{
+ "prereg": "results/285_PREREGISTRATION.md",
+ "n_boot": 10000,
+ "candidate": "M_R70A",
+ "note": "信賴區間只處理抽樣誤差，不處理模型系統誤差",
+ "C0_known_gap": {
+  "delta": 0.02689552009105689,
+  "ci95": [
+   0.014847685992717722,
+   0.03375298067927367
+  ],
+  "n": [
+   20,
+   20
+  ],
+  "rule": "Δ > 0 且下界 > 0",
+  "pass": true
+ },
+ "H1_margins": {
+  "rows": [
+   {
+    "target": "JUN",
+    "n_cand": 20,
+    "n_native": 20,
+    "delta": -0.19562167376279826,
+    "ci_lo": -0.2188516794890165,
+    "ci_hi": -0.1751218098774553,
+    "sd_cand": 0.05151889223746821,
+    "sd_native": 0.002119051140397157,
+    "cohens_d": 5.36535413063441,
+    "n_for_80pct_power": 1.0,
+    "ci_excludes_zero": true
+   },
+   {
+    "target": "JUNB",
+    "n_cand": 20,
+    "n_native": 20,
+    "delta": -0.17915842384099961,
+    "ci_lo": -0.213357854001224,
+    "ci_hi": -0.145350195132196,
+    "sd_cand": 0.07958202905263417,
+    "sd_native": 0.00182144117149621,
+    "cohens_d": 3.182903721099428,
+    "n_for_80pct_power": 2.0,
+    "ci_excludes_zero": true
+   },
+   {
+    "target": "JUND",
+    "n_cand": 20,
+    "n_native": 20,
+    "delta": -0.2335713177919388,
+    "ci_lo": -0.25100848674774173,
+    "ci_hi": -0.21448974039405588,
+    "sd_cand": 0.04264361376017764,
+    "sd_native": 0.002615564597082064,
+    "cohens_d": 7.7315242938595174,
+    "n_for_80pct_power": 1.0,
+    "ci_excludes_zero": true
+   },
+   {
+    "target": "FOS",
+    "n_cand": 20,
+    "n_native": 20,
+    "delta": -0.06750368624925612,
+    "ci_lo": -0.0800944444909692,
+    "ci_hi": -0.0536507697403431,
+    "sd_cand": 0.025264703835026044,
+    "sd_native": 0.017854986330047926,
+    "cohens_d": 3.0857626215518033,
+    "n_for_80pct_power": 2.0,
+    "ci_excludes_zero": true
+   },
+   {
+    "target": "FOSL1",
+    "n_cand": 20,
+    "n_native": 20,
+    "delta": -0.09927651286125183,
+    "ci_lo": -0.13140492822974917,
+    "ci_hi": -0.06804697293788195,
+    "sd_cand": 0.07727231300976659,
+    "sd_native": 0.001187741702582766,
+    "cohens_d": 1.8167129068230492,
+    "n_for_80pct_power": 4.0,
+    "ci_excludes_zero": true
+   },
+   {
+    "target": "FOSL2",
+    "n_cand": 20,
+    "n_native": 20,
+    "delta": -0.11042803600430487,
+    "ci_lo": -0.11756053725257516,
+    "ci_hi": -0.10288457566872242,
+    "sd_cand": 0.015220016772041494,
+    "sd_native": 0.007491836595910428,
+    "cohens_d": 9.205908693704409,
+    "n_for_80pct_power": 1.0,
+    "ci_excludes_zero": true
+   }
+  ],
+  "n_excluding_zero": 6,
+  "failing": [],
+  "confirmed": true
+ },
+ "H2_followup_plan": {
+  "max_n": 60,
+  "targets": [],
+  "rule": "只對上界 ≥ 0 的 target 加大 n，不重跑已確認的"
+ },
+ "verdict": {
+  "call": "all_margins_exclude_zero",
+  "failing": []
+ }
+}
