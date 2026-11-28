@@ -1,0 +1,403 @@
+#!/usr/bin/env python
+"""步驟 260：資源感知排程器 —— 同時管 CPU 與 GPU，並把今天踩到的坑寫進設計。
+
+為什麼不沿用 199_pack_daemon.sh
+--------------------------------
+199 只管 GPU，而且它的顯存估計（`EST_MIB=1400`）是為 scVI 校準的。
+今天用它跑 Chai-1（n=5 就吃 8.5 GB）時，它會讓第二個工作擠進同一張卡 ——
+我只好在每個指令外面包 `flock` 當補丁。本支把那件事變成一等公民。
+
+而且這個專案的主力運算其實是 **CPU**（256 執行緒、1 TB RAM），
+199 完全沒有 CPU 這個資源類別。
+
+寫進設計的六個坑（全部今天實際踩到）
+------------------------------------
+1. **清空佇列不等於停掉工作**。已被取走、正在等資源的工作不在佇列裡，
+   也不在 `nvidia-smi` 上（還沒配置顯存）。
+   → 本支把「正在跑什麼」寫成 `run/<name>.json`（含 PID 與資源），
+     所以狀態是**查得到的事實**，不必靠 `pgrep` 或卡況去猜。
+2. **顯存預估錯會讓兩個大工作擠同一張卡**。
+   → 每張卡有**保留額**（`reserve/gpu<N>.json`）；取走工作時先扣，結束才還。
+     兩個 worker 不可能同時看到同一塊「空閒」顯存。
+3. **錯的成功標記比沒有標記更危險**。rc=0 不代表產出完整
+   （Chai 的第一個 score 檔在真正跑完前 7 分鐘就出現）。
+   → 工作可以附 `done_check` 指令；rc=0 但 done_check 失敗會被標成
+     `rc0_but_incomplete`，**不當成功**。
+4. **`rc=[1-9]` 會把自己下的 kill 當崩潰**。143/130 是人為停止。
+   → 分開記錄，不混進崩潰統計。
+5. **`pgrep -f` 會匹配到迴圈自己**。→ 全程用確切 PID（`kill -0`）。
+6. **執行中的 .sh 不要編輯**。→ 本支是 Python，且所有可調參數走命令列或佇列檔。
+
+用法
+----
+    # 啟動（背景）
+    python 260_scheduler.py run --cpu-threads 200 --gpus 3,4,5,6 --workers 10
+    # 排工作
+    python 260_scheduler.py add --name q3_scan --res cpu --threads 32 \\
+        --cmd 'env/tonsilmcl/bin/python -I scripts/262_redundancy_gap.py' \\
+        --done 'test -f results/262_redundancy_gap.json'
+    python 260_scheduler.py add --name chai_fosl1 --res gpu --vram 12000 \\
+        --cmd 'env/protdes/bin/python -I scripts/150_chai_specificity.py --gpu {GPU} ...'
+    # 看狀態 / 停止
+    python 260_scheduler.py status
+    python 260_scheduler.py stop
+"""
+import argparse
+import json
+import os
+import shlex
+import signal
+import subprocess
+import sys
+import time
+import uuid
+
+BASE = "/raid/jupyter-alz.ee09/Tonsil_to_MCL"
+SD = f"{BASE}/results/sched"
+Q = f"{SD}/queue.jsonl"
+RUN = f"{SD}/run"
+RES = f"{SD}/reserve"
+DONE = f"{SD}/done.jsonl"
+STOP = f"{SD}/STOP"
+LOG = f"{SD}/scheduler.log"
+LOCK = f"{SD}/.lock"
+
+
+def ts():
+    return time.strftime("%H:%M:%S")
+
+
+def log(*a):
+    line = "[260] %s %s" % (ts(), " ".join(str(x) for x in a))
+    print(line, flush=True)
+    with open(LOG, "a") as fh:
+        fh.write(line + "\n")
+
+
+def ensure():
+    for d in (SD, RUN, RES):
+        os.makedirs(d, exist_ok=True)
+    for f in (Q, DONE):
+        if not os.path.exists(f):
+            open(f, "a").close()
+
+
+class Flock:
+    def __enter__(self):
+        import fcntl
+        self.fh = open(LOCK, "a+")
+        fcntl.flock(self.fh, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *a):
+        import fcntl
+        fcntl.flock(self.fh, fcntl.LOCK_UN)
+        self.fh.close()
+
+
+# ---------------------------------------------------------------- 狀態 ---
+def live_jobs():
+    """正在跑的工作 —— 由 run/*.json 的 PID 實際存活決定，不靠 pgrep 或卡況。"""
+    out = []
+    for fn in sorted(os.listdir(RUN)):
+        if not fn.endswith(".json"):
+            continue
+        p = f"{RUN}/{fn}"
+        try:
+            j = json.load(open(p))
+        except Exception:
+            continue
+        alive = False
+        try:
+            os.kill(j["pid"], 0)
+            alive = True
+        except Exception:
+            alive = False
+        j["_alive"] = alive
+        j["_file"] = p
+        out.append(j)
+    return out
+
+
+def gpu_free(max_util=None):
+    """每張卡的實際可用顯存（MiB），已扣掉本排程器的保留額。
+
+    `max_util`：**共用機器的禮貌規則**。這台機器有別的使用者 ——
+    2026-11-28 10:00 另一位使用者在卡 1/3/4/5/6 上跑 8 個 `zone_train.py`，
+    各約 5.7 GB、使用率 97–100%。顯存還有 29 GB「空著」，但 SM 已經滿載，
+    硬擠進去只會兩邊都變慢。所以顯存足夠**不是**唯一條件：
+    使用率超過 `max_util` 的卡一律視為不可用。"""
+    try:
+        o = subprocess.run(
+            ["nvidia-smi",
+             "--query-gpu=index,memory.total,memory.used,utilization.gpu",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=30).stdout
+    except Exception:
+        return {}
+    free = {}
+    for ln in o.strip().splitlines():
+        try:
+            i, tot, used, util = [int(x.strip()) for x in ln.split(",")]
+        except Exception:
+            continue
+        if max_util is not None and util > max_util:
+            free[i] = 0          # 別人在用，整張卡視為不可用
+            continue
+        free[i] = tot - used
+    for fn in os.listdir(RES):
+        if not fn.startswith("gpu"):
+            continue
+        try:
+            j = json.load(open(f"{RES}/{fn}"))
+        except Exception:
+            continue
+        g = j.get("gpu")
+        if g in free:
+            free[g] -= int(j.get("vram", 0))
+    return free
+
+
+def cpu_reserved():
+    n = 0
+    for j in live_jobs():
+        if j["_alive"] and j.get("res") == "cpu":
+            n += int(j.get("threads", 1))
+    return n
+
+
+# ---------------------------------------------------------------- 佇列 ---
+def add(args):
+    ensure()
+    job = {"id": uuid.uuid4().hex[:8], "name": args.name, "res": args.res,
+           "threads": args.threads, "vram": args.vram, "cmd": args.cmd,
+           "done_check": args.done, "added": time.time(),
+           "priority": args.priority}
+    with Flock():
+        with open(Q, "a") as fh:
+            fh.write(json.dumps(job, ensure_ascii=False) + "\n")
+    print("已排入 %s（%s，%s）" % (job["name"], job["res"], job["id"]))
+
+
+def read_queue():
+    out = []
+    if not os.path.exists(Q):
+        return out
+    for ln in open(Q):
+        ln = ln.strip()
+        if ln:
+            try:
+                out.append(json.loads(ln))
+            except Exception:
+                pass
+    return out
+
+
+def write_queue(jobs):
+    tmp = Q + ".tmp"
+    with open(tmp, "w") as fh:
+        for j in jobs:
+            fh.write(json.dumps(j, ensure_ascii=False) + "\n")
+    os.replace(tmp, Q)
+
+
+def take_job(cpu_cap, gpus, max_util=None):
+    """取一個**當下資源滿足**的工作；高優先、先排先取。原子操作。"""
+    with Flock():
+        jobs = read_queue()
+        if not jobs:
+            return None
+        jobs.sort(key=lambda j: (-int(j.get("priority", 0)), j.get("added", 0)))
+        used = cpu_reserved()
+        free = gpu_free(max_util)
+        for k, j in enumerate(jobs):
+            if j["res"] == "cpu":
+                if used + int(j.get("threads", 1)) <= cpu_cap:
+                    jobs.pop(k)
+                    write_queue(jobs)
+                    return j, None
+            else:
+                need = int(j.get("vram", 0))
+                cand = [g for g in gpus if free.get(g, 0) >= need]
+                if cand:
+                    g = max(cand, key=lambda x: free.get(x, 0))
+                    jobs.pop(k)
+                    write_queue(jobs)
+                    # 立刻登記保留額，避免另一個 worker 看到同一塊空閒顯存
+                    json.dump({"gpu": g, "vram": need, "job": j["id"]},
+                              open(f"{RES}/gpu{g}_{j['id']}.json", "w"))
+                    return j, g
+        return None
+
+
+def release(job, gpu):
+    if gpu is not None:
+        p = f"{RES}/gpu{gpu}_{job['id']}.json"
+        if os.path.exists(p):
+            os.remove(p)
+
+
+# -------------------------------------------------------------- worker ---
+def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None):
+    idle = 0
+    while True:
+        if os.path.exists(STOP):
+            log("worker %d 收到停止哨兵，收工" % wid)
+            return
+        got = take_job(cpu_cap, gpus, max_util)
+        if not got:
+            idle += 1
+            if idle % 20 == 1:
+                log("worker %d 待命（佇列無可執行工作，已等 %d 秒）"
+                    % (wid, idle * idle_sleep))
+            time.sleep(idle_sleep)
+            continue
+        idle = 0
+        job, gpu = got
+        cmd = job["cmd"].replace("{GPU}", str(gpu) if gpu is not None else "")
+        rf = f"{RUN}/{job['id']}.json"
+        t0 = time.time()
+        env = dict(os.environ)
+        if job["res"] == "cpu":
+            for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+                env[v] = str(job.get("threads", 1))
+        else:
+            env["CUDA_VISIBLE_DEVICES"] = str(gpu)
+        log("worker %d ← %s（%s%s）" % (wid, job["name"], job["res"],
+                                        "/gpu%d" % gpu if gpu is not None else ""))
+        try:
+            pr = subprocess.Popen(["bash", "-c", cmd], cwd=BASE, env=env,
+                                  stdout=subprocess.DEVNULL,
+                                  stderr=subprocess.DEVNULL)
+            json.dump({**job, "pid": pr.pid, "gpu": gpu, "worker": wid,
+                       "started": t0}, open(rf, "w"))
+            rc = pr.wait()
+        except Exception as e:
+            rc = -1
+            log("worker %d 啟動失敗：%s" % (wid, e))
+        mins = (time.time() - t0) / 60
+        # 坑 3：rc=0 不等於產出完整
+        status = "ok"
+        if rc in (143, 130, -15, -2):
+            status = "stopped_by_signal"          # 坑 4：人為停止，不是崩潰
+        elif rc != 0:
+            status = "crashed"
+        elif job.get("done_check"):
+            dc = subprocess.run(["bash", "-c", job["done_check"]], cwd=BASE,
+                                capture_output=True)
+            if dc.returncode != 0:
+                status = "rc0_but_incomplete"
+        log("worker %d ✓ %s rc=%d status=%s（%.1f 分）"
+            % (wid, job["name"], rc, status, mins))
+        with Flock():
+            with open(DONE, "a") as fh:
+                fh.write(json.dumps({**job, "rc": rc, "status": status,
+                                     "minutes": round(mins, 2),
+                                     "gpu": gpu, "finished": time.time()},
+                                    ensure_ascii=False) + "\n")
+        release(job, gpu)
+        if os.path.exists(rf):
+            os.remove(rf)
+
+
+def run(args):
+    ensure()
+    if os.path.exists(STOP):
+        print("哨兵 %s 還在 —— 刻意不自己移除（不要悄悄取消別人下的停）。\n"
+              "確認要啟動就先 rm -f %s" % (STOP, STOP))
+        return 1
+    gpus = [int(x) for x in args.gpus.split(",") if x.strip() != ""]
+    log("排程器啟動：CPU 上限 %d 執行緒｜GPU %s（使用率 > %d%% 視為他人佔用）｜"
+        "%d 個 worker｜佇列 %d 項"
+        % (args.cpu_threads, gpus, args.gpu_max_util, args.workers,
+           len(read_queue())))
+    import threading
+    ths = []
+    for i in range(args.workers):
+        t = threading.Thread(target=worker,
+                             args=(i + 1, args.cpu_threads, gpus,
+                                   args.idle_sleep, args.gpu_max_util),
+                             daemon=False)
+        t.start()
+        ths.append(t)
+        time.sleep(0.4)
+    for t in ths:
+        t.join()
+    log("全部 worker 收工")
+    return 0
+
+
+def status(args):
+    ensure()
+    q = read_queue()
+    lv = live_jobs()
+    free = gpu_free()
+    print("=== 佇列 %d 項 ===" % len(q))
+    for j in sorted(q, key=lambda x: (-int(x.get("priority", 0)), x.get("added", 0))):
+        print("  %-18s %-4s thr=%-4s vram=%-6s %s"
+              % (j["name"], j["res"], j.get("threads"), j.get("vram"),
+                 j["cmd"][:60]))
+    print("\n=== 執行中 %d 項（依 PID 實查）===" % len(lv))
+    for j in lv:
+        print("  %-18s pid=%-8d %-4s gpu=%-4s %s  已跑 %.1f 分"
+              % (j["name"], j["pid"], j["res"], j.get("gpu"),
+                 "存活" if j["_alive"] else "**已死（孤兒狀態檔）**",
+                 (time.time() - j["started"]) / 60))
+    print("\n=== 資源 ===")
+    print("  CPU 已保留 %d 執行緒" % cpu_reserved())
+    print("  GPU 可用顯存（已扣保留額，未套使用率門檻）: %s" % free)
+    busy = gpu_free(25)
+    blocked = [g for g, v in busy.items() if v == 0 and free.get(g, 0) > 1000]
+    if blocked:
+        print("  ⚠ 使用率過高、視為他人佔用而不排工作的卡: %s" % blocked)
+    if os.path.exists(DONE):
+        d = [json.loads(l) for l in open(DONE) if l.strip()]
+        if d:
+            from collections import Counter
+            c = Counter(x.get("status") for x in d)
+            print("\n=== 已完成 %d 項：%s ===" % (len(d), dict(c)))
+            bad = [x for x in d if x.get("status") in ("crashed", "rc0_but_incomplete")]
+            for x in bad[-6:]:
+                print("  ⚠ %-18s rc=%-4s %s" % (x["name"], x["rc"], x["status"]))
+    return 0
+
+
+def stop(args):
+    ensure()
+    open(STOP, "w").close()
+    print("已下停止哨兵 %s —— worker 完成當前工作後收工。" % STOP)
+    print("重啟前務必 rm -f 它（本支刻意不自己移除）。")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--cpu-threads", type=int, default=200)
+    r.add_argument("--gpus", default="3,4,5,6")
+    r.add_argument("--workers", type=int, default=10)
+    r.add_argument("--idle-sleep", type=int, default=20)
+    r.add_argument("--gpu-max-util", type=int, default=25,
+                   help="卡的使用率超過這個百分比就視為別人在用、不排工作進去。"
+                        "共用機器的禮貌規則，預設 25。")
+    r.set_defaults(fn=run)
+    a = sub.add_parser("add")
+    a.add_argument("--name", required=True)
+    a.add_argument("--res", choices=["cpu", "gpu"], required=True)
+    a.add_argument("--cmd", required=True)
+    a.add_argument("--threads", type=int, default=8)
+    a.add_argument("--vram", type=int, default=0)
+    a.add_argument("--done", default="")
+    a.add_argument("--priority", type=int, default=0)
+    a.set_defaults(fn=add)
+    s = sub.add_parser("status")
+    s.set_defaults(fn=status)
+    t = sub.add_parser("stop")
+    t.set_defaults(fn=stop)
+    args = ap.parse_args()
+    return args.fn(args) or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

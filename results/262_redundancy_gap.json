@@ -1,0 +1,62 @@
+{
+  "n_lines": 1103,
+  "n_null_genes": 500,
+  "prereg": "results/262_PREREGISTRATION.md",
+  "G0_positive_controls": {
+    "rule": "4 對中至少 3 對 r>0 且經驗 p<0.05",
+    "pairs": [
+      {
+        "dep": "PRMT5",
+        "buf": "MTAP",
+        "n": 1103,
+        "spearman_r": 0.16619270944925643,
+        "pvalue": 2.8259139013925877e-08,
+        "empirical_p": 0.0,
+        "null_n": 500,
+        "null_q95": 0.07888876544306468,
+        "passes": true
+      },
+      {
+        "dep": "SMARCA2",
+        "buf": "SMARCA4",
+        "n": 1103,
+        "spearman_r": 0.07851383385580281,
+        "pvalue": 0.00909057687167671,
+        "empirical_p": 0.114,
+        "null_n": 500,
+        "null_q95": 0.09341731354718918,
+        "passes": false
+      },
+      {
+        "dep": "ARID1B",
+        "buf": "ARID1A",
+        "n": 1103,
+        "spearman_r": 0.0038805328597189257,
+        "pvalue": 0.8975693549386033,
+        "empirical_p": 0.344,
+        "null_n": 500,
+        "null_q95": 0.05917223538027825,
+        "passes": false
+      },
+      {
+        "dep": "VRK1",
+        "buf": "VRK2",
+        "n": 1103,
+        "spearman_r": 0.3108026039595175,
+        "pvalue": 3.956434319085886e-26,
+        "empirical_p": 0.0,
+        "null_n": 500,
+        "null_q95": 0.11953947275129244,
+        "passes": true
+      }
+    ],
+    "n_passing": 2,
+    "pass": false
+  },
+  "G1_negative_control": {
+    "rule": "隨機對通過率 ≤ 10%",
+    "rate": 0.05,
+    "pass": true
+  },
+  "verdict": "VOID_cannot_recover_known_cases"
+}
