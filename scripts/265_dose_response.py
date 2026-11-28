@@ -28,8 +28,11 @@ from scipy.stats import spearmanr
 
 BASE = "/raid/jupyter-alz.ee09/Tonsil_to_MCL"
 RES = f"{BASE}/results"
-DL = "/var/tmp/cxg_dose"
-CACHE = "/var/tmp/cxg_dose_cache"
+# 下載與快取目錄可由環境變數覆寫，因為宣告集與保留集**必須分開快取** ——
+# 否則兩組會混在同一個目錄裡，而步驟 265／267 各自的預先註冊都只針對自己那一組。
+# （自訂環境變數在 `python -I` 下是看得到的；`-I` 只影響 PYTHON* 等啟動時變數。）
+DL = os.environ.get("DOSE_DL", "/var/tmp/cxg_dose")
+CACHE = os.environ.get("DOSE_CACHE", "/var/tmp/cxg_dose_cache")
 SEL = os.environ.get("DOSE_SEL", "/var/tmp/tilt_selected.csv")
 MIN_DETECT, N_DEC, SEED = 0.02, 10, 0
 # 事先指定的切點（低分位上界, 高分位下界）

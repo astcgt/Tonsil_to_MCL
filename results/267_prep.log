@@ -1,0 +1,7 @@
+[_compat] 已為 csr_array, csc_array, coo_array, lil_array, dia_array, bsr_array, dok_array 補上 getnnz()
+[_compat] 已修補 scanpy 的 kNN 連續性問題
+[265]   [ 1/20] pilocytic astrocytoma        真實 cx 1.118 幅度 +0.0345｜隨機 +0.0051｜曲線 7 點
+[265]   [ 2/20] Crohn disease                真實 cx 1.008 幅度 +0.0039｜隨機 -0.0041｜曲線 7 點
+[265]   [ 3/20] plasma cell myeloma          真實 cx 1.260 幅度 +0.2252｜隨機 +0.0012｜曲線 7 點
+[265]   [ 4/20] obstructive nephropathy      真實 cx 0.833 幅度 -0.0271｜隨機 +0.0001｜曲線 7 點
+[265]   [ 5/20] rheumatoid arthritis         真實 cx 1.016 幅度 +0.0224｜隨機 -0.0010｜曲線 7 點
