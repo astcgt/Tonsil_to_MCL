@@ -262,6 +262,42 @@ def c8_isolation(rep):
     rep.add(OK, "C8", "提醒：排程指令一律用 `python -I`（隔離模式）")
 
 
+def c9_binaries(src, rep):
+    """C9 程式裡寫死的外部執行檔必須存在，**而且它的 shebang 解釋器也必須存在**。
+
+    出處（2026-11-29 實測）：這個專案的目錄從 `Tonsil_MCL_diff` 改名成
+    `Tonsil_to_MCL`，於是所有 venv 的 console script（`env/*/bin/<工具>`）
+    的 shebang 都指向已不存在的舊路徑。`subprocess` 會丟
+    `FileNotFoundError`，而那個錯誤指的是**解釋器**不是腳本 ——
+    非常容易被誤判成「工具沒安裝」。
+    """
+    pats = re.findall(r'f?"\{BASE\}/([A-Za-z0-9_./-]+)"', src)
+    cands = [x for x in set(pats) if "/bin/" in x or x.endswith((".sh", ".py"))]
+    if not cands:
+        rep.add(OK, "C9", "沒有寫死的外部執行檔")
+        return
+    bad = []
+    for c in sorted(cands):
+        fp = os.path.join(BASE, c)
+        if not os.path.exists(fp):
+            bad.append("%s 不存在" % c)
+            continue
+        try:
+            with open(fp, "rb") as fh:
+                head = fh.read(2)
+                if head == b"#!":
+                    fh.seek(0)
+                    interp = fh.readline().decode("utf-8", "replace")[2:].split()[0]
+                    if interp and not os.path.exists(interp):
+                        bad.append("%s 的 shebang 指向不存在的 %s" % (c, interp))
+        except Exception:
+            pass
+    for b in bad:
+        rep.add(FAIL, "C9", b)
+    if not bad:
+        rep.add(OK, "C9", "%d 個寫死的外部路徑都可用（含 shebang 解釋器）"
+                % len(cands))
+
 MANUAL = [
     "門檻在最壞情況下**有可能達到**嗎？（265 的 ±50% 相對容差做不到）",
     "每個對照在**它應該有訊號的那一組**裡真的有訊號嗎？（270 的 ALB 地板對地板）",
@@ -287,6 +323,7 @@ def check(path):
     c6_verdict_last(src, rep)
     c7_outputs(src, rep)
     c8_isolation(rep)
+    c9_binaries(src, rep)
     return rep
 
 

@@ -23,7 +23,14 @@ from scipy.stats import spearmanr
 BASE = "/raid/jupyter-alz.ee09/Tonsil_to_MCL"
 RES = f"{BASE}/results"
 OUT = f"{RES}/283_boltz"
-BOLTZ = f"{BASE}/env/boltz/bin/boltz"
+# **不要用 `env/boltz/bin/boltz`。** 那支 console script 的 shebang 寫死了
+# 專案改名前的舊路徑（`/raid/.../Tonsil_MCL_diff/env/boltz/bin/python3.11`），
+# 檔案已不存在 → Popen 會丟 `FileNotFoundError`，而那個錯誤指的是**解釋器**
+# 不是腳本，非常容易誤判成「boltz 沒安裝」。
+# `env/boltz/bin/*` 底下所有 console script 都壞在同一件事上。
+# 改用該環境的 python 直接呼叫 entry point —— 零風險，不動既有環境。
+BOLTZ_PY = f"{BASE}/env/boltz/bin/python"
+BOLTZ_CLI = "from boltz.main import cli; cli()"
 CACHE = f"{BASE}/models/boltz"
 
 ALL_TARGETS = ["MAFG", "MAFK", "MAFF", "BACH1", "NFE2L2",
@@ -101,7 +108,8 @@ def run_target(t, T, B, gpu, samples):
     log("%s：要跑 %s" % (t, todo))
     env = dict(os.environ)
     env["CUDA_VISIBLE_DEVICES"] = str(gpu)
-    cmd = [BOLTZ, "predict", yml, "--out_dir", d, "--cache", CACHE,
+    cmd = [BOLTZ_PY, "-c", BOLTZ_CLI,
+           "predict", yml, "--out_dir", d, "--cache", CACHE,
            "--output_format", "mmcif", "--diffusion_samples", str(samples),
            "--recycling_steps", "3", "--devices", "1",
            "--accelerator", "gpu", "--no_kernels"]

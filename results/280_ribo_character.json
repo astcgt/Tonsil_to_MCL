@@ -1,0 +1,55 @@
+{
+ "prereg": "results/280_PREREGISTRATION.md",
+ "n_selected": 26,
+ "n_ok": 26,
+ "n_failed": 0,
+ "failures": [],
+ "rich_threshold": 0.1,
+ "G0_G1": {
+  "n_reached_judging": 26,
+  "n_excluded_G0_upstream": 0,
+  "n_excluded_G1": 0,
+  "n_usable": 26,
+  "note": "G0 在 process() 以例外擋下，不會進入 D"
+ },
+ "H3_descriptive": {
+  "n_rich": 8,
+  "n_usable": 26,
+  "rule": "R_raw >= 0.10",
+  "n_rich_disease_also_new": 5
+ },
+ "G2_character_from_contrast": {
+  "median_real_raw": 0.21000000000000002,
+  "median_null_raw": 0.030000000000000002,
+  "p_one_sided": 0.00390625,
+  "rule": "單側 p < 0.05",
+  "pass": true
+ },
+ "H1_correction_removes": {
+  "n_below": 7,
+  "n": 8,
+  "fraction": 0.875,
+  "rule": "≥ 0.80",
+  "confirmed": true
+ },
+ "H2_paired_magnitude": {
+  "median_raw": 0.21000000000000002,
+  "median_z": 0.005,
+  "p_one_sided": 0.00390625,
+  "rule": "單側 p < 0.01",
+  "confirmed": true
+ },
+ "H3_strict_disease_novel": {
+  "n": 5,
+  "median_raw": 0.22,
+  "median_z": 0.005,
+  "median_null_raw": 0.015,
+  "frac_below": 0.8
+ },
+ "verdict": {
+  "call": "marker_lists_contaminated_by_translation_machinery",
+  "H1": true,
+  "H2": true,
+  "scope": "26 個與既有 40 個完全不重疊的公開資料集；不得宣稱任何已發表結論因此改變"
+ }
+}
