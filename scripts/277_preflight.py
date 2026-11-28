@@ -1,0 +1,290 @@
+#!/usr/bin/env python
+"""步驟 277：起跑前的程式與邏輯檢查（負責人 2026-11-28 指示：跑之前要先檢查）。
+
+規則**全部來自這個專案實際踩過的坑**，不是通用 linter。每一條都註明出處。
+用法：
+    env/tonsilmcl/bin/python -I scripts/277_preflight.py scripts/275_markers_heldout.py
+    env/tonsilmcl/bin/python -I scripts/277_preflight.py --all          # 掃 26x–27x
+退出碼：0 全過或只有提醒；1 有 FAIL。**有 FAIL 就不要排程。**
+"""
+import argparse
+import ast
+import glob
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+
+BASE = "/raid/jupyter-alz.ee09/Tonsil_to_MCL"
+OK, WARN, FAIL = "過", "提醒", "**不通過**"
+
+
+def sh(cmd):
+    return subprocess.run(cmd, shell=True, cwd=BASE, capture_output=True,
+                          text=True).stdout.strip()
+
+
+def mask_strings_and_comments(src):
+    """把註解與字串常數換成同長度的空白，保留行號與欄位對齊。
+
+    這樣 C4 的樣式比對只會打到真正會執行的程式碼。
+    """
+    import io
+    import tokenize
+    lines = src.split("\n")
+    try:
+        toks = list(tokenize.generate_tokens(io.StringIO(src).readline))
+    except Exception:
+        return src
+    for t in toks:
+        if t.type not in (tokenize.STRING, tokenize.COMMENT):
+            continue
+        (r1, c1), (r2, c2) = t.start, t.end
+        for r in range(r1, r2 + 1):
+            i = r - 1
+            if i >= len(lines):
+                break
+            a = c1 if r == r1 else 0
+            b = c2 if r == r2 else len(lines[i])
+            lines[i] = lines[i][:a] + " " * max(0, b - a) + lines[i][b:]
+    return "\n".join(lines)
+
+
+class Report:
+    def __init__(self, path):
+        self.path = path
+        self.rows = []
+
+    def add(self, level, code, msg):
+        self.rows.append((level, code, msg))
+
+    def failed(self):
+        return any(r[0] == FAIL for r in self.rows)
+
+    def show(self):
+        print("\n=== %s ===" % os.path.relpath(self.path, BASE))
+        for level, code, msg in self.rows:
+            print("  [%-6s] %-4s %s" % (level, code, msg))
+
+
+# ---------------------------------------------------------------- 檢查項 ---
+def c1_syntax(src, tree, rep):
+    """C1 語法與編譯。"""
+    try:
+        compile(src, rep.path, "exec")
+        rep.add(OK, "C1", "語法與編譯通過")
+    except SyntaxError as e:
+        rep.add(FAIL, "C1", "語法錯誤：第 %s 行 %s" % (e.lineno, e.msg))
+
+
+def c2_import(rep):
+    """C2 模組層級可載入（抓 import 錯誤、模組層級 NameError）。
+
+    出處：270 系列是用 heredoc 寫出來的，模組層級常數打錯只有載入才會發現。
+    """
+    # 被檢查的檔可能不在 scripts/ 裡（例如從 git 歷史抽出來當對照），
+    # 而這些腳本會 `import _compat` —— 所以要把 scripts/ 補進 sys.path，
+    # 否則會產生與被檢查程式無關的假警報。
+    sp = os.path.join(BASE, "scripts")
+    if sp not in sys.path:
+        sys.path.insert(0, sp)
+    spec = importlib.util.spec_from_file_location("_pf", rep.path)
+    mod = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(mod)
+        rep.add(OK, "C2", "模組層級載入成功")
+    except SystemExit:
+        rep.add(OK, "C2", "模組層級載入成功（以 SystemExit 結束，正常）")
+    except Exception as e:
+        rep.add(FAIL, "C2", "載入失敗：%s: %s" % (type(e).__name__, e))
+
+
+def c3_prereg(src, rep):
+    """C3 預先註冊：被引用的檔案必須存在、而且**必須已經 commit**。
+
+    出處：本專案的全部可信度來自「規則先寫定」；273/274 的 commit 先於執行。
+    """
+    m = re.findall(r"results/(\d+\w*_PREREGISTRATION\.md)", src)
+    if not m:
+        rep.add(WARN, "C3", "docstring 沒有引用預先註冊檔 —— 若這支會產生新結論，先寫一份")
+        return
+    for f in sorted(set(m)):
+        p = "results/" + f
+        if not os.path.exists(os.path.join(BASE, p)):
+            rep.add(FAIL, "C3", "引用的預先註冊檔不存在：%s" % p)
+            continue
+        c = sh("git log -1 --date=format:'%m-%d %H:%M' "
+               "--format='%h %ad' -- " + p)
+        if not c:
+            rep.add(FAIL, "C3", "%s 還沒 commit —— 先 commit 再跑，否則無法證明規則先寫定" % p)
+        else:
+            rep.add(OK, "C3", "%s 已 commit（%s）" % (p, c.replace("\t", " ")))
+        txt = open(os.path.join(BASE, p)).read()
+        if "事先預測" not in txt:
+            rep.add(WARN, "C3", "%s 沒有「事先預測」節 —— 判對判錯都要能計分" % p)
+
+
+def c4_landmines(src, rep):
+    """C4 這個專案踩過的具體地雷（逐條註明出處）。"""
+    rules = [
+        (r"\bnp\.char\.", FAIL, "np.char 在 object/category 陣列上會丟 "
+         "TypeError（275 實測）→ 改用 pandas .str"),
+        (r"pgrep\s+-f", FAIL, "pgrep -f 會匹配迴圈自己（踩過 3 次）→ 用 kill -0 PID"),
+        (r"/tmp/claude[-\w]*", FAIL, "寫死了工作階段暫存路徑（AI 痕跡，218 踩過）→ 用環境變數"),
+        (r"git\s+add\s+-A|git\s+commit\s+(-a\b|-am)", FAIL,
+         "git add -A / commit -a 會掃進別的工作階段的檔（CLAUDE.md 第 6 節禁止）"),
+        (r"getsize\([^)]*\)\s*<", WARN,
+         "用檔案大小判斷下載完整性不可靠（被中斷的檔過得了門檻，275 實測）→ 真的開檔驗證"),
+        (r"trust_remote_code\s*=\s*True", FAIL,
+         "trust_remote_code=True 會執行下載來的程式碼（235 擋下過）"),
+        (r"AIzaSy|api[_-]?key\s*=\s*[\"'][A-Za-z0-9_\-]{20,}", FAIL,
+         "疑似金鑰寫死在程式裡（紅線 1）→ 只從 .secrets/ 讀"),
+    ]
+    # **只看真正會執行的程式碼**：用 tokenize 把註解與字串常數（含 docstring）
+    # 整體遮掉，但保留行號。
+    # 為什麼不能只過濾 `#` 開頭的行（實測踩到兩次假警報）：
+    #   ① 260_scheduler.py 的**模組 docstring** 裡有一句在警告 `pgrep -f` 的坑；
+    #   ② 本檔自己的規則字串會整串命中。
+    # 註解裡寫「不要用 git add -A」是在警告它，不是在用它。
+    scan = mask_strings_and_comments(src)
+    if os.path.abspath(rep.path) == os.path.abspath(__file__):
+        rep.add(OK, "C4", "跳過本檔自己（規則字串會整串命中）")
+        return
+    hit = False
+    for pat, level, msg in rules:
+        for mt in re.finditer(pat, scan):
+            ln = scan[:mt.start()].count("\n") + 1
+            rep.add(level, "C4", "第 %d 行：%s" % (ln, msg))
+            hit = True
+    if not hit:
+        rep.add(OK, "C4", "沒有命中已知地雷")
+
+
+def c5_gate_liveness(src, tree, rep):
+    """C5 閘門活性：門檻常數必須真的被比較，判定旗標必須真的進輸出。
+
+    出處：275 第一次執行的 G0「虛無核糖體比例 < 5%」因為基因名是 ENSEMBL 識別碼
+    而結構上恆為 0 → **永遠通過、不可能失敗的假閘門**（CLAUDE.md 第 4 節紅線）。
+    這裡抓的是靜態可查的那一半：常數定義了卻沒用、或算了卻沒寫進輸出。
+    """
+    consts = []
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and re.match(
+                        r"^(G\d|C\d|H\d|MIN_|MAX_|N_|.*_MIN_|.*_MAX_|.*_CUT|"
+                        r".*_THRESH|.*_P$|BONF.*|PAN_.*|TOPN|SEED)", t.id):
+                    consts.append(t.id)
+    body = src
+    unused = []
+    for c in consts:
+        # 定義那一行不算使用
+        uses = len(re.findall(r"\b%s\b" % re.escape(c), body)) - 1
+        if uses <= 0:
+            unused.append(c)
+    if unused:
+        rep.add(FAIL, "C5", "門檻常數定義了但沒被使用（死閘門）：%s" % ", ".join(unused))
+    else:
+        rep.add(OK, "C5", "%d 個門檻常數都有被使用" % len(consts))
+
+    # 判定旗標是否進輸出
+    flags = set(re.findall(r'"(pass|passes|confirmed)"\s*:', body))
+    if re.search(r"json\.dump\(", body):
+        if flags:
+            rep.add(OK, "C5", "判定旗標有寫進輸出（%s）" % "、".join(sorted(flags)))
+        else:
+            rep.add(WARN, "C5", "輸出裡找不到 pass/passes/confirmed —— 判定要可事後查核")
+    else:
+        rep.add(WARN, "C5", "沒有 json.dump —— 結論要落地成檔案才可查證")
+
+
+def c6_verdict_last(src, rep):
+    """C6 守門失敗時必須**提前結束**，不得算完才說作廢。
+
+    出處：270 的 G0 判否後直接 return，所以 AIFM2 的數字沒被計算也沒被看到 ——
+    這是「不先偷看答案」的實作保證。
+    """
+    has_void = bool(re.search(r"VOID|作廢|controls_failed", src))
+    early = bool(re.search(r"(VOID|controls_failed)[\s\S]{0,400}?\breturn\b", src))
+    if not has_void:
+        rep.add(WARN, "C6", "找不到 VOID／作廢路徑 —— 守門失敗時該怎麼辦要寫出來")
+    elif early:
+        rep.add(OK, "C6", "守門失敗時有提前 return（不會先算出答案再說作廢）")
+    else:
+        rep.add(WARN, "C6", "有 VOID 路徑但沒看到提前 return —— 確認不會先算完主結果")
+
+
+def c7_outputs(src, rep):
+    """C7 輸出路徑：排程用的 --done 條件要對得上真的會寫出來的檔。"""
+    outs = sorted(set(re.findall(r"\{RES\}/([0-9A-Za-z_\.]+\.(?:json|csv|csv\.gz))",
+                                 src)))
+    if outs:
+        rep.add(OK, "C7", "會寫出：%s（--done 用最後寫出的那個）" % "、".join(outs))
+    else:
+        rep.add(WARN, "C7", "找不到明確的輸出檔路徑")
+
+
+def c8_isolation(rep):
+    """C8 `python -I`：scratchpad 的檔名會遮蔽標準庫（踩過）。"""
+    rep.add(OK, "C8", "提醒：排程指令一律用 `python -I`（隔離模式）")
+
+
+MANUAL = [
+    "門檻在最壞情況下**有可能達到**嗎？（265 的 ±50% 相對容差做不到）",
+    "每個對照在**它應該有訊號的那一組**裡真的有訊號嗎？（270 的 ALB 地板對地板）",
+    "機制翻成統計量的**方向**寫對了嗎？（270 的 H3 符號寫反）",
+    "這個守門**有可能失敗**嗎？拿虛無／亂序輸入餵它會不會真的判否？（275 的假閘門）",
+    "切分給多個 worker 的子集**互斥**嗎？（同目錄並行會互相破壞）",
+]
+
+
+def check(path):
+    rep = Report(os.path.abspath(path))
+    src = open(rep.path).read()
+    try:
+        tree = ast.parse(src)
+    except SyntaxError as e:
+        rep.add(FAIL, "C1", "語法錯誤：第 %s 行 %s" % (e.lineno, e.msg))
+        return rep
+    c1_syntax(src, tree, rep)
+    c2_import(rep)
+    c3_prereg(src, rep)
+    c4_landmines(src, rep)
+    c5_gate_liveness(src, tree, rep)
+    c6_verdict_last(src, rep)
+    c7_outputs(src, rep)
+    c8_isolation(rep)
+    return rep
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("scripts", nargs="*")
+    ap.add_argument("--all", action="store_true", help="掃 scripts/26*.py 與 27*.py")
+    ap.add_argument("--quiet-manual", action="store_true")
+    a = ap.parse_args()
+    paths = list(a.scripts)
+    if a.all:
+        paths += sorted(glob.glob(f"{BASE}/scripts/26*.py")
+                        + glob.glob(f"{BASE}/scripts/27*.py"))
+    if not paths:
+        ap.error("給至少一支腳本，或用 --all")
+    reps = [check(p) for p in dict.fromkeys(paths)]
+    for r in reps:
+        r.show()
+    bad = [r for r in reps if r.failed()]
+    print("\n" + "=" * 60)
+    print("掃過 %d 支｜不通過 %d 支" % (len(reps), len(bad)))
+    for r in bad:
+        print("  ✗ %s" % os.path.relpath(r.path, BASE))
+    if not a.quiet_manual:
+        print("\n--- 以下五件事程式查不出來，排程前自己逐條確認 ---")
+        for i, m in enumerate(MANUAL, 1):
+            print("  %d. %s" % (i, m))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
