@@ -1,0 +1,186 @@
+{
+ "prereg": "results/281_PREREGISTRATION.md",
+ "targets": [
+  "MAFG",
+  "MAFK",
+  "MAFF",
+  "BACH1",
+  "NFE2L2",
+  "JUN",
+  "JUNB",
+  "JUND",
+  "FOS",
+  "FOSL1",
+  "FOSL2"
+ ],
+ "mutants": [
+  "M_R70A",
+  "M_E67A",
+  "M_RRRtoAAA",
+  "M_allArgA",
+  "M_RRRtoEEE",
+  "M_R70A_E67A"
+ ],
+ "n_incomplete_complexes": 0,
+ "incomplete": [],
+ "coverage": {
+  "n_expected": 99,
+  "n_missing": 0,
+  "missing": []
+ },
+ "C0_scale": {
+  "pass": true
+ },
+ "C1_positive_control": {
+  "z_NRF2_MAFG": 5.604380171198783,
+  "pass": true
+ },
+ "C2_reference_reproduces_gap": {
+  "D1_FOSL1": 0.5310044616460801,
+  "NRF2_FOSL1": 0.5041089415550232,
+  "pass": true
+ },
+ "T_results": [
+  {
+   "binder": "D1_best",
+   "z_mafg": 5.857483281723098,
+   "z_mafk": 9.339962154065153,
+   "over_JUN": -0.12597157210111615,
+   "over_JUNB": -0.1983245447278023,
+   "over_JUND": -0.25694648176431656,
+   "over_FOS": -0.07117100507020951,
+   "over_FOSL1": 0.02689552009105689,
+   "over_FOSL2": -0.08048560246825215,
+   "violations": "FOSL1",
+   "full_pass": false
+  },
+  {
+   "binder": "M_R70A",
+   "z_mafg": 5.223108043449112,
+   "z_mafk": 10.883213692226082,
+   "over_JUN": -0.19562167376279826,
+   "over_JUNB": -0.17915842384099961,
+   "over_JUND": -0.2335713177919388,
+   "over_FOS": -0.06750368624925612,
+   "over_FOSL1": -0.09927651286125183,
+   "over_FOSL2": -0.11042803600430487,
+   "violations": "",
+   "full_pass": true
+  },
+  {
+   "binder": "M_E67A",
+   "z_mafg": 5.015394575274371,
+   "z_mafk": 9.709205470429987,
+   "over_JUN": -0.12467068433761597,
+   "over_JUNB": -0.16576993465423584,
+   "over_JUND": -0.2367268532514572,
+   "over_FOS": -0.0764498174190521,
+   "over_FOSL1": -0.07053197771310804,
+   "over_FOSL2": 0.1270480275154114,
+   "violations": "FOSL2",
+   "full_pass": false
+  },
+  {
+   "binder": "M_RRRtoAAA",
+   "z_mafg": 5.635388423199458,
+   "z_mafk": 11.00260139015482,
+   "over_JUN": -0.22775469571352003,
+   "over_JUNB": -0.24067986309528355,
+   "over_JUND": -0.21752235889434812,
+   "over_FOS": -0.07778119295835495,
+   "over_FOSL1": -0.15420595854520797,
+   "over_FOSL2": 0.005668527632951725,
+   "violations": "FOSL2",
+   "full_pass": false
+  },
+  {
+   "binder": "M_allArgA",
+   "z_mafg": 5.914178085665733,
+   "z_mafk": 11.076738065030685,
+   "over_JUN": -0.21276165992021556,
+   "over_JUNB": -0.18002213537693024,
+   "over_JUND": -0.1475760668516159,
+   "over_FOS": -0.0865675389766693,
+   "over_FOSL1": -0.12257489711046216,
+   "over_FOSL2": 0.1683383077383041,
+   "violations": "FOSL2",
+   "full_pass": false
+  },
+  {
+   "binder": "M_RRRtoEEE",
+   "z_mafg": 6.039740580467067,
+   "z_mafk": 11.065353992316044,
+   "over_JUN": -0.22034720778465267,
+   "over_JUNB": -0.20982297360897068,
+   "over_JUND": -0.25331903994083405,
+   "over_FOS": -0.0401639647781849,
+   "over_FOSL1": -0.15506762266159058,
+   "over_FOSL2": 0.0009340196847915649,
+   "violations": "FOSL2",
+   "full_pass": false
+  },
+  {
+   "binder": "M_R70A_E67A",
+   "z_mafg": 4.588604228099544,
+   "z_mafk": 11.138885507472834,
+   "over_JUN": -0.20480980351567268,
+   "over_JUNB": -0.13544583022594453,
+   "over_JUND": -0.23709031641483308,
+   "over_FOS": -0.08429118096828458,
+   "over_FOSL1": -0.21489334851503372,
+   "over_FOSL2": 0.09214307367801666,
+   "violations": "FOSL2",
+   "full_pass": false
+  }
+ ],
+ "T4_record_only": {
+  "CTRLPOS_NRF2": {
+   "MAFF": 5.275382959092185,
+   "BACH1": 2.238063669850794,
+   "NFE2L2": 3.0136530329017437
+  },
+  "D1_best": {
+   "MAFF": 3.5894982065704633,
+   "BACH1": -0.5397565074157105,
+   "NFE2L2": 0.6685991189961272
+  },
+  "M_R70A": {
+   "MAFF": 5.4151687192893005,
+   "BACH1": -0.32740322597905447,
+   "NFE2L2": 0.6431084159575923
+  },
+  "M_E67A": {
+   "MAFF": 4.5914965753280566,
+   "BACH1": -0.21304191559867736,
+   "NFE2L2": 1.1607556150289646
+  },
+  "M_RRRtoAAA": {
+   "MAFF": 5.543754178317806,
+   "BACH1": -0.034765989244296615,
+   "NFE2L2": 1.5722760814624723
+  },
+  "M_allArgA": {
+   "MAFF": 5.537323556245353,
+   "BACH1": 2.4457457466336683,
+   "NFE2L2": 2.6614952963989063
+  },
+  "M_RRRtoEEE": {
+   "MAFF": -0.7050012144904706,
+   "BACH1": -0.6973352433549806,
+   "NFE2L2": 2.243700945084313
+  },
+  "M_R70A_E67A": {
+   "MAFF": 3.736410599813991,
+   "BACH1": -0.6381475285052057,
+   "NFE2L2": 1.3614152476871437
+  }
+ },
+ "verdict": {
+  "call": "full_panel_passed",
+  "n_passing": 1,
+  "passing": [
+   "M_R70A"
+  ],
+  "n_tested": 6
+ }
+}
