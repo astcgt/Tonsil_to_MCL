@@ -58,6 +58,9 @@ QUOTED = [
      r"逐列判定（撤回 \d+、否決 \d+、陷阱 \d+、維持 (\d+)", "維持"),
     ("docs/CONTROL_IS_THE_EXPERIMENT.md",
      r"逐列判定（撤回 \d+、否決 \d+、陷阱 \d+、維持 \d+、無檢定力 (\d+)", "無檢定力"),
+    # 白話版也引用了計數，一樣閘住（新增 2026-11-29）
+    ("docs/PLAIN_LANGUAGE.md", r"目前 (\d+) 條", "total"),
+    ("docs/PLAIN_LANGUAGE.md", r"其中 (\d+) 條是自己撤回", "撤回"),
 ]
 
 ONES = ("zero one two three four five six seven eight nine ten eleven twelve "
@@ -254,7 +257,8 @@ def spell(n):
 # 而那個檔名本身就是痕跡 —— 手動 grep 當時掃到了，但我已經提交出去。
 # 所以改成建置閘門，讓它不可能再被提交。
 TRACE_FILES = ["REPORT_v3.md", "README.md", "docs/hf_model_card.md",
-               "docs/CONTROL_IS_THE_EXPERIMENT.md"]
+               "docs/CONTROL_IS_THE_EXPERIMENT.md",
+               "docs/PLAIN_LANGUAGE.md"]
 TRACE_PATTERNS = [
     r"CLAUDE\.md",
     r"[Cc]o-[Aa]uthored-[Bb]y",
