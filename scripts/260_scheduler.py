@@ -305,16 +305,53 @@ def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None):
             os.remove(rf)
 
 
+def reap_orphans():
+    """清掉上一次排程器死掉留下的孤兒狀態檔，並釋放它們佔住的 GPU 保留額。
+
+    為什麼需要：排程器若被 session 結束連帶殺掉，`run/*.json` 會留著，
+    而 `reserve/gpu*.json` 會讓那些顯存永遠算成被佔用 —— 下一次啟動就排不進工作。
+    """
+    n_run, n_res = 0, 0
+    for j in live_jobs():
+        if not j["_alive"]:
+            try:
+                os.remove(j["_file"])
+                n_run += 1
+            except Exception:
+                pass
+    live_ids = {j["id"] for j in live_jobs() if j["_alive"]}
+    for fn in os.listdir(RES):
+        if not fn.startswith("gpu"):
+            continue
+        try:
+            jid = json.load(open(f"{RES}/{fn}")).get("job")
+        except Exception:
+            jid = None
+        if jid not in live_ids:
+            try:
+                os.remove(f"{RES}/{fn}")
+                n_res += 1
+            except Exception:
+                pass
+    if n_run or n_res:
+        log("清掉孤兒：%d 個狀態檔、%d 個 GPU 保留額" % (n_run, n_res))
+
+
 def run(args):
     ensure()
+    reap_orphans()
+    # PID 檔：讓「排程器還活著嗎」是查得到的事實，而不是靠 pgrep 猜
+    pool = getattr(args, "pool", "scheduler") or "scheduler"
+    with open(f"{SD}/{pool}.pid", "w") as fh:
+        fh.write(str(os.getpid()))
     if os.path.exists(STOP):
         print("哨兵 %s 還在 —— 刻意不自己移除（不要悄悄取消別人下的停）。\n"
               "確認要啟動就先 rm -f %s" % (STOP, STOP))
         return 1
     gpus = [int(x) for x in args.gpus.split(",") if x.strip() != ""]
-    log("排程器啟動：CPU 上限 %d 執行緒｜GPU %s（使用率 > %d%% 視為他人佔用）｜"
+    log("排程器[%s]啟動：CPU 上限 %d 執行緒｜GPU %s（使用率 > %d%% 視為他人佔用）｜"
         "%d 個 worker｜佇列 %d 項"
-        % (args.cpu_threads, gpus, args.gpu_max_util, args.workers,
+        % (pool, args.cpu_threads, gpus, args.gpu_max_util, args.workers,
            len(read_queue())))
     import threading
     ths = []
@@ -334,6 +371,30 @@ def run(args):
 
 def status(args):
     ensure()
+    # 可以有多個池（GPU 池與 CPU 池分開），每個池一個 PID 檔。
+    # 為什麼分池：worker 是共用的執行緒池，10 個 GPU 工作會把 worker 佔滿，
+    # 害 CPU 工作在 200 個執行緒全空的情況下乾等（2026-11-28 實際發生）。
+    pids = sorted(f for f in os.listdir(SD) if f.endswith(".pid"))
+    alive = False
+    if not pids:
+        print("=== 排程器：**未啟動**（無 PID 檔）===")
+    for f in pids:
+        nm = f[:-4]
+        try:
+            pid = int(open(f"{SD}/{f}").read().strip())
+            os.kill(pid, 0)
+            alive = True
+            print("=== 池 %s：**存活**（PID %d）===" % (nm, pid))
+        except Exception:
+            print("=== 池 %s：**已死**（PID 檔還在，但行程不存在）===" % nm)
+    if not alive:
+        print("    啟動方式（必須 setsid 脫離 session，否則 session 結束會連帶殺掉）：")
+        print("    setsid nohup env/tonsilmcl/bin/python -I scripts/260_scheduler.py run \\")
+        print("      --cpu-threads 200 --gpus 3,4,5,6 --workers 10 >> results/sched/run.log 2>&1 &")
+        print("    CPU 專用池（不吃 GPU 工作，避免 worker 被 GPU 工作佔滿）：")
+        print("    setsid nohup env/tonsilmcl/bin/python -I scripts/260_scheduler.py run \\")
+        print("      --pool cpu_pool --gpus '' --cpu-threads 200 --workers 6 \\")
+        print("      >> results/sched/cpu_pool.log 2>&1 &")
     q = read_queue()
     lv = live_jobs()
     free = gpu_free()
@@ -386,6 +447,10 @@ def main():
     r.add_argument("--cpu-threads", type=int, default=200)
     r.add_argument("--gpus", default="3,4,5,6")
     r.add_argument("--workers", type=int, default=10)
+    r.add_argument("--pool", default="scheduler",
+                   help="池名，決定 PID 檔名。要跑 CPU 專用池就給不同的名字並把 "
+                        "--gpus 設成空字串；多個池共用同一個佇列與同一份資源帳，"
+                        "由 flock 保證不會重複取走同一個工作。")
     r.add_argument("--idle-sleep", type=int, default=20)
     r.add_argument("--gpu-max-util", type=int, default=25,
                    help="卡的使用率超過這個百分比就視為別人在用、不排工作進去。"
