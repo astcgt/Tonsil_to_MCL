@@ -1,0 +1,61 @@
+[_compat] 已為 csr_array, csc_array, coo_array, lil_array, dia_array, bsr_array, dok_array 補上 getnnz()
+[_compat] 已修補 scanpy 的 kNN 連續性問題
+[265]   [ 1/20] Alzheimer disease            真實 cx 1.544 幅度 +0.1502｜隨機 -0.0131｜曲線 7 點
+[265]   [ 2/20] gastric intestinal metaplasi 真實 cx 0.992 幅度 +0.0119｜隨機 +0.0006｜曲線 7 點
+[265]   [ 3/20] colon adenocarcinoma         真實 cx 1.626 幅度 +0.1362｜隨機 +0.0022｜曲線 7 點
+[265]   [ 4/20] COVID-19                     真實 cx 1.145 幅度 -0.0254｜隨機 -0.0063｜曲線 7 點
+[265]   [ 5/20] gastritis                    真實 cx 0.885 幅度 -0.0022｜隨機 +0.0179｜曲線 7 點
+[265]   [ 6/20] dementia                     真實 cx 1.022 幅度 +0.0106｜隨機 -0.0027｜曲線 7 點
+[265]   [ 7/20] dilated cardiomyopathy       真實 cx 1.171 幅度 +0.1177｜隨機 -0.0240｜曲線 7 點
+[265]   [ 8/20] multiple sclerosis           真實 cx 0.666 幅度 -0.1567｜隨機 +0.0060｜曲線 7 點
+[265]   [ 9/20] cytomegalovirus infection    真實 cx 1.016 幅度 +0.0291｜隨機 +0.0041｜曲線 7 點
+[265]   [10/20] pulmonary emphysema          真實 cx 0.972 幅度 +0.0074｜隨機 -0.0029｜曲線 7 點
+[265]   [11/20] hypertrophic cardiomyopathy  真實 cx 1.096 幅度 -0.0182｜隨機 +0.0016｜曲線 7 點
+[265]   [12/20] cystic fibrosis              真實 cx 1.242 幅度 +0.0622｜隨機 +0.0044｜曲線 7 點
+[265]   [13/20] basal cell carcinoma         真實 cx 0.835 幅度 -0.0915｜隨機 -0.0027｜曲線 7 點
+[265]   [14/20] Parkinson disease            真實 cx 0.872 幅度 -0.0484｜隨機 +0.0024｜曲線 7 點
+[265]   [15/20] type 2 diabetes mellitus     真實 cx 1.246 幅度 +0.0848｜隨機 +0.0062｜曲線 7 點
+[265]   [16/20] colorectal cancer            真實 cx 0.949 幅度 -0.0727｜隨機 -0.0001｜曲線 7 點
+[265]   [17/20] HIV infectious disease || vi 真實 cx 1.015 幅度 +0.0415｜隨機 +0.0027｜曲線 7 點
+[265]   [18/20] myocarditis                  真實 cx 1.334 幅度 +0.1514｜隨機 +0.0021｜曲線 7 點
+[265]   [19/20] benign prostatic hyperplasia 真實 cx 0.912 幅度 -0.0076｜隨機 -0.0062｜曲線 7 點
+[265]   [20/20] psoriasis                    真實 cx 1.144 幅度 -0.0083｜隨機 -0.0005｜曲線 7 點
+[265] 
+成功 20／失敗 0（1.0 分）
+[265] 
+C0 隨機切夠平（幅度 ≤ 最極端複雜度切的 1/5）：20/20 → 過
+[265] C1 曲線單調（|Spearman| > 0.7）：19/20，中位 1.000 → 過
+[265] 
+=== 事先註冊的假設 ===
+[265]   H1 真實點落在曲線 ±50% 內：**7/20**（門檻 ≥12，我猜 12–18）→ 判否
+[265]   H2 觀測 vs 曲線預測 Spearman = **+0.538**（p=0.0143，門檻 >0.5）→ 成立
+[265]   H3 殘差中位 **-0.0245**，為正者 6/20
+[265] 
+=== 逐資料集 ===
+[265] 疾病                                真實 cx        觀測幅度        曲線預測         殘差    落線上
+[265] multiple sclerosis                0.666     -0.1567     -0.1054    -0.0513      是
+[265] basal cell carcinoma              0.835     -0.0915     -0.0700    -0.0215      是
+[265] Parkinson disease                 0.872     -0.0484     -0.0272    -0.0212       
+[265] gastritis                         0.885     -0.0022     +0.0333    -0.0355       
+[265] benign prostatic hyperplasia      0.912     -0.0076     -0.0254    +0.0178       
+[265] colorectal cancer                 0.949     -0.0727     +0.0252    -0.0980       
+[265] pulmonary emphysema               0.972     +0.0074     -0.0107    +0.0181       
+[265] gastric intestinal metaplasia     0.992     +0.0119     +0.0062    +0.0057       
+[265] HIV infectious disease || visc    1.015     +0.0415     -0.0058    +0.0473       
+[265] cytomegalovirus infection         1.016     +0.0291     +0.4253    -0.3961       
+[265] dementia                          1.022     +0.0106     +0.0389    -0.0282       
+[265] hypertrophic cardiomyopathy       1.096     -0.0182     +0.0356    -0.0538       
+[265] psoriasis                         1.144     -0.0083     +0.0737    -0.0820       
+[265] COVID-19                          1.145     -0.0254     +0.0980    -0.1233       
+[265] dilated cardiomyopathy            1.171     +0.1177     +0.1312    -0.0135      是
+[265] cystic fibrosis                   1.242     +0.0622     +0.0634    -0.0012      是
+[265] type 2 diabetes mellitus          1.246     +0.0848     +0.1123    -0.0274      是
+[265] myocarditis                       1.334     +0.1514     +0.1270    +0.0244      是
+[265] Alzheimer disease                 1.544     +0.1502     +0.0561    +0.0941       
+[265] colon adenocarcinoma              1.626     +0.1362     +0.1740    -0.0377      是
+[265] 
+*** 判定：complexity_insufficient ***
+[265]     複雜度解釋不了全部。殘差方向決定下一步：
+[265]     系統性為正 → 假象與真實訊號混在一起，那是更重要也更難的結論。
+[265] 
+→ results/265_dose_response.json、265_dose_response.csv

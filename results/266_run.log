@@ -1,0 +1,12 @@
+[_compat] 已為 csr_array, csc_array, coo_array, lil_array, dia_array, bsr_array, dok_array 補上 getnnz()
+[_compat] 已修補 scanpy 的 kNN 連續性問題
+[266] 母體 16 個癌種（每癌種最小的一個資料集）
+[266]   [ 1/16] colon adenocarcinoma               回收 1.00｜ECT 正常 1.00 vs 腫瘤 1.00｜收窄 1.00×
+[266]   [ 2/16] basal cell carcinoma               回收 0.72｜ECT 正常 1.46 vs 腫瘤 1.39｜收窄 1.05×
+[266]   [ 3/16] colorectal cancer                  回收 0.99｜ECT 正常 3.83 vs 腫瘤 4.41｜收窄 0.87×
+[266]   [ 4/16] pilocytic astrocytoma              回收 0.87｜ECT 正常 2.57 vs 腫瘤 3.08｜收窄 0.83×
+[266]   [ 5/16] plasma cell myeloma                回收 0.98｜ECT 正常 1.06 vs 腫瘤 1.06｜收窄 1.00×
+[266]   [ 6/16] gastric cancer                     回收 0.85｜ECT 正常 3.94 vs 腫瘤 3.72｜收窄 1.06×
+[266]   [ 7/16] lung adenocarcinoma                回收 0.79｜ECT 正常 2.43 vs 腫瘤 2.37｜收窄 1.02×
+[266]   [ 8/16] colorectal carcinoma || metastatic 回收 0.99｜ECT 正常 4.28 vs 腫瘤 4.66｜收窄 0.92×
+[266]   [ 9/16] B-cell non-Hodgkin lymphoma        回收 0.96｜ECT 正常 2.53 vs 腫瘤 2.34｜收窄 1.08×

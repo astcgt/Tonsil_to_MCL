@@ -1,0 +1,66 @@
+{
+  "n_selected": 20,
+  "n_ok": 20,
+  "n_failed": 0,
+  "failures": [],
+  "cuts": [
+    [
+      0.1,
+      0.9
+    ],
+    [
+      0.2,
+      0.8
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.3,
+      0.7
+    ],
+    [
+      0.35,
+      0.65
+    ],
+    [
+      0.4,
+      0.6
+    ],
+    [
+      0.5,
+      0.5
+    ]
+  ],
+  "prereg": "results/265_PREREGISTRATION.md",
+  "C0_random_split_flat": {
+    "n_pass": 20,
+    "n": 20,
+    "pass": true
+  },
+  "C1_curve_monotone": {
+    "n_pass": 19,
+    "n": 20,
+    "median_spearman": 1.0,
+    "pass": true
+  },
+  "H1_real_point_on_curve": {
+    "rule": "真實幅度在曲線預測值的 ±50% 內者 ≥ 12/20",
+    "n_explained": 7,
+    "n": 20,
+    "confirmed": false
+  },
+  "H2_correlation": {
+    "spearman_r": 0.5383458646616541,
+    "pvalue": 0.01433546239679361,
+    "confirmed": true
+  },
+  "H3_residual_direction": {
+    "median_residual": -0.02448144657525935,
+    "n_positive": 6,
+    "n": 20,
+    "note": "系統性為正 → 複雜度之外還有東西（可能是生物）"
+  },
+  "verdict": "complexity_insufficient"
+}
