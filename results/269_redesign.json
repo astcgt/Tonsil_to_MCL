@@ -1,0 +1,520 @@
+{
+  "prereg": "results/269_PREREGISTRATION.md",
+  "n_samples": 20,
+  "mutations": {
+    "M_R70A": [
+      [
+        70,
+        "A"
+      ]
+    ],
+    "M_E67A": [
+      [
+        67,
+        "A"
+      ]
+    ],
+    "M_R86A": [
+      [
+        86,
+        "A"
+      ]
+    ],
+    "M_RRRtoAAA": [
+      [
+        86,
+        "A"
+      ],
+      [
+        87,
+        "A"
+      ],
+      [
+        88,
+        "A"
+      ]
+    ],
+    "M_allArgA": [
+      [
+        70,
+        "A"
+      ],
+      [
+        86,
+        "A"
+      ],
+      [
+        87,
+        "A"
+      ],
+      [
+        88,
+        "A"
+      ]
+    ],
+    "M_R70E": [
+      [
+        70,
+        "E"
+      ]
+    ],
+    "M_RRRtoEEE": [
+      [
+        86,
+        "E"
+      ],
+      [
+        87,
+        "E"
+      ],
+      [
+        88,
+        "E"
+      ]
+    ],
+    "M_R70A_E67A": [
+      [
+        70,
+        "A"
+      ],
+      [
+        67,
+        "A"
+      ]
+    ]
+  },
+  "summary": [
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.19097377508878707,
+      "iptm_sd": 0.017824886003944843
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.22863830029964446,
+      "iptm_sd": 0.032422633344129995
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.27919736281037333,
+      "iptm_sd": 0.05699609391479204
+    },
+    {
+      "binder": "CTRLNEG_scram",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.17989934831857682,
+      "iptm_sd": 0.04105725379827214
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.3671107664704323,
+      "iptm_sd": 0.017854986330047926
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.5041089415550232,
+      "iptm_sd": 0.0011877417025827693
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.5986251413822175,
+      "iptm_sd": 0.0022038968257347673
+    },
+    {
+      "binder": "CTRLPOS_NRF2",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6013551205396652,
+      "iptm_sd": 0.0026245722655518326
+    },
+    {
+      "binder": "D1_best",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.29593976140022277,
+      "iptm_sd": 0.043720339688082255
+    },
+    {
+      "binder": "D1_best",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.5310044616460801,
+      "iptm_sd": 0.025390151492181077
+    },
+    {
+      "binder": "D1_best",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.6130510300397873,
+      "iptm_sd": 0.002078742893831105
+    },
+    {
+      "binder": "D1_best",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.5633725449442863,
+      "iptm_sd": 0.05363216253381493
+    },
+    {
+      "binder": "M_E67A",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.2906609490513802,
+      "iptm_sd": 0.01869014955872423
+    },
+    {
+      "binder": "M_E67A",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.43357696384191513,
+      "iptm_sd": 0.06155196218252854
+    },
+    {
+      "binder": "M_E67A",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.5650552630424499,
+      "iptm_sd": 0.05209541549343974
+    },
+    {
+      "binder": "M_E67A",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.578532661497593,
+      "iptm_sd": 0.05280814358435525
+    },
+    {
+      "binder": "M_R70A",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.29960708022117616,
+      "iptm_sd": 0.02526470383502603
+    },
+    {
+      "binder": "M_R70A",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.40483242869377134,
+      "iptm_sd": 0.07727231300976659
+    },
+    {
+      "binder": "M_R70A",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.5768941193819046,
+      "iptm_sd": 0.0015408205422311261
+    },
+    {
+      "binder": "M_R70A",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6267342150211335,
+      "iptm_sd": 0.0013481392889936568
+    },
+    {
+      "binder": "M_R70A_E67A",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.2828195855021477,
+      "iptm_sd": 0.010213735078677774
+    },
+    {
+      "binder": "M_R70A_E67A",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.28921559303998945,
+      "iptm_sd": 0.05795176093125135
+    },
+    {
+      "binder": "M_R70A_E67A",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.5407298803329468,
+      "iptm_sd": 0.07778302573392415
+    },
+    {
+      "binder": "M_R70A_E67A",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6372313976287842,
+      "iptm_sd": 0.0011550045518095309
+    },
+    {
+      "binder": "M_R70E",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.44629074037075045,
+      "iptm_sd": 0.07093452795145676
+    },
+    {
+      "binder": "M_R70E",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.3820604354143143,
+      "iptm_sd": 0.06563371359957512
+    },
+    {
+      "binder": "M_R70E",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.625083863735199,
+      "iptm_sd": 0.002008702443984297
+    },
+    {
+      "binder": "M_R70E",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6201237797737121,
+      "iptm_sd": 0.0019255002259563252
+    },
+    {
+      "binder": "M_R86A",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.2967172011733055,
+      "iptm_sd": 0.010657157439438644
+    },
+    {
+      "binder": "M_R86A",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.5386344447731972,
+      "iptm_sd": 0.025390995575413928
+    },
+    {
+      "binder": "M_R86A",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.6130772769451142,
+      "iptm_sd": 0.0018259791652086006
+    },
+    {
+      "binder": "M_R86A",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6443482518196106,
+      "iptm_sd": 0.0014949493830458676
+    },
+    {
+      "binder": "M_RRRtoAAA",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.28932957351207733,
+      "iptm_sd": 0.04512366656681748
+    },
+    {
+      "binder": "M_RRRtoAAA",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.3499029830098152,
+      "iptm_sd": 0.022945125307126255
+    },
+    {
+      "binder": "M_RRRtoAAA",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.6003924906253815,
+      "iptm_sd": 0.001783557727961878
+    },
+    {
+      "binder": "M_RRRtoAAA",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6316359460353851,
+      "iptm_sd": 0.0019688381874619874
+    },
+    {
+      "binder": "M_RRRtoEEE",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.3269468016922474,
+      "iptm_sd": 0.05557052249584049
+    },
+    {
+      "binder": "M_RRRtoEEE",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.3490413188934326,
+      "iptm_sd": 0.06318782497303238
+    },
+    {
+      "binder": "M_RRRtoEEE",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.6234389841556549,
+      "iptm_sd": 0.002351861520991643
+    },
+    {
+      "binder": "M_RRRtoEEE",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6342123955488205,
+      "iptm_sd": 0.0012812085048483728
+    },
+    {
+      "binder": "M_allArgA",
+      "target": "FOS",
+      "n": 20,
+      "iptm_mean": 0.280543227493763,
+      "iptm_sd": 0.01917066502142215
+    },
+    {
+      "binder": "M_allArgA",
+      "target": "FOSL1",
+      "n": 20,
+      "iptm_mean": 0.381534044444561,
+      "iptm_sd": 0.07592837564278511
+    },
+    {
+      "binder": "M_allArgA",
+      "target": "MAFG",
+      "n": 20,
+      "iptm_mean": 0.6162824124097824,
+      "iptm_sd": 0.0016069004903372921
+    },
+    {
+      "binder": "M_allArgA",
+      "target": "MAFK",
+      "n": 20,
+      "iptm_mean": 0.6346797943115234,
+      "iptm_sd": 0.0015698481628124781
+    }
+  ],
+  "C0_scale": {
+    "pass": true
+  },
+  "C1_positive_control": {
+    "z_NRF2_MAFG": 5.604380171198783,
+    "pass": true
+  },
+  "C2_reference_reproduces_gap": {
+    "D1_FOSL1": 0.5310044616460801,
+    "NRF2_FOSL1": 0.5041089415550232,
+    "pass": true
+  },
+  "per_binder": {
+    "D1_best": {
+      "z_MAFG": 5.857483281723098,
+      "z_MAFK": 9.339962154065153,
+      "iptm_FOSL1": 0.5310044616460801,
+      "iptm_FOS": 0.29593976140022277,
+      "S1": true,
+      "S2": true,
+      "S3": false,
+      "S4": true,
+      "success": false
+    },
+    "M_R70A": {
+      "z_MAFG": 5.223108043449112,
+      "z_MAFK": 10.883213692226082,
+      "iptm_FOSL1": 0.40483242869377134,
+      "iptm_FOS": 0.29960708022117616,
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": true,
+      "success": true
+    },
+    "M_E67A": {
+      "z_MAFG": 5.015394575274371,
+      "z_MAFK": 9.709205470429987,
+      "iptm_FOSL1": 0.43357696384191513,
+      "iptm_FOS": 0.2906609490513802,
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": true,
+      "success": true
+    },
+    "M_R86A": {
+      "z_MAFG": 5.857943785303679,
+      "z_MAFK": 11.31222525946389,
+      "iptm_FOSL1": 0.5386344447731972,
+      "iptm_FOS": 0.2967172011733055,
+      "S1": true,
+      "S2": true,
+      "S3": false,
+      "S4": true,
+      "success": false
+    },
+    "M_RRRtoAAA": {
+      "z_MAFG": 5.635388423199458,
+      "z_MAFK": 11.00260139015482,
+      "iptm_FOSL1": 0.3499029830098152,
+      "iptm_FOS": 0.28932957351207733,
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": true,
+      "success": true
+    },
+    "M_allArgA": {
+      "z_MAFG": 5.914178085665733,
+      "z_MAFK": 11.076738065030685,
+      "iptm_FOSL1": 0.381534044444561,
+      "iptm_FOS": 0.280543227493763,
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": true,
+      "success": true
+    },
+    "M_R70E": {
+      "z_MAFG": 6.06860009462962,
+      "z_MAFK": 10.722208397524675,
+      "iptm_FOSL1": 0.3820604354143143,
+      "iptm_FOS": 0.44629074037075045,
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": false,
+      "success": false
+    },
+    "M_RRRtoEEE": {
+      "z_MAFG": 6.039740580467067,
+      "z_MAFK": 11.065353992316044,
+      "iptm_FOSL1": 0.3490413188934326,
+      "iptm_FOS": 0.3269468016922474,
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": true,
+      "success": true
+    },
+    "M_R70A_E67A": {
+      "z_MAFG": 4.588604228099544,
+      "z_MAFK": 11.138885507472834,
+      "iptm_FOSL1": 0.28921559303998945,
+      "iptm_FOS": 0.2828195855021477,
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": true,
+      "success": true
+    }
+  },
+  "verdict": {
+    "successful_mutants": [
+      "M_R70A",
+      "M_E67A",
+      "M_RRRtoAAA",
+      "M_allArgA",
+      "M_RRRtoEEE",
+      "M_R70A_E67A"
+    ],
+    "call": "redesign_succeeded"
+  }
+}
