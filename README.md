@@ -177,7 +177,7 @@ LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEA
 
 ### The test record
 
-114 tests are recorded one per row, each carrying its verdict, of which 28 are conclusions of our own
+114 tests are recorded one per row, each carrying its verdict, of which 29 are conclusions of our own
 that we published and then withdrew or corrected. The rest are hypotheses we rejected, method
 artefacts we fixed, claims that were challenged and held, and tests that could not decide; the
 breakdown and the full table are in the report and the showcase page.
@@ -369,7 +369,7 @@ LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEA
 
 ### 檢定紀錄
 
-報告逐列記錄 114 項檢定並標明判定，其中 28 項是我們自己發表後又撤回或更正的結論。
+報告逐列記錄 114 項檢定並標明判定，其中 29 項是我們自己發表後又撤回或更正的結論。
 其餘為我們提出後被否決的假設、發現並修正的方法陷阱、受質疑後維持的結論，以及檢定力不足者；
 逐類數目與完整表格見報告與展示頁。
 

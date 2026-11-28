@@ -166,11 +166,63 @@ def cpu_reserved():
     return n
 
 
+# ------------------------------------------------------------------ 記憶體 ---
+# **這台機器的真正記憶體瓶頸是 cgroup，不是主機。**
+# 2026-11-28 實測：`free` 顯示 878 GB 可用、`/proc/pressure/memory` 全 0.00，
+# 但 /sys/fs/cgroup/system.slice/jupyter-alz.ee09.service/memory.max = **128 GB**，
+# 而 memory.events 記著 `oom_kill 4` —— 三個 CPU 工作被 OOM 殺掉（rc=137），
+# 原因是 14 個 Chai 工作各約 10 GB 把 cgroup 吃到 98 GB，只剩 29 GB。
+# 所以排程器必須把**記憶體當成第三種資源**來管，而且要讀 cgroup 不要讀 free。
+def cgroup_mem():
+    """回傳 (上限 MiB, 已用 MiB)；讀不到就回 (None, None)。"""
+    try:
+        with open("/proc/self/cgroup") as fh:
+            path = [ln.split(":", 2)[2].strip()
+                    for ln in fh if ln.startswith("0::")][0]
+    except Exception:
+        return None, None
+    d = "/sys/fs/cgroup" + path
+    for _ in range(6):
+        try:
+            mx = open(os.path.join(d, "memory.max")).read().strip()
+            cur = int(open(os.path.join(d, "memory.current")).read().strip())
+            if mx != "max":
+                return int(mx) // 1048576, cur // 1048576
+        except Exception:
+            pass
+        nd = os.path.dirname(d)
+        if nd == d or not nd.startswith("/sys/fs/cgroup"):
+            break
+        d = nd
+    return None, None
+
+
+def ram_free(margin_mib):
+    """cgroup 的可用記憶體（MiB），已扣掉安全邊際與本排程器登記的保留額。"""
+    mx, cur = cgroup_mem()
+    if mx is None:
+        return None
+    free = mx - cur - margin_mib
+    for j in live_jobs():
+        if j["_alive"]:
+            # 已經在跑的工作，它的用量已經反映在 memory.current 裡，
+            # 但**剛啟動還沒長到峰值**的要用宣告值補上差額。
+            claim = int(j.get("ram", 0))
+            if claim:
+                try:
+                    rss = int(open("/proc/%d/statm" % j["pid"]).read().split()[1])
+                    rss = rss * (os.sysconf("SC_PAGE_SIZE") // 1024) // 1024
+                except Exception:
+                    rss = 0
+                free -= max(0, claim - rss)
+    return int(free)
+
 # ---------------------------------------------------------------- 佇列 ---
 def add(args):
     ensure()
     job = {"id": uuid.uuid4().hex[:8], "name": args.name, "res": args.res,
-           "threads": args.threads, "vram": args.vram, "cmd": args.cmd,
+           "threads": args.threads, "vram": args.vram, "ram": args.ram,
+           "cmd": args.cmd,
            "done_check": args.done, "added": time.time(),
            "priority": args.priority,
            "ok_codes": [int(x) for x in str(args.ok_codes).split(",") if x.strip()]}
@@ -202,8 +254,12 @@ def write_queue(jobs):
     os.replace(tmp, Q)
 
 
-def take_job(cpu_cap, gpus, max_util=None):
-    """取一個**當下資源滿足**的工作；高優先、先排先取。原子操作。"""
+def take_job(cpu_cap, gpus, max_util=None, ram_margin=8192):
+    """取一個**當下資源滿足**的工作；高優先、先排先取。原子操作。
+
+    資源有三種：CPU 執行緒、GPU 顯存、**cgroup 記憶體**。
+    少管第三種的後果見 `cgroup_mem()` 的註解（三個工作被 OOM 殺掉）。
+    """
     with Flock():
         jobs = read_queue()
         if not jobs:
@@ -211,7 +267,11 @@ def take_job(cpu_cap, gpus, max_util=None):
         jobs.sort(key=lambda j: (-int(j.get("priority", 0)), j.get("added", 0)))
         used = cpu_reserved()
         free = gpu_free(max_util)
+        rfree = ram_free(ram_margin)
         for k, j in enumerate(jobs):
+            need_ram = int(j.get("ram", 0))
+            if need_ram and rfree is not None and need_ram > rfree:
+                continue          # 記憶體不夠，先跳過這個工作
             if j["res"] == "cpu":
                 if used + int(j.get("threads", 1)) <= cpu_cap:
                     jobs.pop(k)
@@ -239,13 +299,14 @@ def release(job, gpu):
 
 
 # -------------------------------------------------------------- worker ---
-def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None):
+def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None,
+           ram_margin=8192):
     idle = 0
     while True:
         if os.path.exists(STOP):
             log("worker %d 收到停止哨兵，收工" % wid)
             return
-        got = take_job(cpu_cap, gpus, max_util)
+        got = take_job(cpu_cap, gpus, max_util, ram_margin)
         if not got:
             idle += 1
             if idle % 20 == 1:
@@ -367,7 +428,8 @@ def run(args):
     for i in range(args.workers):
         t = threading.Thread(target=worker,
                              args=(i + 1, args.cpu_threads, gpus,
-                                   args.idle_sleep, args.gpu_max_util),
+                                   args.idle_sleep, args.gpu_max_util,
+                                   args.ram_margin),
                              daemon=False)
         t.start()
         ths.append(t)
@@ -450,6 +512,12 @@ def status(args):
                  (time.time() - j["started"]) / 60))
     print("\n=== 資源 ===")
     print("  CPU 已保留 %d 執行緒" % cpu_reserved())
+    mx, cur = cgroup_mem()
+    if mx:
+        print("  cgroup 記憶體：%d / %d MiB（餘裕 %d MiB）**真正的瓶頸在這裡，不是 free**"
+              % (cur, mx, mx - cur))
+    else:
+        print("  cgroup 記憶體：讀不到上限")
     print("  GPU 可用顯存（已扣保留額，未套使用率門檻）: %s" % free)
     busy = gpu_free(25)
     blocked = [g for g, v in busy.items() if v == 0 and free.get(g, 0) > 1000]
@@ -491,6 +559,8 @@ def main():
                         "--gpus 設成空字串；多個池共用同一個佇列與同一份資源帳，"
                         "由 flock 保證不會重複取走同一個工作。")
     r.add_argument("--idle-sleep", type=int, default=20)
+    r.add_argument("--ram-margin", type=int, default=8192,
+                   help="cgroup 記憶體的安全邊際（MiB），預設 8192。")
     r.add_argument("--gpu-max-util", type=int, default=25,
                    help="卡的使用率超過這個百分比就視為別人在用、不排工作進去。"
                         "共用機器的禮貌規則，預設 25。")
@@ -504,6 +574,10 @@ def main():
     a.add_argument("--res", choices=["cpu", "gpu"], required=True)
     a.add_argument("--cmd", required=True)
     a.add_argument("--threads", type=int, default=8)
+    a.add_argument("--ram", type=int, default=0,
+                   help="這個工作的記憶體宣告（MiB）。cgroup 餘裕不足時"
+                        "就不會被取走。0 = 不管（舊行為）。"
+                        "實測值：Chai-1 約 10,000、單細胞下載分析約 12,000。")
     a.add_argument("--vram", type=int, default=0)
     a.add_argument("--done", default="")
     a.add_argument("--priority", type=int, default=0)
