@@ -130,11 +130,13 @@ def process(row, rng):
     # 2026-11-28 第一次執行就是這樣讓 G0 變成永遠通過的假閘門。
     # `feature_name` 是 CELLxGENE Discover 強制標註的符號欄位。
     def symbols(frame, fallback):
+        # 用 pandas 的字串運算，不要用 np.char —— feature_name 常是 object/category
+        # dtype，np.char 會丟 TypeError: string operation on non-string array。
         if "feature_name" in frame.columns:
-            v = frame["feature_name"].astype(str).to_numpy()
-            if (np.char.find(np.char.upper(v), "ENSG") != 0).mean() > 0.5:
-                return v
-        return np.asarray(fallback)
+            v = pd.Series(frame["feature_name"]).astype(str)
+            if (~v.str.upper().str.startswith("ENSG")).mean() > 0.5:
+                return v.to_numpy()
+        return np.asarray(fallback).astype(str)
 
     if A.raw is not None and A.raw.shape[1] >= A.shape[1]:
         Xc = A.raw.X
