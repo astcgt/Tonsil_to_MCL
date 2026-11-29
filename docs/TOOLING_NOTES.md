@@ -343,3 +343,37 @@ ps -eo pid,ppid,etime,cmd | grep '<腳本名>' | grep -v grep
     而空 MSA 對一個 de novo 設計品是**正確**的輸入，不是妥協（它沒有同源序列）。
     真實 MSA 由 UniProt REST 取同源序列建，幾 MB，**不需要那 630 GB，也不外送我們的設計序列**。
   - A 與 B 的差距本身就是一個結果：它告訴我們 MSA 在這個系統上到底有多重要。
+
+### AF3 在這台機器上跑不起來 —— 完整診斷（2026-11-29，別人不用再試一次）
+
+**安裝本身是成功的**：standalone CPython 3.12.16 → venv → cmake 3.31（釘 `<4`）＋ ninja
+＋ pybind11 ＋ scikit_build_core ＋ **setuptools_scm**（第一次漏這個而失敗）→
+用 gcc 11.4 編完 41 個 C++ 檔（已先驗證 AF3 沒用到 gcc 13 才有的 `<format>`）→
+`import alphafold3` 成功 → 權重 `af3.bin` 解開 → **`build_data` 跑完**（CCD 417 MB，
+這是必要的安裝後步驟，漏了會在 `chemical_component_sets.msgpack` 失敗）。
+
+**但有兩個互相獨立的關卡，兩個都不是安裝問題：**
+
+1. **GPU：驅動太舊。** 驅動 **525.125.06（CUDA 12.0）**，而 AF3 釘的 `jax==0.10.2`
+   起不了 CUDA 後端：`CUDA_ERROR_INVALID_VALUE: invalid argument`。
+   **已排除「nvidia wheel 版本」這個解釋** —— 把 cublas／cuda-runtime／cufft／cusolver／
+   cusparse 全部降到 **12.6.x** 之後仍然失敗（而 `env/esmfold` 的 torch 2.7.1+**cu126**
+   在同一張卡上可用，所以 12.6 本身沒問題）。結論是 **jaxlib 0.10.2 要求的最低驅動版本
+   高於 525** → **需要管理員升驅動，而那會影響這台機器上其他使用者。**
+   （踩過的坑：第一次降版用了 `pip install --upgrade`，那會**阻止**降版。要用明確的 `==`。）
+
+2. **CPU：`tokamax` 有 GPU 專用核心。** 加上 `--jax_backend=cpu
+   --flash_attention_implementation=xla`（它自己的說明要求的組合）之後，
+   卡在 `tokamax` 的 `gated_linear_unit`：**`NotImplementedError: Not supported on cpu`**。
+   `tokamax` 的 API 文件說它有一個「可在任何平台執行」的實作，
+   **但 AF3 沒有把那個開關暴露成旗標**（它只暴露 `flash_attention_implementation`）。
+   所以 CPU 要跑就得**改 AF3 的原始碼** —— 而那會讓「獨立標準工具的第三方意見」
+   這個目的本身失效，何況 CPU 推論對 66 個複合體 × 20 取樣在時間上也不可行。
+
+**所以「要不要下載那 252/630 GB 的基因資料庫」這個問題目前是沒有意義的** ——
+資料庫只影響 MSA 品質，而模型連一次推論都還跑不起來。
+**驅動問題解決之前不要下載。**
+
+**附帶擋掉的一個陷阱**：PyPI 上有一個叫 `alphafold3` 的套件（0.0.8），
+是 Kye Gomez 的**非官方 PyTorch 重實作**（`summary: "Paper - Pytorch"`）、**沒有訓練權重**。
+裝它毫無用處。官方程式碼只在 GitHub（Apache-2.0），權重在那個 GCS 路徑。
