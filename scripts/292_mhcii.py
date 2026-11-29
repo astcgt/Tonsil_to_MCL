@@ -46,6 +46,13 @@ PANEL_SEED = 292
 N_SHUF = 100
 SHUF_SEED0 = 29200
 NULL_SEQS = ["M_R70A", "M_R70A_Nnls", "M_R70A_Cnls"]
+# **NetMHCIIpan 把 FASTA 的名稱截斷到 15 字元**（2026-11-29 實測）。
+# 原本的 `NULL_M_R70A_Nnls_000`（20 字元）會被截成 `NULL_M_R70A_Nnl`，
+# 於是 100 條虛無序列併成 1 條（每等位基因 8,900 個胜肽而不是 89 個）。
+# 被 G4 覆蓋閘門擋下（306 條只回來 108 條）。所以虛無序列一律用 12 字元的短名。
+NAME_MAX = 15
+NULL_TAG = {"M_R70A": "NUL_cand", "M_R70A_Nnls": "NUL_Nnls",
+            "M_R70A_Cnls": "NUL_Cnls"}
 REAL = ["M_R70A", "D1_best", "CTRLPOS_NRF2", "CTRLNEG_scram",
         "M_R70A_Nnls", "M_R70A_Cnls"]
 SELF_REF = "CTRLPOS_NRF2"
@@ -125,7 +132,7 @@ def shuffles(seq, name):
         s = "".join(p)
         if sorted(s) != sorted(seq):
             raise SystemExit("[292] 打亂改變了組成 → 不跑")
-        out[f"NULL_{name}_{i:03d}"] = s
+        out[f"{NULL_TAG[name]}_{i:03d}"] = s
     return out
 
 
@@ -157,6 +164,15 @@ def do_prep():
         % (len(seqs), len(allseq) - len(seqs), len(allseq)))
 
     def write_fasta(path, d):
+        # **名稱檢查**：工具會截斷到 NAME_MAX 字元，截斷後若有碰撞就會把不同序列
+        # 的結果合併，而那在下游看起來只是「胜肽數變多」，不會報錯。
+        too_long = [k for k in d if len(k) > NAME_MAX]
+        if too_long:
+            raise SystemExit("[292] 這些名稱超過 %d 字元會被截斷：%s"
+                             % (NAME_MAX, too_long[:5]))
+        trunc = [k[:NAME_MAX] for k in d]
+        if len(set(trunc)) != len(trunc):
+            raise SystemExit("[292] 名稱截斷到 %d 字元後有碰撞 → 不跑" % NAME_MAX)
         with open(path, "w") as fh:
             for k, v in d.items():
                 fh.write(">%s\n%s\n" % (k, v))
@@ -389,9 +405,9 @@ def judge():
     # --- G3 虛無有變異 ---
     nulls, g3_bad = {}, []
     for n in NULL_SEQS:
-        v = np.array([den.loc[f"NULL_{n}_{i:03d}", "dens"]
+        v = np.array([den.loc[f"{NULL_TAG[n]}_{i:03d}", "dens"]
                       for i in range(N_SHUF)
-                      if f"NULL_{n}_{i:03d}" in den.index])
+                      if f"{NULL_TAG[n]}_{i:03d}" in den.index])
         nulls[n] = v
         sd = float(np.std(v, ddof=1)) if len(v) > 1 else 0.0
         if not (len(v) >= N_SHUF * 0.95 and sd > 0):
