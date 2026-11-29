@@ -315,6 +315,41 @@ def count_verdicts():
     return total, tally
 
 
+# 白話版的標題寫著「十八個故事」，而故事數只在人腦裡對帳 —— 加過四次故事、
+# 其中一次就忘了改標題。中文數字無法用上面那套 QUOTED 的 \d+ 比對，所以單獨一道。
+CN_NUM = {"十": 10, "十一": 11, "十二": 12, "十三": 13, "十四": 14, "十五": 15,
+          "十六": 16, "十七": 17, "十八": 18, "十九": 19, "二十": 20,
+          "二十一": 21, "二十二": 22, "二十三": 23, "二十四": 24, "二十五": 25}
+
+
+def check_story_count():
+    """白話版宣稱的故事數，必須等於實際的 `## 故事` 標題數。"""
+    rel = "docs/PLAIN_LANGUAGE.md"
+    path = os.path.join(BASE, rel)
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        txt = fh.read()
+    n = len(re.findall(r"^## 故事", txt, re.M))
+    bad = []
+    for pat, what in [(r"^# 白話版：(\S+?)個故事", "標題"),
+                      (r"它由\*\*(\S+?)個互相獨立的故事\*\*組成", "導言"),
+                      (r"## 第二部這(\S+?)個故事的共同點", "收尾")]:
+        m = re.search(pat, txt, re.M)
+        if not m:
+            bad.append("%s：%s 那句被改寫了，閘門失效，請同時更新 112 的樣式" % (rel, what))
+            continue
+        said = CN_NUM.get(m.group(1))
+        if said is None:
+            bad.append("%s：%s 寫的 %r 不在中文數字表裡" % (rel, what, m.group(1)))
+            continue
+        want = n if what != "收尾" else n - 4      # 第二部不含第一部那四條研究線
+        if said != want:
+            bad.append("%s：%s 說 %d 個，實際 %d 個" % (rel, what, said, want))
+    if bad:
+        sys.exit("白話版的故事數不同步：\n  %s" % "\n  ".join(bad))
+
+
 def check_quoted(total, tally):
     """Fail if any document states a figure that section 6 does not support."""
     want = dict(tally, total=total)
@@ -338,6 +373,7 @@ def main():
     check_no_traces()
     total, tally = count_verdicts()
     check_quoted(total, tally)
+    check_story_count()
     subs = [("N_ENTRIES_WORD", spell(total)), ("N_ENTRIES", str(total))]
     subs += [(CLASS_TOKEN[k], str(tally[k])) for k in CLASSES]
     for token, value in subs:
