@@ -121,27 +121,42 @@ def main():
         d = df[df.binder == b]
         if d.empty:
             continue
-        piv = d.pivot_table(index="pos", columns="target", values="freq")
+        # **用連續的接觸機率，不用門檻化的頻率。**
+        # 門檻版（freq，pmax ≥ 0.5 的樣本比例）在這裡**沒有解析度**：
+        # AF3 的 contact_probs 在 20 個樣本間幾乎不動（sd ~0.004），
+        # 所以 freq 幾乎只有 0 或 1，而這條 binder 是捲曲螺旋 ——
+        # 界面殘基對每個夥伴都有接觸，於是 1 − 1 = 0，全部位置的選擇性都是 0。
+        # 這是「統計量沒有解析度」，不是「沒有選擇性」，兩者不可混為一談。
+        piv = d.pivot_table(index="pos", columns="target", values="pmax_mean")
+        pivf = d.pivot_table(index="pos", columns="target", values="freq")
         have_ap1 = [t for t in AP1 if t in piv.columns]
         have_sm = [t for t in SMAF if t in piv.columns]
         if not have_ap1 or not have_sm:
             continue
         sel = pd.DataFrame({
             "pos": piv.index,
-            "freq_AP1_mean": piv[have_ap1].mean(axis=1).values,
-            "freq_FOSL1": (piv["FOSL1"].values if "FOSL1" in piv.columns
-                           else np.nan),
-            "keep_max_sMAF": piv[have_sm].max(axis=1).values})
-        sel["selectivity_af3"] = sel["freq_FOSL1"] - sel["keep_max_sMAF"]
+            "p_AP1_mean": piv[have_ap1].mean(axis=1).values,
+            "p_FOSL1": (piv["FOSL1"].values if "FOSL1" in piv.columns
+                        else np.nan),
+            "p_keep_max_sMAF": piv[have_sm].max(axis=1).values,
+            "freq_FOSL1_thresholded": (pivf["FOSL1"].values
+                                       if "FOSL1" in pivf.columns else np.nan)})
+        sel["selectivity_af3"] = sel["p_FOSL1"] - sel["p_keep_max_sMAF"]
+        sel["selectivity_AP1_vs_sMAF"] = sel["p_AP1_mean"] - sel["p_keep_max_sMAF"]
         sel = sel.sort_values("selectivity_af3", ascending=False)
         sel.to_csv(f"{a.outstem}_{b}_selectivity.csv", index=False)
-        top = sel.head(8)[["pos", "freq_FOSL1", "keep_max_sMAF",
+        top = sel.head(8)[["pos", "p_FOSL1", "p_keep_max_sMAF",
                            "selectivity_af3"]].to_dict("records")
         out.setdefault("selectivity_top", {})[b] = top
-        log("\n%s：AF3 眼中選擇性最高的位置（FOSL1 接觸頻率 − 小 MAF 最高接觸頻率）" % b)
+        out.setdefault("thresholded_metric_has_no_resolution", {})[b] = {
+            "max_thresholded_selectivity": float(
+                (pivf["FOSL1"] - pivf[have_sm].max(axis=1)).max())
+            if "FOSL1" in pivf.columns else None,
+            "note": "門檻版全為 ≤ 0，所以改用連續接觸機率；見程式註解"}
+        log("\n%s：AF3 眼中選擇性最高的位置（FOSL1 接觸機率 − 小 MAF 最高接觸機率）" % b)
         for r in top:
-            log("  位置 %3d  FOSL1 %.2f  小MAF %.2f  選擇性 %+.2f"
-                % (r["pos"], r["freq_FOSL1"], r["keep_max_sMAF"],
+            log("  位置 %3d  FOSL1 %.3f  小MAF %.3f  選擇性 %+.3f"
+                % (r["pos"], r["p_FOSL1"], r["p_keep_max_sMAF"],
                    r["selectivity_af3"]))
 
         # 與步驟 268 的 Chai-1 版並列（事後觀察，不是確認）
