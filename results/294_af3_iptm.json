@@ -1,0 +1,198 @@
+{
+  "prereg": "results/294_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "config": "A_no_MSA",
+  "reanalysis_of": "results/290_af3.json",
+  "primary_score": "iptm",
+  "secondary_score": "ranking_score_full",
+  "n_per_cell": 20,
+  "duplicate_run_dirs": [],
+  "zero_new_compute": true,
+  "disclosure": "分數是在步驟 290 的 A1 判否之後才換的。換的理由是註冊裡「iptm 的變異幾乎全是進位」這個事實斷言被打亂對照否證（進位只佔 1.5% 變異），不是結果不如預期。這句話必須跟著結論走。",
+  "A1_known_not_a_gate": {
+    "z_NRF2_MAFG_iptm": 12.4287,
+    "why": "診斷 290 的 VOID 時看過 MAFG 那兩格，已知會過的閘門不是閘門"
+  },
+  "coverage": {
+    "n_missing": 0,
+    "missing": [],
+    "n_short": 0,
+    "short": [],
+    "n_over": 0,
+    "over": [],
+    "cells_without_full_precision_csv": []
+  },
+  "A0_variance": {
+    "targets_with_zero_sd": [],
+    "pass": true
+  },
+  "A0b_quantization": {
+    "quant_sd": 0.002886751345948129,
+    "min_null_sd": 0.008660254037844387,
+    "null_sd_by_target": {
+      "MAFG": 0.02337339918526367,
+      "MAFK": 0.01832455930395627,
+      "MAFF": 0.019708400559953588,
+      "BACH1": 0.021496633763403387,
+      "NFE2L2": 0.012773327473170098,
+      "JUN": 0.022542357790099117,
+      "JUNB": 0.008750939799154178,
+      "JUND": 0.03017056774233353,
+      "FOS": 0.036288319129757975,
+      "FOSL1": 0.029271865421649466,
+      "FOSL2": 0.02863104682168054
+    },
+    "targets_quant_dominated": [],
+    "dropped_total": [],
+    "pass": true
+  },
+  "A1b_blind_positive_control": {
+    "z_NRF2_MAFK": 2.0464339348070286,
+    "z_NRF2_MAFF": 9.767408543093529,
+    "threshold": 2.0,
+    "pass": true
+  },
+  "A2_power": {
+    "D1_best_FOSL1": 0.433,
+    "NRF2_FOSL1": 0.2495,
+    "gap": 0.1835,
+    "scram_FOSL1": 0.134,
+    "scram_sd": 0.029271865421649466,
+    "native_above_floor_in_sd": 3.9457683456885606,
+    "floor_check_pass": true,
+    "pass": true
+  },
+  "H1_AP1_margins_iptm": {
+    "rows": [
+      {
+        "target": "JUN",
+        "cand": 0.31,
+        "native": 0.554,
+        "delta": -0.24400000000000005,
+        "pass": true
+      },
+      {
+        "target": "JUNB",
+        "cand": 0.62,
+        "native": 0.573,
+        "delta": 0.04700000000000004,
+        "pass": false
+      },
+      {
+        "target": "JUND",
+        "cand": 0.5934999999999999,
+        "native": 0.5505000000000001,
+        "delta": 0.042999999999999816,
+        "pass": false
+      },
+      {
+        "target": "FOS",
+        "cand": 0.3315,
+        "native": 0.2565,
+        "delta": 0.07500000000000001,
+        "pass": false
+      },
+      {
+        "target": "FOSL1",
+        "cand": 0.4035,
+        "native": 0.2495,
+        "delta": 0.15400000000000003,
+        "pass": false
+      },
+      {
+        "target": "FOSL2",
+        "cand": 0.389,
+        "native": 0.28300000000000003,
+        "delta": 0.10599999999999998,
+        "pass": false
+      }
+    ],
+    "n_pass": 1,
+    "n_total": 6,
+    "all_pass": false,
+    "worst_target": "FOSL1"
+  },
+  "H1_AP1_margins_ranking_score_full": {
+    "rows": [
+      {
+        "target": "JUN",
+        "cand": 0.707505460608812,
+        "native": 0.9617006806875514,
+        "delta": -0.2541952200787394,
+        "pass": true
+      },
+      {
+        "target": "JUNB",
+        "cand": 1.0535146483306193,
+        "native": 0.9536194278160363,
+        "delta": 0.099895220514583,
+        "pass": false
+      },
+      {
+        "target": "JUND",
+        "cand": 1.028844307245101,
+        "native": 0.9515026504949008,
+        "delta": 0.07734165675020022,
+        "pass": false
+      },
+      {
+        "target": "FOS",
+        "cand": 0.6882088862266228,
+        "native": 0.668084396267561,
+        "delta": 0.020124489959061798,
+        "pass": false
+      },
+      {
+        "target": "FOSL1",
+        "cand": 0.8201723970426633,
+        "native": 0.65122082141605,
+        "delta": 0.16895157562661334,
+        "pass": false
+      },
+      {
+        "target": "FOSL2",
+        "cand": 0.8364295529166472,
+        "native": 0.7030290363888989,
+        "delta": 0.13340051652774831,
+        "pass": false
+      }
+    ],
+    "n_pass": 1,
+    "n_total": 6,
+    "all_pass": false,
+    "worst_target": "FOSL1"
+  },
+  "H1_metrics_agree": true,
+  "prediction_132_FOS_is_worst": {
+    "predicted": "FOS",
+    "observed_iptm": "FOSL1",
+    "observed_ranking_score_full": "FOSL1",
+    "hit": false
+  },
+  "H2_retained": {
+    "ends": {
+      "MAFG": {
+        "z": 21.627149564052495,
+        "state": "pass"
+      },
+      "MAFK": {
+        "z": 25.07563714783547,
+        "state": "pass"
+      }
+    },
+    "pass": true,
+    "partial_disclosure": "MAFG 的打亂對照分母我看過；MAFK 端是盲的"
+  },
+  "H3_agreement": {
+    "note": "AF3 iptm vs Chai-1 iptm，同一個量",
+    "n_cells": 44,
+    "spearman": 0.5413862366376017,
+    "p": 0.00014772892332237038
+  },
+  "verdict": {
+    "call": "cross_model_refuted",
+    "n_AP1_pass": 1,
+    "H2_pass": true,
+    "action": "報告裡關於 M_R70A 的敘述必須降級"
+  }
+}
