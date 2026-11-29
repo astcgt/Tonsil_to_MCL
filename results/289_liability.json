@@ -1,0 +1,189 @@
+{
+ "prereg": "results/289_PREREGISTRATION.md",
+ "not_done": {
+  "mhc_ii_immunogenicity": "需要 NetMHCIIpan（學術免費但要下載並接受授權），本機沒有 —— 本步驟不做，也不用任何替代性猜測充當它"
+ },
+ "proxies": {
+  "aggregation": "proxy_not_aggrescan：9 殘基視窗的最大 Kyte–Doolittle 疏水值"
+ },
+ "seen_before_registration": {
+  "note": "確認 Biopython 可用時已對 D1_best 跑過一次",
+  "D1_best_instability": 53.1,
+  "D1_best_gravy": -0.526,
+  "D1_best_pI": 5.29
+ },
+ "C0_metric_sensitivity": {
+  "n_null": 1000,
+  "instability_sd_under_shuffle": 9.532437132292404,
+  "instability_mean_null": 48.41539444444444,
+  "rule": "標準差 > 2.0",
+  "pass": true
+ },
+ "H1_nls_burden": {
+  "M_R70A_Nnls": {
+   "d_instability": -1.5297087378640697,
+   "d_gravy": -0.14347357065803673,
+   "d_net_charge": 4.998732326541819,
+   "d_max_hydrophobic_window": 0.0,
+   "d_trypsin_sites": 5,
+   "instability_abs": 51.59029126213592,
+   "still_above_40": true,
+   "rule": "不穩定指數增加 ≤ 10 且最大疏水視窗不增加",
+   "pass": true
+  },
+  "M_R70A_Cnls": {
+   "d_instability": 3.5605825242718367,
+   "d_gravy": -0.14347357065803673,
+   "d_net_charge": 4.9987323265418215,
+   "d_max_hydrophobic_window": 0.0,
+   "d_trypsin_sites": 5,
+   "instability_abs": 56.68058252427183,
+   "still_above_40": true,
+   "rule": "不穩定指數增加 ≤ 10 且最大疏水視窗不增加",
+   "pass": true
+  }
+ },
+ "H2_invariant_under_shuffle": {
+  "metrics": [
+   "gravy"
+  ],
+  "note": "這些指標在打亂下不變（只取決於胺基酸組成），所以它們的百分位沒有意義，不報"
+ },
+ "H2_percentiles": {
+  "M_R70A": {
+   "instability": 68.8,
+   "gravy": null,
+   "max_hydrophobic_window": 63.7
+  },
+  "M_R70A_Nnls": {
+   "instability": 62.8,
+   "gravy": null,
+   "max_hydrophobic_window": 63.7
+  },
+  "M_R70A_Cnls": {
+   "instability": 79.4,
+   "gravy": null,
+   "max_hydrophobic_window": 63.7
+  },
+  "D1_best": {
+   "instability": 68.8,
+   "gravy": null,
+   "max_hydrophobic_window": 17.1
+  },
+  "CTRLPOS_NRF2": {
+   "instability": 49.5,
+   "gravy": null,
+   "max_hydrophobic_window": 50.0
+  },
+  "CTRLNEG_scram": {
+   "instability": 86.4,
+   "gravy": null,
+   "max_hydrophobic_window": 37.4
+  }
+ },
+ "metrics": [
+  {
+   "name": "M_R70A",
+   "length": 90,
+   "instability": 53.11999999999999,
+   "gravy": -0.45555555555555555,
+   "pI": 5.1242284774780265,
+   "aromaticity": 0.011111111111111112,
+   "mw_kda": 10.0955906,
+   "net_charge_ph7": -4.874917019012294,
+   "max_hydrophobic_window": 1.8777777777777773,
+   "trypsin_sites": 13,
+   "chymotrypsin_sites": 1,
+   "n_glyc_sequons": 0,
+   "free_cys": 0
+  },
+  {
+   "name": "M_R70A_Nnls",
+   "length": 103,
+   "instability": 51.59029126213592,
+   "gravy": -0.5990291262135923,
+   "pI": 7.323215293884279,
+   "aromaticity": 0.009708737864077669,
+   "mw_kda": 11.363071499999998,
+   "net_charge_ph7": 0.12381530752952485,
+   "max_hydrophobic_window": 1.8777777777777773,
+   "trypsin_sites": 18,
+   "chymotrypsin_sites": 1,
+   "n_glyc_sequons": 0,
+   "free_cys": 0
+  },
+  {
+   "name": "M_R70A_Cnls",
+   "length": 103,
+   "instability": 56.68058252427183,
+   "gravy": -0.5990291262135923,
+   "pI": 6.971438789367675,
+   "aromaticity": 0.009708737864077669,
+   "mw_kda": 11.363071499999998,
+   "net_charge_ph7": 0.1238153075295273,
+   "max_hydrophobic_window": 1.8777777777777773,
+   "trypsin_sites": 18,
+   "chymotrypsin_sites": 1,
+   "n_glyc_sequons": 0,
+   "free_cys": 0
+  },
+  {
+   "name": "D1_best",
+   "length": 90,
+   "instability": 53.11999999999999,
+   "gravy": -0.5255555555555556,
+   "pI": 5.290027809143066,
+   "aromaticity": 0.011111111111111112,
+   "mw_kda": 10.1806984,
+   "net_charge_ph7": -3.874920181279954,
+   "max_hydrophobic_window": 1.2888888888888888,
+   "trypsin_sites": 14,
+   "chymotrypsin_sites": 1,
+   "n_glyc_sequons": 0,
+   "free_cys": 0
+  },
+  {
+   "name": "CTRLPOS_NRF2",
+   "length": 108,
+   "instability": 47.75462962962962,
+   "gravy": -0.9092592592592593,
+   "pI": 9.442378044128418,
+   "aromaticity": 0.027777777777777776,
+   "mw_kda": 12.789704799999999,
+   "net_charge_ph7": 5.250079477559909,
+   "max_hydrophobic_window": 1.711111111111111,
+   "trypsin_sites": 24,
+   "chymotrypsin_sites": 2,
+   "n_glyc_sequons": 0,
+   "free_cys": 1
+  },
+  {
+   "name": "CTRLNEG_scram",
+   "length": 90,
+   "instability": 59.24444444444443,
+   "gravy": -0.5255555555555556,
+   "pI": 5.290994071960449,
+   "aromaticity": 0.011111111111111112,
+   "mw_kda": 10.1806984,
+   "net_charge_ph7": -3.8749201812799554,
+   "max_hydrophobic_window": 1.5555555555555554,
+   "trypsin_sites": 15,
+   "chymotrypsin_sites": 1,
+   "n_glyc_sequons": 0,
+   "free_cys": 0
+  }
+ ],
+ "natural_reference": {
+  "CTRLPOS_NRF2_instability": 47.75462962962962,
+  "below_40": false,
+  "note": "天然人類胜肽當參照 —— 若它也 > 40，說明這個門檻對這類序列偏嚴"
+ },
+ "verdict": {
+  "call": "nls_does_not_worsen_burden",
+  "per_variant": {
+   "M_R70A_Nnls": true,
+   "M_R70A_Cnls": true
+  },
+  "scope": "負擔篩檢，不是可開發性預測；MHC-II 未做"
+ }
+}
