@@ -1,0 +1,37 @@
+{
+  "prereg": "results/290_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "config": "A_no_MSA",
+  "primary_score": "ranking_score",
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_per_cell": 20,
+  "duplicate_run_dirs": [],
+  "note": "iptm 只有小數兩位，變異幾乎全是進位造成的，所以主要分數用 ranking_score；見預先註冊",
+  "coverage": {
+    "n_missing": 0,
+    "missing": [],
+    "n_short": 0,
+    "short": [],
+    "n_over": 0,
+    "over": []
+  },
+  "A0_variance": {
+    "targets_with_zero_sd": [],
+    "pass": true
+  },
+  "A1_positive_control": {
+    "z_NRF2_MAFG": 1.8154504128281026,
+    "threshold": 2.0,
+    "pass": false
+  },
+  "verdict": {
+    "call": "VOID_af3_unusable",
+    "reason": "AF3（無 MSA）重現不出天然 NRF2–MafG 異二聚體",
+    "no_fourth_model": true
+  }
+}

@@ -1,0 +1,127 @@
+{
+ "prereg": "results/287_PREREGISTRATION.md",
+ "nls": "PKKKRKV",
+ "linker": "GGSGGS",
+ "targets": [
+  "MAFG",
+  "MAFK",
+  "MAFF",
+  "BACH1",
+  "NFE2L2",
+  "JUN",
+  "JUNB",
+  "JUND",
+  "FOS",
+  "FOSL1",
+  "FOSL2"
+ ],
+ "coverage": {
+  "n_missing": 0,
+  "n_short_sampled": 0,
+  "missing": []
+ },
+ "C0_scale": {
+  "pass": true
+ },
+ "C1_positive_control": {
+  "z_NRF2_MAFG": 5.696451234714486,
+  "pass": true
+ },
+ "C2_batch_comparable": {
+  "D1_FOSL1": 0.528576298058033,
+  "NRF2_FOSL1": 0.5018529623746872,
+  "pass": true
+ },
+ "C3_candidate_reproduces": {
+  "binder": "M_R70A",
+  "z_mafg": 5.8952658096665855,
+  "z_mafk": 10.62729467223106,
+  "over_JUN": -0.1749280154705048,
+  "over_JUNB": -0.18283598423004144,
+  "over_JUND": -0.23489284962415696,
+  "over_FOS": -0.08679014742374419,
+  "over_FOSL1": -0.07187984287738802,
+  "over_FOSL2": -0.06784020736813545,
+  "violations": "",
+  "full_pass": true,
+  "pass": true
+ },
+ "T_results": [
+  {
+   "binder": "M_R70A",
+   "z_mafg": 5.8952658096665855,
+   "z_mafk": 10.62729467223106,
+   "over_JUN": -0.1749280154705048,
+   "over_JUNB": -0.18283598423004144,
+   "over_JUND": -0.23489284962415696,
+   "over_FOS": -0.08679014742374419,
+   "over_FOSL1": -0.07187984287738802,
+   "over_FOSL2": -0.06784020736813545,
+   "violations": "",
+   "full_pass": true
+  },
+  {
+   "binder": "M_R70A_Nnls",
+   "z_mafg": 5.586381291623058,
+   "z_mafk": 10.275671739187121,
+   "over_JUN": -0.2138737134635449,
+   "over_JUNB": -0.17318745553493498,
+   "over_JUND": -0.2696802496910095,
+   "over_FOS": 0.06305302828550341,
+   "over_FOSL1": -0.1915322706103325,
+   "over_FOSL2": -0.16110099107027054,
+   "violations": "FOS",
+   "full_pass": false
+  },
+  {
+   "binder": "M_R70A_Cnls",
+   "z_mafg": 5.063121965657485,
+   "z_mafk": 9.803639822277232,
+   "over_JUN": -0.1914078086614609,
+   "over_JUNB": -0.159436160326004,
+   "over_JUND": -0.23030922263860704,
+   "over_FOS": -0.060305044054985046,
+   "over_FOSL1": -0.14883878603577616,
+   "over_FOSL2": -0.09202452003955841,
+   "violations": "",
+   "full_pass": true
+  },
+  {
+   "binder": "D1_best",
+   "z_mafg": 6.318010369487013,
+   "z_mafk": 9.178640117553977,
+   "over_JUN": -0.21552928388118747,
+   "over_JUNB": -0.19052512496709817,
+   "over_JUND": -0.25810700058937075,
+   "over_FOS": -0.08608831912279125,
+   "over_FOSL1": 0.026723335683345728,
+   "over_FOSL2": -0.08165782243013381,
+   "violations": "FOSL1",
+   "full_pass": false
+  }
+ ],
+ "T4_record_only": {
+  "M_R70A": {
+   "MAFF": 5.35097514310577,
+   "BACH1": 5.762593524746505,
+   "NFE2L2": 0.7257896146741271
+  },
+  "M_R70A_Nnls": {
+   "MAFF": 2.756541299021624,
+   "BACH1": 4.242578402780182,
+   "NFE2L2": 1.042869265030219
+  },
+  "M_R70A_Cnls": {
+   "MAFF": 4.36493379672067,
+   "BACH1": 3.815394363390853,
+   "NFE2L2": 0.9315391987971925
+  }
+ },
+ "verdict": {
+  "call": "nls_compatible",
+  "passing": [
+   "M_R70A_Cnls"
+  ],
+  "n_tested": 2
+ }
+}

@@ -1,0 +1,188 @@
+{
+  "prereg": "results/292_PREREGISTRATION.md",
+  "citation": "NetMHCIIpan-4.3: Nilsson et al., Science Advances, 2023-11-24, doi:10.1126/sciadv.adj6367 (PMID 38000035, PMC10672173)",
+  "tool": "NetMHCIIpan-4.3",
+  "pep_len": 15,
+  "sb_rank_threshold": 1.0,
+  "limitation": "等位基因的比例不等於人群的比例（沒有做頻率加權）；MHC-II 預測會高估真實抗原決定位數目，所以絕對數字不可解釋，主要讀數是相對於天然人類序列的比值",
+  "G1_positive_control": {
+    "peptide": "PKYVKQNTLKLAT",
+    "allele": "DRB1_0101",
+    "rank_EL": 0.58,
+    "threshold": 1.0,
+    "evidence": "PDB 8PJE",
+    "pass": true
+  },
+  "G2_negative_control": {
+    "peptide": "GSGSGSGSGSGSG",
+    "allele": "DRB1_0101",
+    "rank_EL": 99.93,
+    "threshold": 5.0,
+    "pass": true
+  },
+  "G4_coverage": {
+    "expected_pairs": 91800,
+    "got_pairs": 91800,
+    "frac_missing": 0.0,
+    "pass": true
+  },
+  "densities": {
+    "M_R70A": 0.013201754385964912,
+    "D1_best": 0.013201754385964912,
+    "CTRLPOS_NRF2": 0.009432624113475178,
+    "CTRLNEG_scram": 0.008947368421052631,
+    "M_R70A_Nnls": 0.011273408239700375,
+    "M_R70A_Cnls": 0.011760299625468165
+  },
+  "densities_rank_le2": {
+    "M_R70A": 0.02280701754385965,
+    "D1_best": 0.022850877192982455,
+    "CTRLPOS_NRF2": 0.018652482269503546,
+    "CTRLNEG_scram": 0.02307017543859649,
+    "M_R70A_Nnls": 0.01947565543071161,
+    "M_R70A_Cnls": 0.022247191011235956
+  },
+  "densities_rank_le5": {
+    "M_R70A": 0.043596491228070175,
+    "D1_best": 0.04574561403508772,
+    "CTRLPOS_NRF2": 0.045744680851063826,
+    "CTRLNEG_scram": 0.06578947368421052,
+    "M_R70A_Nnls": 0.03722846441947566,
+    "M_R70A_Cnls": 0.04737827715355805
+  },
+  "G3_null_variance": {
+    "per_seq": {
+      "M_R70A": {
+        "n": 100,
+        "mean": 0.009510087719298246,
+        "sd": 0.006144083999115861
+      },
+      "M_R70A_Nnls": {
+        "n": 100,
+        "mean": 0.00980074906367041,
+        "sd": 0.006251177016246623
+      },
+      "M_R70A_Cnls": {
+        "n": 100,
+        "mean": 0.009015355805243446,
+        "sd": 0.0055278596515212185
+      }
+    },
+    "bad": [],
+    "pass": true
+  },
+  "T1_vs_self": {
+    "cand": 0.013201754385964912,
+    "self": 0.009432624113475178,
+    "ratio": 1.399584487534626,
+    "factor": 2.0,
+    "pass": true
+  },
+  "T2_nls_cost": {
+    "rows": [
+      {
+        "variant": "M_R70A_Nnls",
+        "dens": 0.011273408239700375,
+        "ratio_to_cand": 0.8539325842696629,
+        "pass": true
+      },
+      {
+        "variant": "M_R70A_Cnls",
+        "dens": 0.011760299625468165,
+        "ratio_to_cand": 0.890813393557057,
+        "pass": true
+      }
+    ],
+    "factor": 1.25,
+    "pass": true
+  },
+  "T3_vs_shuffle_null": {
+    "rows": [
+      {
+        "seq": "M_R70A",
+        "obs": 0.013201754385964912,
+        "null_mean": 0.009510087719298246,
+        "null_sd": 0.006144083999115861,
+        "z": 0.6008489902152868,
+        "pct_of_null_below": 0.76,
+        "pass": true
+      },
+      {
+        "seq": "M_R70A_Nnls",
+        "obs": 0.011273408239700375,
+        "null_mean": 0.00980074906367041,
+        "null_sd": 0.006251177016246623,
+        "z": 0.235581102919109,
+        "pct_of_null_below": 0.7,
+        "pass": true
+      },
+      {
+        "seq": "M_R70A_Cnls",
+        "obs": 0.011760299625468165,
+        "null_mean": 0.009015355805243446,
+        "null_sd": 0.0055278596515212185,
+        "z": 0.4965653966032468,
+        "pct_of_null_below": 0.75,
+        "pass": true
+      }
+    ],
+    "max_abs_z": 2.0,
+    "pass": true
+  },
+  "T4_panel_representativeness": {
+    "note": "P300 vs P2144 的密度相關",
+    "n_seq": 6,
+    "pearson": 0.47796081517739664,
+    "min_r": 0.9,
+    "pass": false,
+    "p2144_densities": {
+      "M_R70A": 0.012175962293794187,
+      "D1_best": 0.012182099371563237,
+      "CTRLPOS_NRF2": 0.010107375357256271,
+      "CTRLNEG_scram": 0.011985712882953652,
+      "M_R70A_Nnls": 0.010397450947509643,
+      "M_R70A_Cnls": 0.011319805467046789
+    }
+  },
+  "promiscuous_count": {
+    "CTRLNEG_scram": 3,
+    "CTRLPOS_NRF2": 3,
+    "D1_best": 4,
+    "M_R70A": 4,
+    "M_R70A_Cnls": 4,
+    "M_R70A_Nnls": 4
+  },
+  "M_R70A_top_hotspots": [
+    {
+      "pos": 37,
+      "peptide": "QKELEKLQKELAEAE",
+      "frac": 0.30333333333333334
+    },
+    {
+      "pos": 36,
+      "peptide": "LQKELEKLQKELAEA",
+      "frac": 0.23333333333333334
+    },
+    {
+      "pos": 35,
+      "peptide": "ELQKELEKLQKELAE",
+      "frac": 0.12666666666666668
+    },
+    {
+      "pos": 38,
+      "peptide": "KELEKLQKELAEAEA",
+      "frac": 0.11333333333333333
+    },
+    {
+      "pos": 9,
+      "peptide": "TEKLAELQKKLEEME",
+      "frac": 0.06666666666666667
+    }
+  ],
+  "verdict": {
+    "call": "no_excess_immunogenicity_risk_predicted",
+    "T1": true,
+    "T2": true,
+    "T3": true
+  }
+}
