@@ -1,0 +1,383 @@
+{
+  "prereg": "results/297_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "question": "接上 RNF4 RING 模組之後，黏合劑還抓不抓得住小 MAF（結構可行性，非降解活性）",
+  "literature": "ARMeD: Ibrahim et al., Molecular Cell 2020（nanobody 取代 RNF4 的 SUMO 辨識區、保留 RING）；YAP nanobody–RNF4 RING, Nat Commun 2025；TRIM21 版（HuR）",
+  "rnf4": {
+    "accession": "P78317",
+    "fragment": "120-190",
+    "ring_span": [
+      132,
+      177
+    ],
+    "frag_len": 71
+  },
+  "constructs": {
+    "F1_RING": 167,
+    "F2_RING_NLS": 180,
+    "F3_scram_RING": 167
+  },
+  "primary_metric": "母體界面位置上的接觸機率保留率（長度不變）；ipTM 會因為多了不接觸的殘基而機械性下降，所以只列為次要",
+  "cells": {
+    "MAFG__F1_RING": 20,
+    "MAFG__F2_RING_NLS": 20,
+    "MAFG__F3_scram_RING": 20,
+    "MAFK__F1_RING": 20,
+    "MAFK__F2_RING_NLS": 20,
+    "MAFK__F3_scram_RING": 20,
+    "MAFF__F1_RING": 20,
+    "MAFF__F2_RING_NLS": 20,
+    "MAFF__F3_scram_RING": 20,
+    "FOSL1__F1_RING": 20,
+    "FOSL1__F2_RING_NLS": 20,
+    "FOSL1__F3_scram_RING": 20,
+    "FOS__F1_RING": 20,
+    "FOS__F2_RING_NLS": 20,
+    "FOS__F3_scram_RING": 20
+  },
+  "rows": [
+    {
+      "target": "MAFG",
+      "construct": "F1_RING",
+      "n_samples": 20,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "own_parent_iface_contact": 0.8934756097560975,
+      "fusion_iface_contact": 0.8307317073170734,
+      "retention": 0.9297754725994679,
+      "iptm_fusion": 0.7210000000000001,
+      "iptm_parent": 0.7365
+    },
+    {
+      "target": "MAFG",
+      "construct": "F2_RING_NLS",
+      "n_samples": 20,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "own_parent_iface_contact": 0.8934756097560975,
+      "fusion_iface_contact": 0.8389634146341464,
+      "retention": 0.9389886030164473,
+      "iptm_fusion": 0.7325,
+      "iptm_parent": 0.7365
+    },
+    {
+      "target": "MAFG",
+      "construct": "F3_scram_RING",
+      "n_samples": 20,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "own_parent_iface_contact": 0.21304878048780487,
+      "fusion_iface_contact": 0.14176829268292684,
+      "retention": 0.6654264453348598,
+      "iptm_fusion": 0.162,
+      "iptm_parent": 0.23100000000000004
+    },
+    {
+      "target": "MAFK",
+      "construct": "F1_RING",
+      "n_samples": 20,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.9228658536585366,
+      "own_parent_iface_contact": 0.9228658536585366,
+      "fusion_iface_contact": 0.9017682926829268,
+      "retention": 0.9771390815989428,
+      "iptm_fusion": 0.7380000000000001,
+      "iptm_parent": 0.7505
+    },
+    {
+      "target": "MAFK",
+      "construct": "F2_RING_NLS",
+      "n_samples": 20,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.9228658536585366,
+      "own_parent_iface_contact": 0.9228658536585366,
+      "fusion_iface_contact": 0.8990243902439025,
+      "retention": 0.9741658407664354,
+      "iptm_fusion": 0.751,
+      "iptm_parent": 0.7505
+    },
+    {
+      "target": "MAFK",
+      "construct": "F3_scram_RING",
+      "n_samples": 20,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.9228658536585366,
+      "own_parent_iface_contact": 0.21378048780487802,
+      "fusion_iface_contact": 0.15371951219512195,
+      "retention": 0.7190530519110098,
+      "iptm_fusion": 0.194,
+      "iptm_parent": 0.29100000000000004
+    },
+    {
+      "target": "MAFF",
+      "construct": "F1_RING",
+      "n_samples": 20,
+      "n_iface_pos": 40,
+      "parent_iface_contact": 0.9028124999999999,
+      "own_parent_iface_contact": 0.9028124999999999,
+      "fusion_iface_contact": 0.8640625,
+      "retention": 0.9570785739010038,
+      "iptm_fusion": 0.7060000000000001,
+      "iptm_parent": 0.7215
+    },
+    {
+      "target": "MAFF",
+      "construct": "F2_RING_NLS",
+      "n_samples": 20,
+      "n_iface_pos": 40,
+      "parent_iface_contact": 0.9028124999999999,
+      "own_parent_iface_contact": 0.9028124999999999,
+      "fusion_iface_contact": 0.8710000000000001,
+      "retention": 0.9647628937348566,
+      "iptm_fusion": 0.7155,
+      "iptm_parent": 0.7215
+    },
+    {
+      "target": "MAFF",
+      "construct": "F3_scram_RING",
+      "n_samples": 20,
+      "n_iface_pos": 40,
+      "parent_iface_contact": 0.9028124999999999,
+      "own_parent_iface_contact": 0.21225,
+      "fusion_iface_contact": 0.1651875,
+      "retention": 0.7782685512367491,
+      "iptm_fusion": 0.21600000000000003,
+      "iptm_parent": 0.271
+    },
+    {
+      "target": "FOSL1",
+      "construct": "F1_RING",
+      "n_samples": 20,
+      "n_iface_pos": 31,
+      "parent_iface_contact": 0.7808064516129032,
+      "own_parent_iface_contact": 0.7808064516129032,
+      "fusion_iface_contact": 0.6454838709677418,
+      "retention": 0.8266887006816772,
+      "iptm_fusion": 0.409,
+      "iptm_parent": 0.4035
+    },
+    {
+      "target": "FOSL1",
+      "construct": "F2_RING_NLS",
+      "n_samples": 20,
+      "n_iface_pos": 31,
+      "parent_iface_contact": 0.7808064516129032,
+      "own_parent_iface_contact": 0.7808064516129032,
+      "fusion_iface_contact": 0.6940322580645162,
+      "retention": 0.8888659367899195,
+      "iptm_fusion": 0.48150000000000004,
+      "iptm_parent": 0.4035
+    },
+    {
+      "target": "FOSL1",
+      "construct": "F3_scram_RING",
+      "n_samples": 20,
+      "n_iface_pos": 31,
+      "parent_iface_contact": 0.7808064516129032,
+      "own_parent_iface_contact": 0.05870967741935486,
+      "fusion_iface_contact": 0.07991935483870971,
+      "retention": 1.3612637362637363,
+      "iptm_fusion": 0.128,
+      "iptm_parent": 0.13400000000000004
+    },
+    {
+      "target": "FOS",
+      "construct": "F1_RING",
+      "n_samples": 20,
+      "n_iface_pos": 21,
+      "parent_iface_contact": 0.6229761904761906,
+      "own_parent_iface_contact": 0.6229761904761906,
+      "fusion_iface_contact": 0.48511904761904756,
+      "retention": 0.7787120198738771,
+      "iptm_fusion": 0.3025,
+      "iptm_parent": 0.3315
+    },
+    {
+      "target": "FOS",
+      "construct": "F2_RING_NLS",
+      "n_samples": 20,
+      "n_iface_pos": 21,
+      "parent_iface_contact": 0.6229761904761906,
+      "own_parent_iface_contact": 0.6229761904761906,
+      "fusion_iface_contact": 0.4974999999999999,
+      "retention": 0.7985858971909036,
+      "iptm_fusion": 0.3135,
+      "iptm_parent": 0.3315
+    },
+    {
+      "target": "FOS",
+      "construct": "F3_scram_RING",
+      "n_samples": 20,
+      "n_iface_pos": 21,
+      "parent_iface_contact": 0.6229761904761906,
+      "own_parent_iface_contact": 0.10309523809523814,
+      "fusion_iface_contact": 0.10023809523809527,
+      "retention": 0.972286374133949,
+      "iptm_fusion": 0.167,
+      "iptm_parent": 0.197
+    }
+  ],
+  "coverage": {
+    "expected": 15,
+    "got": 15,
+    "missing": []
+  },
+  "G4_iface_support": {
+    "min_positions": 10,
+    "thin": [],
+    "pass": true
+  },
+  "G3_scram_separation": {
+    "gap_required": 0.1,
+    "rows": [
+      {
+        "target": "MAFG",
+        "F1_retention": 0.9297754725994679,
+        "F3_contact_on_same_positions": 0.14176829268292684,
+        "F1_contact": 0.8307317073170734,
+        "parent_contact": 0.8934756097560975
+      },
+      {
+        "target": "MAFK",
+        "F1_retention": 0.9771390815989428,
+        "F3_contact_on_same_positions": 0.15371951219512195,
+        "F1_contact": 0.9017682926829268,
+        "parent_contact": 0.9228658536585366
+      },
+      {
+        "target": "MAFF",
+        "F1_retention": 0.9570785739010038,
+        "F3_contact_on_same_positions": 0.1651875,
+        "F1_contact": 0.8640625,
+        "parent_contact": 0.9028124999999999
+      }
+    ],
+    "failed_targets": [],
+    "pass": true
+  },
+  "H1_retention": {
+    "threshold": 0.8,
+    "rows": [
+      {
+        "construct": "F1_RING",
+        "retention": {
+          "MAFG": 0.9297754725994679,
+          "MAFK": 0.9771390815989428,
+          "MAFF": 0.9570785739010038
+        },
+        "min_retention": 0.9297754725994679,
+        "pass": true
+      },
+      {
+        "construct": "F2_RING_NLS",
+        "retention": {
+          "MAFG": 0.9389886030164473,
+          "MAFK": 0.9741658407664354,
+          "MAFF": 0.9647628937348566
+        },
+        "min_retention": 0.9389886030164473,
+        "pass": true
+      }
+    ]
+  },
+  "secondary_iptm_dilution": {
+    "note": "ipTM 含不接觸的殘基，所以下降不代表結合變差；事先預測它會掉 ≥ 0.05",
+    "rows": [
+      {
+        "target": "MAFG",
+        "construct": "F1_RING",
+        "iptm_fusion": 0.7210000000000001,
+        "iptm_parent": 0.7365,
+        "drop": 0.015499999999999958
+      },
+      {
+        "target": "MAFK",
+        "construct": "F1_RING",
+        "iptm_fusion": 0.7380000000000001,
+        "iptm_parent": 0.7505,
+        "drop": 0.012499999999999845
+      },
+      {
+        "target": "MAFF",
+        "construct": "F1_RING",
+        "iptm_fusion": 0.7060000000000001,
+        "iptm_parent": 0.7215,
+        "drop": 0.015499999999999958
+      },
+      {
+        "target": "MAFG",
+        "construct": "F2_RING_NLS",
+        "iptm_fusion": 0.7325,
+        "iptm_parent": 0.7365,
+        "drop": 0.0040000000000000036
+      },
+      {
+        "target": "MAFK",
+        "construct": "F2_RING_NLS",
+        "iptm_fusion": 0.751,
+        "iptm_parent": 0.7505,
+        "drop": -0.000500000000000056
+      },
+      {
+        "target": "MAFF",
+        "construct": "F2_RING_NLS",
+        "iptm_fusion": 0.7155,
+        "iptm_parent": 0.7215,
+        "drop": 0.006000000000000005
+      }
+    ],
+    "median_drop": 0.009249999999999925
+  },
+  "descriptive_AP1": [
+    {
+      "target": "FOSL1",
+      "construct": "F1_RING",
+      "retention": 0.8266887006816772,
+      "fusion_iface_contact": 0.6454838709677418,
+      "parent_iface_contact": 0.7808064516129032
+    },
+    {
+      "target": "FOSL1",
+      "construct": "F2_RING_NLS",
+      "retention": 0.8888659367899195,
+      "fusion_iface_contact": 0.6940322580645162,
+      "parent_iface_contact": 0.7808064516129032
+    },
+    {
+      "target": "FOSL1",
+      "construct": "F3_scram_RING",
+      "retention": 1.3612637362637363,
+      "fusion_iface_contact": 0.07991935483870971,
+      "parent_iface_contact": 0.7808064516129032
+    },
+    {
+      "target": "FOS",
+      "construct": "F1_RING",
+      "retention": 0.7787120198738771,
+      "fusion_iface_contact": 0.48511904761904756,
+      "parent_iface_contact": 0.6229761904761906
+    },
+    {
+      "target": "FOS",
+      "construct": "F2_RING_NLS",
+      "retention": 0.7985858971909036,
+      "fusion_iface_contact": 0.4974999999999999,
+      "parent_iface_contact": 0.6229761904761906
+    },
+    {
+      "target": "FOS",
+      "construct": "F3_scram_RING",
+      "retention": 0.972286374133949,
+      "fusion_iface_contact": 0.10023809523809527,
+      "parent_iface_contact": 0.6229761904761906
+    }
+  ],
+  "verdict": {
+    "call": "fusion_preserves_sMAF_binding",
+    "constructs": [
+      "F1_RING",
+      "F2_RING_NLS"
+    ],
+    "caveat": "結構可行性，不是降解活性；AF3 不能預測泛素化。選擇性問題未被本步驟處理（見 2.39 節）"
+  }
+}
