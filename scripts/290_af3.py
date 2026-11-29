@@ -192,15 +192,43 @@ def do_run(targets, gpu):
 # --------------------------------------------------------------------------
 # 收分數與判定
 # --------------------------------------------------------------------------
+def run_dirs(name):
+    """這一格底下的 AF3 執行目錄，新的排在前面。
+
+    **AF3 重跑同一格時會另開一個帶時間戳的目錄**（實測：`MAFG__D1_best`、
+    `MAFG__D1_best_20261129_163906`、`..._164657` 三份並存）。
+    如果直接遞迴 glob，**同一組 seed 會被數兩次** —— n 從 20 變 40，
+    而「樣本數不足」的檢查只看 `n < 20`，所以會放行，
+    然後標準差被扭曲（同一個值出現兩次），z 跟著失真。
+    所以這裡只挑**一個**執行目錄，而不是把底下全部加起來。
+    """
+    ds = [d for d in glob.glob(f"{OUT}/{name}/*") if os.path.isdir(d)]
+    return sorted(ds, key=os.path.getmtime, reverse=True)
+
+
 def collect_af3():
     """**自己**從 AF3 的 summary_confidences.json 收分數，不呼叫別支腳本。"""
-    rows = []
+    rows, dupes = [], []
     for t in ALL_TARGETS:
         for b in BINDERS:
             name = f"{t}__{b}"
-            for f in sorted(glob.glob(
-                    f"{OUT}/{name}/**/seed-*_sample-*/"
-                    f"*_summary_confidences.json", recursive=True)):
+            ds = run_dirs(name)
+            counts = [(d, len(glob.glob(f"{d}/seed-*_sample-*/"
+                                        f"*_summary_confidences.json")))
+                      for d in ds]
+            full = [d for d, c in counts if c >= N_PER_CELL]
+            if len(ds) > 1:
+                dupes.append({"cell": name,
+                              "dirs": [(os.path.basename(d), c)
+                                       for d, c in counts],
+                              "used": os.path.basename(full[0]) if full
+                              else None})
+            # 有完整的就用最新那一個；都不完整就用最新的（覆蓋檢查會抓到不足）
+            pick = full[0] if full else (ds[0] if ds else None)
+            if pick is None:
+                continue
+            for f in sorted(glob.glob(f"{pick}/seed-*_sample-*/"
+                                      f"*_summary_confidences.json")):
                 try:
                     d = json.load(open(f))
                 except (OSError, ValueError) as e:
@@ -212,7 +240,11 @@ def collect_af3():
                              "score": float(d["ranking_score"]),
                              "iptm": float(d["iptm"]),
                              "clash": float(d.get("has_clash", 0))})
-    return pd.DataFrame(rows)
+    if dupes:
+        log("注意：%d 格有多個 AF3 執行目錄（重跑留下的），只採用其中一個：" % len(dupes))
+        for x in dupes:
+            log("  %s %s → 用 %s" % (x["cell"], x["dirs"], x["used"]))
+    return pd.DataFrame(rows), dupes
 
 
 def collect_chai():
@@ -234,10 +266,11 @@ def collect_chai():
 
 
 def judge():
-    df = collect_af3()
+    df, dupes = collect_af3()
     out = {"prereg": "results/290_PREREGISTRATION.md", "model": "AlphaFold3",
            "config": "A_no_MSA", "primary_score": "ranking_score",
            "seeds": SEEDS, "n_per_cell": N_PER_CELL,
+           "duplicate_run_dirs": dupes,
            "note": ("iptm 只有小數兩位，變異幾乎全是進位造成的，"
                     "所以主要分數用 ranking_score；見預先註冊")}
     if df.empty:
@@ -257,8 +290,20 @@ def judge():
     missing = [(t, b) for t in ALL_TARGETS for b in BINDERS
                if not ((g.target == t) & (g.binder == b)).any()]
     short = g[g.n < N_PER_CELL][["target", "binder", "n"]].to_dict("records")
+    # n 應該**恰好**等於 N_PER_CELL。多出來代表同一組 seed 被數了兩次
+    # （重跑留下的目錄），那會壓縮標準差、放大 z —— 所以超出也要擋。
+    over = g[g.n > N_PER_CELL][["target", "binder", "n"]].to_dict("records")
     out["coverage"] = {"n_missing": len(missing), "missing": missing,
-                       "n_short": len(short), "short": short}
+                       "n_short": len(short), "short": short,
+                       "n_over": len(over), "over": over}
+    if over:
+        out["verdict"] = {"call": "VOID_duplicate_samples",
+                          "reason": "有格子的樣本數超過 %d，同一組 seed 被重複計入"
+                                    % N_PER_CELL}
+        json.dump(out, open(f"{RES}/290_af3.json", "w"), indent=2,
+                  ensure_ascii=False)
+        log("*** 判定：VOID_duplicate_samples（%d 格樣本數超出）***" % len(over))
+        return 1
     log("覆蓋：%d/%d 格有資料，%d 格樣本不足"
         % (len(g), len(ALL_TARGETS) * len(BINDERS), len(short)))
     if missing:
