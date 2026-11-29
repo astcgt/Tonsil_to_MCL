@@ -356,14 +356,20 @@ def check_quoted(total, tally):
     bad = []
     for rel, pat, key in QUOTED:
         text = open(os.path.join(BASE, rel), encoding="utf-8").read()
-        m = re.search(pat, text)
-        if m is None:
+        # **Every** occurrence, not just the first. 2026-11-30: a second
+        # "目前 NNN 條" further down docs/PLAIN_LANGUAGE.md sat at a stale 137
+        # for an hour because re.search stops at the first match - the gate
+        # passed while the document contradicted itself.
+        ms = list(re.finditer(pat, text))
+        if not ms:
             bad.append("%s: the sentence this gate watches has been reworded, so the "
                        "figure there is no longer checked. Update QUOTED in "
                        "scripts/112_build_report.py to match it: %s" % (rel, pat))
-        elif int(m.group(1)) != want[key]:
-            bad.append("%s:%d says %s for %s; section 6 of REPORT_v3.md has %d"
-                       % (rel, text[:m.start(1)].count("\n") + 1, m.group(1), key, want[key]))
+        for m in ms:
+            if int(m.group(1)) != want[key]:
+                bad.append("%s:%d says %s for %s; section 6 of REPORT_v3.md has %d"
+                           % (rel, text[:m.start(1)].count("\n") + 1, m.group(1),
+                              key, want[key]))
     if bad:
         sys.exit("figures quoted outside section 6 are out of step:\n  %s" % "\n  ".join(bad))
 

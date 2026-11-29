@@ -1,0 +1,520 @@
+{
+  "prereg": "results/295_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "config": "A_no_MSA",
+  "primary_score": "iptm",
+  "n_per_cell": 20,
+  "mutants": [
+    "M_R70A_E67A",
+    "M_E67A",
+    "M_allArgA",
+    "M_RRRtoAAA",
+    "M_RRRtoEEE"
+  ],
+  "duplicate_run_dirs": {
+    "old": [],
+    "new": []
+  },
+  "known_vs_blind": {
+    "known": "步驟 290/294 的 44 格（含 D1_best、天然、打亂）",
+    "blind": "本步驟的 55 格 ＋ G3 的 2 格（seeds 5–8）"
+  },
+  "G2_coverage": {
+    "expected": 55,
+    "got": 55,
+    "n_missing": 0,
+    "missing": [],
+    "n_short": 0,
+    "short": [],
+    "n_over": 0,
+    "over": [],
+    "old_batch_bad_cells": []
+  },
+  "G3_reproducibility": {
+    "seeds": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "max_shift": 0.05,
+    "z_new_batch": 10.587221896829753,
+    "shift_native": 0.0050000000000000044,
+    "shift_scram": 0.0009999999999999731,
+    "old_native": 0.5215,
+    "new_native": 0.5165,
+    "old_scram": 0.231,
+    "new_scram": 0.23199999999999998,
+    "pass": true
+  },
+  "G4_resolution": {
+    "p_threshold": 0.001,
+    "sd_threshold": 1.0,
+    "n_resolved_cells": 14,
+    "n_cells": 55,
+    "resolved": [
+      {
+        "target": "BACH1",
+        "binder": "M_R70A_E67A",
+        "delta_vs_D1": -0.11749999999999994,
+        "p": 7.203556602771933e-06,
+        "abs_delta_in_scram_sd": 5.465972081639871,
+        "resolved": true
+      },
+      {
+        "target": "BACH1",
+        "binder": "M_allArgA",
+        "delta_vs_D1": -0.07649999999999996,
+        "p": 2.608735558947265e-09,
+        "abs_delta_in_scram_sd": 3.558696716982554,
+        "resolved": true
+      },
+      {
+        "target": "NFE2L2",
+        "binder": "M_R70A_E67A",
+        "delta_vs_D1": -0.1215,
+        "p": 8.528221958337662e-05,
+        "abs_delta_in_scram_sd": 9.512008539294577,
+        "resolved": true
+      },
+      {
+        "target": "NFE2L2",
+        "binder": "M_E67A",
+        "delta_vs_D1": -0.11800000000000002,
+        "p": 0.00020573630651165583,
+        "abs_delta_in_scram_sd": 9.238000062853995,
+        "resolved": true
+      },
+      {
+        "target": "JUN",
+        "binder": "M_RRRtoAAA",
+        "delta_vs_D1": -0.04300000000000004,
+        "p": 8.863599840849778e-06,
+        "abs_delta_in_scram_sd": 1.907520074004245,
+        "resolved": true
+      },
+      {
+        "target": "JUNB",
+        "binder": "M_allArgA",
+        "delta_vs_D1": -0.015500000000000291,
+        "p": 3.55035365195606e-08,
+        "abs_delta_in_scram_sd": 1.7712383304817665,
+        "resolved": true
+      },
+      {
+        "target": "JUNB",
+        "binder": "M_RRRtoAAA",
+        "delta_vs_D1": -0.019500000000000295,
+        "p": 6.543949195221193e-14,
+        "abs_delta_in_scram_sd": 2.2283320931867303,
+        "resolved": true
+      },
+      {
+        "target": "JUNB",
+        "binder": "M_RRRtoEEE",
+        "delta_vs_D1": -0.030500000000000194,
+        "p": 1.6684032341883787e-19,
+        "abs_delta_in_scram_sd": 3.485339940625368,
+        "resolved": true
+      },
+      {
+        "target": "FOSL1",
+        "binder": "M_R70A_E67A",
+        "delta_vs_D1": 0.05600000000000005,
+        "p": 1.092437915975767e-22,
+        "abs_delta_in_scram_sd": 1.913099803970213,
+        "resolved": true
+      },
+      {
+        "target": "FOSL1",
+        "binder": "M_E67A",
+        "delta_vs_D1": 0.07649999999999996,
+        "p": 1.5111508449707114e-20,
+        "abs_delta_in_scram_sd": 2.613430982209305,
+        "resolved": true
+      },
+      {
+        "target": "FOSL1",
+        "binder": "M_allArgA",
+        "delta_vs_D1": -0.04899999999999999,
+        "p": 7.874577300251244e-19,
+        "abs_delta_in_scram_sd": 1.6739623284739344,
+        "resolved": true
+      },
+      {
+        "target": "FOSL2",
+        "binder": "M_R70A_E67A",
+        "delta_vs_D1": -0.20299999999999999,
+        "p": 3.6840477906883563e-10,
+        "abs_delta_in_scram_sd": 7.0902053028071785,
+        "resolved": true
+      },
+      {
+        "target": "FOSL2",
+        "binder": "M_E67A",
+        "delta_vs_D1": -0.1185,
+        "p": 0.00017330494432668027,
+        "abs_delta_in_scram_sd": 4.138863686614043,
+        "resolved": true
+      },
+      {
+        "target": "FOSL2",
+        "binder": "M_RRRtoAAA",
+        "delta_vs_D1": -0.11550000000000005,
+        "p": 1.7744453714136308e-05,
+        "abs_delta_in_scram_sd": 4.0340823274592585,
+        "resolved": true
+      }
+    ],
+    "pass": true
+  },
+  "H3_near_neutral": {
+    "frac_within_1_scram_sd": 0.6,
+    "n_cells": 55,
+    "threshold_in_prereg": 0.8
+  },
+  "H1_full_spec": {
+    "rows": [
+      {
+        "binder": "M_R70A_E67A",
+        "margins": [
+          {
+            "target": "JUN",
+            "cand": 0.3075,
+            "native": 0.554,
+            "delta": -0.24650000000000005,
+            "pass": true
+          },
+          {
+            "target": "JUNB",
+            "cand": 0.6134999999999999,
+            "native": 0.573,
+            "delta": 0.04049999999999998,
+            "pass": false
+          },
+          {
+            "target": "JUND",
+            "cand": 0.602,
+            "native": 0.5505000000000001,
+            "delta": 0.05149999999999988,
+            "pass": false
+          },
+          {
+            "target": "FOS",
+            "cand": 0.2715,
+            "native": 0.2565,
+            "delta": 0.015000000000000013,
+            "pass": false
+          },
+          {
+            "target": "FOSL1",
+            "cand": 0.489,
+            "native": 0.2495,
+            "delta": 0.2395,
+            "pass": false
+          },
+          {
+            "target": "FOSL2",
+            "cand": 0.20800000000000002,
+            "native": 0.28300000000000003,
+            "delta": -0.07500000000000001,
+            "pass": true
+          }
+        ],
+        "n_AP1_pass": 2,
+        "z_MAFG": 21.19931277742435,
+        "z_MAFK": 25.048351362038044,
+        "retained_pass": true,
+        "violations": [
+          "JUNB",
+          "JUND",
+          "FOS",
+          "FOSL1"
+        ],
+        "worst_target": "FOSL1",
+        "sum_positive_margin": 0.34649999999999986,
+        "spec_pass": false
+      },
+      {
+        "binder": "M_E67A",
+        "margins": [
+          {
+            "target": "JUN",
+            "cand": 0.272,
+            "native": 0.554,
+            "delta": -0.28200000000000003,
+            "pass": true
+          },
+          {
+            "target": "JUNB",
+            "cand": 0.614,
+            "native": 0.573,
+            "delta": 0.041000000000000036,
+            "pass": false
+          },
+          {
+            "target": "JUND",
+            "cand": 0.592,
+            "native": 0.5505000000000001,
+            "delta": 0.04149999999999987,
+            "pass": false
+          },
+          {
+            "target": "FOS",
+            "cand": 0.26949999999999996,
+            "native": 0.2565,
+            "delta": 0.012999999999999956,
+            "pass": false
+          },
+          {
+            "target": "FOSL1",
+            "cand": 0.5095,
+            "native": 0.2495,
+            "delta": 0.25999999999999995,
+            "pass": false
+          },
+          {
+            "target": "FOSL2",
+            "cand": 0.2925,
+            "native": 0.28300000000000003,
+            "delta": 0.009499999999999953,
+            "pass": false
+          }
+        ],
+        "n_AP1_pass": 1,
+        "z_MAFG": 21.49879852806405,
+        "z_MAFK": 25.048351362038044,
+        "retained_pass": true,
+        "violations": [
+          "JUNB",
+          "JUND",
+          "FOS",
+          "FOSL1",
+          "FOSL2"
+        ],
+        "worst_target": "FOSL1",
+        "sum_positive_margin": 0.36499999999999977,
+        "spec_pass": false
+      },
+      {
+        "binder": "M_allArgA",
+        "margins": [
+          {
+            "target": "JUN",
+            "cand": 0.3515,
+            "native": 0.554,
+            "delta": -0.20250000000000007,
+            "pass": true
+          },
+          {
+            "target": "JUNB",
+            "cand": 0.6064999999999999,
+            "native": 0.573,
+            "delta": 0.033499999999999974,
+            "pass": false
+          },
+          {
+            "target": "JUND",
+            "cand": 0.596,
+            "native": 0.5505000000000001,
+            "delta": 0.045499999999999874,
+            "pass": false
+          },
+          {
+            "target": "FOS",
+            "cand": 0.27149999999999996,
+            "native": 0.2565,
+            "delta": 0.014999999999999958,
+            "pass": false
+          },
+          {
+            "target": "FOSL1",
+            "cand": 0.384,
+            "native": 0.2495,
+            "delta": 0.1345,
+            "pass": false
+          },
+          {
+            "target": "FOSL2",
+            "cand": 0.34049999999999997,
+            "native": 0.28300000000000003,
+            "delta": 0.05749999999999994,
+            "pass": false
+          }
+        ],
+        "n_AP1_pass": 1,
+        "z_MAFG": 21.45601484940124,
+        "z_MAFK": 24.993779790443188,
+        "retained_pass": true,
+        "violations": [
+          "JUNB",
+          "JUND",
+          "FOS",
+          "FOSL1",
+          "FOSL2"
+        ],
+        "worst_target": "FOSL1",
+        "sum_positive_margin": 0.28599999999999975,
+        "spec_pass": false
+      },
+      {
+        "binder": "M_RRRtoAAA",
+        "margins": [
+          {
+            "target": "JUN",
+            "cand": 0.259,
+            "native": 0.554,
+            "delta": -0.29500000000000004,
+            "pass": true
+          },
+          {
+            "target": "JUNB",
+            "cand": 0.6024999999999999,
+            "native": 0.573,
+            "delta": 0.02949999999999997,
+            "pass": false
+          },
+          {
+            "target": "JUND",
+            "cand": 0.596,
+            "native": 0.5505000000000001,
+            "delta": 0.045499999999999874,
+            "pass": false
+          },
+          {
+            "target": "FOS",
+            "cand": 0.29300000000000004,
+            "native": 0.2565,
+            "delta": 0.03650000000000003,
+            "pass": false
+          },
+          {
+            "target": "FOSL1",
+            "cand": 0.40750000000000003,
+            "native": 0.2495,
+            "delta": 0.15800000000000003,
+            "pass": false
+          },
+          {
+            "target": "FOSL2",
+            "cand": 0.2955,
+            "native": 0.28300000000000003,
+            "delta": 0.012499999999999956,
+            "pass": false
+          }
+        ],
+        "n_AP1_pass": 1,
+        "z_MAFG": 21.6485414033839,
+        "z_MAFK": 24.939208218848336,
+        "retained_pass": true,
+        "violations": [
+          "JUNB",
+          "JUND",
+          "FOS",
+          "FOSL1",
+          "FOSL2"
+        ],
+        "worst_target": "FOSL1",
+        "sum_positive_margin": 0.28199999999999986,
+        "spec_pass": false
+      },
+      {
+        "binder": "M_RRRtoEEE",
+        "margins": [
+          {
+            "target": "JUN",
+            "cand": 0.301,
+            "native": 0.554,
+            "delta": -0.25300000000000006,
+            "pass": true
+          },
+          {
+            "target": "JUNB",
+            "cand": 0.5915,
+            "native": 0.573,
+            "delta": 0.018500000000000072,
+            "pass": false
+          },
+          {
+            "target": "JUND",
+            "cand": 0.5965,
+            "native": 0.5505000000000001,
+            "delta": 0.04599999999999993,
+            "pass": false
+          },
+          {
+            "target": "FOS",
+            "cand": 0.3035,
+            "native": 0.2565,
+            "delta": 0.046999999999999986,
+            "pass": false
+          },
+          {
+            "target": "FOSL1",
+            "cand": 0.40800000000000003,
+            "native": 0.2495,
+            "delta": 0.15850000000000003,
+            "pass": false
+          },
+          {
+            "target": "FOSL2",
+            "cand": 0.33399999999999996,
+            "native": 0.28300000000000003,
+            "delta": 0.050999999999999934,
+            "pass": false
+          }
+        ],
+        "n_AP1_pass": 1,
+        "z_MAFG": 22.01220267201782,
+        "z_MAFK": 25.34849500580974,
+        "retained_pass": true,
+        "violations": [
+          "JUNB",
+          "JUND",
+          "FOS",
+          "FOSL1",
+          "FOSL2"
+        ],
+        "worst_target": "FOSL1",
+        "sum_positive_margin": 0.32099999999999995,
+        "spec_pass": false
+      }
+    ],
+    "n_pass": 0,
+    "n_total": 5
+  },
+  "ranking_prediction": {
+    "predicted_best_is_not_M_R70A": true,
+    "observed_best": "M_R70A_E67A",
+    "hit": true,
+    "note": "五個全不過時仍可比誰違規最少",
+    "M_R70A_reference": {
+      "binder": "M_R70A（步驟 294 已知值）",
+      "n_AP1_pass": null
+    }
+  },
+  "mechanism_prediction_MAFF": {
+    "z_MAFF": {
+      "M_R70A_E67A": 22.55383427223415,
+      "M_E67A": 22.80753319543139,
+      "M_allArgA": 22.858272980070836,
+      "M_RRRtoAAA": 22.959752549349723,
+      "M_RRRtoEEE": 23.188081580227237
+    },
+    "lowest": "M_R70A_E67A",
+    "predicted": "M_RRRtoEEE",
+    "hit": false
+  },
+  "H2_cross_model": {
+    "note": "五個突變體 × 六個 AP-1 = 30 個邊際",
+    "n_margins": 30,
+    "spearman": 0.025364334343181007,
+    "p": 0.8941584698636953,
+    "same_sign_frac": 0.3
+  },
+  "verdict": {
+    "call": "no_candidate_passes_two_model_spec",
+    "reason": "五個突變體在 AF3 上全部不過原始完整規格",
+    "caveat": "不得寫成「那一輪設計沒有價值」；被否決的是「單點／少數點就夠」"
+  }
+}
