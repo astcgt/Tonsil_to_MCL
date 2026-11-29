@@ -1,0 +1,223 @@
+{
+  "source": "Vinson, Acharya & Taparowsky, BBA 1759:4-12 (2006) Table 1（開放取用，逐格核對）；原始量測 Acharya, Rishi & Vinson, Biochemistry 45:11324-11332 (2006)",
+  "units": "kcal/mol，相對 A↔A 的 ΔΔΔG_int，正值 = 去穩定",
+  "matrix_is_asymmetric": true,
+  "aa_range": [
+    -0.9,
+    4.9
+  ],
+  "ge_range": [
+    -1.1,
+    0.8
+  ],
+  "model_free": true,
+  "caveats": [
+    "作者原文：a 位對**同**二聚體的預測比**異**二聚體容易，而我們要的是異二聚體專一性",
+    "表格在 A-RR34／B-EE34 host 上量的，不是我們這條序列",
+    "我們這一側的七肽字母（a 還是 d）未定；只用「實測接觸到的夥伴殘基」配對",
+    "夥伴殘基不在 {I,V,L,N,K} 的配對無法計分（已記 n_pairs_missing_from_table）"
+  ],
+  "core_positions": [
+    {
+      "pos": 15,
+      "cur": "L",
+      "faces": {
+        "MAFG": "Y",
+        "MAFK": "Y",
+        "MAFF": "C",
+        "JUN": "L",
+        "JUNB": "V",
+        "JUND": "V",
+        "FOS": "L",
+        "FOSL1": "L",
+        "FOSL2": "L"
+      }
+    },
+    {
+      "pos": 22,
+      "cur": "M",
+      "faces": {
+        "MAFG": "L",
+        "MAFK": "L",
+        "MAFF": "L",
+        "JUN": "V",
+        "JUNB": "A",
+        "JUND": "A",
+        "FOS": "L",
+        "FOSL1": "T",
+        "FOSL2": "L"
+      }
+    },
+    {
+      "pos": 29,
+      "cur": "M",
+      "faces": {
+        "MAFG": "N",
+        "MAFK": "N",
+        "MAFF": "N",
+        "JUN": "L",
+        "JUNB": "N",
+        "JUND": "N",
+        "FOS": "L",
+        "FOSL1": "K",
+        "FOSL2": "L"
+      }
+    },
+    {
+      "pos": 36,
+      "cur": "L",
+      "faces": {
+        "MAFG": "V",
+        "MAFK": "V",
+        "MAFF": "V",
+        "JUN": "A",
+        "JUNB": "L",
+        "JUND": "L",
+        "FOS": "I",
+        "FOSL1": "I",
+        "FOSL2": "L"
+      }
+    },
+    {
+      "pos": 43,
+      "cur": "L",
+      "faces": {
+        "MAFG": "K",
+        "MAFK": "R",
+        "MAFF": "L",
+        "JUN": "V",
+        "JUNB": "L",
+        "JUND": "L",
+        "FOS": "K",
+        "FOSL1": "K",
+        "FOSL2": "L"
+      }
+    },
+    {
+      "pos": 50,
+      "cur": "A",
+      "faces": {
+        "MAFG": "K",
+        "MAFK": "K",
+        "MAFF": "K",
+        "JUN": "H",
+        "JUNB": "K",
+        "JUND": "K",
+        "FOS": "L",
+        "FOSL1": "L",
+        "FOSL2": "L"
+      }
+    }
+  ],
+  "baseline": {
+    "36": {
+      "res": "L",
+      "ddg_sMAF": 0.20000000000000004,
+      "ddg_AP1": -0.08
+    },
+    "43": {
+      "res": "L",
+      "ddg_sMAF": -0.375,
+      "ddg_AP1": -0.31666666666666665
+    }
+  },
+  "single_gains": [
+    {
+      "pos": 36,
+      "cur": "L",
+      "to": "V",
+      "d_sMAF": -0.8999999999999999,
+      "d_AP1": 0.32,
+      "net": 1.22
+    },
+    {
+      "pos": 36,
+      "cur": "L",
+      "to": "N",
+      "d_sMAF": 2.9,
+      "d_AP1": 3.54,
+      "net": 0.6400000000000001
+    },
+    {
+      "pos": 43,
+      "cur": "L",
+      "to": "N",
+      "d_sMAF": 1.6,
+      "d_AP1": 2.0999999999999996,
+      "net": 0.49999999999999956
+    },
+    {
+      "pos": 36,
+      "cur": "L",
+      "to": "K",
+      "d_sMAF": -0.7000000000000001,
+      "d_AP1": -0.23000000000000004,
+      "net": 0.47000000000000003
+    },
+    {
+      "pos": 43,
+      "cur": "L",
+      "to": "I",
+      "d_sMAF": 0.44999999999999996,
+      "d_AP1": 0.5333333333333333,
+      "net": 0.08333333333333337
+    },
+    {
+      "pos": 36,
+      "cur": "L",
+      "to": "I",
+      "d_sMAF": 0.1,
+      "d_AP1": 0.13999999999999996,
+      "net": 0.03999999999999995
+    },
+    {
+      "pos": 43,
+      "cur": "L",
+      "to": "V",
+      "d_sMAF": 0.225,
+      "d_AP1": 0.13333333333333333,
+      "net": -0.09166666666666667
+    },
+    {
+      "pos": 43,
+      "cur": "L",
+      "to": "K",
+      "d_sMAF": 0.44999999999999996,
+      "d_AP1": 0.2583333333333333,
+      "net": -0.19166666666666665
+    }
+  ],
+  "combos": [
+    {
+      "n_mut": 1,
+      "muts": [
+        [
+          36,
+          "V"
+        ]
+      ],
+      "name": "L36V",
+      "sum_d_sMAF": -0.8999999999999999,
+      "sum_d_AP1": 0.32,
+      "sum_net": 1.22
+    },
+    {
+      "n_mut": 2,
+      "muts": [
+        [
+          36,
+          "V"
+        ],
+        [
+          43,
+          "N"
+        ]
+      ],
+      "name": "L36V_L43N",
+      "sum_d_sMAF": 0.7000000000000002,
+      "sum_d_AP1": 2.4199999999999995,
+      "sum_net": 1.7199999999999995
+    }
+  ],
+  "model_caution": "Mitic et al., Protein Science 2025 (PMC12723748)：AF2-Multimer 無法區分體內能否形成的 L-zip；刻意電荷衝突的設計仍得 pLDDT 96.6／ipTM 0.83。所以結構模型的分數不能單獨用來判選擇性"
+}
