@@ -164,14 +164,25 @@ def do_prep():
     write_fasta(f"{WORK}/in/p300.fsa", allseq)      # 真實 + 虛無
     write_fasta(f"{WORK}/in/p2144.fsa", seqs)       # 只有真實
     P = panels()
-    # 分片：p300 → 30 片（各 10 個），p2144 → 20 片
+    # 分片：p300 → 30 片（各 10 個），p2144 → 27 片（各 ≤ 80 個）。
+    # **`-a` 參數有 1024 字元上限**：108 個等位基因 = 1134 字元 → NetMHCIIpan 印
+    # `Error. PTYPE_LINE parameter option -a too long. Max size 1024`
+    # **而且它印了錯誤還是回 exit 0** —— 所以不能只看 rc，必須數輸出筆數（見 do_chunk）。
     chunks = {"p300": [P["p300"][i::30] for i in range(30)],
-              "p2144": [P["p2144"][i::20] for i in range(20)]}
+              "p2144": [P["p2144"][i::27] for i in range(27)]}
+    for panel, cs in chunks.items():
+        for i, c in enumerate(cs):
+            n = len(",".join(c))
+            if n > 1000:
+                raise SystemExit(
+                    "[292] %s 第 %d 片的 -a 字串 %d 字元 > 1000（工具上限 1024）"
+                    "→ 不跑，請增加分片數" % (panel, i, n))
     json.dump({"panels": P, "chunks": chunks,
                "n_seq": {"p300": len(allseq), "p2144": len(seqs)}},
               open(f"{WORK}/in/plan.json", "w"), indent=1)
-    log("等位基因：P300 = %d 個（30 片）、P2144 = %d 個（20 片）"
-        % (len(P["p300"]), len(P["p2144"])))
+    log("等位基因：P300 = %d 個（%d 片）、P2144 = %d 個（%d 片）"
+        % (len(P["p300"]), len(chunks["p300"]),
+           len(P["p2144"]), len(chunks["p2144"])))
     log("寫出 %s/in/" % WORK)
     return 0
 
@@ -222,6 +233,8 @@ def do_chunk(panel, k):
     df = run_nmp(fasta, al, tag)
     if df is None:
         return 1
+    # **這一關不可省**：NetMHCIIpan 遇到 `-a` 太長這類錯誤時會把訊息印在 stdout
+    # 然後**回 exit 0**。只看 rc 會把失敗當成功，所以一定要數實際拿到的等位基因數。
     got = df.allele.nunique()
     if got != len(al):
         log("  %s 只拿到 %d/%d 個等位基因 → 失敗" % (tag, got, len(al)))

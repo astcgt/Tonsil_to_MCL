@@ -5,17 +5,21 @@
 set -u
 cd /raid/jupyter-alz.ee09/Tonsil_to_MCL
 W=/var/tmp/mhcii_292/out
-EXPECT=50; MAX=360
+# 期望分片數**從 plan.json 算出**，不要寫死 —— 寫死 50 之後 p2144 改成 27 片就不一致了。
+EXPECT=$(python3 -c "import json;p=json.load(open('/var/tmp/mhcii_292/in/plan.json'));print(sum(len(v) for v in p['chunks'].values()))")
+MAX=360
 say(){ echo "[293] $(date +%H:%M:%S) $*"; }
 done_n(){ ls "$W"/*_byallele.csv 2>/dev/null | wc -l; }
 alive(){ local n=0 p f
   for f in results/sched/run/*.json; do
     [ -f "$f" ] || continue
-    grep -q '"name": "mhc_p' "$f" || continue
+    # **只比對分片工作**。放寬成 "mhc" 會匹配到看守自己（mhc_score），
+    # 那樣 alive() 永遠 ≥ 1，失敗路徑就永遠不會觸發 —— 又是一個不可能失敗的守門。
+    grep -qE '"name": "(mhc_p300_|mhc2_)' "$f" || continue
     p=$(python3 -c "import json;print(json.load(open('$f'))['pid'])" 2>/dev/null) || continue
     kill -0 "$p" 2>/dev/null && n=$((n+1))
   done; echo $n; }
-queued(){ grep -c '"name": "mhc_p' results/sched/queue.jsonl 2>/dev/null || echo 0; }
+queued(){ grep -cE '"name": "(mhc_p300_|mhc2_)' results/sched/queue.jsonl 2>/dev/null || echo 0; }
 for i in $(seq 1 "$MAX"); do
   sleep 60
   n=$(done_n); a=$(alive); q=$(queued)
