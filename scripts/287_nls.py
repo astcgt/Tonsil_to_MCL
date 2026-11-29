@@ -9,6 +9,7 @@
     python 287_nls.py --gpu {GPU} --targets MAFG --binders M_R70A,M_R70A_Nnls --samples 20
     python 287_nls.py --score_only
 """
+# preflight-env: env/protdes
 import argparse
 import glob
 import json
@@ -237,6 +238,7 @@ def main():
     combos = {f"{t}__{b}": (T[t], s) for t in tgts for b, s in B.items()}
     log("要跑 %d 個複合體（%d target × %d binder）"
         % (len(combos), len(tgts), len(B)))
+    bad = []
     for i, (nm, (ts, bs)) in enumerate(sorted(combos.items()), 1):
         od = Path(f"{OUT}/{nm}")
         if len(list(od.glob("scores.model_idx_*.npz"))) >= a.samples:
@@ -254,7 +256,18 @@ def main():
                           device="cuda:0", low_memory=True)
         except Exception as e:
             log("  失敗:", type(e).__name__, str(e)[:250])
+        # **沈默不等於成功**：例外被吞掉以後要**數輸出**，不能只靠沒有拋例外。
+        got = len(list(od.glob("scores.model_idx_*.npz")))
+        if got < a.samples:
+            log("  **未完成**：%s 只有 %d/%d 個取樣" % (nm, got, a.samples))
+            bad.append((nm, got))
         torch.cuda.empty_cache()
+    # 2026-11-29 修：原本不論有幾格失敗都 `return 0`，所以排程器把
+    # `nls_JUND_g1`（卡 3 顯存不足，兩個 103 aa 的 NLS 變體失敗）記成 `ok`，
+    # 而缺的三格只有在看守腳本數到 63/66 時才暴露。**失敗要讓 rc 看得出來。**
+    if bad:
+        log("本次有 %d 個複合體未完成：%s" % (len(bad), bad))
+        return 1
     return 0
 
 
