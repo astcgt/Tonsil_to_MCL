@@ -318,6 +318,28 @@ ps -eo pid,ppid,etime,cmd | grep '<腳本名>' | grep -v grep
 - **放在** `models/alphafold3/`，而 `models/` 已在 `.gitignore` 內。
 - **條款**：原始碼是 Apache-2.0，但**權重另有條款** —— 僅限非商業用途、**不得轉散布**。
   所以權重檔絕不可進版本控制。
-- **刻意不做的一件事**：**不下載 AF3 那套約 630 GB 的基因資料庫**，
-  因為本專案 `/raid` 自訂上限是 750 GB。
-  我們本來就用空 MSA 跑 Chai-1／Boltz，AF3 也接受自備 MSA，所以只要權重就能跑。
+- **關於那套約 630 GB 的基因資料庫（2026-11-29 更正，我原本寫得不完整）**：
+
+  我原本寫「我們本來就用空 MSA 跑 Chai-1／Boltz，AF3 也接受自備 MSA，所以只要權重就能跑」。
+  **技術上對，但漏了代價。** 查 AF3 自己的 `docs/input.md` 第 455–476 行，
+  蛋白質鏈有五種合法組合，其中與我們相關的是：
+
+  | 組合 | 行為 | 需要資料庫嗎 |
+  |---|---|---|
+  | 1. `unpairedMsa`／`pairedMsa` 都不設 | AF3 自己建 MSA。**文件稱這是「recommended option」** | **要** |
+  | 2. `unpairedMsa` 給真實 A3M、`pairedMsa` 設 `""` | 用你給的 MSA，不自己建 | 不要 |
+  | 4. 兩者都設 `""` | 不建 MSA，模型輸入只有查詢序列本身 —— 文件原話是 **「equivalent to running completely MSA-free」** | 不要 |
+
+  而 `docs/known_issues.md` 明寫：**更深的 MSA 會提高 AlphaFold 的預測準確度與信心分數**，
+  並建議「看到低信心預測時就去調整 MSA」。
+
+  **所以「不下載資料庫」是合法的，但不是免費的** —— 它會讓 AF3 在
+  **天然人類 target**（`MAFG`、`FOSL1` 等，這些有豐富的同源序列）上被削弱。
+
+- **因此實際的計畫改成兩個配置，而不是只跑 MSA-free**：
+  - **配置 A（對等比較）**：兩條鏈都 MSA-free。這才和我們既有的 Chai-1 數字可比
+    （那些也是 `msa: empty`）。
+  - **配置 B（AF3 全力）**：**天然 target 給真實 MSA**、設計的 binder 給空 MSA ——
+    而空 MSA 對一個 de novo 設計品是**正確**的輸入，不是妥協（它沒有同源序列）。
+    真實 MSA 由 UniProt REST 取同源序列建，幾 MB，**不需要那 630 GB，也不外送我們的設計序列**。
+  - A 與 B 的差距本身就是一個結果：它告訴我們 MSA 在這個系統上到底有多重要。
