@@ -1,0 +1,311 @@
+{
+  "zero_new_compute": true,
+  "descriptive_only": true,
+  "source": "步驟 290／294 的 44 格 AF3 contact_probs",
+  "binder_len": 90,
+  "iface_threshold": 0.5,
+  "footprint": {
+    "sMAF_positions": [
+      8,
+      11,
+      12,
+      15,
+      16,
+      18,
+      19,
+      22,
+      23,
+      25,
+      26,
+      29,
+      30,
+      32,
+      33,
+      36,
+      37,
+      39,
+      40,
+      43,
+      44,
+      46,
+      47,
+      50,
+      51,
+      53,
+      54,
+      57,
+      59,
+      63,
+      68,
+      70,
+      71,
+      72,
+      74,
+      75,
+      77,
+      78,
+      79,
+      80
+    ],
+    "AP1_positions": [
+      8,
+      11,
+      12,
+      15,
+      16,
+      18,
+      19,
+      22,
+      23,
+      25,
+      26,
+      29,
+      30,
+      32,
+      33,
+      36,
+      37,
+      39,
+      40,
+      43,
+      44,
+      46,
+      47,
+      50,
+      51,
+      54,
+      59
+    ],
+    "sMAF_only_positions": [
+      53,
+      57,
+      63,
+      68,
+      70,
+      71,
+      72,
+      74,
+      75,
+      77,
+      78,
+      79,
+      80
+    ],
+    "sMAF_span": [
+      8,
+      80
+    ],
+    "AP1_span": [
+      8,
+      59
+    ]
+  },
+  "past_mutations": [
+    {
+      "pos": 67,
+      "res": "E",
+      "contact_sMAF": 0.020000000000000007,
+      "contact_AP1": 0.10125,
+      "in_AP1_footprint": false,
+      "in_sMAF_footprint": false
+    },
+    {
+      "pos": 70,
+      "res": "R",
+      "contact_sMAF": 0.6333333333333332,
+      "contact_AP1": 0.08625000000000001,
+      "in_AP1_footprint": false,
+      "in_sMAF_footprint": true
+    },
+    {
+      "pos": 86,
+      "res": "R",
+      "contact_sMAF": 0.05333333333333335,
+      "contact_AP1": 0.02166666666666667,
+      "in_AP1_footprint": false,
+      "in_sMAF_footprint": false
+    },
+    {
+      "pos": 87,
+      "res": "R",
+      "contact_sMAF": 0.030000000000000016,
+      "contact_AP1": 0.012083333333333335,
+      "in_AP1_footprint": false,
+      "in_sMAF_footprint": false
+    },
+    {
+      "pos": 88,
+      "res": "R",
+      "contact_sMAF": 0.018333333333333337,
+      "contact_AP1": 0.03416666666666668,
+      "in_AP1_footprint": false,
+      "in_sMAF_footprint": false
+    }
+  ],
+  "past_mutations_outside_AP1_footprint": 5,
+  "discriminating_positions": {
+    "rule": "小 MAF 面對鹼性（K／R）或極性殘基、AP-1 面對疏水殘基 → 可用電荷／極性互補區分；**任一 AP-1 成員也是鹼性就歸零**（E67A 讓脫靶升高就是這一類錯誤）",
+    "charge_ranked": [
+      {
+        "pos": 44,
+        "res": "Q",
+        "score": 1.0,
+        "sMAF_faces": [
+          "K61",
+          "R61",
+          "K61"
+        ],
+        "AP1_faces": [
+          "L85",
+          "I54",
+          "I54",
+          "L85",
+          "L85",
+          "T61"
+        ]
+      }
+    ],
+    "polar_ranked": [
+      {
+        "pos": 15,
+        "res": "L",
+        "score": 1.0,
+        "sMAF_faces": [
+          "Y89",
+          "Y89",
+          "C89"
+        ],
+        "AP1_faces": [
+          "L57",
+          "V82",
+          "V82",
+          "L57",
+          "L57",
+          "L85"
+        ]
+      },
+      {
+        "pos": 16,
+        "res": "Q",
+        "score": 1.0,
+        "sMAF_faces": [
+          "Y89",
+          "Y89",
+          "C89"
+        ],
+        "AP1_faces": [
+          "L57",
+          "V82",
+          "V82",
+          "L57",
+          "L57",
+          "L89"
+        ]
+      },
+      {
+        "pos": 44,
+        "res": "Q",
+        "score": 1.0,
+        "sMAF_faces": [
+          "K61",
+          "R61",
+          "K61"
+        ],
+        "AP1_faces": [
+          "L85",
+          "I54",
+          "I54",
+          "L85",
+          "L85",
+          "T61"
+        ]
+      },
+      {
+        "pos": 30,
+        "res": "Q",
+        "score": 0.667,
+        "sMAF_faces": [
+          "N75",
+          "N75",
+          "N75"
+        ],
+        "AP1_faces": [
+          "L71",
+          "N68",
+          "N68",
+          "L71",
+          "L71",
+          "I75"
+        ]
+      },
+      {
+        "pos": 80,
+        "res": "A",
+        "score": 0.444,
+        "sMAF_faces": [
+          "T9",
+          "S9",
+          "G9"
+        ],
+        "AP1_faces": [
+          "T74",
+          "V19",
+          "I30",
+          "E74",
+          "Q81",
+          "I34"
+        ]
+      }
+    ]
+  },
+  "two_model_consensus": {
+    "chai_source": "results/268_fosl1_contacts.csv（步驟 268，Chai-1 結構）",
+    "both_contact_AP1": [
+      8,
+      12,
+      15,
+      16,
+      18,
+      19,
+      22,
+      23,
+      25,
+      26,
+      29,
+      30,
+      32,
+      33,
+      36,
+      37,
+      39,
+      40,
+      43,
+      44,
+      46,
+      47,
+      50,
+      51,
+      53,
+      54,
+      59,
+      71
+    ],
+    "both_sMAF_only": [
+      68,
+      72,
+      77
+    ],
+    "chai_says_AP1_af3_says_no": [
+      1,
+      67,
+      70,
+      86
+    ],
+    "past_mutations_in_disputed_set": [
+      67,
+      70,
+      86
+    ],
+    "note": "過去的設計位置落在「只有 Chai-1 說碰得到 AP-1」那一組，也就是兩個模型分歧的地方；共識區是 8–71 的螺旋界面"
+  }
+}
