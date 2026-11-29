@@ -76,3 +76,6 @@ results/*.lock
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# 第三方工具（授權不允許轉散布，絕不可進版本控制）
+tools/

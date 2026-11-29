@@ -295,3 +295,29 @@ ps -eo pid,ppid,etime,cmd | grep '<腳本名>' | grep -v grep
 它們launch的工作沒有 pgid。**重啟排程器會不會殺掉在跑的子工作**已經驗證過不會
 （子行程是 Popen 出來的，排程器本身沒有訊號處理器），但重啟前要先確認
 `reap_orphans()` 不會把仍存活的工作當孤兒清掉（它是用 `kill -0` 逐個實查，所以安全）。
+
+## 第三方工具的授權義務（2026-11-29 下載，負責人已接受授權）
+
+### NetMHCIIpan 4.3（MHC-II 免疫原性預測）
+
+- **取得**：負責人在 DTU 的學術下載頁接受授權後取得一次性連結，4.3k static Linux 版。
+- **放在** `tools/`，而 `tools/` **同時寫進 `.gitignore` 與 `.git/info/exclude`**
+  （後者是因為這個 repo 常有其他工作階段跑 `git add -A`，而排除規則要在**建檔之前**就寫好）。
+- **三條必須遵守的條款**：
+  1. 僅限**公立資助的學術／教育／研究機構**成員免費使用。
+  2. **不得轉散布**（redistribute／encumber）→ **絕不可進版本控制**，也不可放進任何公開產出。
+  3. **報告用它算出的結果時必須引用它的論文** —— 這一條最容易忘。
+     NetMHCIIpan-4.3 的文獻識別碼：PubMed **38000035**、PMC **PMC10672173**。
+     **凡是 MHC-II 的數字出現在 `REPORT_v3.md` 或任何文件裡，就要帶這個引用。**
+
+### AlphaFold3 權重
+
+- **取得**：`https://storage.googleapis.com/alphafold3/af3.bin.zst`
+  （公開 GCS 路徑，`application/zstd`，**1,020,545,840 bytes**，last-modified 2026-06-04）。
+  下載時已核對 Content-Length 與落地檔大小一致。
+- **放在** `models/alphafold3/`，而 `models/` 已在 `.gitignore` 內。
+- **條款**：原始碼是 Apache-2.0，但**權重另有條款** —— 僅限非商業用途、**不得轉散布**。
+  所以權重檔絕不可進版本控制。
+- **刻意不做的一件事**：**不下載 AF3 那套約 630 GB 的基因資料庫**，
+  因為本專案 `/raid` 自訂上限是 750 GB。
+  我們本來就用空 MSA 跑 Chai-1／Boltz，AF3 也接受自備 MSA，所以只要權重就能跑。
