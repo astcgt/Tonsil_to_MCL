@@ -197,6 +197,47 @@ def cgroup_mem():
     return None, None
 
 
+def tree_rss(pgid, pid):
+    """整個 process group 的 RSS 總和（MiB）。
+
+    **只量記錄下來的那個 pid 是不夠的。** 2026-11-29 實測：步驟 290 的 AF3 工作
+    是「父行程 python（166 MB）＋ 子行程 af3env/python（10.3 GB）」，
+    所以用 `/proc/<pid>/statm` 只看到 166 MB，於是 `ram_free` 以為
+    那個宣告 12,000 MiB 的工作「還沒長起來」，又扣了 11,834 MiB 的差額 ——
+    而它真正的 10.3 GB 早就算在 `memory.current` 裡了。
+    **五個 AF3 工作就重複扣掉 59 GB，`ram_free` 變成負數，
+    於是 31 個 CPU 工作全部取不走、四個池集體待命。**（看守與日誌都不會報錯，
+    因為這在排程器眼裡是「資源不足」這個正常狀態。）
+    """
+    kb = 0
+    pg = int(pgid) if pgid else None
+    try:
+        page_kb = os.sysconf("SC_PAGE_SIZE") // 1024
+    except Exception:
+        page_kb = 4
+    if pg is None:
+        try:
+            r = int(open("/proc/%d/statm" % pid).read().split()[1])
+            return r * page_kb // 1024
+        except Exception:
+            return 0
+    for d in os.listdir("/proc"):
+        if not d.isdigit():
+            continue
+        try:
+            with open("/proc/%s/stat" % d) as fh:
+                s = fh.read()
+            # comm 欄位可能含空白與括號，所以從最後一個 ')' 之後開始切
+            f = s[s.rindex(")") + 2:].split()
+            if int(f[2]) != pg:          # f[0]=state, f[1]=ppid, f[2]=pgrp
+                continue
+            with open("/proc/%s/statm" % d) as fh:
+                kb += int(fh.read().split()[1]) * page_kb
+        except Exception:
+            continue
+    return kb // 1024
+
+
 def ram_free(margin_mib):
     """cgroup 的可用記憶體（MiB），已扣掉安全邊際與本排程器登記的保留額。"""
     mx, cur = cgroup_mem()
@@ -209,12 +250,7 @@ def ram_free(margin_mib):
             # 但**剛啟動還沒長到峰值**的要用宣告值補上差額。
             claim = int(j.get("ram", 0))
             if claim:
-                try:
-                    rss = int(open("/proc/%d/statm" % j["pid"]).read().split()[1])
-                    rss = rss * (os.sysconf("SC_PAGE_SIZE") // 1024) // 1024
-                except Exception:
-                    rss = 0
-                free -= max(0, claim - rss)
+                free -= max(0, claim - tree_rss(j.get("pgid"), j["pid"]))
     return int(free)
 
 # ---------------------------------------------------------------- 佇列 ---

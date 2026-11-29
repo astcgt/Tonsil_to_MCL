@@ -406,3 +406,32 @@ AF3 單一雙鏈複合體（189 token）4 seeds × 5 samples = 20 個模型 **�
 **附帶擋掉的一個陷阱**：PyPI 上有一個叫 `alphafold3` 的套件（0.0.8），
 是 Kye Gomez 的**非官方 PyTorch 重實作**（`summary: "Paper - Pytorch"`）、**沒有訓練權重**。
 裝它毫無用處。官方程式碼只在 GitHub（Apache-2.0），權重在那個 GCS 路徑。
+
+### 排程器的記憶體帳必須以 process group 為單位（2026-11-29）
+
+`ram_free()` 原本用 `/proc/<pid>/statm` 量一個工作的用量。**那只量到記錄下來的那一個
+行程。** 會 fork 子行程的工作（包裝腳本、另一個虛擬環境的解釋器、`subprocess` 呼叫）
+在父行程上量不到東西：步驟 290 的 AF3 工作父行程 166 MB、子行程 10.5 GB。
+
+後果：保留額的「宣告值 − 實際用量」差額被算成 11,834 MiB（實際上該是 ~1,500），
+五個工作重複扣掉約 59 GB，`ram_free` 變負數，**31 個 CPU 工作全部取不走、
+四個 worker 池集體待命**，而 `status` 顯示 cgroup 還有 67 GB 餘裕。
+
+**這個失效模式沒有錯誤訊息** —— 在排程器眼裡「資源不足」是正常狀態，
+日誌只會寫「佇列無可執行工作」。要自己動手查：
+
+```bash
+env/tonsilmcl/bin/python -I -c "
+import importlib.util
+s=importlib.util.spec_from_file_location('sch','scripts/260_scheduler.py')
+m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+print('ram_free =', m.ram_free(8192))      # 負數就是帳錯了
+for j in m.live_jobs():
+    if j['_alive'] and int(j.get('ram',0)):
+        print(j['name'], '宣告', j['ram'], '整組 RSS', m.tree_rss(j.get('pgid'), j['pid']))
+"
+```
+
+已修：`tree_rss(pgid, pid)` 掃 `/proc/*/stat` 的 `pgrp` 欄位加總。
+**注意**：改了這支之後，**已經在跑的池還用舊程式碼**（Python 啟動時就讀完了），
+所以要另開一個池，或等舊池的工作跑完再重啟它。
