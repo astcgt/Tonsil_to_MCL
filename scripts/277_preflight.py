@@ -90,6 +90,31 @@ def c2_import(rep):
     sp = os.path.join(BASE, "scripts")
     if sp not in sys.path:
         sys.path.insert(0, sp)
+    # 有些腳本刻意跑在**別的環境**（例 env/esmfold 才有 transformers）。
+    # 用預設環境載入會產生與被檢查程式無關的假 FAIL，而假警報會訓練人
+    # 忽略檢查器 —— 等於把檢查器廢掉。所以腳本可以用一行宣告它的環境：
+    #     # preflight-env: env/esmfold
+    # 宣告了就改用那個環境的 python 去載入。
+    src0 = open(rep.path).read()
+    m_env = re.search(r"^#\s*preflight-env:\s*(\S+)", src0, re.M)
+    if m_env:
+        py = os.path.join(BASE, m_env.group(1), "bin", "python")
+        if os.path.exists(py):
+            r = subprocess.run([py, "-c",
+                                "import importlib.util as u,sys;"
+                                "sp=u.spec_from_file_location('_pf',sys.argv[1]);"
+                                "m=u.module_from_spec(sp);sp.loader.exec_module(m)",
+                                rep.path], cwd=BASE, capture_output=True, text=True)
+            if r.returncode == 0:
+                rep.add(OK, "C2", "模組層級載入成功（用宣告的環境 %s）"
+                        % m_env.group(1))
+            else:
+                tail = (r.stderr or "").strip().splitlines()
+                rep.add(FAIL, "C2", "在宣告的環境 %s 載入失敗：%s"
+                        % (m_env.group(1), tail[-1] if tail else "?"))
+            return
+        rep.add(FAIL, "C2", "宣告的環境不存在：%s" % m_env.group(1))
+        return
     spec = importlib.util.spec_from_file_location("_pf", rep.path)
     mod = importlib.util.module_from_spec(spec)
     try:

@@ -1,0 +1,33 @@
+{
+ "prereg": "results/286_PREREGISTRATION.md",
+ "method": "ESM-2 650M masked marginals (Meier et al. 2021) —— 沿用，非自創",
+ "n_variants": 1710,
+ "n_positions": 90,
+ "C0_model_sanity": {
+  "frac_positions_wt_is_top": 0.4444444444444444,
+  "score_sd": 2.3403191355858297,
+  "rule": "原胺基酸為首選的位置比例 ≥ 0.25",
+  "pass": true
+ },
+ "C1_external_control": {
+  "do_not_touch": [
+   8,
+   12,
+   15,
+   19,
+   22,
+   23
+  ],
+  "n_dnt": 6,
+  "n_rest": 84,
+  "mean_dnt": -3.533205549706493,
+  "mean_rest": -2.5755989925193608,
+  "p_one_sided": 0.09073199580935,
+  "rule": "單側 p < 0.05（不能動的更負）",
+  "pass": false
+ },
+ "verdict": {
+  "call": "VOID_no_signal_on_designed_sequence",
+  "note": "語言模型在這條人工設計的序列上沒有可用訊號，H1／H2 不可解讀"
+ }
+}
