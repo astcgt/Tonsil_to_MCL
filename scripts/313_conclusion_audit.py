@@ -216,7 +216,7 @@ def a6_background(text, rep):
     """A6 背景：至少要指名一項先前結果／文獻，並說明相容或矛盾。"""
     sec = _section(text, "## 三、背景")
     items = [ln for ln in sec.splitlines()
-             if re.search(r"：\s*(相容|矛盾)", ln)]
+             if re.search(r"：\s*[*＊]{0,2}\s*(相容|矛盾)", ln)]
     if not items:
         rep.add(FAIL, "A6",
                 "背景段沒有任何「<出處>：相容／矛盾」條目 —— "
@@ -224,7 +224,7 @@ def a6_background(text, rep):
         return
     bad = []
     for ln in items:
-        if "矛盾" in ln and len(ln.split("矛盾")[-1].strip(" —-：:")) < 10:
+        if "矛盾" in ln and len(ln.split("矛盾")[-1].strip(" —-：:*＊")) < 10:
             bad.append(ln.strip())
     if bad:
         rep.add(FAIL, "A6", "有條目判「矛盾」但沒寫清楚怎麼處理：%s"

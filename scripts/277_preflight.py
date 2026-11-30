@@ -406,7 +406,7 @@ def c12_background(src, rep):
                     "既有結果／文獻相容，以及若矛盾該怎麼處理%s"
                     % (name, "（制度上線前的既有註冊，不追溯）" if old else ""))
             continue
-        hits = re.findall(r"[：:]\s*(相容|矛盾|待定)", txt)
+        hits = re.findall(r"[：:]\s*[*＊]{0,2}\s*(相容|矛盾|待定)", txt)
         if not hits:
             rep.add(WARN if old else FAIL, "C12",
                     "%s 的背景一致性節沒有任何「<出處>：相容／矛盾／待定」條目"
