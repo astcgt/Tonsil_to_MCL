@@ -1,0 +1,139 @@
+{
+  "prereg": "results/304_PREREGISTRATION.md",
+  "zero_new_compute": true,
+  "model": "AlphaFold3_only",
+  "chai_excluded_reason": "我們這批 Chai-1 的 npz 沒有存 PAE —— 這是我們自己的管線限制，不是 Chai-1 的能力限制",
+  "formula_source": "DunbrackLab/IPSAE 的 ipsae.py（MIT），公式出自程式碼；**未與參考實作對跑**",
+  "c_primary": 10.0,
+  "c_sensitivity": [
+    3.0,
+    15.0
+  ],
+  "n_cells": 143,
+  "G1_implementation": {
+    "values_in_unit_range": true,
+    "spearman_nocut_vs_af3_iptm": 0.9639037433155081,
+    "min_spearman": 0.8,
+    "real_vs_scram": [
+      {
+        "target": "MAFG",
+        "D1_best": 0.6128156097160039,
+        "scram": 0.0,
+        "ok": true
+      },
+      {
+        "target": "MAFK",
+        "D1_best": 0.6376819528560755,
+        "scram": 0.0010529447004799571,
+        "ok": true
+      },
+      {
+        "target": "MAFF",
+        "D1_best": 0.5957768571664492,
+        "scram": 0.001667384295974334,
+        "ok": true
+      }
+    ],
+    "pass": true
+  },
+  "G2_sensitivity": {
+    "threshold_sd": 1.0,
+    "by_cutoff": {
+      "c10": {
+        "rows": [
+          {
+            "target": "MAFG",
+            "D1_best": 0.6128156097160039,
+            "S1_M29I": 0.6069614541733357,
+            "delta": -0.005854155542668216,
+            "scram_sd": 0.0,
+            "drop_in_sd": NaN
+          },
+          {
+            "target": "MAFK",
+            "D1_best": 0.6376819528560755,
+            "S1_M29I": 0.6338382233049439,
+            "delta": -0.0038437295511316583,
+            "scram_sd": 0.0032438891896359053,
+            "drop_in_sd": 1.1849139494074639
+          },
+          {
+            "target": "MAFF",
+            "D1_best": 0.5957768571664492,
+            "S1_M29I": 0.5722654014531958,
+            "delta": -0.023511455713253415,
+            "scram_sd": 0.0040732364928118565,
+            "drop_in_sd": 5.772180366827381
+          }
+        ],
+        "pass": false
+      },
+      "c3": {
+        "rows": [
+          {
+            "target": "MAFG",
+            "D1_best": 0.6330156759036687,
+            "S1_M29I": 0.6267916392168773,
+            "delta": -0.00622403668679139,
+            "scram_sd": 0.0,
+            "drop_in_sd": NaN
+          },
+          {
+            "target": "MAFK",
+            "D1_best": 0.676761191739406,
+            "S1_M29I": 0.6673404851070582,
+            "delta": -0.00942070663234773,
+            "scram_sd": 0.0,
+            "drop_in_sd": NaN
+          },
+          {
+            "target": "MAFF",
+            "D1_best": 0.6106746215754658,
+            "S1_M29I": 0.5783856511897957,
+            "delta": -0.032288970385670135,
+            "scram_sd": 0.0,
+            "drop_in_sd": NaN
+          }
+        ],
+        "pass": false
+      },
+      "c15": {
+        "rows": [
+          {
+            "target": "MAFG",
+            "D1_best": 0.5976893630283369,
+            "S1_M29I": 0.5944761297098169,
+            "delta": -0.00321323331851997,
+            "scram_sd": 0.003761684061728467,
+            "drop_in_sd": 0.8542007424843415
+          },
+          {
+            "target": "MAFK",
+            "D1_best": 0.6162021650415644,
+            "S1_M29I": 0.6138072453973609,
+            "delta": -0.0023949196442035747,
+            "scram_sd": 0.003505797778742789,
+            "drop_in_sd": 0.6831311431381004
+          },
+          {
+            "target": "MAFF",
+            "D1_best": 0.5746453481266626,
+            "S1_M29I": 0.5578374262325203,
+            "delta": -0.016807921894142264,
+            "scram_sd": 0.004287915489520258,
+            "drop_in_sd": 3.919835158883407
+          }
+        ],
+        "pass": false
+      }
+    },
+    "primary_pass": false,
+    "cutoffs_agree": true
+  },
+  "verdict": {
+    "call": "both_metrics_blind",
+    "basis": "兩個模型 × 兩個指標 × 一個實測預測的對照（+4.6 kcal/mol）",
+    "scope": "只能說：捲曲螺旋／L-zip 的伴侶區分，在 3–5 kcal/mol 的核心取代尺度上，這些工具沒有解析度。不得推廣到所有專一性問題",
+    "chai_untested_under_ipsae": true
+  }
+}
