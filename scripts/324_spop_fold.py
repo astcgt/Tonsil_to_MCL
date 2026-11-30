@@ -221,8 +221,13 @@ def iptm_mean(name):
     for f in sorted(glob.glob(f"{d}/seed-*_sample-*/"
                               f"*_summary_confidences.json")):
         try:
-            vs.append(float(json.load(open(f))["iptm"]))
-        except (OSError, ValueError, KeyError):
+            # **單鏈的格，AF3 把 `iptm` 寫成 null**（沒有介面可言），
+            # 所以不能直接 float()。第一版沒防，一碰到 A1_spop_mono 就 TypeError。
+            v = json.load(open(f)).get("iptm")
+            if v is None:
+                continue
+            vs.append(float(v))
+        except (OSError, ValueError, KeyError, TypeError):
             continue
     return float(np.mean(vs)) if vs else float("nan")
 
@@ -251,11 +256,37 @@ def judge(outstem):
     cul3 = chain_plddt("A4_cul3_alone", {"A"})
     m_cul3 = float(np.mean(cul3)) if len(cul3) else float("nan")
     ok1 = bool(np.isfinite(m_cul3) and m_cul3 >= G1_MIN_CUL3_PLDDT)
+    sh1 = _m306.shape(cul3) if len(cul3) else {}
     out["gates"]["G1_model_capability"] = {
         "cul3_alone_plddt": m_cul3, "min_required": G1_MIN_CUL3_PLDDT,
         "n": int(len(cul3)), "pass": ok1,
+        "sd": sh1.get("sd"), "max_gap": sh1.get("max_gap"),
+        "main_sd": sh1.get("main_sd"),
+        "gap_over_main_sd": sh1.get("gap_over_main_sd"),
+        "gap_crit_95": sh1.get("gap_crit_95"),
+        "multimodal": bool(sh1.get("suspected_multimodal", False)),
+        "range": [float(np.min(cul3)), float(np.max(cul3))] if len(cul3) else None,
+        "shape_note": ("逐樣本範圍只有 1 分上下，所以即使被判多峰也動不了"
+                       "與門檻（相差 20 分以上）的比較"),
         "why": ("CUL3 NTD 同源序列充分、結構研究充分；若連它都摺不出來，"
                 "「SPOP 摺不出來」就不是 SPOP 的性質")}
+    # **依註冊「其餘比較一律不解讀」，但仍把數字記下來** ——
+    # 目的是檢查 G1 那句話本身成不成立：若某一臂其實很高，就表示我的
+    # 判定下得太強。記錄不等於解讀，所以欄位名明寫 not_interpreted。
+    arms = {}
+    for nm2, (_ch2, sp2) in cells.items():
+        v2 = chain_plddt(nm2, set(sp2) if sp2 else {"A"})
+        if not len(v2):
+            continue
+        arms[nm2] = {"plddt": float(np.mean(v2)),
+                     "sd": float(np.std(v2, ddof=1)),
+                     "chain_measured": "SPOP" if sp2 else "CUL3",
+                     "iptm": iptm_mean(nm2)}
+    out["arms_recorded_not_interpreted"] = {
+        "values": arms,
+        "why": ("註冊規定 G1 不過就不解讀其餘比較；這裡記錄是為了檢查 G1 的"
+                "敘述是否被其他臂反駁 —— 若全部同樣低，G1 的結論成立"),
+        "reference_from_320": 38.4}
     log("G1 模型能力：CUL3 單獨的平均 pLDDT %.1f（門檻 %.0f）→ %s"
         % (m_cul3, G1_MIN_CUL3_PLDDT, "過" if ok1 else "**不過**"))
     if not ok1:

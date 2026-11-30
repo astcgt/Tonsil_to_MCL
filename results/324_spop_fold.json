@@ -1,0 +1,126 @@
+{
+  "prereg": "results/324_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "question": "SPOP 模組為什麼摺不出來 —— 缺二聚體夥伴、缺 CUL3，還是 AF3 無 MSA 對這類結構域就是不行",
+  "metric": "SPOP 區域的 CA pLDDT，20 個樣本平均（pLDDT 是 per-sample）",
+  "fragments": {
+    "spop_len": 213,
+    "cul3_len": 362,
+    "spop_spans": {
+      "BTB": [
+        173,
+        297
+      ],
+      "MATH": [
+        31,
+        161
+      ]
+    },
+    "spop_fragment": [
+      162,
+      374
+    ],
+    "cul3_fragment": [
+      20,
+      381
+    ],
+    "boundaries_from": "data/structures/4eoz.pdb 的 COMPND／DBREF"
+  },
+  "rows": [],
+  "gates": {
+    "G1_model_capability": {
+      "cul3_alone_plddt": 45.417059392265195,
+      "min_required": 70.0,
+      "n": 20,
+      "pass": false,
+      "sd": 0.24339258637683672,
+      "max_gap": 0.43058011049723177,
+      "main_sd": 0.1775826809787253,
+      "gap_over_main_sd": 2.4246740060694094,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": true,
+      "range": [
+        44.68903314917127,
+        45.79983425414365
+      ],
+      "shape_note": "逐樣本範圍只有 1 分上下，所以即使被判多峰也動不了與門檻（相差 20 分以上）的比較",
+      "why": "CUL3 NTD 同源序列充分、結構研究充分；若連它都摺不出來，「SPOP 摺不出來」就不是 SPOP 的性質"
+    }
+  },
+  "coverage": {
+    "expected": 4,
+    "missing": []
+  },
+  "arms_recorded_not_interpreted": {
+    "values": {
+      "A1_spop_mono": {
+        "plddt": 40.58402582159624,
+        "sd": 0.7843739995190322,
+        "chain_measured": "SPOP",
+        "iptm": NaN
+      },
+      "A2_spop_dimer": {
+        "plddt": 39.112998826291076,
+        "sd": 0.801531787764139,
+        "chain_measured": "SPOP",
+        "iptm": 0.07150000000000002
+      },
+      "A3_spop_cul3": {
+        "plddt": 36.21599530516432,
+        "sd": 0.8085725715136096,
+        "chain_measured": "SPOP",
+        "iptm": 0.1085
+      },
+      "A4_cul3_alone": {
+        "plddt": 45.417059392265195,
+        "sd": 0.24339258637683672,
+        "chain_measured": "CUL3",
+        "iptm": NaN
+      }
+    },
+    "why": "註冊規定 G1 不過就不解讀其餘比較；這裡記錄是為了檢查 G1 的敘述是否被其他臂反駁 —— 若全部同樣低，G1 的結論成立",
+    "reference_from_320": 38.4
+  },
+  "verdict": {
+    "call": "VOID_model_cannot_do_this_class",
+    "meaning": "AF3 無 MSA 連 CUL3 NTD 都摺不出來，所以第 167 列那個替代解釋無法用這個方法排除；其餘比較不解讀"
+  },
+  "posthoc_afdb_positive_control": {
+    "label": "事後追加，不在預先註冊裡；由負責人關於儲存空間的提問觸發",
+    "source": "AlphaFold DB v6（用完整 MSA 算的），AF-Q13618-F1 與 AF-O43791-F1",
+    "values": {
+      "CUL3": {
+        "region": [
+          20,
+          381
+        ],
+        "mean_plddt": 93.69093922651922,
+        "frac_ge_70": 0.9696132596685083,
+        "n_residues": 362
+      },
+      "SPOP": {
+        "region": [
+          162,
+          374
+        ],
+        "mean_plddt": 89.96478873239431,
+        "frac_ge_70": 0.8873239436619719,
+        "n_residues": 213
+      },
+      "SPOP_BTB_core": {
+        "region": [
+          179,
+          292
+        ],
+        "mean_plddt": 93.94359649122804,
+        "frac_ge_70": 0.9649122807017544,
+        "n_residues": 114
+      }
+    },
+    "ours_no_msa": {
+      "CUL3": 45.4171,
+      "SPOP_mono": 40.6
+    },
+    "reading": "兩個結構域在有 MSA 時都摺得很有信心，所以本步驟的低信心完全是無 MSA 設定的產物 —— G1 的判定不變，但它的意義更強：**SPOP 模組在現實中是有結構的**，所以「AF3 把它擺成一團沒結構的東西」這件事更值得擔心，不是更不值得"
+  }
+}
