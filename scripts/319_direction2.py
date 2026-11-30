@@ -17,6 +17,7 @@ r = +0.0282、經驗 p = 0.513（無檢定力）。那個儀器從一開始就�
 # preflight-env: env/tonsilmcl
 import importlib.util as _u
 import json
+import math
 import os
 import sys
 
@@ -109,7 +110,7 @@ def mannwhitney_u(a, b):
     if var <= 0:
         return float(u1), float("nan"), n1, n2
     zz = (u1 - mu - 0.5) / np.sqrt(var)
-    p = 0.5 * np.math.erfc(zz / np.sqrt(2.0))      # 單尾 a > b
+    p = 0.5 * math.erfc(zz / math.sqrt(2.0))       # 單尾 a > b（np.math 已移除）
     return float(u1), float(p), n1, n2
 
 
@@ -188,18 +189,31 @@ def main():
     D = D.assign(dom=dom)
 
     # --- C4／V6：沒有單一標的可以主導活性分數 ---
+    # 佔比 = cov(z_g, act) / (k · var(act))，k = 基因數。
+    # **第一版漏了除以 k**，於是 SRXN1 算出 1.156 —— 佔比不可能 > 1，
+    # 閘門因此擋下（0.50 的門檻沒有動，錯的是公式）。
+    # 推導：act = (1/k)Σz_i ⇒ Σ_g cov(z_g, act) = k · var(act)，
+    # 所以未除以 k 時各基因加總為 k 而不是 1。
     shares = {}
+    k = len(NRF2_TARGETS)
     tot = float(np.var(act, ddof=1))
     for g in NRF2_TARGETS:
         zz = z(D[g].values)
-        shares[g] = float(np.cov(zz, act, ddof=1)[0, 1] / tot) if tot > 0 else float("nan")
+        shares[g] = (float(np.cov(zz, act, ddof=1)[0, 1] / (k * tot))
+                     if tot > 0 else float("nan"))
     worst = max(shares, key=shares.get)
     ok4 = bool(shares[worst] <= MAX_COMPONENT_SHARE)
     out["C4_component_share"] = {"shares": shares, "max_gene": worst,
                                  "max_share": shares[worst],
-                                 "limit": MAX_COMPONENT_SHARE, "pass": ok4}
-    log("C4 活性分數的變異來源：最大者 %s 佔 %.3f（上限 %.2f）→ %s"
-        % (worst, shares[worst], MAX_COMPONENT_SHARE, "過" if ok4 else "**不過（要寫明）**"))
+                                 "share_sum": float(sum(shares.values())),
+                                 "limit": MAX_COMPONENT_SHARE, "pass": ok4,
+                                 "formula": "cov(z_g, act) / (k · var(act))，k = 標的數"}
+    log("C4 活性分數的變異來源：最大者 %s 佔 %.3f（上限 %.2f，七項加總 %.3f）→ %s"
+        % (worst, shares[worst], MAX_COMPONENT_SHARE, sum(shares.values()),
+           "過" if ok4 else "**不過（要寫明）**"))
+    if not (0.98 <= sum(shares.values()) <= 1.02):
+        raise SystemExit("[319] 變異佔比加總 %.4f 不等於 1 —— 公式有誤，不繼續"
+                         % sum(shares.values()))
 
     # --- C3（決定性）：新分數有沒有在量 NRF2 活性 ---
     keap, nrf2hs, n_mut_rows = load_mutations()
