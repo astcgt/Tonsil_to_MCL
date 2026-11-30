@@ -1,0 +1,353 @@
+{
+  "prereg": "results/330_PREREGISTRATION.md",
+  "basis": "負責人 2026-12-01 對 D-023 裁示 A",
+  "new_compute": false,
+  "question": "在把 328 那道不可達的 RMSD 守門換成「在融合構築裡template 有沒有把模組拉向自己」之後，三個骨架裡哪些進得到比較、保留率排名如何",
+  "replaced_gate_only": "G3（328 的 RMSD < 5 Å）",
+  "carried_over_verbatim": [
+    "G1",
+    "G2",
+    "G4",
+    "G5",
+    "H1",
+    "H2",
+    "H3",
+    "主要量",
+    "門檻 0.80",
+    "界面定義 0.5"
+  ],
+  "G3A_reachability_reference": {
+    "cell": "327 的 P1_MAFG（融合構築）",
+    "untemplated_rmsd": 20.839,
+    "untemplated_sd": 3.134,
+    "templated_rmsd": 7.321,
+    "templated_sd": 5.028,
+    "n": 20,
+    "reduction": 13.518,
+    "sem": 1.3248,
+    "ratio": 10.2
+  },
+  "gates": {
+    "G4_coverage": {
+      "per_cell": 20,
+      "pass": true
+    },
+    "per_scaffold": {
+      "TRIM21": {
+        "module_plddt": 77.36606512605043,
+        "module_plddt_untemplated": 71.1032605042017,
+        "gain": 6.26280462184873,
+        "afdb_reference": 89.6,
+        "resolution_deficit": 18.496739495798295,
+        "binder_plddt": 60.92524999999999,
+        "binder_plddt_untemplated": 76.2446777777778,
+        "G3A": {
+          "untemplated_rmsd": 31.853177922337068,
+          "untemplated_sd": 2.6835132106616437,
+          "n_untemplated": 20,
+          "templated_rmsd": 6.240930155905358,
+          "templated_sd": 2.349383262465314,
+          "n_templated": 20,
+          "reduction": 25.61224776643171,
+          "sem_of_difference": 0.7975225660051171,
+          "reduction_in_sem": 32.11476246337007,
+          "min_required_sem": 2.0,
+          "closure_fraction": 0.8040719776493981,
+          "pass": true
+        },
+        "G1_pass": false,
+        "G3A_pass": true,
+        "sd": 2.935610471202366,
+        "range": 7.505882352941171,
+        "max_gap": 3.6618067226890645,
+        "main_sd": 0.7722356693258122,
+        "gap_over_main_sd": 4.741825414365986,
+        "gap_crit_95": 1.9780911115390203,
+        "multimodal": true,
+        "note_ordered_is_not_template_conformation": "模組 pLDDT 升到 77.4，但對 template 的 RMSD 是 6.24 Å"
+      },
+      "RNF4": {
+        "module_plddt": 77.25630281690141,
+        "module_plddt_untemplated": 63.720239436619714,
+        "gain": 13.536063380281696,
+        "afdb_reference": 91.6,
+        "resolution_deficit": 27.87976056338028,
+        "binder_plddt": 85.5223888888889,
+        "binder_plddt_untemplated": 84.92106666666666,
+        "G3A": {
+          "untemplated_rmsd": 9.044432949803252,
+          "untemplated_sd": 2.1656081699632335,
+          "n_untemplated": 20,
+          "templated_rmsd": 6.463095023798482,
+          "templated_sd": 0.6756764126078928,
+          "n_templated": 20,
+          "reduction": 2.5813379260047693,
+          "sem_of_difference": 0.5072670578879618,
+          "reduction_in_sem": 5.088715866455693,
+          "min_required_sem": 2.0,
+          "closure_fraction": 0.2854062759192573,
+          "pass": true
+        },
+        "G1_pass": true,
+        "G3A_pass": true,
+        "sd": 1.6117272511475385,
+        "range": 7.000563380281719,
+        "max_gap": 1.7461971830986158,
+        "main_sd": 1.1073283732873995,
+        "gap_over_main_sd": 1.5769461211533522,
+        "gap_crit_95": 1.9780911115390203,
+        "multimodal": false,
+        "note_ordered_is_not_template_conformation": "模組 pLDDT 升到 77.3，但對 template 的 RMSD 是 6.46 Å"
+      },
+      "SPOP": {
+        "module_plddt": 79.21763615023474,
+        "module_plddt_untemplated": 38.444183098591544,
+        "gain": 40.773453051643195,
+        "afdb_reference": 90.0,
+        "resolution_deficit": 51.555816901408456,
+        "binder_plddt": 73.48877777777778,
+        "binder_plddt_untemplated": 78.7529888888889,
+        "G3A": {
+          "untemplated_rmsd": 20.8389866476931,
+          "untemplated_sd": 3.133871587128478,
+          "n_untemplated": 20,
+          "templated_rmsd": 7.444962934902553,
+          "templated_sd": 4.864926943015913,
+          "n_templated": 20,
+          "reduction": 13.394023712790549,
+          "sem_of_difference": 1.293998942918682,
+          "reduction_in_sem": 10.350876858198687,
+          "min_required_sem": 2.0,
+          "closure_fraction": 0.6427387252188331,
+          "pass": true
+        },
+        "G1_pass": true,
+        "G3A_pass": true,
+        "sd": 1.285163703292169,
+        "range": 4.466807511737102,
+        "max_gap": 0.701830985915521,
+        "main_sd": 0.9048581170409736,
+        "gap_over_main_sd": 0.7756254518781542,
+        "gap_crit_95": 1.9780911115390203,
+        "multimodal": false,
+        "note_ordered_is_not_template_conformation": "模組 pLDDT 升到 79.2，但對 template 的 RMSD 是 7.44 Å"
+      }
+    },
+    "G3B_closure_comparability": {
+      "closure_fraction": {
+        "RNF4": 0.2854062759192573,
+        "SPOP": 0.6427387252188331
+      },
+      "spread_ratio": 2.25201328579287,
+      "max_allowed_spread": 2.0,
+      "equal_resolution": false,
+      "is_gate": false,
+      "consequence": "**解析程度不對等**，H1 的排名只能當描述"
+    },
+    "G5_iface_support": {
+      "min_positions": 10,
+      "pass": true,
+      "observed_range": [
+        40,
+        41
+      ]
+    },
+    "G2_batch_control": {
+      "ctrl_retention": 0.7577970381491845,
+      "ref_327": 0.7493,
+      "tolerance": 0.02,
+      "deviation": 0.008497038149184566,
+      "pass": true
+    }
+  },
+  "rows": [
+    {
+      "scaffold": "RNF4",
+      "target": "MAFG",
+      "retention": 0.9341431788712209,
+      "source": "步驟 328（本次重新評分）",
+      "parent_iface_contact": 0.8934756097560975,
+      "templated_iface_contact": 0.8346341463414634,
+      "ref_no_template": 0.939,
+      "delta": -0.004856821128779054,
+      "n_iface_pos": 41,
+      "n_seeds": 4,
+      "per_seed_range": 0.0013333333333332975
+    },
+    {
+      "scaffold": "RNF4",
+      "target": "MAFK",
+      "retention": 0.969210439378923,
+      "source": "步驟 328（本次重新評分）",
+      "parent_iface_contact": 0.9228658536585366,
+      "templated_iface_contact": 0.8944512195121951,
+      "ref_no_template": 0.9742,
+      "delta": -0.004989560621076916,
+      "n_iface_pos": 41,
+      "n_seeds": 4,
+      "per_seed_range": 0.0005555555555555314
+    },
+    {
+      "scaffold": "RNF4",
+      "target": "MAFF",
+      "retention": 0.9518864659051576,
+      "source": "步驟 328（本次重新評分）",
+      "parent_iface_contact": 0.9028124999999999,
+      "templated_iface_contact": 0.859375,
+      "ref_no_template": 0.9648,
+      "delta": -0.012913534094842416,
+      "n_iface_pos": 40,
+      "n_seeds": 4,
+      "per_seed_range": 0.0005555555555555314
+    },
+    {
+      "scaffold": "SPOP",
+      "target": "MAFG",
+      "retention": 0.7493,
+      "source": "步驟 327（沿用，由 G2 綁住）",
+      "ref_no_template": 0.9068,
+      "delta": -0.15750000000000008,
+      "n_iface_pos": 41,
+      "n_seeds": 4
+    },
+    {
+      "scaffold": "SPOP",
+      "target": "MAFK",
+      "retention": 0.8527,
+      "source": "步驟 327（沿用，由 G2 綁住）",
+      "ref_no_template": 0.9371,
+      "delta": -0.08440000000000003,
+      "n_iface_pos": 41,
+      "n_seeds": 4
+    },
+    {
+      "scaffold": "SPOP",
+      "target": "MAFF",
+      "retention": 0.8387,
+      "source": "步驟 327（沿用，由 G2 綁住）",
+      "ref_no_template": 0.949,
+      "delta": -0.11029999999999995,
+      "n_iface_pos": 40,
+      "n_seeds": 4
+    }
+  ],
+  "excluded_scaffolds": [
+    "TRIM21"
+  ],
+  "G3A_selftest_untemplated_as_test_arm": {
+    "per_scaffold": {
+      "TRIM21": {
+        "reduction": 0.0,
+        "reduction_in_sem": 0.0,
+        "pass": false,
+        "expected": false,
+        "ok": true
+      },
+      "RNF4": {
+        "reduction": 0.0,
+        "reduction_in_sem": 0.0,
+        "pass": false,
+        "expected": false,
+        "ok": true
+      },
+      "SPOP": {
+        "reduction": 0.0,
+        "reduction_in_sem": 0.0,
+        "pass": false,
+        "expected": false,
+        "ok": true
+      }
+    },
+    "all_correctly_rejected": true,
+    "why": "降幅恰為 0 時必須判否，否則這道守門等於永遠放行"
+  },
+  "H1_ranking": {
+    "templated_by_MAFG": [
+      "RNF4",
+      "SPOP"
+    ],
+    "untemplated": [
+      "RNF4",
+      "SPOP"
+    ],
+    "changed": false,
+    "interpretable_as_verdict": false,
+    "mafg_retention": {
+      "RNF4": 0.9341431788712209,
+      "SPOP": 0.7493
+    }
+  },
+  "H2_all_three_targets": {
+    "threshold": 0.8,
+    "per_scaffold": {
+      "RNF4": true,
+      "SPOP": false
+    },
+    "qualifying": [
+      "RNF4"
+    ]
+  },
+  "H3_deficit_vs_change": {
+    "RNF4": {
+      "resolution_deficit": 27.87976056338028,
+      "mafg_delta": -0.004856821128779054
+    },
+    "SPOP": {
+      "resolution_deficit": 51.555816901408456,
+      "mafg_delta": -0.15750000000000008
+    }
+  },
+  "V7_scale": {
+    "effect": 0.15264317887122103,
+    "what": "納入比較的骨架之間，MAFG 保留率變化量的差距",
+    "known_detectable": 0.667,
+    "known_detectable_what": "步驟 314 實測的真頭與打亂頭之差",
+    "ratio": 0.2288503431352639
+  },
+  "observation_binder_plddt_vs_retention": {
+    "not_preregistered": true,
+    "per_scaffold": {
+      "TRIM21": {
+        "binder_plddt_change": -15.319427777777804,
+        "mafg_retention_change": null,
+        "retention_computed": false
+      },
+      "RNF4": {
+        "binder_plddt_change": 0.6013222222222367,
+        "mafg_retention_change": -0.004856821128779054,
+        "retention_computed": true
+      },
+      "SPOP": {
+        "binder_plddt_change": -5.264211111111109,
+        "mafg_retention_change": -0.15750000000000008,
+        "retention_computed": true
+      }
+    },
+    "why": "步驟 329 在測「鏈上有 template 會不會讓黏合劑被預測得差」。三個骨架的黏合劑 pLDDT 變化方向不一致，所以這個效應不是template 本身的必然結果，而與骨架有關"
+  },
+  "shape_blindspot_check": {
+    "main_sd": {
+      "TRIM21": 0.7722356693258122,
+      "RNF4": 1.1073283732873995,
+      "SPOP": 0.9048581170409736
+    },
+    "any_main_sd_zero": false,
+    "why": "主群 sd = 0 時 gap_over_main_sd 變 nan、多峰會被判否；本批若全部非零，那個盲點不適用"
+  },
+  "verdict": {
+    "call": "scaffold_qualifies",
+    "included_scaffolds": [
+      "RNF4",
+      "SPOP"
+    ],
+    "excluded_scaffolds": [
+      "TRIM21"
+    ],
+    "qualifying": [
+      "RNF4"
+    ],
+    "comparison_is_two_way_not_three": true,
+    "ranking_is_descriptive_only": true,
+    "meaning": "這些骨架在三個小 MAF 上都 ≥ 0.80：['RNF4']"
+  }
+}
