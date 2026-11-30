@@ -148,6 +148,9 @@ def prepare():
 
     rng = np.random.default_rng(SAMPLE_SEED)
     edges = [(1, 10), (10, 100), (100, 1000), (1000, KD_CUT)]
+    # 分層數要與事先註冊的一致（preflight C5 會抓沒被用到的門檻常數）
+    if len(edges) != N_STRATA:
+        raise SystemExit("[307] 分層數 %d ≠ 事先註冊的 %d" % (len(edges), N_STRATA))
     picked = []
     for lo, hi in edges:
         pool = [r for r in binders if lo <= r["kd"] < hi]
