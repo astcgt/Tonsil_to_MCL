@@ -1,0 +1,195 @@
+{
+  "prereg": "results/301_PREREGISTRATION.md",
+  "owner_decision": "D-014：兩個模型都要過、開多點重設計（2026-11-30）",
+  "model_free_source": "Vinson, Acharya & Taparowsky, BBA 1759:4-12 (2006) Table 1，實測 ΔΔΔG_int",
+  "model_caution": "Mitic et al., Protein Science 2025 (PMC12723748)：AF 的信心分數無法區分 L-zip 伴侶相容性；兩個同源模型一致不構成獨立驗證",
+  "muts": {
+    "R1_M29N": [
+      [
+        29,
+        "N"
+      ]
+    ],
+    "R2_A50N": [
+      [
+        50,
+        "N"
+      ]
+    ],
+    "R3_M29N_A50N": [
+      [
+        29,
+        "N"
+      ],
+      [
+        50,
+        "N"
+      ]
+    ],
+    "R4_M29N_A50N_L36V": [
+      [
+        29,
+        "N"
+      ],
+      [
+        50,
+        "N"
+      ],
+      [
+        36,
+        "V"
+      ]
+    ],
+    "R5_M29N_A50N_L36V_L43N": [
+      [
+        29,
+        "N"
+      ],
+      [
+        50,
+        "N"
+      ],
+      [
+        36,
+        "V"
+      ],
+      [
+        43,
+        "N"
+      ]
+    ],
+    "R6_L15N": [
+      [
+        15,
+        "N"
+      ]
+    ],
+    "R7_Q44E": [
+      [
+        44,
+        "E"
+      ]
+    ],
+    "R8_M29N_A50N_Q44E": [
+      [
+        29,
+        "N"
+      ],
+      [
+        50,
+        "N"
+      ],
+      [
+        44,
+        "E"
+      ]
+    ],
+    "S1_M29I": [
+      [
+        29,
+        "I"
+      ]
+    ],
+    "S2_M29V": [
+      [
+        29,
+        "V"
+      ]
+    ]
+  },
+  "candidates": [
+    "R1_M29N",
+    "R2_A50N",
+    "R3_M29N_A50N",
+    "R4_M29N_A50N_L36V",
+    "R5_M29N_A50N_L36V_L43N",
+    "R6_L15N",
+    "R7_Q44E",
+    "R8_M29N_A50N_Q44E"
+  ],
+  "sensitivity_controls": [
+    "S1_M29I",
+    "S2_M29V"
+  ],
+  "coverage": {
+    "chai": {
+      "n_cells": 143,
+      "n_missing": 0,
+      "missing": [],
+      "n_short": 0,
+      "short": [],
+      "n_over": 0
+    },
+    "af3": {
+      "n_cells": 143,
+      "n_missing": 0,
+      "missing": [],
+      "n_short": 0,
+      "short": [],
+      "n_over": 0
+    }
+  },
+  "G4_batch_control": {
+    "D1_best_FOSL1_gap": 0.026153686642646723,
+    "ref": 0.0269,
+    "tol": 0.02,
+    "pass": true
+  },
+  "G3_model_sensitivity": {
+    "threshold_sd": 1.0,
+    "by_model": {
+      "chai": {
+        "rows": [
+          {
+            "target": "MAFG",
+            "delta_vs_D1": -0.0017892628908157127,
+            "scram_sd": 0.05596929032756636,
+            "drop_in_sd": 0.031968654244923546
+          },
+          {
+            "target": "MAFK",
+            "delta_vs_D1": 0.031173151731491044,
+            "scram_sd": 0.04131823693048323,
+            "drop_in_sd": -0.75446471213036
+          },
+          {
+            "target": "MAFF",
+            "delta_vs_D1": 0.21675114482641222,
+            "scram_sd": 0.055864635563509665,
+            "drop_in_sd": -3.8799348217352794
+          }
+        ],
+        "pass": false
+      },
+      "af3": {
+        "rows": [
+          {
+            "target": "MAFG",
+            "delta_vs_D1": -0.0030000000000001137,
+            "scram_sd": 0.02337339918526367,
+            "drop_in_sd": 0.12835103598844694
+          },
+          {
+            "target": "MAFK",
+            "delta_vs_D1": -0.0014999999999999458,
+            "scram_sd": 0.01832455930395627,
+            "drop_in_sd": 0.08185735739227824
+          },
+          {
+            "target": "MAFF",
+            "delta_vs_D1": 0.0014999999999999458,
+            "scram_sd": 0.019708400559953588,
+            "drop_in_sd": -0.07610967695916762
+          }
+        ],
+        "pass": false
+      }
+    },
+    "both_blind": true
+  },
+  "verdict": {
+    "call": "VOID_models_blind",
+    "reason": "兩個模型都看不見 4.6 kcal/mol 的破壞，所以它們對 1–3 kcal/mol 的選擇性設計沒有解析度",
+    "consequence": "本專案不再用結構預測模型判斷捲曲螺旋的伴侶選擇性"
+  }
+}
