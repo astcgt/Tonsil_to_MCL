@@ -290,11 +290,16 @@ def write_queue(jobs):
     os.replace(tmp, Q)
 
 
-def take_job(cpu_cap, gpus, max_util=None, ram_margin=8192):
+def take_job(cpu_cap, gpus, max_util=None, ram_margin=8192, prefer_gpu=None):
     """取一個**當下資源滿足**的工作；高優先、先排先取。原子操作。
 
     資源有三種：CPU 執行緒、GPU 顯存、**cgroup 記憶體**。
     少管第三種的後果見 `cgroup_mem()` 的註解（三個工作被 OOM 殺掉）。
+
+    `prefer_gpu`：**接力用**（負責人 2026-11-30 要求「一個任務跑完緊接著下一個，
+    避免卡被別人搶走」）。剛跑完工作的 worker 把那張卡傳進來，在資源條件
+    **同樣**滿足的前提下優先用它。**不放寬任何檢查** ——
+    使用率門檻與記憶體檢查照舊，否則會擠掉別人的工作（這台機器是共用的）。
     """
     with Flock():
         jobs = read_queue()
@@ -317,7 +322,11 @@ def take_job(cpu_cap, gpus, max_util=None, ram_margin=8192):
                 need = int(j.get("vram", 0))
                 cand = [g for g in gpus if free.get(g, 0) >= need]
                 if cand:
-                    g = max(cand, key=lambda x: free.get(x, 0))
+                    # 接力：剛用過的那張卡若同樣滿足條件就優先，否則挑最空的
+                    if prefer_gpu is not None and prefer_gpu in cand:
+                        g = prefer_gpu
+                    else:
+                        g = max(cand, key=lambda x: free.get(x, 0))
                     jobs.pop(k)
                     write_queue(jobs)
                     # 立刻登記保留額，避免另一個 worker 看到同一塊空閒顯存
@@ -335,15 +344,34 @@ def release(job, gpu):
 
 
 # -------------------------------------------------------------- worker ---
+# 接力參數（負責人 2026-11-30 要求「一個任務跑完緊接著下一個」）
+GRACE_TRIES = 8          # 剛放手後最多快速重試幾次
+GRACE_SLEEP = 2          # 每次間隔（秒）—— 合計約 16 秒，覆蓋使用率殘影的衰減
+
+
 def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None,
            ram_margin=8192):
     idle = 0
+    last_gpu = None          # 剛跑完的那張卡（接力用）
+    grace = 0                # 接力寬限：剛放手時用短間隔快速重試，不要睡滿
     while True:
         if os.path.exists(STOP):
             log("worker %d 收到停止哨兵，收工" % wid)
             return
-        got = take_job(cpu_cap, gpus, max_util, ram_margin)
+        got = take_job(cpu_cap, gpus, max_util, ram_margin,
+                       prefer_gpu=last_gpu)
         if not got:
+            # **接力（負責人 2026-11-30 要求）**：一個工作剛跑完時，
+            # `nvidia-smi` 讀到的使用率還可能是我們自己那個工作的殘影，
+            # 於是 `take_job` 會判「卡在忙」而回 None，接著睡滿 idle_sleep（20 秒）——
+            # 那 20 秒就是別人把卡搶走的窗口。
+            # 所以剛放手後給 GRACE_TRIES 次短間隔重試，**且不放寬任何資源檢查**
+            # （使用率門檻與記憶體檢查照舊，否則會擠掉別人的工作）。
+            if grace > 0:
+                grace -= 1
+                time.sleep(GRACE_SLEEP)
+                continue
+            last_gpu = None
             idle += 1
             if idle % 20 == 1:
                 log("worker %d 待命（佇列無可執行工作，已等 %d 秒）"
@@ -409,6 +437,9 @@ def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None,
         release(job, gpu)
         if os.path.exists(rf):
             os.remove(rf)
+        # 接力：記住這張卡，並開啟寬限期，讓下一個工作緊接著上
+        last_gpu = gpu
+        grace = GRACE_TRIES if gpu is not None else 0
 
 
 def reap_orphans():
