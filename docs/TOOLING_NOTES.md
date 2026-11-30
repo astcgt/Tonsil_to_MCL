@@ -523,3 +523,30 @@ for j in m.live_jobs():
 工作本身會跑完（它自成 process group），但**完成紀錄不會寫進 `done.jsonl`**，
 `run/*.json` 會留成殘檔。所以重啟要挑「沒有工作在跑」的時機，
 或接受那一筆要手動數產物確認。
+
+## 背景池要用 `setsid`，否則工作階段一結束就全沒了（2026-11-30 實測）
+
+**現象**：工作階段重啟後，`gpu_pool` 與 `cpu_pool` 的 PID 都已死，
+而 `results/sched/run/` 裡留著 **5 筆紀錄** —— 狀態查詢因此顯示「執行中 5」。
+實際上那 5 筆的 PID 全部不存在：**工作被連帶殺掉了，紀錄沒人清**。
+（這次沒有孤兒，但孤兒也可能發生 —— 工作自成 process group，
+若池先死而工作還活著，紀錄就永遠不會被更新。）
+
+**原因**：`nohup ... &` 只擋 SIGHUP，**擋不住工作階段收尾時對整個 process group 送的訊號**。
+
+**做法**：啟動池一律加 `setsid` 並重導 stdin：
+`setsid nohup <python> -I scripts/260_scheduler.py run --pool gpu_pool
+--gpus 3,4,5,6 --workers 8 --cpu-threads 40 --idle-sleep 15
+--ram-margin 8192 --gpu-max-util 25 > results/sched/gpu_pool.log 2>&1 < /dev/null &`
+
+**重啟後的固定三步**（順序不能換）：
+1. 逐筆檢查 `results/sched/run/*.json` 的 PID 是否存在（`/proc/<pid>`）——
+   **先分清孤兒與殘檔**；
+2. 只有在確認沒有孤兒之後才刪殘檔與 `results/gpu*_*.json` 保留額；
+3. 重新排入未完成的工作 —— 本專案的執行腳本都會**跳過已完成的格**，
+   所以直接重排同一個工作即可，不會重跑。
+
+**順帶兩個小坑**：`260_scheduler.py` 的 `run` 子命令**沒有** `--res` 參數
+（寫了直接 exit 2）；而這一節第一次寫入時我把 heredoc 的結束符打錯，
+整段指令被當成文字寫進本檔 —— 同一天第三次踩 heredoc，
+所以長內容改用 Python 寫檔，不用 heredoc。
