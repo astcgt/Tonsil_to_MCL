@@ -275,7 +275,7 @@ def fetch_one(name, is_tar, st):
     return True
 
 
-def status():
+def status(du=False):
     st = load_state()
     tot = len(FILES)
     done = sum(1 for n, t in FILES if done_marker(n, t))
@@ -284,7 +284,12 @@ def status():
         r = st.get(n, {})
         mark = "✓" if done_marker(n, t) else " "
         print("  %s %-62s %s" % (mark, n, r.get("status", "未開始")))
-    if os.path.exists(DB_DIR):
+    # **`du` 預設不跑。** 2026-12-01 事故：這支的 `--status` 被當成 gpusched 的
+    # `--done` 檢查，而 `du -sh` 要掃 342 GB／約 20 萬個檔的 NFS 樹 ——
+    # 工作本體 06:12:07 正常結束，完成檢查卻卡住不回，於是排程器報
+    # 「程式已不存在但沒有完成紀錄」的 ALERT。
+    # **完成檢查必須便宜**：要看佔用就自己加 `--du`。
+    if du and os.path.exists(DB_DIR):
         out = subprocess.run(["du", "-sh", DB_DIR], capture_output=True,
                              text=True)
         print("目前佔用：%s" % out.stdout.strip())
@@ -294,9 +299,11 @@ def status():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--du", action="store_true",
+                    help="順便算磁碟佔用（慢，會掃整棵 NFS 樹；完成檢查不要用）")
     a = ap.parse_args()
     if a.status:
-        return status()
+        return status(a.du)
     os.makedirs(DB_DIR, exist_ok=True)
     # **先攤平**：若上一次是用舊版（會留下巢狀的 mmcif_files/mmcif_files）解壓的，
     # 這裡補做。放在 fetch_one 之外，因為 done_marker 判完成時會跳過 fetch_one，
