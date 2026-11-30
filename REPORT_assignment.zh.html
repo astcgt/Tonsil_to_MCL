@@ -354,11 +354,11 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="zh-Hant">2.8 檢定紀錄的內容，以及仍無法解釋者</h3>
 
   
-  <p lang="zh-Hant">倉庫內的報告逐列記錄 184 項檢定並標明判定：39 項是我們發表後又撤回或更正的自家結論、53 項是我們提出後被否決的假設、46 項是發現並修正的方法陷阱、38 項在受質疑後原結論維持、8 項檢定力不足。維持與失敗以同樣的精度列出。</p>
+  <p lang="zh-Hant">倉庫內的報告逐列記錄 185 項檢定並標明判定：40 項是我們發表後又撤回或更正的自家結論、53 項是我們提出後被否決的假設、46 項是發現並修正的方法陷阱、38 項在受質疑後原結論維持、8 項檢定力不足。維持與失敗以同樣的精度列出。</p>
 
   <table class="tight">
     <caption><b lang="zh-Hant">表 5 ｜ 部分被推翻的假設。</b>
-      <span lang="zh-Hant">完整的 184 項清單見倉庫內的報告。</span></caption>
+      <span lang="zh-Hant">完整的 185 項清單見倉庫內的報告。</span></caption>
     <thead><tr>
       <th style="width:30%"><span lang="zh-Hant">假設</span></th>
       <th style="width:70%"><span lang="zh-Hant">它如何被推翻</span></th>
@@ -397,7 +397,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <div class="methods">
 
   
-  <p lang="zh-Hant">所有原始資料皆為公開，本研究未自行產生任何實驗資料。人類扁桃體圖譜與 MCL multiome 檢體 M102/M413（Zenodo 8373756）；22 例全基因組 MCL 體細胞突變（16098829）；含 inferCNV 標籤的 MCL 亞克隆（18200523）；11 位病人 MCL scRNA 隊列（GEO GSE303064）；GRCh38 搭配 GENCODE v44；JASPAR2024 CORE vertebrates；PDB 7X5E 與 8YOQ；DepMap CRISPR 基因效應；PIONEER2 介面預測（串流過濾，不轉載）；PubMed E-utilities。模型：AlphaGenome 2、ESM-2 650M、Boltz-2、RFdiffusion3、ProteinMPNN、Borzoi，以及自行重寫並與官方工具核對一致的 IPSAE。未使用 AlphaFold 3，因其權重需向 DeepMind 申請，而 Boltz-2 為同級的開源模型。</p>
+  <p lang="zh-Hant">所有原始資料皆為公開，本研究未自行產生任何實驗資料。人類扁桃體圖譜與 MCL multiome 檢體 M102/M413（Zenodo 8373756）；22 例全基因組 MCL 體細胞突變（16098829）；含 inferCNV 標籤的 MCL 亞克隆（18200523）；11 位病人 MCL scRNA 隊列（GEO GSE303064）；GRCh38 搭配 GENCODE v44；JASPAR2024 CORE vertebrates；PDB 7X5E 與 8YOQ；DepMap CRISPR 基因效應；PIONEER2 介面預測（串流過濾，不轉載）；PubMed E-utilities。模型：AlphaGenome 2、ESM-2 650M、Boltz-2、RFdiffusion3、ProteinMPNN、Borzoi、AlphaFold 3，以及依公開程式碼自行重寫的 IPSAE（<b>未</b>與官方工具對跑）。結合劑篩選以 Boltz-2 評分（AlphaFold 3 同級的開源模型）；AlphaFold 3 的權重其後取得，之後所有共摺疊複測均使用它。</p>
 
   
   <p lang="zh-Hant">倉庫包含依執行順序編號的所有腳本、彙總結果與各版報告。第 1 節可由 <span class="mono">110_revisit_fig7.py</span> 與 <span class="mono">111_fig_revisit.py</span> 完整重現；分化配對 <span class="mono">15_residual_core.py</span>、motif 富集 <span class="mono">27_motif_enrichment.py</span>、外部驗證 <span class="mono">91_alphagenome.py</span> 與 <span class="mono">92_ag_cellcond.py</span>、介面評分 <span class="mono">93_ipsae.py</span>。含細胞條碼的逐細胞表格、各病人的變異位點、原始定序資料與模型權重均刻意排除。</p>
