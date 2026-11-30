@@ -1,0 +1,46 @@
+{
+  "prereg": "results/308_PREREGISTRATION.md",
+  "data": "DepMap 24Q4（本機）",
+  "zero_gpu": true,
+  "sign_convention": "gene effect 負值 = 依賴；若 BACH1 主導使擋 MAFG 變無害 → 正相關",
+  "C1_lines": {
+    "n_lines": 1103,
+    "min_required": 500,
+    "pass": true
+  },
+  "C0_reproduce_237": {
+    "r": 0.07755517687238353,
+    "reference": 0.0776,
+    "tol": 0.01,
+    "n": 1103,
+    "pass": true
+  },
+  "H1": {
+    "r": 0.02818264684782101,
+    "n": 1103,
+    "statistic": "Pearson(log2(BACH1/NFE2L2) TPM, MAFG gene effect)",
+    "note": "TPM 檔是 log1p，先還原再取比值（依預先註冊）",
+    "spearman_secondary": 0.023270394673350927,
+    "spearman_p": 0.44007199126483454,
+    "spearman_note": "次要，僅為與步驟 237 的統計量可比"
+  },
+  "C2_empirical_null": {
+    "n_null_pairs": 1000,
+    "seed": 0,
+    "null_median": -0.0003766133935152522,
+    "null_p95": 0.0768257142541496,
+    "percentile_of_H1": 0.753,
+    "empirical_p_two_sided": 0.513,
+    "null_shape": {
+      "sd": 0.04047010438820998,
+      "max_gap": 0.014072063106360985,
+      "suspected_multimodal": false
+    }
+  },
+  "verdict": {
+    "call": "direction_risk_not_detected_sign_consistent",
+    "r": 0.02818264684782101,
+    "empirical_p": 0.513,
+    "meaning": "方向一致但未達經驗顯著；**不得解讀為風險不存在**"
+  }
+}
