@@ -363,7 +363,18 @@ AF3 單一雙鏈複合體（189 token）4 seeds × 5 samples = 20 個模型 **�
 
 **挑版本，不要挑最新**：`cuda-compat-12-6`（560.35.03）會丟
 `CUDA_ERROR_SYSTEM_DRIVER_MISMATCH`。**要用 `LD_LIBRARY_PATH`，不要用 `LD_PRELOAD`**
-（`LD_PRELOAD` 掛同一個 `libcuda.so.1` 也會丟同一個錯）。
+~~（`LD_PRELOAD` 掛同一個 `libcuda.so.1` 也會丟同一個錯）~~
+
+**←（2026-11-30 更正括號這句）重測後不成立。** 用同一份 `tools/cuda_compat123`，
+`LD_PRELOAD` 掛 12-3 的 `libcuda.so.1`、不設 `LD_LIBRARY_PATH`，JAX 0.10.2 照樣在 GPU 上跑
+（`[CudaDevice(id=0)]`，載入 `libcuda.so.545.23.08`）；改掛 12-6 才丟
+`CUDA_ERROR_SYSTEM_DRIVER_MISMATCH` 並**默默退回 CPU**。錯誤來自 12-6 本身，不是 `LD_PRELOAD`
+（當時只測了 12-6 就下結論，兩個變因混在一起）。仍然建議 `LD_LIBRARY_PATH`，理由改成：
+它讓整個 `compat/` 目錄以同一版本生效（實測 JIT 後載入同版的 `libnvidia-ptxjitcompiler`，
+`LD_PRELOAD` 時看不到它），也是 NVIDIA 文件寫的做法。誠實清單第 128 列同步更正。
+
+另一個坑（同次重測）：驅動拒絕時 **JAX 會退回 CPU、結束碼仍是 0**，只看結束碼會誤以為成功；
+要檢查 `jax.devices()` 裡有沒有 GPU。
 
 **共用顯卡時 `XLA_PYTHON_CLIENT_PREALLOCATE=false` 要帶**：XLA 預設會搶約九成顯存，
 卡上有別人的工作時會噴 `CUDA_ERROR_OUT_OF_MEMORY`（它會自己退讓重試並跑完，但浪費時間）。
