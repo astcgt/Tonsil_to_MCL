@@ -54,6 +54,18 @@ REQUIRED_HEADS = [
 
 PLACEHOLDERS = ("（待填）", "(待填)", "TODO", "TBD", "XXX", "<填")
 
+# A5 多峰時「尺度怎麼處理」的可接受寫法。
+# **刻意放寬過一次**（2026-12-01）：原本只認「不以 sd／改用／不當尺度／不做 sd」，
+# 於是「沒有被當成任何尺度使用」這種意思完全正確的寫法被判 FAIL ——
+# 偏嚴的誤判只會訓練作者改措辭，不會讓他想問題。陰性對照見 selftest 的 TPL 段。
+A5_SCALE_HANDLED = re.compile(
+    r"不(?:以|用|拿|做)\s*sd"
+    r"|不當尺度"
+    r"|改(?:用|以|看|成)"
+    r"|沒(?:有)?被當成[^。\n]{0,16}尺度"
+    r"|sd[^。\n]{0,24}不是[^。\n]{0,16}尺度",
+    re.I)
+
 
 class Report(object):
     def __init__(self, title):
@@ -245,10 +257,13 @@ def a5_denominator(text, rep):
                 "（最大間隔 ÷ 主群 sd，臨界值按 n 模擬），把結果寫進來")
         return
     if mm.group(1) == "是":
-        if not re.search(r"不以\s*sd|改用|不當尺度|不做 sd", sec):
+        if not A5_SCALE_HANDLED.search(sec):
             rep.add(FAIL, "A5",
                     "判定為多峰，但沒有交代尺度怎麼處理 —— "
-                    "多峰時 sd 不是有意義的尺度（第 155 列）")
+                    "多峰時 sd 不是有意義的尺度（第 155 列）。"
+                    "可接受的寫法：不以／不用／不拿／不做 sd、不當尺度、"
+                    "改用／改以／改看／改成…、「沒被當成…尺度」、"
+                    "「sd…不是…尺度」")
             return
         rep.add(OK, "A5", "虛無多峰且已交代尺度處理（sd %.4g、最大間隔 %.4g）"
                 % (sd, gap))
@@ -504,7 +519,7 @@ TEMPLATE = """# 步驟 {step} 結論稽核
 
 **稽核時間**：{now}
 **對應預先註冊**：results/{step}_PREREGISTRATION.md
-**判定**：維持
+**判定**：TODO
 
 ## 結論句
 
@@ -658,6 +673,87 @@ CASES = [
 ]
 
 
+def _fill_template_mechanically():
+    """把範本的每個欄位機械式填成「不適用」。
+
+    **為什麼要有這個檢定**：範本如果預設填好了合格的值，沒動它的作者也會過關 ——
+    守門就等於永遠放行。本專案一晚上踩到四處同一類：
+    「同一種物理量嗎：是」、「多峰判定：否」、背景示範行自己符合 A6 的正則、
+    以及**範本預設 `判定：維持`**（五類裡最有利的那個）。
+    公用 postflight 還多一處：A5 的豁免正則被自己的說明行觸發。
+    所以這個檢定常駐：填滿「不適用」之後，硬關卡必須照樣不通過。
+    """
+    import re as _re
+    t = TEMPLATE.format(step="999", now="2026-01-01 00:00 (+0800)")
+    t = _re.sub(r"（待填[^）]*）", "不適用", t)
+    t = t.replace("〈出處或 results/... 路徑〉", "不適用")
+    t = t.replace("前提 → 推論（證據：results/...）", "不適用")
+    t = t.replace("（引用 results/...）", "不適用")
+    t = t.replace("TODO", "不適用")
+    t = _re.sub(r"(?m)^(- [^：\n]*：)\s*$", r"\1不適用", t)
+    t = _re.sub(r"(?m)^(- 樣本數：n =)\s*$", r"\1 不適用", t)
+    t = _re.sub(r"(?m)^-\s*$", "- 不適用", t)
+    return t
+
+
+# 範本與措辭的常駐檢定。
+# (標題, 文字, 必須 FAIL 的檢查碼集合 或 None=必須全過)
+TPL_CASES = [
+    ("TPL1 未填的範本（佔位符與判定都該被抓到）",
+     TEMPLATE.format(step="999", now="2026-01-01 00:00 (+0800)"),
+     {"A2", "A3"}),
+    ("TPL2 機械式填「不適用」的範本（硬關卡不得降級）",
+     _fill_template_mechanically(),
+     {"A4", "A5", "A6", "A7", "A8"}),
+]
+
+# A5 多峰分支的措辭：該過的要過、該否的要否（放寬之後的陰性對照）
+A5_WORDING_CASES = [
+    ("多峰臂不以 sd 當尺度，改用保留率", True),
+    ("TRIM21 臂的 sd 沒有被當成任何尺度使用", True),
+    ("這一臂不拿 sd 當尺度", True),
+    ("sd 在多峰時不是有意義的尺度", True),
+    ("改以格間差距當尺度", True),
+    ("我們有注意到這件事", False),
+    ("多峰不影響結論", False),
+    ("分布有兩群", False),
+]
+
+
+def selftest_template():
+    """回傳失敗數。範本與措辭的檢定，與 CASES 分開計數。"""
+    n_bad, n_tot = 0, 0
+    for title, text, expect in TPL_CASES:
+        n_tot += 1
+        rep = Report("(內部)")
+        for fn in CHECKS:
+            fn(text, rep)
+        codes = sorted(set(r[1] for r in rep.rows if r[0] == FAIL))
+        if expect is None:
+            good = not codes
+            detail = "無 FAIL" if good else "預期全過，卻 FAIL 於 %s" % "、".join(codes)
+        else:
+            missing = expect - set(codes)
+            good = not missing
+            detail = ("擋下於 %s" % "、".join(codes)) if good else                      ("**沒擋下** —— 少了 %s（實際 FAIL：%s）"
+                      % ("、".join(sorted(missing)), "、".join(codes) or "無"))
+        print("%s %-56s %s" % ("  ok " if good else "FAIL ", title, detail))
+        if not good:
+            n_bad += 1
+    bad_w = [(w, want) for w, want in A5_WORDING_CASES
+             if bool(A5_SCALE_HANDLED.search(w)) != want]
+    n_tot += 1
+    if bad_w:
+        n_bad += 1
+        print("FAIL  %-56s %s" % ("TPL3 A5 措辭的正反對照",
+                                  "判錯：%s" % "；".join(w for w, _ in bad_w)))
+    else:
+        print("  ok  %-56s %s" % ("TPL3 A5 措辭的正反對照",
+                                  "%d 句全部判對（含 3 句陰性）"
+                                  % len(A5_WORDING_CASES)))
+    return n_bad, n_tot
+
+
 def selftest():
     print("=" * 72)
     print("313 自我檢定：用誠實清單裡的真實錯誤餵進去，看擋不擋得下來")
@@ -683,8 +779,11 @@ def selftest():
             n_bad += 1
             for r in fails:
                 print("        · %s %s" % (r[1], r[2]))
+    nb_t, nt_t = selftest_template()
+    n_bad += nb_t
+    tot = len(CASES) + nt_t
     print("-" * 72)
-    print("自我檢定：%d/%d 通過" % (len(CASES) - n_bad, len(CASES)))
+    print("自我檢定：%d/%d 通過" % (tot - n_bad, tot))
     return n_bad
 
 
