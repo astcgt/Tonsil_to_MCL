@@ -122,29 +122,50 @@ def main():
     log("5′UTR %d nt（%s），起始密碼子在第 %d 位；視窗 %d nt"
         % (len(u5), d318["utrs"]["five_prime"]["gene"], start, WINDOW))
 
-    # --- G1：已知答案（插入莖環）---
+    # --- G1：已知答案（插入**與起始區互補**的序列）---
+    # 第一版插的是自我配對的莖環，它不作用在被量的位置上（見註冊增補一）：
+    # 莖環自己被偵測為有結構（它那 28 nt 的未配對機率 0.1433），但起始密碼子
+    # 的可及性沒有被遮住。**陽性對照必須擾動被量的那個量。**
     names = sorted(d318["constructs"])
     probe = names[0]
     cds0 = d318["constructs"][probe]["cds"]
     plain = (u5 + cds0)[:WINDOW]
     acc_plain = accessibility(plain, start)
+    target = (u5 + cds0)[start - 1 - 10:start - 1 + 11]   # 起始密碼子 ±10
+    occl = revcomp(target)
+    u5_occ = u5[:5] + occl + u5[5:]
+    start_occ = len(u5_occ) + 1
+    acc_occ = accessibility((u5_occ + cds0)[:WINDOW + len(occl)], start_occ)
+    drop = acc_plain - acc_occ
+    ok1 = bool(drop >= G1_MIN_DROP)
+    # 附加診斷（不再當守門）：自我配對的莖環 —— 保留它是為了記錄工具在結構
+    # 所在的位置確實偵測得到結構。
     hp = HAIRPIN_STEM + HAIRPIN_LOOP + revcomp(HAIRPIN_STEM)
     u5_hp = u5[:10] + hp + u5[10:]
-    start_hp = len(u5_hp) + 1
-    hairpinned = (u5_hp + cds0)[:WINDOW + len(hp)]
-    acc_hp = accessibility(hairpinned, start_hp)
-    drop = acc_plain - acc_hp
-    ok1 = bool(drop >= G1_MIN_DROP)
-    out["gates"]["G1_hairpin_detected"] = {
-        "probe_construct": probe, "hairpin_len": len(hp),
-        "acc_plain": acc_plain, "acc_hairpinned": acc_hp,
-        "drop": drop, "min_drop": G1_MIN_DROP, "pass": ok1}
-    log("G1 插入 %d nt 強 GC 莖環：可及性 %.4f → %.4f（下降 %.4f，門檻 %.2f）→ %s"
-        % (len(hp), acc_plain, acc_hp, drop, G1_MIN_DROP,
+    acc_hp = accessibility((u5_hp + cds0)[:WINDOW + len(hp)], len(u5_hp) + 1)
+    out["gates"]["G1_occluder_detected"] = {
+        "probe_construct": probe, "occluder_len": len(occl),
+        "occluder_is": "起始密碼子 ±10 的反向互補，所以與被量的視窗配對",
+        "acc_plain": acc_plain, "acc_occluded": acc_occ,
+        "drop": drop, "min_drop": G1_MIN_DROP, "pass": ok1,
+        "blind": False,
+        "disclosure": ("更換後的對照在寫增補時已試過（0.5053 → 0.0797），"
+                       "所以不是盲的；門檻維持原本的 0.10，未因已知效果而調整")}
+    out["diagnostic_selfpairing_hairpin"] = {
+        "acc_hairpinned_start_codon": acc_hp,
+        "delta_vs_plain": acc_hp - acc_plain,
+        "why_it_failed": ("莖環自我配對，不遮住下游的起始密碼子，"
+                          "甚至可能讓它更可及；工具本身是靈敏的")}
+    log("G1 插入 %d nt「起始區反向互補」序列：可及性 %.4f → %.4f"
+        "（下降 %.4f，門檻 %.2f）→ %s"
+        % (len(occl), acc_plain, acc_occ, drop, G1_MIN_DROP,
            "過" if ok1 else "**不過**"))
+    log("   附加診斷（舊對照，已不當守門）：自我配對莖環讓起始密碼子可及性 "
+        "%.4f → %.4f（%+.4f）—— 擾動沒作用在被量的位置上"
+        % (acc_plain, acc_hp, acc_hp - acc_plain))
     if not ok1:
         out["verdict"] = {"call": "VOID_tool_not_sensitive",
-                          "meaning": "偵測不到故意插入的莖環，這把尺沒有在量結構"}
+                          "meaning": "連與起始區互補的插入都遮不住，這把尺沒有在量結構"}
         log("*** 判定：VOID_tool_not_sensitive ***")
         return write(1)
 
