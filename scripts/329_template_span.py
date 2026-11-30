@@ -543,6 +543,31 @@ def judge(outstem):
                 "binder_plddt", {}).get("sd"),
             "note": "改用同一批資料的格內 sd，合法且不循環"}}
 
+    # 觀測到的尺度（上面的 V7_scale 記的是「門檻」，稽核要引用的是「實測效應」）
+    obs = {}
+    for k in usable:
+        obs[k] = {
+            "retention_drop": h2[k]["retention_drop"],
+            "known_detectable": 0.667,
+            "ratio_vs_known_detectable": h2[k]["retention_drop"] / 0.667,
+            "binder_plddt_drop": h1[k]["binder_plddt_drop"],
+            "binder_drop_in_within_cell_sd": h1[k]["drop_in_within_cell_sd"]}
+    out["V7_scale_observed"] = {
+        "per_arm": obs,
+        "note": ("保留率用步驟 314 的真頭／打亂頭之差 0.667 當已知可偵測效應；"
+                 "黏合劑 pLDDT 的那個參照比值 < 0.10，所以改用格內 sd（預先註冊第 7 節）")}
+    # 每個標的「相對自己全跨距降幅」的一半 —— 預先註冊把門檻寫成 MAFG 推出的固定值，
+    # 這一欄是**事後**的逐標的版本，只作紀錄，不改判定。
+    out["posthoc_per_target_half"] = {
+        "not_preregistered": True,
+        "MAFK": {"own_full_span_drop": 0.0844, "own_half": 0.0422,
+                 "observed_drop": h2.get("span060_MAFK", {}).get("retention_drop"),
+                 "would_reach": bool(h2.get("span060_MAFK", {}).get(
+                     "retention_drop", 0) >= 0.0422)},
+        "why": ("註冊寫的是「相對 78.7530 的降幅 ≥ 5.5324 的一半」與「0.1575 的一半」，"
+                "兩個基準都是 MAFG 的，所以 H1／H2 如註冊是 MAFG 的判定；"
+                "MAFK 用同一個固定值比較是規格不精確之處，逐標的版本列在這裡供參")}
+
     reaches_h1 = [k for k, v in h1.items() if v["reaches_half"]]
     reaches_h2 = [k for k, v in h2.items() if v["reaches_half"]]
     if reaches_h1 or reaches_h2:
