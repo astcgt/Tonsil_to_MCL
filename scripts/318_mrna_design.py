@@ -352,11 +352,19 @@ def main():
     if not prots:
         sys.exit("[318] 取不到任何構築序列")
 
-    # --- 最佳化 ＋ G1／G2 ---
+    # --- 最佳化 ＋ G1／G2／G4 ---
     rarest = {aa: fam[aa][-1][0] for aa in fam}
-    g1_bad, g2_bad, g3c_bad = [], [], []
+    g1_bad, g2_bad, g3c_bad, g4_bad = [], [], [], []
+    met_added = {}
     for name in sorted(prots):
         prot = prots[name]
+        # **mRNA 必須以 AUG 起始。** 本專案設計的黏合劑是 de novo 序列，
+        # 以白胺酸開頭（`LAAGGSVDTEKL…`），所以第一版輸出的 CDS 以 `CTG` 起始、
+        # **根本沒有起始密碼子**。而 G3② 只檢查了「5′UTR 裡沒有不想要的 ATG」，
+        # 從來沒檢查「該有 ATG 的地方有 ATG」—— 檢查了不想要的，漏掉了必須要的。
+        if not prot.startswith("M"):
+            prot = "M" + prot
+            met_added[name] = True
         cds = optimise(prot, fam) + STOP
         back = translate(cds)
         if back[:-1] != prot or back[-1] != "*":
@@ -371,8 +379,12 @@ def main():
         if not (sc > sc_floor):
             g3c_bad.append(name)
         gc = (cds.count("G") + cds.count("C")) / float(len(cds))
+        if not cds.startswith("ATG"):
+            g4_bad.append(name)
         out["constructs"][name] = {
             "protein_len": len(prot), "cds_len": len(cds),
+            "initiator_met_added": bool(met_added.get(name, False)),
+            "starts_with_ATG": bool(cds.startswith("ATG")),
             "cai": sc, "cai_rarest_floor": sc_floor, "gc": gc,
             "roundtrip_ok": bool(back[:-1] == prot and back[-1] == "*"),
             "violations": v, "n_gc_unreachable_windows": len(unreach),
@@ -391,6 +403,10 @@ def main():
                                            "bad_motifs": list(BAD_MOTIFS),
                                            "gc_window": GC_WIN,
                                            "gc_range": [GC_LO, GC_HI]}},
+        "G4_initiator_codon": {"pass": bool(not g4_bad), "failed": g4_bad,
+                               "met_added_to": sorted(met_added),
+                               "why": ("mRNA 必須以 AUG 起始；設計的黏合劑是 de novo "
+                                       "序列、以白胺酸開頭，所以要補一個起始甲硫胺酸")},
         "G3_known_answers": {
             "a_native_cds_translates": bool(g3a),
             "b_no_upstream_ATG_in_5utr": bool(g3b),
@@ -412,7 +428,13 @@ def main():
         "而要取得真實邊界需要原始構築的序列表或 EMA／FDA 對原始產品的文件。",
         "UTR 的證據幾乎全來自報告子（luciferase／GFP）在細胞株或小鼠上的比較，"
         "沒有頭對頭的臨床比較；也取決於細胞類型、遞送方式與是否使用修飾核苷酸。",
-        "本步驟不含二級結構計算，所以沒有檢查 5′ 端的摺疊是否擋住起始。",
+        "**補了起始甲硫胺酸，所以 mRNA 編碼的蛋白質比被測過結合的那個長一個殘基**"
+        "（2026-11-30 發現並修正）。設計的黏合劑是 de novo 序列、以白胺酸開頭，"
+        "而 mRNA 必須以 AUG 起始。**步驟 314／320 的結合與賴胺酸結果是在沒有這個 "
+        "Met 的序列上算的**，所以嚴格來說 mRNA 產物與那些結果之間差一個殘基。"
+        "N 端的 Met 通常可被切除且對摺疊影響小，但那是假設、本專案沒測。",
+        "本步驟不含二級結構計算，所以沒有檢查 5′ 端的摺疊是否擋住起始"
+        "（由步驟 321 補上）。",
         "本步驟不宣稱表現量；蛋白質層面的風險（自我泛素化與 NLS 賴胺酸的衝突）"
         "見 docs/DELIVERY_ROUTE.md 第 4 節。"]
 
@@ -428,6 +450,8 @@ def main():
                      % "、".join(x["construct"] for x in g2_bad))
     if g3c_bad:
         fails.append("G3③ CAI 未高於下界基線：%s" % "、".join(g3c_bad))
+    if g4_bad:
+        fails.append("G4 這些 CDS 不是以 ATG 起始：%s" % "、".join(g4_bad))
 
     def write(rc):
         json.dump(out, open(os.path.join(RES, "318_mrna.json"), "w"), indent=2,
@@ -452,7 +476,7 @@ def main():
             fh.write(">mRNA_%s 5utr=%s cds=%s 3utr=%s\n%s\n"
                      % (name, UTR5_GENE, name, UTR3_GENE, u5 + d["cds"] + u3))
     out["verdict"] = {"call": "sequences_written", "n": len(out["constructs"])}
-    log("三道守門全過；寫出 results/318_mrna.fasta（%d 個構築）"
+    log("四道守門全過（含 G4 起始密碼子）；寫出 results/318_mrna.fasta（%d 個構築）"
         % len(out["constructs"]))
     log("提醒：這是工程產出。任何關於表現量的宣稱都要先寫結論稽核。")
     return write(0)

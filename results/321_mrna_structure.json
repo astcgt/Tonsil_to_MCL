@@ -1,0 +1,200 @@
+{
+  "prereg": "results/321_PREREGISTRATION.md",
+  "tool": "ViennaRNA（已裝，裝後以 GGGGAAAACCCC 的已知答案自檢通過）",
+  "window_nt": 120,
+  "flank": 15,
+  "n_null": 200,
+  "seed": 0,
+  "metric": "起始密碼子 ±15 nt 的平均未配對機率（配分函數），摺前 120 nt",
+  "null": "同義重編碼（蛋白質不變），用步驟 315 的密碼子表",
+  "alpha_globin_is_reference_not_gate": "天然 mRNA 常比隨機序列更有結構，所以不當守門",
+  "rows": [
+    {
+      "construct": "RNF4_F1_RING",
+      "accessibility": 0.49071541668172325,
+      "null_median": 0.33914036101403794,
+      "null_sd": 0.07312637110600848,
+      "null_max_gap": 0.02387122091901106,
+      "null_main_sd": 0.06939195501603194,
+      "null_gap_over_main_sd": 0.34400559709689665,
+      "null_gap_crit_95": 1.1676831044016924,
+      "null_multimodal": false,
+      "n_null": 200,
+      "percentile": 0.98,
+      "pass_H1": true,
+      "best_variant_gain": 0.06645193133435301
+    },
+    {
+      "construct": "RNF4_F2_RING_NLS",
+      "accessibility": 0.49071541668172325,
+      "null_median": 0.3427443947434019,
+      "null_sd": 0.06934606658190783,
+      "null_max_gap": 0.013477538868747696,
+      "null_main_sd": 0.06719220743157206,
+      "null_gap_over_main_sd": 0.2005818737607795,
+      "null_gap_crit_95": 1.1676831044016924,
+      "null_multimodal": false,
+      "n_null": 200,
+      "percentile": 0.985,
+      "pass_H1": true,
+      "best_variant_gain": 0.009156099999294565
+    },
+    {
+      "construct": "S1_SPOP",
+      "accessibility": 0.49071541668172325,
+      "null_median": 0.3361192137388951,
+      "null_sd": 0.07009907061030891,
+      "null_max_gap": 0.04458567879083364,
+      "null_main_sd": 0.06860795316696279,
+      "null_gap_over_main_sd": 0.6498616666544609,
+      "null_gap_crit_95": 1.1676831044016924,
+      "null_multimodal": false,
+      "n_null": 200,
+      "percentile": 0.98,
+      "pass_H1": true,
+      "best_variant_gain": 0.060196325606637124
+    },
+    {
+      "construct": "T1_TRIM21c",
+      "accessibility": 0.3619082205057115,
+      "null_median": 0.36573776292354887,
+      "null_sd": 0.07373031436190935,
+      "null_max_gap": 0.02840841736906463,
+      "null_main_sd": 0.07272281415999746,
+      "null_gap_over_main_sd": 0.3906396871078624,
+      "null_gap_crit_95": 1.1676831044016924,
+      "null_multimodal": false,
+      "n_null": 200,
+      "percentile": 0.485,
+      "pass_H1": true,
+      "best_variant_gain": 0.19083085070944505
+    },
+    {
+      "construct": "T2_TRIM21n",
+      "accessibility": 0.49071541668172325,
+      "null_median": 0.3260149462780123,
+      "null_sd": 0.06738139501462906,
+      "null_max_gap": 0.06924398194533476,
+      "null_main_sd": 0.06508375038197377,
+      "null_gap_over_main_sd": 1.0639212021271789,
+      "null_gap_crit_95": 1.1676831044016924,
+      "null_multimodal": false,
+      "n_null": 200,
+      "percentile": 0.97,
+      "pass_H1": true,
+      "best_variant_gain": 0.09881869236881835
+    },
+    {
+      "construct": "binder_M_R70A",
+      "accessibility": 0.49071541668172325,
+      "null_median": 0.3449518076060514,
+      "null_sd": 0.07062013642836525,
+      "null_max_gap": 0.03420884453673313,
+      "null_main_sd": 0.06892434427206642,
+      "null_gap_over_main_sd": 0.4963245555402005,
+      "null_gap_crit_95": 1.1676831044016924,
+      "null_multimodal": false,
+      "n_null": 200,
+      "percentile": 0.98,
+      "pass_H1": true,
+      "best_variant_gain": 0.037452336913063156
+    }
+  ],
+  "gates": {
+    "G0_anchor_is_start_codon": {
+      "pass": true,
+      "failed": [],
+      "why": "錨點不是 AUG 的話，這個指標量的不是起始密碼子的可及性"
+    },
+    "G1_occluder_detected": {
+      "probe_construct": "RNF4_F1_RING",
+      "occluder_len": 21,
+      "occluder_is": "起始密碼子 ±10 的反向互補，所以與被量的視窗配對",
+      "acc_plain": 0.49071541668172325,
+      "acc_occluded": 0.07128802505562312,
+      "drop": 0.4194273916261001,
+      "min_drop": 0.1,
+      "pass": true,
+      "blind": false,
+      "disclosure": "更換後的對照在寫增補時已試過（0.5053 → 0.0797），所以不是盲的；門檻維持原本的 0.10，未因已知效果而調整"
+    }
+  },
+  "independence": {
+    "n_constructs": 6,
+    "n_distinct_windows": 2,
+    "groups": [
+      {
+        "constructs": [
+          "RNF4_F1_RING",
+          "RNF4_F2_RING_NLS",
+          "S1_SPOP",
+          "T2_TRIM21n",
+          "binder_M_R70A"
+        ],
+        "cds_head": "ATGCTGGCTGCTGGAGGATCTGTGGATACC"
+      },
+      {
+        "constructs": [
+          "T1_TRIM21c"
+        ],
+        "cds_head": "ATGGCTAGCGCTGCTAGACTGACAATGATG"
+      }
+    ],
+    "note": "視窗內相同的構築不是獨立的量測；H1 的「幾個通過」要按**不同序列數**而不是構築數來讀"
+  },
+  "diagnostic_selfpairing_hairpin": {
+    "acc_hairpinned_start_codon": 0.49075136803864483,
+    "delta_vs_plain": 3.595135692158191e-05,
+    "why_it_failed": "莖環自我配對，不遮住下游的起始密碼子，甚至可能讓它更可及；工具本身是靈敏的"
+  },
+  "alpha_globin_reference": {
+    "gene": "HBA1",
+    "accessibility": 0.2578807889193942,
+    "null_median": 0.3287932335030126,
+    "percentile": 0.105,
+    "below_own_null_median": true
+  },
+  "best_synonymous_variants": {
+    "RNF4_F1_RING": {
+      "gain": 0.06645193133435301,
+      "recoded_cds_window": "ATGCTTGCAGCCGGGGGATCAGTAGACACAGAAAAGCTCGCTGAACTTCAAAAGAAATTGGAAGAAATGGAACTTGAGCTT"
+    },
+    "RNF4_F2_RING_NLS": {
+      "gain": 0.009156099999294565,
+      "recoded_cds_window": "ATGCTTGCAGCGGGAGGCAGCGTTGACACAGAGAAGCTCGCGGAGTTGCAAAAAAAGCTTGAGGAGATGGAACTCGAGCTC"
+    },
+    "S1_SPOP": {
+      "gain": 0.060196325606637124,
+      "recoded_cds_window": "ATGCTCGCCGCCGGTGGCTCCGTTGACACAGAAAAATTGGCTGAGTTGCAGAAGAAATTGGAAGAAATGGAGCTTGAACTG"
+    },
+    "T1_TRIM21c": {
+      "gain": 0.19083085070944505,
+      "recoded_cds_window": "ATGGCTAGTGCCGCCCGACTCACGATGATGTGGGAGGAGGTCACGTGTCCAATCTGCCTTGATCCATTCGTCGAACCAGTC"
+    },
+    "T2_TRIM21n": {
+      "gain": 0.09881869236881835,
+      "recoded_cds_window": "ATGCTGGCCGCCGGAGGGTCTGTAGACACCGAAAAACTCGCGGAGCTCCAGAAGAAACTTGAAGAGATGGAACTTGAGTTG"
+    },
+    "binder_M_R70A": {
+      "gain": 0.037452336913063156,
+      "recoded_cds_window": "ATGCTTGCCGCGGGCGGCAGCGTTGACACCGAGAAGTTGGCGGAACTCCAGAAGAAGTTGGAAGAAATGGAACTCGAGCTT"
+    }
+  },
+  "V7_power": {
+    "hairpin_effect": 0.4194273916261001,
+    "detectable_floor_null_sd": 0.07035960351933708,
+    "ratio": 5.961196064881576,
+    "underpowered": false
+  },
+  "H1": {
+    "threshold_percentile": 0.1,
+    "n_constructs": 6,
+    "n_failing": 0,
+    "failing": [],
+    "pass": true
+  },
+  "verdict": {
+    "call": "no_unusual_5prime_structure",
+    "meaning": "六個構築都沒有落在自己同義虛無的最低 10% —— **只代表「不比同義隨機更差」，不代表結構很好**"
+  }
+}

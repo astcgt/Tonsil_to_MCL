@@ -122,6 +122,48 @@ def main():
     log("5′UTR %d nt（%s），起始密碼子在第 %d 位；視窗 %d nt"
         % (len(u5), d318["utrs"]["five_prime"]["gene"], start, WINDOW))
 
+    # --- G0：錨點必須真的是起始密碼子（可能失敗）---
+    # 第一版**假設**了 `start` 位置是 AUG 的 A 卻沒有檢查，而 318 第一版輸出的
+    # 五個構築以 `CTG` 起始（設計的黏合劑是 de novo 序列、以白胺酸開頭），
+    # 所以量到的是「CDS 起點附近」而不是「起始密碼子附近」。
+    # 318 現在有 G4 擋這件事，而本步驟也要自己檢查，不依賴上游。
+    bad0 = []
+    for nm in sorted(d318["constructs"]):
+        c = d318["constructs"][nm]["cds"]
+        if not c.startswith("ATG"):
+            bad0.append(nm)
+    out["gates"]["G0_anchor_is_start_codon"] = {
+        "pass": bool(not bad0), "failed": bad0,
+        "why": "錨點不是 AUG 的話，這個指標量的不是起始密碼子的可及性"}
+    log("G0 錨點檢查：%d/%d 個構築的 CDS 以 ATG 起始 → %s"
+        % (len(d318["constructs"]) - len(bad0), len(d318["constructs"]),
+           "過" if not bad0 else "**不過**（%s）" % "、".join(bad0)))
+    if bad0:
+        out["verdict"] = {"call": "VOID_anchor_not_start_codon", "failed": bad0}
+        log("*** 判定：VOID_anchor_not_start_codon ***")
+        return write(1)
+
+    # --- 獨立性檢查：視窗內有幾條不同的序列 ---
+    # 第一版報了「六個構築都通過」，但視窗只有 120 nt，而五個構築都以同一段黏合劑
+    # 開頭、318 的最佳化又是決定性的 —— 所以視窗內其實只有**兩條**不同的序列。
+    # 「六個」是膨脹的計數，必須數出來並照實報。
+    windows = {}
+    for nm in sorted(d318["constructs"]):
+        w = (u5 + d318["constructs"][nm]["cds"])[:WINDOW]
+        windows.setdefault(w, []).append(nm)
+    out["independence"] = {
+        "n_constructs": len(d318["constructs"]),
+        "n_distinct_windows": len(windows),
+        "groups": [{"constructs": v, "cds_head": k[len(u5):len(u5) + 30]}
+                   for k, v in windows.items()],
+        "note": ("視窗內相同的構築不是獨立的量測；H1 的「幾個通過」要按"
+                 "**不同序列數**而不是構築數來讀")}
+    log("獨立性：%d 個構築在 %d nt 視窗內只有 **%d 條不同的序列**"
+        % (len(d318["constructs"]), WINDOW, len(windows)))
+    for g in out["independence"]["groups"]:
+        log("   %d 個構築共用同一視窗：%s" % (len(g["constructs"]),
+                                            "、".join(g["constructs"])))
+
     # --- G1：已知答案（插入**與起始區互補**的序列）---
     # 第一版插的是自我配對的莖環，它不作用在被量的位置上（見註冊增補一）：
     # 莖環自己被偵測為有結構（它那 28 nt 的未配對機率 0.1433），但起始密碼子

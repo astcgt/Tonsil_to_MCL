@@ -320,6 +320,22 @@ def judge(rows, dropped, outstem):
     p_w, n_w = wilcoxon_one_sided(a, b)
     gap = float(np.median(b) - np.median(a))
     out["V2_V3_null_shape"] = {k: v for k, v in _m306.shape(b).items()}
+    # **結論稽核需要的每個數字都要存下來並印出來。** 本專案已兩次在稽核紀錄裡
+    # 憑印象填入日誌沒印的數字（316 的最大間隔、322 的 main_sd），兩次都被 A10 抓到。
+    # 修法不是放寬檢查，是讓數字有檔案可指。
+    dif = b - a
+    out["paired_difference"] = {
+        "mean": float(np.mean(dif)), "median": float(np.median(dif)),
+        "sd": float(np.std(dif, ddof=1)), "n": int(len(dif)),
+        "sem": float(np.std(dif, ddof=1) / np.sqrt(len(dif))),
+        "two_sem": float(2 * np.std(dif, ddof=1) / np.sqrt(len(dif))),
+        "note": ("平均與中位數差很多就是右偏，兩個都要報；"
+                 "註冊的 H2 指定中位數")}
+    out["same_subset_cell_level"] = {
+        "real_median": float(df.cell_jaccard.median()),
+        "null_median": float(df.cell_null_jaccard.median()),
+        "gap": float(df.cell_null_jaccard.median() - df.cell_jaccard.median()),
+        "note": "同一批 16 個資料集的細胞層級差距，用來與捐贈者層級 like-for-like 比"}
     passed = bool(n_consistent >= thr and np.isfinite(p_w) and p_w < 0.05)
     out["H1"] = {"n_consistent": n_consistent, "threshold": thr, "n": len(df),
                  "wilcoxon_one_sided_p": p_w, "n_pairs": n_w,
@@ -331,9 +347,18 @@ def judge(rows, dropped, outstem):
         % (np.median(a), np.median(b), gap, n_consistent, len(df), thr, p_w,
            "過" if passed else "**不過**"))
     sh = out["V2_V3_null_shape"]
-    log("V2／V3 虛無形狀：sd %.4f、間隔／主群 sd %.2f、臨界 %.2f → %s"
-        % (sh["sd"], sh["gap_over_main_sd"], sh["gap_crit_95"],
+    log("V2／V3 虛無形狀：sd %.4f、最大間隔 %.4f、主群 sd %.4f、"
+        "間隔／主群 sd %.2f、臨界 %.2f → %s"
+        % (sh["sd"], sh["max_gap"], sh["main_sd"], sh["gap_over_main_sd"],
+           sh["gap_crit_95"],
            "多峰，不以 sd 為尺" if sh["suspected_multimodal"] else "非多峰"))
+    pd_ = out["paired_difference"]
+    log("配對差值：平均 %.4f、中位 %.4f、sd %.4f、標準誤 %.4f、2 倍標準誤 %.4f（n=%d）"
+        % (pd_["mean"], pd_["median"], pd_["sd"], pd_["sem"], pd_["two_sem"],
+           pd_["n"]))
+    sc = out["same_subset_cell_level"]
+    log("同一批 %d 個資料集的細胞層級差距 %.4f（對比捐贈者層級 %.4f）"
+        % (len(df), sc["gap"], gap))
 
     # --- H2 與 V7：與宣告集的 0.826 比 ---
     DECL_GAP = 0.860 - 0.034

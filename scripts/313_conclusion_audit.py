@@ -380,6 +380,9 @@ def a10_numbers(text, rep):
     cited = set()
     for p in _paths(text):
         cited.add(p)
+    # **刪除線裡的數字不是主張。** 報告既有的慣例是用 `~~…~~` 標已撤回的文字，
+    # 而稽核紀錄要能寫下「我第一版填錯的是這個值」—— 那個錯值不該被要求有檔案可查。
+    concl = re.sub(r"~~.*?~~", " ", concl, flags=re.S)
     want = [n for n in _nums(concl) if abs(n) < 1e6 and ("." in str(n))]
     if not want:
         rep.add(WARN, "A10", "結論句與資料段裡都沒有數字（描述性結論可以，但要確認是故意的）")
