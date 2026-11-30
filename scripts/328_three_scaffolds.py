@@ -382,6 +382,19 @@ def judge(outstem):
                          "n_seeds": cur[1],
                          "per_seed_range": float(np.ptp(cur[2]))})
     out["rows"] = rows
+    # **三個骨架全被排除時 rows 是空的** —— 第一版在這裡直接取 df.n_iface_pos
+    # 而當掉（rc=2）。空的 DataFrame 沒有欄位，所以要先出判定再碰欄位。
+    # 「沒有一個骨架通過守門」是個合法的結果，不是程式錯誤，要講出來而不是當掉。
+    if not rows:
+        out["verdict"] = {
+            "call": "VOID_all_scaffolds_excluded",
+            "excluded": {k: v for k, v in out.get("gates", {}).items()},
+            "meaning": ("三個骨架都沒通過 G1／G3，所以沒有任何一個進到比較裡 ——"
+                        "H1／H2 無從判定。七格各 20 樣本都跑完了，"
+                        "作廢的是守門規格，不是運算")}
+        log("*** 判定：VOID_all_scaffolds_excluded —— 三個骨架都被排除，"
+            "H1／H2 不解讀 ***")
+        return write(1)
     df = pd.DataFrame(rows)
     df.to_csv(f"{outstem}.csv", index=False)
 

@@ -1,0 +1,168 @@
+{
+  "prereg": "results/328_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "question": "三個骨架都加 template 之後，保留率的排序是什麼",
+  "settings": {
+    "unified_memory": true,
+    "XLA_CLIENT_MEM_FRACTION": "1.5",
+    "jax_compilation_cache_dir": "/var/tmp/af3_jax_cache",
+    "why": "負責人 2026-12-01 偏好「讓工作塞進真的空的卡」；倍數用 1.5 而非原廠的 3.2，因 cgroup 上限 128 GB"
+  },
+  "afdb_module_plddt": {
+    "SPOP": 90.0,
+    "TRIM21": 89.6,
+    "RNF4": 91.6
+  },
+  "ref_no_template": {
+    "SPOP": {
+      "MAFG": 0.9068,
+      "MAFK": 0.9371,
+      "MAFF": 0.949
+    },
+    "TRIM21": {
+      "MAFG": 0.682,
+      "MAFK": 0.747,
+      "MAFF": 0.555
+    },
+    "RNF4": {
+      "MAFG": 0.939,
+      "MAFK": 0.9742,
+      "MAFF": 0.9648
+    }
+  },
+  "ref_template_spop": {
+    "MAFG": 0.7493,
+    "MAFK": 0.8527,
+    "MAFF": 0.8387
+  },
+  "gates": {
+    "per_scaffold": {
+      "TRIM21": {
+        "module_plddt": 77.36606512605043,
+        "module_plddt_untemplated": 71.1032605042017,
+        "gain": 6.26280462184873,
+        "afdb_reference": 89.6,
+        "resolution_deficit": 18.496739495798295,
+        "rmsd_to_template": 6.240930155905358,
+        "binder_plddt": 60.92524999999999,
+        "sd": 2.935610471202366,
+        "range": 7.505882352941171,
+        "max_gap": 3.6618067226890645,
+        "main_sd": 0.7722356693258122,
+        "gap_over_main_sd": 4.741825414365986,
+        "gap_crit_95": 1.9780911115390203,
+        "multimodal": true,
+        "G1_pass": false,
+        "G3_pass": false
+      },
+      "RNF4": {
+        "module_plddt": 77.25630281690141,
+        "module_plddt_untemplated": 63.720239436619714,
+        "gain": 13.536063380281696,
+        "afdb_reference": 91.6,
+        "resolution_deficit": 27.87976056338028,
+        "rmsd_to_template": 6.463095023798482,
+        "binder_plddt": 85.5223888888889,
+        "sd": 1.6117272511475385,
+        "range": 7.000563380281719,
+        "max_gap": 1.7461971830986158,
+        "main_sd": 1.1073283732873995,
+        "gap_over_main_sd": 1.5769461211533522,
+        "gap_crit_95": 1.9780911115390203,
+        "multimodal": false,
+        "G1_pass": true,
+        "G3_pass": false
+      },
+      "SPOP": {
+        "module_plddt": 79.21763615023474,
+        "module_plddt_untemplated": 38.444183098591544,
+        "gain": 40.773453051643195,
+        "afdb_reference": 90.0,
+        "resolution_deficit": 51.555816901408456,
+        "rmsd_to_template": 7.444962934902553,
+        "binder_plddt": 73.48877777777778,
+        "sd": 1.285163703292169,
+        "range": 4.466807511737102,
+        "max_gap": 0.701830985915521,
+        "main_sd": 0.9048581170409736,
+        "gap_over_main_sd": 0.7756254518781542,
+        "gap_crit_95": 1.9780911115390203,
+        "multimodal": false,
+        "G1_pass": true,
+        "G3_pass": false
+      }
+    }
+  },
+  "rows": [],
+  "coverage": {
+    "expected": 7,
+    "missing": []
+  },
+  "excluded_scaffolds": [
+    "TRIM21",
+    "RNF4",
+    "SPOP"
+  ],
+  "verdict": {
+    "call": "VOID_all_scaffolds_excluded",
+    "excluded": {
+      "per_scaffold": {
+        "TRIM21": {
+          "module_plddt": 77.36606512605043,
+          "module_plddt_untemplated": 71.1032605042017,
+          "gain": 6.26280462184873,
+          "afdb_reference": 89.6,
+          "resolution_deficit": 18.496739495798295,
+          "rmsd_to_template": 6.240930155905358,
+          "binder_plddt": 60.92524999999999,
+          "sd": 2.935610471202366,
+          "range": 7.505882352941171,
+          "max_gap": 3.6618067226890645,
+          "main_sd": 0.7722356693258122,
+          "gap_over_main_sd": 4.741825414365986,
+          "gap_crit_95": 1.9780911115390203,
+          "multimodal": true,
+          "G1_pass": false,
+          "G3_pass": false
+        },
+        "RNF4": {
+          "module_plddt": 77.25630281690141,
+          "module_plddt_untemplated": 63.720239436619714,
+          "gain": 13.536063380281696,
+          "afdb_reference": 91.6,
+          "resolution_deficit": 27.87976056338028,
+          "rmsd_to_template": 6.463095023798482,
+          "binder_plddt": 85.5223888888889,
+          "sd": 1.6117272511475385,
+          "range": 7.000563380281719,
+          "max_gap": 1.7461971830986158,
+          "main_sd": 1.1073283732873995,
+          "gap_over_main_sd": 1.5769461211533522,
+          "gap_crit_95": 1.9780911115390203,
+          "multimodal": false,
+          "G1_pass": true,
+          "G3_pass": false
+        },
+        "SPOP": {
+          "module_plddt": 79.21763615023474,
+          "module_plddt_untemplated": 38.444183098591544,
+          "gain": 40.773453051643195,
+          "afdb_reference": 90.0,
+          "resolution_deficit": 51.555816901408456,
+          "rmsd_to_template": 7.444962934902553,
+          "binder_plddt": 73.48877777777778,
+          "sd": 1.285163703292169,
+          "range": 4.466807511737102,
+          "max_gap": 0.701830985915521,
+          "main_sd": 0.9048581170409736,
+          "gap_over_main_sd": 0.7756254518781542,
+          "gap_crit_95": 1.9780911115390203,
+          "multimodal": false,
+          "G1_pass": true,
+          "G3_pass": false
+        }
+      }
+    },
+    "meaning": "三個骨架都沒通過 G1／G3，所以沒有任何一個進到比較裡 ——H1／H2 無從判定。七格各 20 樣本都跑完了，作廢的是守門規格，不是運算"
+  }
+}
