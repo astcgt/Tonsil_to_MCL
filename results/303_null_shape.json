@@ -1,0 +1,55 @@
+{
+  "zero_new_compute": true,
+  "descriptive_only": true,
+  "rule": "排序後最大相鄰間隔 > 整體 sd → 疑似多峰；主峰 = 間隔兩側樣本較多的一側",
+  "summary": [
+    {
+      "source": "150_chai_mut",
+      "metric": "iptm",
+      "n_targets": 11,
+      "n_suspected_multimodal": 10,
+      "median_sd_inflation": 14.181953921850882
+    },
+    {
+      "source": "150_chai_nls",
+      "metric": "iptm",
+      "n_targets": 11,
+      "n_suspected_multimodal": 10,
+      "median_sd_inflation": 7.043462859623683
+    },
+    {
+      "source": "150_chai_redesign",
+      "metric": "iptm",
+      "n_targets": 11,
+      "n_suspected_multimodal": 10,
+      "median_sd_inflation": 7.787632264220904
+    },
+    {
+      "source": "af3_290",
+      "metric": "iptm",
+      "n_targets": 11,
+      "n_suspected_multimodal": 1,
+      "median_sd_inflation": 1.2054433398069564
+    },
+    {
+      "source": "af3_290",
+      "metric": "ranking_score",
+      "n_targets": 11,
+      "n_suspected_multimodal": 4,
+      "median_sd_inflation": 1.9442165865070444
+    }
+  ],
+  "sensitivity_step290_A1": {
+    "metric": "ranking_score",
+    "threshold": 2.0,
+    "z_with_full_sd": 1.8154504128281028,
+    "z_with_main_mode_sd": 10.07582289362161,
+    "null_suspected_multimodal": true,
+    "note": "步驟 290 用整體 sd 得 z = 1.8155 判 VOID。這裡只是敏感度檢查，**不改判定** —— 290/294 的判定已定案，而 294 的診斷（失序項佔 85% 變異）仍然成立"
+  },
+  "bias_direction": {
+    "retained_end_z_gates": "分母被混合分布放大 → z 偏小 → 本專案「z ≥ 2」那一類保留端結論是**偏保守**的，也就是實際上比報告寫的更穩",
+    "step301_G3": "G3 用「≥ 1 個打亂 sd」當門檻，分母偏大 → 門檻偏寬鬆。Chai-1 在偏寬鬆的門檻下仍然判不過，所以那個失敗結論只會更強，不會更弱",
+    "margins": "六個 AP-1 邊際是直接相減（候選 − 天然），沒有用到打亂 sd，所以不受本列影響"
+  }
+}
