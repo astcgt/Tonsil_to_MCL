@@ -1,0 +1,86 @@
+{
+  "prereg": "results/312_PREREGISTRATION.md",
+  "dna_wt": "CTACAGGTGACTCAGCTTGTCAC",
+  "dna_mut": "CTACAGGTGTCACAGCTTGTCAC",
+  "dna_construction": "核心 = Sengoku 2022 的 CsMBE 共識（歧義位 A/G→G、G/C→C）；側翼是作者自行指定的固定 6 bp（任意）",
+  "readout": "dna_mafg = 每個 DNA token 對 MAFG 鏈的最大接觸機率之平均；dna_partner 同理對第二條蛋白鏈",
+  "cells": {
+    "A1_MAFG2_WT": 20,
+    "A2_NRF2_MAFG_WT": 20,
+    "A3_MAFG2_MUT": 20,
+    "C1_MAFG1_WT": 20,
+    "B1_D1best_MAFG_WT": 20,
+    "B2_MR70A_MAFG_WT": 20,
+    "B3_SCRAM_MAFG_WT": 20
+  },
+  "V2_V3_nulls": {
+    "A3_MAFG2_MUT": {
+      "sd": 0.0004861017342390814,
+      "max_gap": 0.0008695652173913021,
+      "suspected_multimodal": true
+    },
+    "C1_MAFG1_WT": {
+      "sd": 0.00028973586412130826,
+      "max_gap": 0.0006521739130435078,
+      "suspected_multimodal": true
+    }
+  },
+  "G3_known_answers": {
+    "A2": 0.13880434782608694,
+    "A1": 0.14494565217391303,
+    "A3_mutDNA": 0.09967391304347822,
+    "C1_monomer": 0.1370108695652174,
+    "pass": true
+  },
+  "V7_scale": {
+    "known_detectable_gap": 0.0017934782608695354,
+    "min_fraction": 0.1
+  },
+  "H1_blocking": {
+    "known_gap": 0.0017934782608695354,
+    "threshold_fraction": 0.5,
+    "rows": [
+      {
+        "cell": "B1_D1best_MAFG_WT",
+        "dna_mafg": 0.12826086956521737,
+        "drop_vs_A2": 0.010543478260869571,
+        "fraction_of_known_gap": 5.878787878787979,
+        "blocks": true,
+        "underpowered_by_V7": false
+      },
+      {
+        "cell": "B2_MR70A_MAFG_WT",
+        "dna_mafg": 0.12646739130434784,
+        "drop_vs_A2": 0.012336956521739106,
+        "fraction_of_known_gap": 6.878787878787979,
+        "blocks": true,
+        "underpowered_by_V7": false
+      }
+    ],
+    "n_blocking": 2
+  },
+  "H2_worst_case": {
+    "rows": [
+      {
+        "cell": "B1_D1best_MAFG_WT",
+        "dna_partner": 0.02288043478260869,
+        "vs_scram": 0.02288043478260869,
+        "vs_natural_NRF2": -0.10510869565217391,
+        "worst_case": false
+      },
+      {
+        "cell": "B2_MR70A_MAFG_WT",
+        "dna_partner": 0.021413043478260865,
+        "vs_scram": 0.021413043478260865,
+        "vs_natural_NRF2": -0.10657608695652174,
+        "worst_case": false
+      }
+    ],
+    "any_worst_case": false
+  },
+  "verdict": {
+    "call": "blocks_dna_engagement",
+    "n": 2,
+    "caveat": "這是預測的幾何，不是親和力也不是細胞功能；與選擇性是兩個獨立問題"
+  }
+}
