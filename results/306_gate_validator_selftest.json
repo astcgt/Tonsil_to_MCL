@@ -1,0 +1,250 @@
+[
+  {
+    "gate": "第134列：AF3 的 A1 用 ranking_score 當尺",
+    "checks": {
+      "V1_same_physical_quantity": {
+        "declared": true,
+        "pass": true,
+        "why": "器材聲稱量的量與真值的量必須是同一種物理量。第 151 列：拿熱力學耦合能考幾何信心分數。"
+      },
+      "V2_null_not_degenerate": {
+        "null_sd": 0.11622460107368336,
+        "quantisation_sd": 0.002886751345948129,
+        "min_required": 0.008660254037844387,
+        "pass": 1.0,
+        "why": "虛無 sd 為零或只有進位大小時，「幾個 sd」未定義或在量進位（第 149 列）"
+      },
+      "V3_null_unimodal": {
+        "max_gap": 0.12000000000000005,
+        "sd": 0.11622460107368336,
+        "main_sd": 0.03080731908314823,
+        "sd_inflation": 3.7726295092408364,
+        "pass": false,
+        "why": "多峰的虛無讓 sd 不是有意義的尺度（第 150 列）；不一定要擋，但偏誤方向要寫明"
+      },
+      "V4_reachable": {
+        "positive_control_in_sd": 5.278572645829579,
+        "threshold_in_sd": 2.0,
+        "pass": true,
+        "why": "門檻必須被資料裡某個已知陽性達到，否則不可達。**這個陽性對照不能是被閘門判定的那個量本身** —— 否則就是用結果證明門檻可達，循環論證。要用另一個已知為真的對比（例如真實序列 vs 打亂序列）。"
+      },
+      "V5_comparable_constructs": {
+        "declared": true,
+        "pass": true,
+        "why": "長度／鏈數／組成改變時，許多指標會機械性移動（第 144 列）"
+      },
+      "V6_composite_variance": {
+        "share_of_null_variance": {
+          "界面項(0.8ipTM+0.2pTM)": 0.03174611833005397,
+          "失序項(0.5fd)": 0.7150844518906705
+        },
+        "dominant": "失序項(0.5fd)",
+        "max_allowed": 0.5,
+        "pass": false,
+        "why": "複合分數在對照組裡可能主要在量另一件事（第 134 列）"
+      },
+      "V7_effect_scale": {
+        "expected_effect": 0.21099999999999997,
+        "known_detectable_effect": 0.6135,
+        "fraction": 0.3439282803585981,
+        "min_fraction": 0.1,
+        "pass": true,
+        "why": "預期效應相對於同批資料「已知可偵測效應」太小時，閘門從設計上就沒有檢定力（第 151 列）"
+      }
+    },
+    "blocking": [
+      "V3：虛無疑似多峰（sd 膨脹 3.8 倍）—— 門檻偏寬鬆，結論方向要據此說明",
+      "V6：成分「失序項(0.5fd)」佔虛無變異 72% —— 這個分數在對照組裡主要在量它"
+    ],
+    "null": {
+      "n": 20,
+      "sd": 0.11622460107368336,
+      "max_gap": 0.12000000000000005,
+      "main_n": 11,
+      "main_sd": 0.03080731908314823,
+      "suspected_multimodal": true
+    },
+    "verdict": "GATE_NOT_VALIDATED"
+  },
+  {
+    "gate": "第149列：ipSAE 用「1 個虛無 sd」當門檻",
+    "checks": {
+      "V1_same_physical_quantity": {
+        "declared": true,
+        "pass": true,
+        "why": "器材聲稱量的量與真值的量必須是同一種物理量。第 151 列：拿熱力學耦合能考幾何信心分數。"
+      },
+      "V2_null_not_degenerate": {
+        "null_sd": 0.0,
+        "quantisation_sd": null,
+        "min_required": 0.0,
+        "pass": false,
+        "why": "虛無 sd 為零或只有進位大小時，「幾個 sd」未定義或在量進位（第 149 列）"
+      },
+      "V3_null_unimodal": {
+        "max_gap": 0.0,
+        "sd": 0.0,
+        "main_sd": 0.0,
+        "sd_inflation": NaN,
+        "pass": true,
+        "why": "多峰的虛無讓 sd 不是有意義的尺度（第 150 列）；不一定要擋，但偏誤方向要寫明"
+      },
+      "V4_reachable": {
+        "pass": null,
+        "why": "沒有提供陽性對照，無法驗證可達性"
+      },
+      "V5_comparable_constructs": {
+        "declared": true,
+        "pass": true,
+        "why": "長度／鏈數／組成改變時，許多指標會機械性移動（第 144 列）"
+      },
+      "V6_composite_variance": {
+        "pass": null,
+        "why": "不是複合分數，或沒有提供成分"
+      },
+      "V7_effect_scale": {
+        "expected_effect": 0.0059,
+        "known_detectable_effect": 0.6128156097160038,
+        "fraction": 0.009627692092788282,
+        "min_fraction": 0.1,
+        "pass": false,
+        "why": "預期效應相對於同批資料「已知可偵測效應」太小時，閘門從設計上就沒有檢定力（第 151 列）"
+      }
+    },
+    "blocking": [
+      "V2：虛無分布退化 —— 換一個不以虛無 sd 為分母的尺",
+      "V4：**沒有陽性對照** —— 無法證明門檻可達",
+      "V7：預期效應只有已知可偵測效應的 1.0% —— 閘門先天無檢定力"
+    ],
+    "null": {
+      "n": 20,
+      "sd": 0.0,
+      "max_gap": 0.0,
+      "main_n": 19,
+      "main_sd": 0.0,
+      "suspected_multimodal": false
+    },
+    "verdict": "GATE_NOT_VALIDATED"
+  },
+  {
+    "gate": "第150列：Chai-1 的保留端 z ≥ 2 門檻",
+    "checks": {
+      "V1_same_physical_quantity": {
+        "declared": true,
+        "pass": true,
+        "why": "器材聲稱量的量與真值的量必須是同一種物理量。第 151 列：拿熱力學耦合能考幾何信心分數。"
+      },
+      "V2_null_not_degenerate": {
+        "null_sd": 0.05699609391479204,
+        "quantisation_sd": null,
+        "min_required": 0.0,
+        "pass": true,
+        "why": "虛無 sd 為零或只有進位大小時，「幾個 sd」未定義或在量進位（第 149 列）"
+      },
+      "V3_null_unimodal": {
+        "max_gap": 0.06668558716773987,
+        "sd": 0.05699609391479204,
+        "main_sd": 0.004018916873434144,
+        "sd_inflation": 14.181953921850882,
+        "pass": false,
+        "why": "多峰的虛無讓 sd 不是有意義的尺度（第 150 列）；不一定要擋，但偏誤方向要寫明"
+      },
+      "V4_reachable": {
+        "positive_control_in_sd": 5.604380171198783,
+        "threshold_in_sd": 2.0,
+        "pass": true,
+        "why": "門檻必須被資料裡某個已知陽性達到，否則不可達。**這個陽性對照不能是被閘門判定的那個量本身** —— 否則就是用結果證明門檻可達，循環論證。要用另一個已知為真的對比（例如真實序列 vs 打亂序列）。"
+      },
+      "V5_comparable_constructs": {
+        "declared": true,
+        "pass": true,
+        "why": "長度／鏈數／組成改變時，許多指標會機械性移動（第 144 列）"
+      },
+      "V6_composite_variance": {
+        "pass": null,
+        "why": "不是複合分數，或沒有提供成分"
+      },
+      "V7_effect_scale": {
+        "expected_effect": 0.3194277785718441,
+        "known_detectable_effect": 0.3194277785718441,
+        "fraction": 1.0,
+        "min_fraction": 0.1,
+        "pass": true,
+        "why": "預期效應相對於同批資料「已知可偵測效應」太小時，閘門從設計上就沒有檢定力（第 151 列）"
+      }
+    },
+    "blocking": [
+      "V3：虛無疑似多峰（sd 膨脹 14.2 倍）—— 門檻偏寬鬆，結論方向要據此說明"
+    ],
+    "null": {
+      "n": 20,
+      "sd": 0.05699609391479204,
+      "max_gap": 0.06668558716773987,
+      "main_n": 13,
+      "main_sd": 0.004018916873434144,
+      "suspected_multimodal": true
+    },
+    "verdict": "GATE_NOT_VALIDATED"
+  },
+  {
+    "gate": "第151列：用 iptm 判「4.6 kcal/mol 的破壞」",
+    "checks": {
+      "V1_same_physical_quantity": {
+        "declared": false,
+        "pass": false,
+        "why": "器材聲稱量的量與真值的量必須是同一種物理量。第 151 列：拿熱力學耦合能考幾何信心分數。"
+      },
+      "V2_null_not_degenerate": {
+        "null_sd": 0.02337339918526367,
+        "quantisation_sd": 0.002886751345948129,
+        "min_required": 0.008660254037844387,
+        "pass": 1.0,
+        "why": "虛無 sd 為零或只有進位大小時，「幾個 sd」未定義或在量進位（第 149 列）"
+      },
+      "V3_null_unimodal": {
+        "max_gap": 0.010000000000000009,
+        "sd": 0.02337339918526367,
+        "main_sd": 0.016641005886756877,
+        "sd_inflation": 1.4045664874059396,
+        "pass": true,
+        "why": "多峰的虛無讓 sd 不是有意義的尺度（第 150 列）；不一定要擋，但偏誤方向要寫明"
+      },
+      "V4_reachable": {
+        "positive_control_in_sd": 21.669933242715302,
+        "threshold_in_sd": 1.0,
+        "pass": true,
+        "why": "門檻必須被資料裡某個已知陽性達到，否則不可達。**這個陽性對照不能是被閘門判定的那個量本身** —— 否則就是用結果證明門檻可達，循環論證。要用另一個已知為真的對比（例如真實序列 vs 打亂序列）。"
+      },
+      "V5_comparable_constructs": {
+        "declared": true,
+        "pass": true,
+        "why": "長度／鏈數／組成改變時，許多指標會機械性移動（第 144 列）"
+      },
+      "V6_composite_variance": {
+        "pass": null,
+        "why": "不是複合分數，或沒有提供成分"
+      },
+      "V7_effect_scale": {
+        "expected_effect": 0.003,
+        "known_detectable_effect": 0.5065,
+        "fraction": 0.005923000987166832,
+        "min_fraction": 0.1,
+        "pass": false,
+        "why": "預期效應相對於同批資料「已知可偵測效應」太小時，閘門從設計上就沒有檢定力（第 151 列）"
+      }
+    },
+    "blocking": [
+      "V1：量綱不同 —— 這不能當門檻，只能當相關性問題",
+      "V7：預期效應只有已知可偵測效應的 0.6% —— 閘門先天無檢定力"
+    ],
+    "null": {
+      "n": 20,
+      "sd": 0.02337339918526367,
+      "max_gap": 0.010000000000000009,
+      "main_n": 13,
+      "main_sd": 0.016641005886756877,
+      "suspected_multimodal": false
+    },
+    "verdict": "GATE_NOT_VALIDATED"
+  }
+]

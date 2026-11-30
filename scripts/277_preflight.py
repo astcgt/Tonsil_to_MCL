@@ -349,7 +349,60 @@ def check(path):
     c7_outputs(src, rep)
     c8_isolation(rep)
     c9_binaries(src, rep)
+    c10_yardstick(src, rep)
     return rep
+
+
+
+def c10_yardstick(src, rep):
+    """C10 尺規驗證：有門檻的預先註冊，必須回答「這個門檻為什麼成立」。
+
+    出處：同一類錯誤已經犯過五次（誠實清單第 134、144、149、150、151 列）——
+    **器材量的量、拿來當真值的量、以及寫下的門檻，三者並不互相成立。**
+    其中 V1（量綱）與 V5（可比性）程式抓不到，只能靠書面回答，
+    所以這一關的工作是**強制提問**；V2／V3／V4／V6／V7 由
+    `scripts/306_gate_validator.py` 用對照組的真實資料自動驗證。
+    """
+    m = re.findall(r"results/(\d+\w*_PREREGISTRATION\.md)", src)
+    if not m:
+        return
+    # **既有註冊不追溯**：這一關是 2026-11-30 才建立的，而已經提交的註冊不該被
+    # 事後改寫（改寫等於破壞「規則先寫定」本身）。所以舊檔只提醒、不擋，
+    # 名單寫死在這裡以便審計；**2026-11-30 之後的新註冊一律適用**。
+    GRANDFATHERED = {
+        "290_PREREGISTRATION.md", "292_PREREGISTRATION.md",
+        "294_PREREGISTRATION.md", "295_PREREGISTRATION.md",
+        "297_PREREGISTRATION.md", "301_PREREGISTRATION.md",
+        "302_PREREGISTRATION.md", "304_PREREGISTRATION.md",
+    }
+    need = ["V1", "V2", "V3", "V4", "V5", "V6", "V7"]
+    for f in sorted(set(m)):
+        path = os.path.join(BASE, "results", f)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            txt = fh.read()
+        # 只有「以虛無 sd／標準差為尺」或寫了門檻數字的註冊才要求
+        has_thr = bool(re.search(r"門檻|threshold|≥|≤|個\s*(?:打亂|虛無)?\s*(?:標準差|sd)",
+                                 txt))
+        if not has_thr:
+            continue
+        if "尺規驗證" not in txt:
+            lvl = WARN if f in GRANDFATHERED else FAIL
+            rep.add(lvl, "C10",
+                    "%s 有門檻但沒有「尺規驗證」節 —— "
+                    "依第 134/144/149/150/151 列的教訓，門檻要先驗證再寫死%s"
+                    % (f, "（2026-11-30 前的既有註冊，不追溯）"
+                       if f in GRANDFATHERED else ""))
+            continue
+        missing = [k for k in need if k not in txt]
+        if missing:
+            rep.add(WARN if f in GRANDFATHERED else FAIL, "C10",
+                    "%s 的尺規驗證缺 %s —— 七關要逐項回答（V1 量綱、V2 虛無非退化、"
+                    "V3 虛無形狀、V4 可達性、V5 可比性、V6 複合分數變異、V7 尺度對比）"
+                    % (f, "／".join(missing)))
+        else:
+            rep.add(OK, "C10", "%s 的尺規驗證七關都有回答" % f)
 
 
 def main():
