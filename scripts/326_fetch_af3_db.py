@@ -75,13 +75,62 @@ def save_state(st):
     os.replace(tmp, STATE)
 
 
+def drop_cache(path):
+    """把寫出去的檔案從頁快取裡請求釋放掉。
+
+    **為什麼必須做**：寫 630 GB 到 NFS 會把帳號 cgroup 的頁快取填滿 ——
+    2026-12-01 實測 `memory.current` 衝到 131,067／131,072 MiB，其中
+    `inactive_file` 佔 126,804 MiB、`anon` 只有 3,348 MiB、`oom_kill` 是 0。
+    那些快取是可回收的、不會造成 OOM，**但共用排程器 `gpusched` 讀的是
+    `memory.current`**，所以它以為帳號只剩 27 MiB，拒絕排任何宣告記憶體的工作 ——
+    我們的 GPU 工作因此被自己的下載擋住。
+    `posix_fadvise(DONTNEED)` 之後實測降到 7,398 MiB。
+    """
+    import glob as _g
+    n = 0
+    for q in _g.glob(os.path.join(path, "*")) + _g.glob(
+            os.path.join(path, "mmcif_files", "*")):
+        if not os.path.isfile(q):
+            continue
+        try:
+            fd = os.open(q, os.O_RDONLY)
+        except OSError:
+            continue
+        try:
+            os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+            n += 1
+        except OSError:
+            pass
+        finally:
+            os.close(fd)
+    log("  已請求釋放 %d 個檔案的頁快取（避免填滿 cgroup 記帳）" % n)
+
+
 def done_marker(name, is_tar):
-    """已完成的判斷：解壓後的產物存在，而且不是零長度。"""
+    """已完成的判斷。
+
+    **「檔案存在且非零」不足以判定完成** —— 這是本專案 preflight C4 的既有教訓
+    （被中斷的檔過得了大小門檻），而我在第一版只把它用在 `.zst` 上、沒用在解壓的產物上。
+    2026-12-01 實際中招：解壓 `uniref90` 進行到一半被中斷，`.fa` 已存在且非零，
+    於是 `--status` 報它完成 —— 一個可能截斷的 60 GB 資料庫會安靜地產生壞 MSA。
+
+    **改成三個條件**：①產物存在且非零；②**沒有殘留的 `.zst`**
+    （成功解壓後才刪，所以殘留等於沒解完）；③若狀態檔記了 `final_size`，大小要相符。
+    """
+    zst = os.path.join(DB_DIR, name + ".zst")
+    if os.path.exists(zst):
+        return False                      # 殘留壓縮檔 ⇒ 上一次沒解完
     if is_tar:
         d = os.path.join(DB_DIR, "mmcif_files")
         return os.path.isdir(d) and len(os.listdir(d)) > 1000
     p = os.path.join(DB_DIR, name)
-    return os.path.exists(p) and os.path.getsize(p) > 0
+    if not (os.path.exists(p) and os.path.getsize(p) > 0):
+        return False
+    rec = load_state().get(name, {})
+    exp = rec.get("final_size")
+    if exp and os.path.getsize(p) != exp:
+        return False
+    return True
 
 
 def fetch_one(name, is_tar, st):
@@ -99,8 +148,14 @@ def fetch_one(name, is_tar, st):
     log("  %s：下載（壓縮後 %.1f GB）…"
         % (name, (exp or 0) / 1073741824.0))
     # `-c` 續傳；`--tries` 讓暫時性網路錯誤自己重試
-    rc = subprocess.call(["wget", "-c", "-q", "--tries=10",
-                          "--user-agent=" + UA, "-O", zst, url])
+    # wget 寫 .zst 的過程本身就會填快取（最大的檔壓縮後 64.6 GB），
+    # 所以下載期間每 60 秒釋放一次，而不是等整個檔下載完才處理。
+    proc = subprocess.Popen(["wget", "-c", "-q", "--tries=10",
+                             "--user-agent=" + UA, "-O", zst, url])
+    while proc.poll() is None:
+        time.sleep(60)
+        drop_cache(DB_DIR)
+    rc = proc.returncode
     if rc != 0:
         rec.update(status="download_failed", wget_rc=rc)
         save_state(st)
@@ -134,10 +189,13 @@ def fetch_one(name, is_tar, st):
         log("  %s 解壓失敗 rc=%d" % (name, rc))
         return False
     os.remove(zst)
+    drop_cache(DB_DIR)
+    # tar 那一支不記 final_size（目錄裡上萬個檔，逐一加總太慢且沒必要 ——
+    # 它的完整性由「沒有殘留 .zst」＋「目錄裡超過 1000 個檔」判斷）。
+    # 第一版這裡寫成 `os.listdir(...)[:1]` 只取第一個檔的大小，是個會誤導的數字。
     rec.update(status="done", skipped=False,
-               final_size=(sum(os.path.getsize(os.path.join(DB_DIR, "mmcif_files", f))
-                               for f in os.listdir(os.path.join(DB_DIR, "mmcif_files"))[:1])
-                           if is_tar else os.path.getsize(os.path.join(DB_DIR, name))))
+               final_size=(None if is_tar
+                           else os.path.getsize(os.path.join(DB_DIR, name))))
     save_state(st)
     log("  %s 完成" % name)
     return True
