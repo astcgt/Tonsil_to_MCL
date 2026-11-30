@@ -86,29 +86,40 @@ def drop_cache(path):
     我們的 GPU 工作因此被自己的下載擋住。
     `posix_fadvise(DONTNEED)` 之後實測降到 7,398 MiB。
 
-    **刻意只掃最上層，不遞迴進 mmcif 的 20 萬個檔**：2026-12-01 實測，
-    在這個 NFS 掛載上逐檔 fadvise 只有 **每秒 2.8 個**（95 秒 269 個），
-    整棵樹要約 20 小時，而走訪本身還會讓快取上升（71,579 → 73,277 MiB）。
-    GB 數集中在少數大檔（`.fa`／`.fasta`／`.tar`／`.zst`），掃它們就夠；
-    小檔的快取是可回收的，不值得用 20 小時的 stat 去換。
+    **要遞迴進 mmcif 的 20 萬個檔，而我一度以為不行**（2026-12-01 更正）：
+    第一次量到「每秒 2.8 個檔、整棵樹要 20 小時」，於是寫下「刻意不遞迴」。
+    **那個量測是錯的**：它用 `os.walk` 從最上層開始，而最上層的前幾個「檔案」是
+    101 GB 與 75 GB 的 `.fa` —— 對一個完全被快取的 101 GB 檔做 fadvise 要掃掉
+    幾百萬個頁，95 秒幾乎全花在那裡，不是小檔慢。
+    用互不重疊的檔案重測（這點也很重要：同一批檔重測第二輪時快取已經被放掉，
+    fadvise 變成無操作，會量出假的高速）：
+    **1 執行緒 329 檔/秒、8 執行緒 361、32 執行緒 535** ——
+    整棵樹 **6–10 分鐘**，不是 20 小時。
+    而小檔的快取正是大頭：2026-12-01 實測，只放掉最上層那 359 GB 的大檔
+    只降了 839 MiB，而 `inactive_file` 當時是 109,814 MiB。
     """
-    import glob as _g
-    n = 0
-    for q in _g.glob(os.path.join(path, "*")) + _g.glob(
-            os.path.join(path, "mmcif_files", "*")):
-        if not os.path.isfile(q):
-            continue
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(q):
         try:
             fd = os.open(q, os.O_RDONLY)
         except OSError:
-            continue
+            return 0
         try:
             os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
-            n += 1
+            return 1
         except OSError:
-            pass
+            return 0
         finally:
             os.close(fd)
+
+    todo = []
+    for root, _dirs, files in os.walk(path):
+        todo.extend(os.path.join(root, f) for f in files)
+    # 8 條執行緒：瓶頸是 NFS 的每檔 open 延遲，平行化有效；不開到 32 是因為
+    # 帳號只有 32 核而且還有別的工作在跑。
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        n = sum(ex.map(one, todo))
     log("  已請求釋放 %d 個檔案的頁快取（避免填滿 cgroup 記帳）" % n)
 
 
