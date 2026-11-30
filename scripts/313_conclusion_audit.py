@@ -88,24 +88,38 @@ def _section(text, head):
     return text[i + len(head):] if j < 0 else text[i + len(head):j]
 
 
-def _nums(s):
-    """抓出字串裡的數值（含負號與科學記號）。
+NUM_RE = r"(?<![A-Za-z_])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
 
-    報告正文用的是 Unicode 的減號「−」（U+2212）與連字號「–」，不是 ASCII 的
-    「-」；不先換掉，`-0.969` 會被讀成正的 0.969，A10 就永遠對不上（實際發生過）。
+
+def _normalise(s):
+    """數字抓取前的正規化。**只能有這一份** —— 抄成兩份就會走樣。
+
+    順序要緊：**夾在兩個數字之間的破折號是範圍分隔，必須先換成空白**，
+    再把剩下的 Unicode 減號換成 ASCII 減號。反過來做會讓 `46.2–159.6`
+    變成 `46.2-159.6`、被讀成一個負數（2026-12-01 實際踩到，因為我把這兩行
+    抄進第二個函式時順序反了）。
     """
-    # **夾在兩個數字之間的連接號是範圍分隔，不是負號。**
-    # 第一版一律換成 ASCII 減號，於是「46.2–159.6 Å²」被讀成 46.2 與 −159.6
-    # （步驟 320 踩到）。所以先把數字之間的那種換成空白，再處理真正的負號。
     s = re.sub(r"(?<=\d)[\u2212\u2013\uff0d\u2014](?=\d)", " ", s)
     s = s.replace("\u2212", "-").replace("\u2013", "-").replace("\uff0d", "-")
-    # 千分位逗號會把 1,066 讀成 1 和 066（步驟 319 踩到）
-    s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)
+    return re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)
+
+
+def _num_texts(s):
+    """抓出字串裡數字的**原始文字**（保留有沒有寫小數點這個資訊）。"""
+    return [m.group(0) for m in re.finditer(NUM_RE, _normalise(s))]
+
+
+def _nums(s):
+    """抓出字串裡的數值。正規化全部交給 `_normalise()`，不要在這裡再寫一份。
+
+    三個已踩過的坑都由 `_normalise()` 處理：報告正文用 Unicode 減號「−」
+    （`-0.969` 會被讀成正數）、數字之間的範圍破折號、千分位逗號。
+    而「前面緊接著字母的數字」（`sha256` 的 256）由 `NUM_RE` 排除。
+    """
     out = []
-    # 前面緊接著字母的數字是識別字的一部分（`sha256` 的 256、`MAFG` 之類），不是量
-    for m in re.finditer(r"(?<![A-Za-z_])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?", s):
+    for t in _num_texts(s):
         try:
-            out.append(float(m.group(0)))
+            out.append(float(t))
         except ValueError:
             pass
     return out
@@ -383,7 +397,12 @@ def a10_numbers(text, rep):
     # **刪除線裡的數字不是主張。** 報告既有的慣例是用 `~~…~~` 標已撤回的文字，
     # 而稽核紀錄要能寫下「我第一版填錯的是這個值」—— 那個錯值不該被要求有檔案可查。
     concl = re.sub(r"~~.*?~~", " ", concl, flags=re.S)
-    want = [n for n in _nums(concl) if abs(n) < 1e6 and ("." in str(n))]
+    # **只檢查寫成小數的數字。** 原本用 `"." in str(n)` 過濾，但所有數字都被
+    # 解析成 float，所以 `str(200.0)` 也含小數點 —— 於是「10 格 × 20 樣本 = 200」
+    # 這種算出來的整數、以及 `0.01/√12` 裡的 12，都被要求要有檔案可查。
+    # 計數與公式常數不是量測值，改用原始字串判斷有沒有寫小數點。
+    want = [float(t) for t in _num_texts(concl)
+            if "." in t and abs(float(t)) < 1e6]
     if not want:
         rep.add(WARN, "A10", "結論句與資料段裡都沒有數字（描述性結論可以，但要確認是故意的）")
         return

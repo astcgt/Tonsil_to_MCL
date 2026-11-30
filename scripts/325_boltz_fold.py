@@ -119,37 +119,68 @@ def run_boltz(gpu):
 
 
 def cif_plddt(path):
-    """Boltz 的 mmCIF：B-factor 欄裝 pLDDT。回傳逐殘基 CA 值。"""
+    """Boltz 的 mmCIF：**第 17 欄**才是 pLDDT（0–100）。回傳逐殘基 CA 值。
+
+    **第一版讀第 14 欄，那是一個恆為 1 的旗標**，於是刻度偵測看到 ≤ 1 就乘 100，
+    兩個蛋白質都得到「pLDDT = 100.0、sd = 0.00」—— 20 個 diffusion 樣本不可能
+    零變異，那就是讀錯欄位的徵兆。Boltz 的 ATOM 欄位與 AF3 完全不同
+    （AF3 是 18 欄、第 14 欄是 B-factor；Boltz 是 19 欄、第 17 欄才是）。
+    """
     out = []
     with open(path) as fh:
         for line in fh:
             if not line.startswith("ATOM"):
                 continue
             f = line.split()
-            if len(f) < 15 or f[3] != "CA":
+            if len(f) < 18 or f[3] != "CA":
                 continue
             try:
-                out.append(float(f[14]))
+                out.append(float(f[17]))
             except (ValueError, IndexError):
                 continue
     return np.asarray(out, float)
 
 
+def json_plddt(name):
+    """Boltz 自己的 confidence json 的 complex_plddt —— **獨立於 cif 的來源**。"""
+    vals = []
+    for j in sorted(glob.glob(f"{OUT}/**/confidence_{name}_model_*.json",
+                              recursive=True)):
+        try:
+            d = json.load(open(j))
+        except (OSError, ValueError):
+            continue
+        for k in ("complex_plddt", "plddt"):
+            if d.get(k) is not None:
+                v = float(d[k])
+                vals.append(v * 100.0 if v <= 1.0 else v)
+                break
+    return np.asarray(vals, float)
+
+
 def collect(name):
-    """回傳逐樣本的平均 pLDDT（已換算到 0–100），以及偵測到的刻度。"""
+    """逐樣本平均 pLDDT（0–100），並用 json 這個獨立來源交叉驗證 cif 的欄位。
+
+    **守門的教訓**：第一版只檢查數值「範圍看起來對不對」，
+    而佔有率 1.00 落在 0–1 範圍裡所以過關。
+    正確的做法是**拿另一個獨立來源比對**，不是驗範圍。
+    """
     cifs = sorted(glob.glob(f"{OUT}/**/{name}_model_*.cif", recursive=True))
-    if not cifs:
-        cifs = sorted(glob.glob(f"{OUT}/**/*{name}*.cif", recursive=True))
-    per, scale = [], None
+    per = []
     for c in cifs:
         v = cif_plddt(c)
-        if not len(v):
-            continue
-        mx = float(np.max(v))
-        if scale is None:
-            scale = 1.0 if mx <= 1.0 else 100.0
-        per.append(float(np.mean(v)) * (100.0 if scale == 1.0 else 1.0))
-    return np.asarray(per, float), scale, len(cifs)
+        if len(v):
+            per.append(float(np.mean(v)))
+    per = np.asarray(per, float)
+    jv = json_plddt(name)
+    agree = (len(per) == len(jv) and len(per) > 0
+             and bool(np.allclose(np.sort(per), np.sort(jv), atol=0.05)))
+    return per, {"n_cif": len(cifs), "n_json": int(len(jv)),
+                 "cif_mean": float(np.mean(per)) if len(per) else float("nan"),
+                 "json_mean": float(np.mean(jv)) if len(jv) else float("nan"),
+                 "sources_agree": agree,
+                 "zero_variance": bool(len(per) > 2
+                                       and np.std(per, ddof=1) == 0.0)}
 
 
 def judge(outstem):
@@ -168,14 +199,14 @@ def judge(outstem):
         json.dump(out, open(f"{outstem}.json", "w"), indent=2, ensure_ascii=False)
         return rc
 
-    rows, scales = [], {}
+    rows, checks = [], {}
     for nm in ("B1_cul3", "B2_spop"):
-        v, sc, n_cif = collect(nm)
-        scales[nm] = sc
+        v, chk = collect(nm)
+        checks[nm] = chk
         if len(v) < N_SAMPLES:
             out["verdict"] = {"call": "VOID_incomplete",
                               "detail": "%s 只有 %d 個模型（找到 %d 個 cif）"
-                                        % (nm, len(v), n_cif)}
+                                        % (nm, len(v), chk["n_cif"])}
             log("*** VOID_incomplete：%s 只有 %d/%d ***" % (nm, len(v), N_SAMPLES))
             return write(1)
         sh = _m306.shape(v)
@@ -193,13 +224,22 @@ def judge(outstem):
     df = pd.DataFrame(rows)
     df.to_csv(f"{outstem}.csv", index=False)
 
-    # --- G3 刻度自檢 ---
-    bad_scale = [nm for nm, sc in scales.items() if sc not in (1.0, 100.0)]
-    out["gates"]["G3_scale"] = {"detected": scales, "pass": bool(not bad_scale)}
-    log("G3 刻度：%s（1.0 = 原始 0–1，已換算到 0–100）"
-        % "、".join("%s %s" % (k, v) for k, v in scales.items()))
-    if bad_scale:
-        out["verdict"] = {"call": "VOID_scale_unreadable", "cells": bad_scale}
+    # --- G3 欄位自檢：用獨立來源比對，不是驗範圍 ---
+    bad = [nm for nm, c in checks.items()
+           if not c["sources_agree"] or c["zero_variance"]]
+    out["gates"]["G3_column_verified"] = {
+        "checks": checks, "pass": bool(not bad),
+        "how": ("cif 第 17 欄與 Boltz 自己的 confidence json 的 complex_plddt "
+                "必須一致（±0.05），且 20 個樣本的 sd 不得為 0 —— "
+                "信心分數零變異是讀錯欄位的徵兆")}
+    for nm, c in checks.items():
+        log("G3 %s：cif 平均 %.2f vs json 平均 %.2f → %s（零變異：%s）"
+            % (nm, c["cif_mean"], c["json_mean"],
+               "一致" if c["sources_agree"] else "**不一致**",
+               "是" if c["zero_variance"] else "否"))
+    if bad:
+        out["verdict"] = {"call": "VOID_column_unverified", "cells": bad}
+        log("*** 判定：VOID_column_unverified ***")
         return write(1)
 
     log("\n逐臂（已換算到 0–100）：")

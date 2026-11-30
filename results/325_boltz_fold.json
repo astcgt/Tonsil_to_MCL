@@ -1,0 +1,90 @@
+{
+  "prereg": "results/325_PREREGISTRATION.md",
+  "model": "Boltz-2 2.2.1（msa: empty，無 MSA）",
+  "known_answer": "AlphaFold DB（完整 MSA）：CUL3 20–381 = 93.7、SPOP 162–374 = 90.0 —— 所以 70 這個門檻可達",
+  "settings": {
+    "diffusion_samples": 20,
+    "recycling_steps": 3,
+    "no_kernels": true
+  },
+  "fragments": {
+    "SPOP": [
+      162,
+      374
+    ],
+    "CUL3": [
+      20,
+      381
+    ],
+    "same_as_step": 324
+  },
+  "rows": [
+    {
+      "cell": "B1_cul3",
+      "n": 20,
+      "plddt": 52.54240414364641,
+      "sd": 1.1268137092741628,
+      "min": 49.99553038674033,
+      "max": 54.545591160220994,
+      "range": 4.550060773480666,
+      "max_gap": 1.2563370165745908,
+      "main_sd": 0.8282346576560009,
+      "gap_over_main_sd": 1.5168853476020536,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": false,
+      "afdb_ref": 93.7,
+      "gap_vs_afdb": 41.157595856353595
+    },
+    {
+      "cell": "B2_spop",
+      "n": 20,
+      "plddt": 43.18530516431925,
+      "sd": 0.9119904223418945,
+      "min": 41.78613615023475,
+      "max": 44.68499530516432,
+      "range": 2.8988591549295677,
+      "max_gap": 0.4014413145539919,
+      "main_sd": 0.4447654618344245,
+      "gap_over_main_sd": 0.9025910260618187,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": false,
+      "afdb_ref": 90.0,
+      "gap_vs_afdb": 46.81469483568075
+    }
+  ],
+  "gates": {
+    "G3_column_verified": {
+      "checks": {
+        "B1_cul3": {
+          "n_cif": 20,
+          "n_json": 20,
+          "cif_mean": 52.54240414364641,
+          "json_mean": 52.54240959882736,
+          "sources_agree": true,
+          "zero_variance": false
+        },
+        "B2_spop": {
+          "n_cif": 20,
+          "n_json": 20,
+          "cif_mean": 43.18530516431925,
+          "json_mean": 43.18529650568962,
+          "sources_agree": true,
+          "zero_variance": false
+        }
+      },
+      "pass": true,
+      "how": "cif 第 17 欄與 Boltz 自己的 confidence json 的 complex_plddt 必須一致（±0.05），且 20 個樣本的 sd 不得為 0 —— 信心分數零變異是讀錯欄位的徵兆"
+    },
+    "G1_boltz_capability": {
+      "cul3_plddt": 52.54240414364641,
+      "min_required": 70.0,
+      "afdb_ref": 93.7,
+      "pass": false,
+      "why": "已知答案是 AFDB 的 93.7，所以 70 可達；這一關測的是工具"
+    }
+  },
+  "verdict": {
+    "call": "VOID_boltz_also_cannot",
+    "meaning": "Boltz-2 在無 MSA 下也摺不出這一類結構域，所以剩下的路只有「把 AFDB 的結構當 AF3 的 template」或「下載序列資料庫（約 630 GB，放 NAS）」—— 兩者都要先問負責人。H1 不解讀"
+  }
+}

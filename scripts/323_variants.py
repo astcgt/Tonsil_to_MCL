@@ -278,17 +278,54 @@ def judge(outstem):
                              for r in s.itertuples()),
                s.drop_vs_parent.max(),
                "**過**" if s.pass_H1.all() else "不過"))
+    # --- V2 量化：AF3 的 summary 檔把 iptm 進位到小數兩位 ---
+    # 這不是小事：格內 sd 因此被進位主導，所以①那些「多峰」是量化假象
+    # （每格的最大相鄰間隔都恰好等於一個量化階 0.01）；②**任何以格內 sd 為尺的
+    # 陳述都不成立**。但平均不受影響到同樣程度：20 次獨立進位的平均誤差約
+    # 0.01/√12/√20 ≈ 0.00065，而等價邊界 0.046 是它的 71 倍。
+    quantum = 0.01
+    q_sd = quantum / np.sqrt(12.0)
+    mean_res = q_sd / np.sqrt(N_PER_CELL)
+    all_iptm = np.concatenate([iptm_samples(f"{r['target']}__{r['construct']}")
+                               for r in rows])
+    on_grid = bool(np.allclose(all_iptm * 100.0, np.round(all_iptm * 100.0)))
+    out["V2_quantisation"] = {
+        "quantum": quantum, "quantisation_sd": float(q_sd),
+        "all_values_on_grid": on_grid,
+        "n_distinct_values_overall": int(len(np.unique(all_iptm))),
+        "within_cell_sd_range": [float(df.iptm_sd.min()),
+                                 float(df.iptm_sd.max())],
+        "sd_over_quantisation_sd": [float(df.iptm_sd.min() / q_sd),
+                                    float(df.iptm_sd.max() / q_sd)],
+        "V2_requires": 3.0,
+        "V2_pass_for_sd_use": bool(df.iptm_sd.min() / q_sd > 3.0),
+        "mean_resolution": float(mean_res),
+        "margin_over_mean_resolution": float(EQUIV_MARGIN / mean_res),
+        "reading": ("格內 sd 被進位主導，所以不可用它當尺度，多峰旗標也是假象；"
+                    "但平均的解析度是 %.5f，邊界是它的 %.0f 倍，"
+                    "所以 H1 的判定不受影響" % (mean_res, EQUIV_MARGIN / mean_res))}
     mm = int(df.multimodal.sum())
-    out["V3_shape"] = {"n_multimodal_cells": mm,
-                       "note": "多峰的格不以 sd 為尺，只看絕對差與正負號"}
+    out["V3_shape"] = {
+        "n_multimodal_cells": mm,
+        "note": ("這些旗標是量化假象：每格的最大相鄰間隔都恰好是一個量化階 "
+                 "0.01，而格內 sd 小於一個量化階。見 V2_quantisation")}
+    log("V2 量化：iptm 全部落在 0.01 的格點上（%s），全部樣本只有 %d 個不同值；"
+        % ("是" if on_grid else "否", len(np.unique(all_iptm))))
+    log("   格內 sd 是量化階 sd 的 %.1f–%.1f 倍（V2 要求 > 3）→ **不可用 sd 當尺度**"
+        % (df.iptm_sd.min() / q_sd, df.iptm_sd.max() / q_sd))
+    log("   但平均的解析度 %.5f，邊界 %.3f 是它的 %.0f 倍 → H1 的判定不受影響"
+        % (mean_res, EQUIV_MARGIN, EQUIV_MARGIN / mean_res))
     if mm:
-        log("V3 提醒：%d 格疑似多峰" % mm)
+        log("V3：%d 格被判多峰，但那是量化假象（見上），不是雙峰" % mm)
+    # **`df.sem` 取不到欄位** —— pandas 的 DataFrame 有 `.sem()` 方法（平均的標準誤），
+    # 屬性取用會拿到那個方法而不是同名欄位，於是 `.median()` 直接 AttributeError。
+    # 欄位名與 DataFrame 方法撞名時一律用 `df["欄位"]`。
+    sem_med = float(df["sem"].median())
     out["V7_power"] = {"known_detectable": float(np.median(list(seps.values()))),
-                       "margin": EQUIV_MARGIN,
-                       "median_sem": float(df.sem.median()),
-                       "powered": bool(df.sem.median() < EQUIV_MARGIN / 5)}
+                       "margin": EQUIV_MARGIN, "median_sem": sem_med,
+                       "powered": bool(sem_med < EQUIV_MARGIN / 5)}
     log("V7：已知可偵測效應 %.4f、邊界 %.3f、標準誤中位 %.4f → %s"
-        % (np.median(list(seps.values())), EQUIV_MARGIN, df.sem.median(),
+        % (np.median(list(seps.values())), EQUIV_MARGIN, sem_med,
            "有檢定力" if out["V7_power"]["powered"] else "**檢定力不足**"))
     n_fail = int((~df.pass_H1).sum())
     out["H1"] = {"n_cells": int(len(df)), "n_failing": n_fail,
@@ -328,4 +365,15 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # **讓排程器的標籤誠實。** `--ok-codes 0,1` 是為了讓「守門作廢」不算失敗，
+    # 但 Python 的未捕捉例外也是 rc=1，於是崩潰會被標成 `gated_void` ——
+    # 2026-12-01 實際發生過（`df.sem` 的撞名被標成守門擋下）。
+    # 所以守門作廢回 1、意外崩潰回 2，排程器就能分得出來。
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception:                                   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        sys.exit(2)

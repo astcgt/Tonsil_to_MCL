@@ -1,0 +1,237 @@
+{
+  "prereg": "results/323_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "question": "補起始甲硫胺酸與八個 K→R 之後，對小 MAF 的結合還在不在",
+  "primary_metric": "iptm；長度差 1/90 殘基所以不需要長度不變指標，這是事先寫下的判斷（註冊第 3 節）",
+  "equivalence_margin": 0.046,
+  "margin_origin": "母體與打亂對照動態範圍中位 0.4595 的 10%；由步驟 290 的既有值推出，不是發明的",
+  "constructs": {
+    "M_R70A": 90,
+    "Met_M_R70A": 91,
+    "M_8KR": 90,
+    "Met_M_8KR": 91
+  },
+  "kr_positions": [
+    11,
+    17,
+    28,
+    38,
+    42,
+    45,
+    55,
+    62
+  ],
+  "interface_K_untouched": 18,
+  "rows": [
+    {
+      "target": "MAFG",
+      "construct": "Met_M_R70A",
+      "n": 20,
+      "iptm_mean": 0.7320000000000001,
+      "iptm_sd": 0.00615587011251093,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.004850712500726664,
+      "gap_over_main_sd": 2.0615528128088303,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": true,
+      "sem": 0.0013764944032233718,
+      "parent_ref": 0.7365,
+      "drop_vs_parent": 0.0044999999999999485,
+      "pass_H1": true
+    },
+    {
+      "target": "MAFK",
+      "construct": "Met_M_R70A",
+      "n": 20,
+      "iptm_mean": 0.7485,
+      "iptm_sd": 0.0036634754853252347,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.0,
+      "gap_over_main_sd": NaN,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": false,
+      "sem": 0.0008191780219091257,
+      "parent_ref": 0.7505,
+      "drop_vs_parent": 0.0019999999999998908,
+      "pass_H1": true
+    },
+    {
+      "target": "MAFF",
+      "construct": "Met_M_R70A",
+      "n": 20,
+      "iptm_mean": 0.7180000000000001,
+      "iptm_sd": 0.004103913408340621,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.0,
+      "gap_over_main_sd": NaN,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": false,
+      "sem": 0.000917662935482248,
+      "parent_ref": 0.7215,
+      "drop_vs_parent": 0.0034999999999999476,
+      "pass_H1": true
+    },
+    {
+      "target": "MAFG",
+      "construct": "M_8KR",
+      "n": 20,
+      "iptm_mean": 0.74,
+      "iptm_sd": 0.0045883146774112395,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.003233808333817776,
+      "gap_over_main_sd": 3.092329219213245,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": true,
+      "sem": 0.001025978352085155,
+      "parent_ref": 0.7365,
+      "drop_vs_parent": -0.0034999999999999476,
+      "pass_H1": true
+    },
+    {
+      "target": "MAFK",
+      "construct": "M_8KR",
+      "n": 20,
+      "iptm_mean": 0.7495,
+      "iptm_sd": 0.003940344628262065,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.0023570226039551605,
+      "gap_over_main_sd": 4.242640687119285,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": true,
+      "sem": 0.0008810878443570116,
+      "parent_ref": 0.7505,
+      "drop_vs_parent": 0.0009999999999998899,
+      "pass_H1": true
+    },
+    {
+      "target": "MAFF",
+      "construct": "M_8KR",
+      "n": 20,
+      "iptm_mean": 0.7280000000000001,
+      "iptm_sd": 0.00410391340834062,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.0,
+      "gap_over_main_sd": NaN,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": false,
+      "sem": 0.0009176629354822478,
+      "parent_ref": 0.7215,
+      "drop_vs_parent": -0.006500000000000061,
+      "pass_H1": true
+    },
+    {
+      "target": "MAFG",
+      "construct": "Met_M_8KR",
+      "n": 20,
+      "iptm_mean": 0.7370000000000001,
+      "iptm_sd": 0.006569466853317869,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.005353033790313113,
+      "gap_over_main_sd": 1.8680995472317172,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": false,
+      "sem": 0.0014689774459950395,
+      "parent_ref": 0.7365,
+      "drop_vs_parent": -0.000500000000000056,
+      "pass_H1": true
+    },
+    {
+      "target": "MAFK",
+      "construct": "Met_M_8KR",
+      "n": 20,
+      "iptm_mean": 0.748,
+      "iptm_sd": 0.00410391340834062,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.0,
+      "gap_over_main_sd": NaN,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": false,
+      "sem": 0.0009176629354822478,
+      "parent_ref": 0.7505,
+      "drop_vs_parent": 0.0024999999999999467,
+      "pass_H1": true
+    },
+    {
+      "target": "MAFF",
+      "construct": "Met_M_8KR",
+      "n": 20,
+      "iptm_mean": 0.7215,
+      "iptm_sd": 0.004893604849295933,
+      "iptm_max_gap": 0.010000000000000009,
+      "iptm_main_sd": 0.004188539082916959,
+      "gap_over_main_sd": 2.3874672772626644,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": true,
+      "sem": 0.001094243309804832,
+      "parent_ref": 0.7215,
+      "drop_vs_parent": 0.0,
+      "pass_H1": true
+    }
+  ],
+  "G3_batch_control": {
+    "cell": "MAFG__M_R70A",
+    "n": 20,
+    "mean": 0.7360000000000001,
+    "reference": 0.7365,
+    "tol": 0.02,
+    "pass": true
+  },
+  "G4_separation": {
+    "separations": {
+      "MAFG": 0.5055000000000001,
+      "MAFK": 0.45949999999999996,
+      "MAFF": 0.4505
+    },
+    "min_required": 0.3,
+    "pass": true
+  },
+  "coverage": {
+    "expected": 9,
+    "got": 9,
+    "missing": []
+  },
+  "V2_quantisation": {
+    "quantum": 0.01,
+    "quantisation_sd": 0.002886751345948129,
+    "all_values_on_grid": true,
+    "n_distinct_values_overall": 6,
+    "within_cell_sd_range": [
+      0.0036634754853252347,
+      0.006569466853317869
+    ],
+    "sd_over_quantisation_sd": [
+      1.2690651345732713,
+      2.275730073717237
+    ],
+    "V2_requires": 3.0,
+    "V2_pass_for_sd_use": false,
+    "mean_resolution": 0.0006454972243679028,
+    "margin_over_mean_resolution": 71.26289357021646,
+    "reading": "格內 sd 被進位主導，所以不可用它當尺度，多峰旗標也是假象；但平均的解析度是 0.00065，邊界是它的 71 倍，所以 H1 的判定不受影響"
+  },
+  "V3_shape": {
+    "n_multimodal_cells": 4,
+    "note": "這些旗標是量化假象：每格的最大相鄰間隔都恰好是一個量化階 0.01，而格內 sd 小於一個量化階。見 V2_quantisation"
+  },
+  "V7_power": {
+    "known_detectable": 0.45949999999999996,
+    "margin": 0.046,
+    "median_sem": 0.000917662935482248,
+    "powered": true
+  },
+  "H1": {
+    "n_cells": 9,
+    "n_failing": 0,
+    "failing": [],
+    "pass": true
+  },
+  "H2_ordering": {
+    "Met_M_R70A": 0.0044999999999999485,
+    "M_8KR": 0.0009999999999998899,
+    "Met_M_8KR": 0.0024999999999999467
+  },
+  "verdict": {
+    "call": "binding_preserved",
+    "meaning": "三個構築在三個小 MAF 上的 iptm 下降都小於邊界 —— **只代表同一把尺上讀數沒掉，不代表真實分子上無害**"
+  }
+}
