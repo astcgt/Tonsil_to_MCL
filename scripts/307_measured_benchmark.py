@@ -32,9 +32,8 @@ import pandas as pd
 BASE = "/raid/jupyter-alz.ee09/Tonsil_to_MCL"
 RES = f"{BASE}/results"
 AUX = f"{BASE}/data/aux/uniprot"
-SCRATCH = os.environ.get("SCRATCH_DIR", "/tmp/claude-1024/-raid-jupyter-alz-"
-                         "ee09-Tonsil-to-MCL/9ae81ad9-c395-4f50-ae2a-1fe459594860"
-                         "/scratchpad")
+# Reinke S2 table: kept under data/aux with the other auxiliary inputs (not committed, see .gitignore).
+SCRATCH = os.environ.get("SCRATCH_DIR", f"{BASE}/data/aux")
 S2 = f"{SCRATCH}/reinke_s2/s2.csv"
 PAIRS = f"{RES}/307_pairs.csv"
 CHAI_OUT = f"{RES}/150_chai_bench"
