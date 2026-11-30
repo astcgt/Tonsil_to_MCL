@@ -356,7 +356,12 @@ def judge(outstem):
                      "retention": val / base if base else float("nan"),
                      "ref_314_retention": REF_314[t],
                      "delta_vs_314": (val / base if base else np.nan) - REF_314[t],
-                     "per_seed_values": [float(x) for x in per]})
+                     "per_seed_values": [float(x) for x in per],
+                     # 稽核會引用逐 seed 的全距，所以存下來（不要只存原始值
+                     # 再讓人自己減 —— 那就是我兩次憑印象填數字的來源）
+                     "per_seed_range": float(np.ptp(per)),
+                     "per_seed_sd": (float(np.std(per, ddof=1))
+                                     if len(per) > 1 else float("nan"))})
     out["rows"] = rows
     df = pd.DataFrame(rows)
     df.to_csv(f"{outstem}.csv", index=False)

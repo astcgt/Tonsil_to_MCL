@@ -632,3 +632,30 @@ gpusched add --res gpu --vram 20000 --ram 12000 --threads 4 --name <名稱> \
 
 **連帶**：本專案的禮貌規則（使用率 > 25% 或顯存不足的卡視為他人佔用）是**排程時**的
 判斷；它擋不住執行期間才長大的鄰居。這一條是那個規則的已知界限，不是它失效。
+
+## 兩個 AF3 的設定：讓工作塞進小卡，以及別再重複編譯（2026-12-01）
+
+負責人 2026-12-01 指示「讓我們的工作塞進現在真的空的那張卡」。AF3 的
+`docs/performance.md` 給了官方做法。
+
+**① 統一記憶體（unified memory）—— 不要 OOM，代價是變慢**
+
+```sh
+XLA_PYTHON_CLIENT_PREALLOCATE=false   # 本專案已經在設
+TF_FORCE_UNIFIED_MEMORY=true
+XLA_CLIENT_MEM_FRACTION=<倍數>
+```
+
+原廠建議 `3.2`，但**本專案不能照抄**：那表示允許用到卡容量的 3.2 倍
+（40 GB 的卡 → 約 131 GB），而帳號的 cgroup 記憶體上限是 **128 GB**
+（見 `cgroup-memory-limit` 的教訓：`free` 顯示 1007 GB 是假的）。
+所以要用較小的倍數（例如 `1.5`），並**把溢出的量算進 `gpusched add --ram`**，
+否則會從 GPU 的 OOM 換成 cgroup 的 OOM —— 那更難查。
+
+**② JAX 持久編譯快取 —— 對本專案特別有價值**
+
+`run_alphafold.py --jax_compilation_cache_dir <目錄>`。
+文件原話是「編譯時間主宰單一 fold job 的執行時間，對小輸入尤其明顯」。
+本專案的 AF3 工作幾乎都是**很多個小格**（每格 20 樣本、一格一個複合體），
+所以每一格都在重複編譯。這個快取應該能明顯縮短整批時間。
+**還沒實測**，下一個 AF3 工作會帶上並記錄前後差異。

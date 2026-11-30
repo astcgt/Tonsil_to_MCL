@@ -1,0 +1,141 @@
+{
+  "prereg": "results/327_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "question": "把 SPOP 模組用 AFDB 的結構當 template 摺起來之後，它還擋不擋在界面上 —— 這一步回答誠實清單第 167 列",
+  "template": {
+    "file": "data/structures/AF-O43791.cif",
+    "source": "AlphaFold DB v6（完整 MSA）",
+    "uniprot_from": 162,
+    "n_residues": 213
+  },
+  "metric": "母體界面位置上的接觸機率保留率，門檻與界面定義與步驟 314 逐字相同；contact_probs 是 per-seed，所以保留率的有效 n = 4（第 157 列）",
+  "ref_314_no_template": {
+    "MAFG": 0.9068,
+    "MAFK": 0.9371,
+    "MAFF": 0.949
+  },
+  "gates": {
+    "G1_template_effective": {
+      "spop_plddt": 91.84916197183098,
+      "min_required": 60.0,
+      "ref_324_untemplated": 40.6,
+      "gain": 51.24916197183098,
+      "n": 20,
+      "sd": 0.7181489568953143,
+      "range": 2.5699061032863852,
+      "max_gap": 0.4856807511736889,
+      "main_sd": 0.4573828601298282,
+      "gap_over_main_sd": 1.0618691549478447,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": false,
+      "pass": true
+    },
+    "G3_template_used": {
+      "rmsd_to_template": 1.4744964814859007,
+      "max_allowed": 5.0,
+      "n": 20,
+      "sd": 0.810506164311338,
+      "range": 3.444181189230047,
+      "pass": true,
+      "why": "pLDDT 升高也可能只是模型更有信心；RMSD 直接量有沒有靠近 template"
+    },
+    "G4_iface_support": {
+      "pass": true,
+      "min_positions": 10
+    }
+  },
+  "rows": [
+    {
+      "target": "MAFG",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "templated_iface_contact": 0.6695121951219511,
+      "retention": 0.7493346072476625,
+      "ref_314_retention": 0.9068,
+      "delta_vs_314": -0.1574653927523375,
+      "per_seed_values": [
+        0.34022222222222226,
+        0.3355555555555556,
+        0.353,
+        0.3412222222222222
+      ],
+      "per_seed_range": 0.017444444444444374,
+      "per_seed_sd": 0.007422854264506232
+    },
+    {
+      "target": "MAFK",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.9228658536585366,
+      "templated_iface_contact": 0.7868902439024391,
+      "retention": 0.8526593987446317,
+      "ref_314_retention": 0.9371,
+      "delta_vs_314": -0.08444060125536834,
+      "per_seed_values": [
+        0.3946666666666666,
+        0.39455555555555555,
+        0.39433333333333326,
+        0.3944444444444444
+      ],
+      "per_seed_range": 0.00033333333333335213,
+      "per_seed_sd": 0.000143443827637327
+    },
+    {
+      "target": "MAFF",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "n_iface_pos": 40,
+      "parent_iface_contact": 0.9028124999999999,
+      "templated_iface_contact": 0.7571875,
+      "retention": 0.838698511595708,
+      "ref_314_retention": 0.949,
+      "delta_vs_314": -0.11030148840429199,
+      "per_seed_values": [
+        0.37622222222222224,
+        0.3757777777777777,
+        0.3756666666666666,
+        0.37622222222222224
+      ],
+      "per_seed_range": 0.0005555555555556424,
+      "per_seed_sd": 0.0002922172932974463
+    }
+  ],
+  "coverage": {
+    "missing": []
+  },
+  "V5_batch_drift": {
+    "parent_iface_contact": {
+      "MAFG": 0.8934756097560975,
+      "MAFK": 0.9228658536585366,
+      "MAFF": 0.9028124999999999
+    },
+    "note": "母體參照取自步驟 290 的既有格，與 314 相同，所以不會有批次偏移；本欄留作紀錄"
+  },
+  "H1": {
+    "threshold": 0.8,
+    "pass": false,
+    "failing": [
+      "MAFG"
+    ]
+  },
+  "H2_delta": {
+    "MAFG": -0.1574653927523375,
+    "MAFK": -0.08444060125536834,
+    "MAFF": -0.11030148840429199
+  },
+  "V7_scale": {
+    "known_detectable": 0.667,
+    "change_of_interest": 0.107,
+    "ratio": 0.1604197901049475
+  },
+  "verdict": {
+    "call": "spop_win_partly_artefactual",
+    "meaning": "模組摺起來之後保留率跌破 0.80 —— 步驟 314 的「SPOP 勝出」**確實有一部分是模組被忽略造成的**，2.47 節與第 161 列要收窄，三個骨架的比較要在都加 template 的條件下重做"
+  }
+}
