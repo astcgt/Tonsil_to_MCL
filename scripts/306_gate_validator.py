@@ -39,12 +39,65 @@ RES = f"{BASE}/results"
 
 # V2：虛無的 sd 至少要是量化階的這麼多倍，否則「幾個 sd」是在量進位
 MIN_SD_OVER_QUANTUM = 3.0
-# V3：排序後最大相鄰間隔 > sd 即視為疑似多峰
+# V3：排序後最大相鄰間隔 > **按 n 校正的臨界值** 才視為疑似多峰。
+# 原本寫的是「> sd」，但那沒有按樣本數校正：2026-11-30 以 10 萬次模擬實測，
+# **單峰常態**在 n=20 時就有 **25%** 的樣本滿足「最大間隔 > sd」，n=10 是 43%、
+# n=100 是 11%。所以舊規則是一條會誤殺的規則（步驟 314 的 9 格全被它判成多峰，
+# 而那些格的 sd 只有 0.0004）。改用模擬出來的 95 百分位當臨界值。
+V3_Q = 0.95
 # V4：門檻必須被資料裡的某個已知陽性達到
 # V6：複合分數裡，與假說無關的成分佔虛無變異的上限
 MAX_IRRELEVANT_VAR_SHARE = 0.50
 # V7（新增，來自第 151 列的教訓）：預期效應相對於「已知可偵測效應」的下限
 MIN_EFFECT_FRACTION = 0.10
+
+
+_GAP_CRIT_CACHE = {}
+
+
+def _gap_over_main_sd(v):
+    """最大相鄰間隔 ÷ 較大那一半（以最大間隔切開）的 sd。"""
+    v = np.sort(np.asarray(v, float))
+    d = np.diff(v)
+    if not len(d):
+        return float("nan")
+    i = int(np.argmax(d))
+    lo, hi = v[:i + 1], v[i + 1:]
+    main = lo if len(lo) >= len(hi) else hi
+    if len(main) < 3:
+        return float("nan")
+    m = float(main.std(ddof=1))
+    return float(d[i]) / m if m > 0 else float("inf")
+
+
+def gap_crit(n, q=V3_Q, iters=20000, seed=0):
+    """單峰常態下 **最大間隔 ÷ 主群 sd** 的第 q 百分位（模擬，可重現）。
+
+    **為什麼不是「最大間隔 ÷ 整體 sd」**：兩群分離本身會把整體 sd 撐大，
+    所以那個統計量天生沒有檢定力。2026-11-30 實測（n=20、兩群各 10 個、
+    相距 6 個單位）：
+      · 間隔/整體 sd：誤判 4.8%，檢定力 **0.2%**（等於沒用）
+      · 間隔/主群 sd：誤判 4.8%，檢定力 **80.6%**（相距 10 時 100%）
+    所以 V3 改用主群 sd。**已知的檢定力界限**：兩群相距 3 個單位時，
+    n=20 下任何這類統計量都沒有檢定力（約 5%，與誤判率同級），
+    這是要明說的限制，不是可以忽略的。
+
+    臨界值隨 n 變化（n=10 約 2.2、n=20 約 2.0、n=40 約 1.8），所以**不可寫成常數**。
+    """
+    if n < 6:
+        return float("nan")
+    key = (int(n), round(float(q), 4), int(iters), int(seed))
+    if key in _GAP_CRIT_CACHE:
+        return _GAP_CRIT_CACHE[key]
+    rng = np.random.default_rng(seed)
+    vals = []
+    for _ in range(int(iters)):
+        r = _gap_over_main_sd(rng.standard_normal(int(n)))
+        if np.isfinite(r):
+            vals.append(r)
+    out = float(np.quantile(vals, q)) if vals else float("nan")
+    _GAP_CRIT_CACHE[key] = out
+    return out
 
 
 def shape(v):
@@ -56,10 +109,18 @@ def shape(v):
     lo, hi = v[:i + 1], v[i + 1:]
     main = lo if len(lo) >= len(hi) else hi
     msd = float(main.std(ddof=1)) if len(main) > 2 else float("nan")
+    crit = gap_crit(len(v))
+    ratio = (gap / msd) if (np.isfinite(gap) and np.isfinite(msd) and msd > 0) \
+        else float("nan")
     return {"n": int(len(v)), "sd": sd, "max_gap": gap,
+            "gap_over_sd": ((gap / sd) if (np.isfinite(gap) and sd > 0)
+                            else float("nan")),
+            "gap_over_main_sd": ratio, "gap_crit_95": crit,
             "main_n": int(len(main)), "main_sd": msd,
-            "suspected_multimodal": bool(np.isfinite(gap) and np.isfinite(sd)
-                                         and gap > sd)}
+            "power_note": ("相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時"
+                           "本檢定沒有檢定力"),
+            "suspected_multimodal": bool(np.isfinite(ratio) and np.isfinite(crit)
+                                         and ratio > crit)}
 
 
 def validate_gate(name, null, quantum=None, threshold_in_sd=None,

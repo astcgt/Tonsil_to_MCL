@@ -20,6 +20,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -43,7 +44,8 @@ AF3_COMPAT = f"{BASE}/tools/cuda_compat123/usr/local/cuda-12.3/compat"
 
 SMAF = ["MAFG", "MAFK", "MAFF"]
 SEEDS = [1, 2, 3, 4]
-N_PER_CELL = 20
+N_PER_CELL = 20                 # 每格的 seed-sample 目錄數（產物計數用）
+N_SEEDS_MIN = 4                 # 接觸機率指標的有效樣本數下限（= seed 數）
 LINKER = "GGSGGS"
 NLS = "PKKKRKV"
 PARENT = "M_R70A"
@@ -286,15 +288,25 @@ def pick(root, name):
 def contact_profile(root, name, off, n_seg):
     """鏈 B 第 [off, off+n_seg) 個位置對鏈 A 的平均最大接觸機率。
 
-    回傳 (逐位置平均, 樣本數, 逐樣本的片段平均)。最後一項給 V3 用
-    （印 sd 與最大相鄰間隔，判斷虛無是不是多峰）。
+    **AF3 的 `contact_probs` 是 per-seed，不是 per-sample**（2026-11-30 實查：
+    同一個 seed 的 5 個樣本，`contact_probs` 逐位元相同，而 `pae` 與 `atom_plddts`
+    各不相同；檔案是 5 個獨立 inode、大小也不同，所以不是硬連結）。
+    原因是接觸機率出自 trunk 的 distogram 頭，trunk 每個 seed 只跑一次，
+    而 PAE／pLDDT 出自對每個 diffusion 樣本的信心頭。
+
+    所以這個指標的**有效樣本數是 seed 數，不是 20**。本函式因此逐 seed 取一個值，
+    並回傳 seed 數。若未來版本的 AF3 改成 per-sample，同 seed 內會出現不同值，
+    這裡會記在 `within_seed_varies` 讓它被看見，而不是安靜地吃掉。
     """
     d = pick(root, name)
     if d is None:
         return None
-    acc, cnt, per = None, 0, []
+    by_seed, varies = {}, 0
     for f in sorted(glob.glob(f"{d}/seed-*_sample-*/*_confidences.json")):
         if f.endswith("_summary_confidences.json"):
+            continue
+        m = re.search(r"seed-(\d+)_sample-", f)
+        if not m:
             continue
         try:
             j = json.load(open(f))
@@ -311,12 +323,19 @@ def contact_profile(root, name, off, n_seg):
         if len(mx) < off + n_seg:
             continue
         seg = mx[off:off + n_seg]
-        acc = seg if acc is None else acc + seg
-        per.append(float(seg.mean()))
-        cnt += 1
-    if not cnt:
+        sd_key = m.group(1)
+        if sd_key in by_seed:
+            if not np.allclose(by_seed[sd_key], seg):
+                varies += 1
+                by_seed[sd_key] = (by_seed[sd_key] + seg) / 2.0
+            continue
+        by_seed[sd_key] = seg
+    if not by_seed:
         return None
-    return acc / cnt, cnt, np.asarray(per)
+    keys = sorted(by_seed)
+    stack = np.vstack([by_seed[k] for k in keys])
+    per = stack.mean(axis=1)
+    return stack.mean(axis=0), len(keys), per, varies
 
 
 def shape(v):
@@ -339,6 +358,45 @@ def iptm_mean(root, name):
         except (OSError, ValueError, KeyError):
             continue
     return (float(np.mean(vs)), len(vs)) if vs else None
+
+
+def domain_plddt(name, regions):
+    """逐樣本取鏈 B 指定殘基區間的 CA 平均 pLDDT。
+
+    事先註冊的第 6 條預測（TRIM21 的 coiled coil 段 pLDDT 會低於 RING 段）
+    原本沒有在程式裡實作 —— 補上，否則就是漏記分。
+    AF3 的 mmCIF 第 14 欄是 B-factor，裝的就是 pLDDT；欄位共 18 個
+    （3 = 原子名、6 = 鏈、8 = 殘基序號、14 = pLDDT）。
+    """
+    d = pick(OUT, name)
+    if d is None:
+        return None
+    acc = {k: [] for k in regions}
+    for cif in sorted(glob.glob(f"{d}/seed-*_sample-*/*_model.cif")):
+        per = {}
+        with open(cif) as fh:
+            for line in fh:
+                if not line.startswith("ATOM"):
+                    continue
+                f = line.split()
+                if len(f) < 18 or f[3] != "CA" or f[6] != "B":
+                    continue
+                try:
+                    per[int(f[8])] = float(f[14])
+                except (ValueError, IndexError):
+                    continue
+        if not per:
+            continue
+        for k, (a, b) in regions.items():
+            v = [per[i] for i in range(a, b + 1) if i in per]
+            if v:
+                acc[k].append(float(np.mean(v)))
+    out = {}
+    for k, v in acc.items():
+        if v:
+            out[k] = {"mean": float(np.mean(v)), "n_samples": len(v),
+                      "sd": float(np.std(v, ddof=1)) if len(v) > 2 else float("nan")}
+    return out
 
 
 def judge(outstem):
@@ -365,6 +423,7 @@ def judge(outstem):
             missing.append(f"{t}__{PARENT}")
             continue
         pprof = par[0]
+        n_seeds_parent = par[1]
         iface = np.where(pprof >= IFACE_P)[0]
         iface_by_t[t] = iface
         for k, targets in PLAN.items():
@@ -377,7 +436,7 @@ def judge(outstem):
             if cur is None:
                 missing.append(name)
                 continue
-            prof, n, per = cur
+            prof, n, per, varies = cur
             base = float(pprof[iface].mean()) if len(iface) else float("nan")
             if k in SCRAM and neg is not None:
                 base_ref = float(neg[0][iface].mean()) if len(iface) else float("nan")
@@ -388,7 +447,9 @@ def judge(outstem):
             im = iptm_mean(OUT, name)
             imp = iptm_mean(PARENT_ROOT,
                             f"{t}__{NEG if k in SCRAM else PARENT}")
-            rows.append({"target": t, "construct": k, "n_samples": n,
+            rows.append({"target": t, "construct": k, "n_seeds": n,
+                         "n_seeds_parent": n_seeds_parent,
+                         "within_seed_varies": varies,
                          "binder_offset": off, "n_zn": zn,
                          "n_iface_pos": int(len(iface)),
                          "parent_iface_contact": base,
@@ -397,8 +458,8 @@ def judge(outstem):
                          "retention": (val / base_ref
                                        if base_ref and np.isfinite(base_ref)
                                        else float("nan")),
-                         "per_sample_sd": sd, "per_sample_max_gap": gap,
-                         "multimodal": bool(np.isfinite(sd) and gap > sd),
+                         "per_seed_sd": sd, "per_seed_max_gap": gap,
+                         "per_seed_values": [float(x) for x in per],
                          "iptm_fusion": im[0] if im else float("nan"),
                          "iptm_parent": imp[0] if imp else float("nan")})
     out["rows"] = rows
@@ -416,7 +477,7 @@ def judge(outstem):
         log("*** 判定：VOID_incomplete（缺 %d 格）***" % len(missing))
         return write(1)
     df = pd.DataFrame(rows)
-    short = df[df.n_samples < N_PER_CELL][["target", "construct", "n_samples"]]
+    short = df[df.n_seeds < N_SEEDS_MIN][["target", "construct", "n_seeds"]]
     if len(short):
         out["verdict"] = {"call": "VOID_incomplete",
                           "short": short.to_dict("records")}
@@ -489,13 +550,36 @@ def judge(outstem):
     log("H2 架構方向（MAFG）：C 端黏合劑 %.3f vs N 端 %.3f，差 %+.3f（描述性）"
         % (a, b, a - b))
 
-    # --- V3 虛無形狀：逐格印出，多峰就不以 sd 為尺 ---
-    mm = df[df.multimodal][["target", "construct", "per_sample_sd",
-                            "per_sample_max_gap"]]
-    out["V3_shape"] = {"multimodal_cells": mm.to_dict("records"),
-                       "note": "最大相鄰間隔 > sd 的格，不以 sd 當尺度"}
-    if len(mm):
-        log("V3 提醒：%d 格的逐樣本分布疑似多峰，這些格不以 sd 當尺度" % len(mm))
+    # --- V3 虛無形狀 ---
+    out["V3_shape"] = {
+        "note": ("接觸機率是 per-seed，每格只有 %d 個獨立值，"
+                 "**不做多峰判定** —— 以 n=4 判形狀沒有意義"
+                 "（實測：單峰常態在 n=20 時就有 25%% 的機率「最大間隔 > sd」，"
+                 "n=10 是 43%%，所以那條規則本身要按 n 校正）" % N_SEEDS_MIN),
+        "per_seed_sd": df[["target", "construct", "per_seed_sd",
+                           "per_seed_max_gap"]].to_dict("records"),
+        "within_seed_varies_total": int(df.within_seed_varies.sum())}
+    log("V3：接觸機率是 per-seed，每格 %d 個獨立值；不做多峰判定（同 seed 內不一致 %d 次）"
+        % (N_SEEDS_MIN, int(df.within_seed_varies.sum())))
+
+    # --- 事先註冊第 6 條預測：TRIM21 的 coiled coil 段 pLDDT 低於 RING 段 ---
+    tr_regions = {"RING": (spans["TRIM21"]["RING"][0], spans["TRIM21"]["RING"][1]),
+                  "Bbox": (spans["TRIM21"]["Bbox"][0], spans["TRIM21"]["Bbox"][1]),
+                  "coiled_coil": (128, spans["trim_len"])}
+    p6 = domain_plddt("MAFG__T1_TRIM21c", tr_regions)
+    out["P6_trim21_plddt"] = {
+        "regions": {k: list(v) for k, v in tr_regions.items()},
+        "values": p6,
+        "prediction": "coiled coil 的 pLDDT < RING 的 pLDDT（事先寫下，七成）"}
+    if p6 and "RING" in p6 and "coiled_coil" in p6:
+        hit = p6["coiled_coil"]["mean"] < p6["RING"]["mean"]
+        out["P6_trim21_plddt"]["prediction_correct"] = bool(hit)
+        log("事先預測 6：RING pLDDT %.1f vs coiled coil %.1f → 預測%s"
+            % (p6["RING"]["mean"], p6["coiled_coil"]["mean"],
+               "**對**" if hit else "**錯**"))
+    else:
+        out["P6_trim21_plddt"]["prediction_correct"] = None
+        log("事先預測 6：取不到 pLDDT，記為未測")
 
     # --- 次要：ipTM 的機械性下降 ---
     sec = [{"target": r.target, "construct": r.construct,

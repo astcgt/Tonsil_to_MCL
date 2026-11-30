@@ -13,8 +13,13 @@ NCBI 與 Ensembl 共同認定的代表轉錄本）。這樣每個基因只算一
 不會因為某些基因有二十條轉錄本而被加權。
 
 守門（任一不過就不寫出表）：
-  G1 讀框：被選用的 CDS 要有 ≥ 95% 同時滿足「長度可被 3 整除、起始是 ATG、
-     結尾是終止密碼子」。不滿足的個別轉錄本丟掉並記數。
+  G1 讀框：被選用的 CDS 要有 ≥ 95% 同時滿足「長度可被 3 整除、起始是 ATG」，
+     **而且獨立的 `stop_codon` feature 取出來真的是 TAA/TAG/TGA**。
+     不滿足的個別轉錄本丟掉並記數。
+     **注意**：GENCODE 的 `CDS` 記錄**不含終止密碼子**（第一版在這裡判錯，
+     19,028 條被誤判為「沒有終止碼」，守門擋下、沒有寫出錯表）。
+     所以 CDS 的每一個密碼子都是有義密碼子，不必扣掉最後一個；
+     終止密碼子的使用量另外從 `stop_codon` feature 數。
   G2 樣本量：累計密碼子數 ≥ 1,000,000。
   G3 已知答案：人類最常用的 Leu 密碼子必須是 **CTG**、Glu 是 **GAG**、
      最常用的終止密碼子是 **TGA**，且 GC3 落在 0.50–0.75。
@@ -95,7 +100,7 @@ def read_cds():
             if line[0] == "#":
                 continue
             f = line.rstrip("\n").split("\t")
-            if len(f) < 9 or f[2] != "CDS":
+            if len(f) < 9 or f[2] not in ("CDS", "stop_codon"):
                 continue
             attr = f[8]
             if 'tag "MANE_Select"' not in attr:
@@ -104,8 +109,8 @@ def read_cds():
             if not m:
                 continue
             t = m.group(1)
-            rec = tx.setdefault(t, (f[0], f[6], []))
-            rec[2].append((int(f[3]), int(f[4])))
+            rec = tx.setdefault(t, (f[0], f[6], [], []))
+            rec[2 if f[2] == "CDS" else 3].append((int(f[3]), int(f[4])))
     return tx
 
 
@@ -125,41 +130,43 @@ def main():
     n_ok = n_bad = 0
     bad_reason = collections.Counter()
     gc3_num = gc3_den = 0
-    for t, (chrom, strand, exons) in tx.items():
-        exons.sort()
+    def pull(chrom, strand, blocks):
+        blocks = sorted(blocks)
         parts = []
-        broken = False
-        for s, e in exons:
+        for s, e in blocks:
             sub = fa.get(chrom, s, e)
             if sub is None:
-                broken = True
-                break
+                return None
             parts.append(sub.upper())
-        if broken:
+        seq = "".join(parts)
+        return seq.translate(COMP)[::-1] if strand == "-" else seq
+
+    for t, (chrom, strand, exons, stopb) in tx.items():
+        seq = pull(chrom, strand, exons)
+        if seq is None:
             n_bad += 1
             bad_reason["seq_unavailable"] += 1
             continue
-        seq = "".join(parts)
-        if strand == "-":
-            seq = seq.translate(COMP)[::-1]
-        # G1：讀框自檢
+        # G1：讀框自檢。GENCODE 的 CDS 不含終止密碼子，所以不檢查結尾。
         if len(seq) % 3 or not seq.startswith("ATG"):
             n_bad += 1
             bad_reason["frame_or_start"] += 1
             continue
-        if seq[-3:] not in STOPS:
+        # 終止密碼子來自獨立的 stop_codon feature；它同時驗證股向與讀框
+        stop = pull(chrom, strand, stopb) if stopb else None
+        if stop is None or len(stop) != 3 or stop not in STOPS:
             n_bad += 1
-            bad_reason["no_stop"] += 1
+            bad_reason["stop_feature_bad"] += 1
             continue
         n_ok += 1
-        for i in range(0, len(seq) - 3, 3):      # 不含終止密碼子
+        for i in range(0, len(seq), 3):          # CDS 全部是有義密碼子
             cd = seq[i:i + 3]
             if cd in CODON2AA:
                 counts[cd] += 1
                 gc3_den += 1
                 if cd[2] in "GC":
                     gc3_num += 1
-        counts["STOP_" + seq[-3:]] += 1
+        counts["STOP_" + stop] += 1
 
     total = sum(v for k, v in counts.items() if not k.startswith("STOP_"))
     frac_ok = n_ok / float(n_ok + n_bad) if (n_ok + n_bad) else 0.0

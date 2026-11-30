@@ -1,0 +1,528 @@
+{
+  "prereg": "results/314_PREREGISTRATION.md",
+  "model": "AlphaFold3",
+  "question": "接上 SPOP 或 TRIM21 的 E3 模組之後，黏合劑還抓不抓得住小 MAF（結構可行性，非降解活性）",
+  "literature": "CUL3–SPOP bioPROTAC（nanobody 取代 MATH）；TRIM-Away／TRIM21 版 bioPROTAC（HuR）；前一輪 RNF4 版見 results/297_fusion.json",
+  "fragments": {
+    "SPOP": {
+      "MATH": [
+        31,
+        161
+      ],
+      "BTB": [
+        173,
+        297
+      ]
+    },
+    "TRIM21": {
+      "RING": [
+        16,
+        55
+      ],
+      "Bbox": [
+        92,
+        123
+      ],
+      "SPRY": [
+        268,
+        465
+      ]
+    },
+    "spop_len": 213,
+    "trim_len": 238
+  },
+  "constructs": {
+    "S1_SPOP": {
+      "len": 322,
+      "binder_offset": 0,
+      "n_zn": 0
+    },
+    "S9_scram": {
+      "len": 322,
+      "binder_offset": 0,
+      "n_zn": 0
+    },
+    "T1_TRIM21c": {
+      "len": 347,
+      "binder_offset": 244,
+      "n_zn": 3
+    },
+    "T9_scram": {
+      "len": 347,
+      "binder_offset": 244,
+      "n_zn": 3
+    },
+    "T2_TRIM21n": {
+      "len": 347,
+      "binder_offset": 0,
+      "n_zn": 3
+    }
+  },
+  "primary_metric": "母體界面位置上的接觸機率保留率（長度不變）；ipTM 因為多了不接觸的殘基會機械性下降，只列次要",
+  "cells": {
+    "MAFG__S1_SPOP": 4,
+    "MAFG__T1_TRIM21c": 4,
+    "MAFG__T2_TRIM21n": 4,
+    "MAFG__S9_scram": 4,
+    "MAFG__T9_scram": 4,
+    "MAFK__S1_SPOP": 4,
+    "MAFK__T1_TRIM21c": 4,
+    "MAFF__S1_SPOP": 4,
+    "MAFF__T1_TRIM21c": 4
+  },
+  "rows": [
+    {
+      "target": "MAFG",
+      "construct": "S1_SPOP",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 0,
+      "n_zn": 0,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "own_parent_iface_contact": 0.8934756097560975,
+      "fusion_iface_contact": 0.8101829268292683,
+      "retention": 0.9067767692622671,
+      "per_seed_sd": 0.00043033148291193315,
+      "per_seed_max_gap": 0.0006666666666666488,
+      "per_seed_values": [
+        0.41455555555555557,
+        0.41355555555555557,
+        0.4142222222222222,
+        0.41433333333333333
+      ],
+      "iptm_fusion": 0.728,
+      "iptm_parent": 0.7365
+    },
+    {
+      "target": "MAFG",
+      "construct": "T1_TRIM21c",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 244,
+      "n_zn": 3,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "own_parent_iface_contact": 0.8934756097560975,
+      "fusion_iface_contact": 0.6096341463414634,
+      "retention": 0.6823176141404491,
+      "per_seed_sd": 0.0009953596037315924,
+      "per_seed_max_gap": 0.0010000000000000009,
+      "per_seed_values": [
+        0.3208888888888889,
+        0.3218888888888889,
+        0.3225555555555556,
+        0.3203333333333334
+      ],
+      "iptm_fusion": 0.6355,
+      "iptm_parent": 0.7365
+    },
+    {
+      "target": "MAFG",
+      "construct": "T2_TRIM21n",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 0,
+      "n_zn": 3,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "own_parent_iface_contact": 0.8934756097560975,
+      "fusion_iface_contact": 0.681829268292683,
+      "retention": 0.7631201801678839,
+      "per_seed_sd": 0.001969677544581703,
+      "per_seed_max_gap": 0.00222222222222207,
+      "per_seed_values": [
+        0.35300000000000004,
+        0.35755555555555546,
+        0.3553333333333334,
+        0.35400000000000004
+      ],
+      "iptm_fusion": 0.6795,
+      "iptm_parent": 0.7365
+    },
+    {
+      "target": "MAFG",
+      "construct": "S9_scram",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 0,
+      "n_zn": 0,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "own_parent_iface_contact": 0.21304878048780487,
+      "fusion_iface_contact": 0.14335365853658535,
+      "retention": 0.6728677733257011,
+      "per_seed_sd": 0.0009531192024042748,
+      "per_seed_max_gap": 0.0015555555555555323,
+      "per_seed_values": [
+        0.12566666666666668,
+        0.12788888888888889,
+        0.12733333333333335,
+        0.1272222222222222
+      ],
+      "iptm_fusion": 0.22399999999999998,
+      "iptm_parent": 0.23100000000000004
+    },
+    {
+      "target": "MAFG",
+      "construct": "T9_scram",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 244,
+      "n_zn": 3,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.8934756097560975,
+      "own_parent_iface_contact": 0.21304878048780487,
+      "fusion_iface_contact": 0.06853658536585365,
+      "retention": 0.32169433314253004,
+      "per_seed_sd": 0.013213816188808025,
+      "per_seed_max_gap": 0.019444444444444445,
+      "per_seed_values": [
+        0.06633333333333334,
+        0.056666666666666664,
+        0.059000000000000004,
+        0.08577777777777779
+      ],
+      "iptm_fusion": 0.142,
+      "iptm_parent": 0.23100000000000004
+    },
+    {
+      "target": "MAFK",
+      "construct": "S1_SPOP",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 0,
+      "n_zn": 0,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.9228658536585366,
+      "own_parent_iface_contact": 0.9228658536585366,
+      "fusion_iface_contact": 0.8648170731707318,
+      "retention": 0.9370994383878428,
+      "per_seed_sd": 0.0005665577237325382,
+      "per_seed_max_gap": 0.0007777777777778216,
+      "per_seed_values": [
+        0.4337777777777777,
+        0.43455555555555553,
+        0.43511111111111106,
+        0.4347777777777777
+      ],
+      "iptm_fusion": 0.768,
+      "iptm_parent": 0.7505
+    },
+    {
+      "target": "MAFK",
+      "construct": "T1_TRIM21c",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 244,
+      "n_zn": 3,
+      "n_iface_pos": 41,
+      "parent_iface_contact": 0.9228658536585366,
+      "own_parent_iface_contact": 0.9228658536585366,
+      "fusion_iface_contact": 0.6895121951219512,
+      "retention": 0.7471423851998678,
+      "per_seed_sd": 0.005634622542230754,
+      "per_seed_max_gap": 0.006222222222222129,
+      "per_seed_values": [
+        0.3483333333333334,
+        0.3485555555555556,
+        0.35477777777777775,
+        0.36011111111111105
+      ],
+      "iptm_fusion": 0.7064999999999999,
+      "iptm_parent": 0.7505
+    },
+    {
+      "target": "MAFF",
+      "construct": "S1_SPOP",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 0,
+      "n_zn": 0,
+      "n_iface_pos": 40,
+      "parent_iface_contact": 0.9028124999999999,
+      "own_parent_iface_contact": 0.9028124999999999,
+      "fusion_iface_contact": 0.8567499999999999,
+      "retention": 0.9489788854274835,
+      "per_seed_sd": 0.00043861923267877133,
+      "per_seed_max_gap": 0.0005555555555554204,
+      "per_seed_values": [
+        0.424,
+        0.4248888888888889,
+        0.42400000000000004,
+        0.42455555555555546
+      ],
+      "iptm_fusion": 0.7155000000000001,
+      "iptm_parent": 0.7215
+    },
+    {
+      "target": "MAFF",
+      "construct": "T1_TRIM21c",
+      "n_seeds": 4,
+      "n_seeds_parent": 4,
+      "within_seed_varies": 0,
+      "binder_offset": 244,
+      "n_zn": 3,
+      "n_iface_pos": 40,
+      "parent_iface_contact": 0.9028124999999999,
+      "own_parent_iface_contact": 0.9028124999999999,
+      "fusion_iface_contact": 0.5008750000000001,
+      "retention": 0.5547940463828316,
+      "per_seed_sd": 0.018036314534164335,
+      "per_seed_max_gap": 0.022999999999999965,
+      "per_seed_values": [
+        0.2776666666666667,
+        0.24022222222222228,
+        0.2506666666666667,
+        0.27366666666666667
+      ],
+      "iptm_fusion": 0.46900000000000003,
+      "iptm_parent": 0.7215
+    }
+  ],
+  "coverage": {
+    "expected": 9,
+    "got": 9,
+    "missing": []
+  },
+  "G4_iface_support": {
+    "min_positions": 10,
+    "thin": [],
+    "pass": true
+  },
+  "G3_scram_separation": {
+    "gap_required": 0.1,
+    "rows": [
+      {
+        "real": "S1_SPOP",
+        "scram": "S9_scram",
+        "real_contact": 0.8101829268292683,
+        "scram_contact": 0.14335365853658535,
+        "gap": 0.666829268292683,
+        "pass": true
+      },
+      {
+        "real": "T1_TRIM21c",
+        "scram": "T9_scram",
+        "real_contact": 0.6096341463414634,
+        "scram_contact": 0.06853658536585365,
+        "gap": 0.5410975609756098,
+        "pass": true
+      }
+    ],
+    "failed": [],
+    "pass": true
+  },
+  "H1_retention": {
+    "threshold": 0.8,
+    "rows": [
+      {
+        "construct": "S1_SPOP",
+        "retention": {
+          "MAFG": 0.9067767692622671,
+          "MAFK": 0.9370994383878428,
+          "MAFF": 0.9489788854274835
+        },
+        "min_retention": 0.9067767692622671,
+        "pass": true
+      },
+      {
+        "construct": "T1_TRIM21c",
+        "retention": {
+          "MAFG": 0.6823176141404491,
+          "MAFK": 0.7471423851998678,
+          "MAFF": 0.5547940463828316
+        },
+        "min_retention": 0.5547940463828316,
+        "pass": false
+      }
+    ]
+  },
+  "H2_architecture": {
+    "T1_TRIM21c_C_terminal_binder": 0.6823176141404491,
+    "T2_TRIM21n_N_terminal_binder": 0.7631201801678839,
+    "diff": -0.08080256602743474,
+    "note": "描述性，n = 1 格，不給區間也不設門檻"
+  },
+  "V3_shape": {
+    "note": "接觸機率是 per-seed，每格只有 4 個獨立值，**不做多峰判定** —— 以 n=4 判形狀沒有意義（實測：單峰常態在 n=20 時就有 25% 的機率「最大間隔 > sd」，n=10 是 43%，所以那條規則本身要按 n 校正）",
+    "per_seed_sd": [
+      {
+        "target": "MAFG",
+        "construct": "S1_SPOP",
+        "per_seed_sd": 0.00043033148291193315,
+        "per_seed_max_gap": 0.0006666666666666488
+      },
+      {
+        "target": "MAFG",
+        "construct": "T1_TRIM21c",
+        "per_seed_sd": 0.0009953596037315924,
+        "per_seed_max_gap": 0.0010000000000000009
+      },
+      {
+        "target": "MAFG",
+        "construct": "T2_TRIM21n",
+        "per_seed_sd": 0.001969677544581703,
+        "per_seed_max_gap": 0.00222222222222207
+      },
+      {
+        "target": "MAFG",
+        "construct": "S9_scram",
+        "per_seed_sd": 0.0009531192024042748,
+        "per_seed_max_gap": 0.0015555555555555323
+      },
+      {
+        "target": "MAFG",
+        "construct": "T9_scram",
+        "per_seed_sd": 0.013213816188808025,
+        "per_seed_max_gap": 0.019444444444444445
+      },
+      {
+        "target": "MAFK",
+        "construct": "S1_SPOP",
+        "per_seed_sd": 0.0005665577237325382,
+        "per_seed_max_gap": 0.0007777777777778216
+      },
+      {
+        "target": "MAFK",
+        "construct": "T1_TRIM21c",
+        "per_seed_sd": 0.005634622542230754,
+        "per_seed_max_gap": 0.006222222222222129
+      },
+      {
+        "target": "MAFF",
+        "construct": "S1_SPOP",
+        "per_seed_sd": 0.00043861923267877133,
+        "per_seed_max_gap": 0.0005555555555554204
+      },
+      {
+        "target": "MAFF",
+        "construct": "T1_TRIM21c",
+        "per_seed_sd": 0.018036314534164335,
+        "per_seed_max_gap": 0.022999999999999965
+      }
+    ],
+    "within_seed_varies_total": 0
+  },
+  "P6_trim21_plddt": {
+    "regions": {
+      "RING": [
+        16,
+        55
+      ],
+      "Bbox": [
+        92,
+        123
+      ],
+      "coiled_coil": [
+        128,
+        238
+      ]
+    },
+    "values": {
+      "RING": {
+        "mean": 52.177712500000005,
+        "n_samples": 20,
+        "sd": 8.611909375621325
+      },
+      "Bbox": {
+        "mean": 81.241890625,
+        "n_samples": 20,
+        "sd": 1.192107006383655
+      },
+      "coiled_coil": {
+        "mean": 80.23247747747749,
+        "n_samples": 20,
+        "sd": 2.8757818794701504
+      }
+    },
+    "prediction": "coiled coil 的 pLDDT < RING 的 pLDDT（事先寫下，七成）",
+    "prediction_correct": false
+  },
+  "secondary_iptm_dilution": {
+    "note": "ipTM 含不接觸的殘基，下降不代表結合變差；事先預測會掉 ≥ 0.05",
+    "rows": [
+      {
+        "target": "MAFG",
+        "construct": "S1_SPOP",
+        "iptm_fusion": 0.728,
+        "iptm_parent": 0.7365,
+        "drop": 0.008500000000000063
+      },
+      {
+        "target": "MAFG",
+        "construct": "T1_TRIM21c",
+        "iptm_fusion": 0.6355,
+        "iptm_parent": 0.7365,
+        "drop": 0.10100000000000009
+      },
+      {
+        "target": "MAFG",
+        "construct": "T2_TRIM21n",
+        "iptm_fusion": 0.6795,
+        "iptm_parent": 0.7365,
+        "drop": 0.05700000000000005
+      },
+      {
+        "target": "MAFG",
+        "construct": "S9_scram",
+        "iptm_fusion": 0.22399999999999998,
+        "iptm_parent": 0.23100000000000004,
+        "drop": 0.007000000000000062
+      },
+      {
+        "target": "MAFG",
+        "construct": "T9_scram",
+        "iptm_fusion": 0.142,
+        "iptm_parent": 0.23100000000000004,
+        "drop": 0.08900000000000005
+      },
+      {
+        "target": "MAFK",
+        "construct": "S1_SPOP",
+        "iptm_fusion": 0.768,
+        "iptm_parent": 0.7505,
+        "drop": -0.01750000000000007
+      },
+      {
+        "target": "MAFK",
+        "construct": "T1_TRIM21c",
+        "iptm_fusion": 0.7064999999999999,
+        "iptm_parent": 0.7505,
+        "drop": 0.04400000000000004
+      },
+      {
+        "target": "MAFF",
+        "construct": "S1_SPOP",
+        "iptm_fusion": 0.7155000000000001,
+        "iptm_parent": 0.7215,
+        "drop": 0.005999999999999894
+      },
+      {
+        "target": "MAFF",
+        "construct": "T1_TRIM21c",
+        "iptm_fusion": 0.46900000000000003,
+        "iptm_parent": 0.7215,
+        "drop": 0.2525
+      }
+    ],
+    "median_drop": 0.04400000000000004
+  },
+  "verdict": {
+    "call": "H1_pass_partial",
+    "H1": {
+      "S1_SPOP": true,
+      "T1_TRIM21c": false
+    },
+    "G3_pass": true,
+    "G4_pass": true
+  }
+}
