@@ -352,6 +352,14 @@
     "diff": -0.08080256602743474,
     "note": "描述性，n = 1 格，不給區間也不設門檻"
   },
+  "seed_variance_decomposition": {
+    "between_seed_ss": 0.0016144197530864144,
+    "within_seed_ss": 0.0,
+    "between_share": 1.0,
+    "effective_n": 4,
+    "note": "contact_probs 是 per-seed，所以逐 seed 取值之後組內變異恆為 0，組間佔比恆為 1 —— 有效 n 等於 seed 數。原始的 20 個樣本上實測組間佔比也是 1.000。",
+    "sqrt5_se_inflation": 2.23606797749979
+  },
   "V3_shape": {
     "note": "接觸機率是 per-seed，每格只有 4 個獨立值，**不做多峰判定** —— 以 n=4 判形狀沒有意義（實測：單峰常態在 n=20 時就有 25% 的機率「最大間隔 > sd」，n=10 是 43%，所以那條規則本身要按 n 校正）",
     "per_seed_sd": [

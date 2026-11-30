@@ -1,0 +1,291 @@
+{
+  "prereg": "results/320_PREREGISTRATION.md",
+  "zero_new_compute": true,
+  "metric": "側鏈 SASA（Å²，ShrakeRupley，排除主鏈 N/CA/C/O），20 個樣本平均；座標是 per-sample，所以 n=20 成立",
+  "thresholds": {
+    "sasa_min": 30.0,
+    "plddt_min": 70.0,
+    "interface_burial": 10.0
+  },
+  "nls_excluded_why": "NLS 的賴胺酸正是它能入核的原因；D-022 查證後否決了換成 PY-NLS 的繞道（M9 是雙向穿梭訊號）",
+  "constructs": {
+    "S1_SPOP": {
+      "source_step": "314",
+      "cell": "MAFG__S1_SPOP",
+      "n_models": 20,
+      "n_residues": 322,
+      "n_lysines": 26,
+      "segments": {
+        "len": 322,
+        "binder": [
+          1,
+          90
+        ],
+        "nls": [
+          316,
+          322
+        ],
+        "linker": "GGSGGS"
+      }
+    },
+    "F2_RNF4_NLS": {
+      "source_step": "297",
+      "cell": "MAFG__F2_RING_NLS",
+      "n_models": 20,
+      "n_residues": 180,
+      "n_lysines": 17,
+      "segments": {
+        "len": 180,
+        "binder": [
+          1,
+          90
+        ],
+        "nls": [
+          174,
+          180
+        ],
+        "linker": "GGSGGS"
+      }
+    }
+  },
+  "candidates": [
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 156,
+      "segment": "module_or_linker",
+      "sasa": 148.74327520151974,
+      "sasa_sd": 9.086009887454676,
+      "plddt": 76.227,
+      "burial": 0.06038141080199466
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 55,
+      "segment": "binder",
+      "sasa": 147.770151169107,
+      "sasa_sd": 4.229107590896514,
+      "plddt": 90.85499999999999,
+      "burial": 0.0
+    },
+    {
+      "construct": "S1_SPOP",
+      "resi": 62,
+      "segment": "binder",
+      "sasa": 147.66985582364117,
+      "sasa_sd": 6.346186809614569,
+      "plddt": 85.006,
+      "burial": 6.098522491001573
+    },
+    {
+      "construct": "S1_SPOP",
+      "resi": 55,
+      "segment": "binder",
+      "sasa": 145.83794602344315,
+      "sasa_sd": 3.303970325745316,
+      "plddt": 82.79400000000001,
+      "burial": 0.0
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 62,
+      "segment": "binder",
+      "sasa": 144.69406072234457,
+      "sasa_sd": 5.994994915530438,
+      "plddt": 91.2905,
+      "burial": 9.359118674309354
+    },
+    {
+      "construct": "S1_SPOP",
+      "resi": 38,
+      "segment": "binder",
+      "sasa": 141.24559729835215,
+      "sasa_sd": 3.503138620664504,
+      "plddt": 97.48949999999999,
+      "burial": 0.0
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 38,
+      "segment": "binder",
+      "sasa": 140.6360811996659,
+      "sasa_sd": 3.5587935298837237,
+      "plddt": 98.53,
+      "burial": 0.0
+    },
+    {
+      "construct": "S1_SPOP",
+      "resi": 45,
+      "segment": "binder",
+      "sasa": 124.60547636619326,
+      "sasa_sd": 3.731402646672911,
+      "plddt": 97.015,
+      "burial": 0.0
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 45,
+      "segment": "binder",
+      "sasa": 123.47635655056656,
+      "sasa_sd": 3.335525692878393,
+      "plddt": 98.3895,
+      "burial": 0.0
+    },
+    {
+      "construct": "S1_SPOP",
+      "resi": 28,
+      "segment": "binder",
+      "sasa": 122.73190904740866,
+      "sasa_sd": 5.911494791857982,
+      "plddt": 95.45649999999999,
+      "burial": 0.0
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 17,
+      "segment": "binder",
+      "sasa": 121.49415295782083,
+      "sasa_sd": 3.1211038208104327,
+      "plddt": 96.6335,
+      "burial": 0.0
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 42,
+      "segment": "binder",
+      "sasa": 119.95508671682717,
+      "sasa_sd": 3.6010575443355384,
+      "plddt": 98.5295,
+      "burial": 0.0
+    },
+    {
+      "construct": "S1_SPOP",
+      "resi": 17,
+      "segment": "binder",
+      "sasa": 119.86283384855452,
+      "sasa_sd": 3.5931215462162696,
+      "plddt": 95.614,
+      "burial": 0.0
+    },
+    {
+      "construct": "S1_SPOP",
+      "resi": 42,
+      "segment": "binder",
+      "sasa": 119.70683806534052,
+      "sasa_sd": 3.399335972554248,
+      "plddt": 97.216,
+      "burial": 0.0
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 28,
+      "segment": "binder",
+      "sasa": 116.05399833126879,
+      "sasa_sd": 9.643182416319938,
+      "plddt": 98.2205,
+      "burial": 0.0
+    },
+    {
+      "construct": "S1_SPOP",
+      "resi": 11,
+      "segment": "binder",
+      "sasa": 115.45967183306266,
+      "sasa_sd": 7.406525692607593,
+      "plddt": 87.48049999999999,
+      "burial": 6.817397429959266
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 145,
+      "segment": "module_or_linker",
+      "sasa": 112.72497825996581,
+      "sasa_sd": 28.84556636254269,
+      "plddt": 70.899,
+      "burial": 1.6769350345964285
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 11,
+      "segment": "binder",
+      "sasa": 111.51134960195755,
+      "sasa_sd": 8.682786407284468,
+      "plddt": 91.23100000000001,
+      "burial": 7.789201993457459
+    },
+    {
+      "construct": "F2_RNF4_NLS",
+      "resi": 155,
+      "segment": "module_or_linker",
+      "sasa": 84.26942160543535,
+      "sasa_sd": 28.80143622477201,
+      "plddt": 73.2165,
+      "burial": 4.535328818428368
+    }
+  ],
+  "gates": {
+    "G1_sasa_vs_neighbours": {
+      "S1_SPOP": {
+        "r": -0.6797945979820266,
+        "n": 322,
+        "pass": true
+      },
+      "F2_RNF4_NLS": {
+        "r": -0.6118808658346176,
+        "n": 180,
+        "pass": true
+      }
+    },
+    "G2_interface_burial": {
+      "S1_SPOP": {
+        "n_interface": 55,
+        "min_required": 10,
+        "mean_burial_interface": 39.06118362138521,
+        "mean_burial_rest": 1.3552738695397037,
+        "mannwhitney_one_sided_p": 8.261216687920791e-32,
+        "pass": true
+      },
+      "F2_RNF4_NLS": {
+        "n_interface": 52,
+        "min_required": 10,
+        "mean_burial_interface": 41.12613932249806,
+        "mean_burial_rest": 1.1691733646315867,
+        "mannwhitney_one_sided_p": 4.2385088815339084e-26,
+        "pass": true
+      }
+    },
+    "G4_actionable": {
+      "n_candidates": 19,
+      "min_required": 5,
+      "pass": true
+    }
+  },
+  "V3_null_shape": {
+    "n": 502,
+    "sd": 46.64467039630211,
+    "max_gap": 9.76062992340141,
+    "main_sd": 43.63537262721196,
+    "gap_over_main_sd": 0.22368618246460148,
+    "gap_crit_95": 1.0653144286122338,
+    "suspected_multimodal": false
+  },
+  "V7_scale": {
+    "sasa_max": 191.66789235309278,
+    "sasa_min": 0.0,
+    "note": "完全暴露與完全埋藏的差距，就是這把尺的動態範圍"
+  },
+  "V7_threshold_ladder": {
+    "20": 19,
+    "30": 19,
+    "40": 19,
+    "50": 19
+  },
+  "blocked_by": {
+    "SASA 不足": 0,
+    "pLDDT 不足": 14,
+    "在界面上": 2
+  },
+  "verdict": {
+    "call": "candidates_identified",
+    "n": 19,
+    "meaning": "這些位置暴露、預測可信、且不在 MAFG 界面上；**不代表改了就會減少自我泛素化**，也**不代表**改了不影響結合 —— 後者要另跑一輪共摺疊"
+  }
+}

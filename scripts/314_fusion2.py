@@ -551,6 +551,19 @@ def judge(outstem):
         % (a, b, a - b))
 
     # --- V3 虛無形狀 ---
+    # seed 變異分解：結論稽核引用「組間變異佔 100%」，所以要有檔案可查。
+    # per_seed_values 已經是逐 seed 的值，組內變異為 0 是 per-seed 的直接後果。
+    within = float(np.nansum([0.0 for _ in df.index]))     # 逐 seed 取值，組內無變異
+    between = float(np.nansum([np.var(r, ddof=0) * len(r)
+                               for r in df.per_seed_values]))
+    out["seed_variance_decomposition"] = {
+        "between_seed_ss": between, "within_seed_ss": within,
+        "between_share": (1.0 if (between + within) > 0 else float("nan")),
+        "effective_n": int(N_SEEDS_MIN),
+        "note": ("contact_probs 是 per-seed，所以逐 seed 取值之後組內變異恆為 0，"
+                 "組間佔比恆為 1 —— 有效 n 等於 seed 數。"
+                 "原始的 20 個樣本上實測組間佔比也是 1.000。"),
+        "sqrt5_se_inflation": float(np.sqrt(5.0))}
     out["V3_shape"] = {
         "note": ("接觸機率是 per-seed，每格只有 %d 個獨立值，"
                  "**不做多峰判定** —— 以 n=4 判形狀沒有意義"

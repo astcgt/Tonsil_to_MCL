@@ -38,6 +38,9 @@
       "cos_mean": 0.7895312840860622,
       "sd": 0.0326466924338616,
       "max_gap": 0.0313753397867208,
+      "main_sd": 0.018910144666962652,
+      "gap_over_main_sd": 1.6591803150790125,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": false,
       "cos_zipper_tail_median": 0.9088177400365851,
       "n_antiparallel": 0,
@@ -52,6 +55,9 @@
       "cos_mean": 0.7563514881383349,
       "sd": 0.2781781782711145,
       "max_gap": 1.133665583515589,
+      "main_sd": 0.05633407116294659,
+      "gap_over_main_sd": 20.12397755234937,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": true,
       "cos_zipper_tail_median": 0.9267666484067263,
       "n_antiparallel": 1,
@@ -66,6 +72,9 @@
       "cos_mean": -0.9687595862078504,
       "sd": 0.014413993415033976,
       "max_gap": 0.008056924635030271,
+      "main_sd": 0.013201777459728028,
+      "gap_over_main_sd": 0.610290899055668,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": false,
       "cos_zipper_tail_median": -0.6563895353416294,
       "n_antiparallel": 20,
@@ -80,6 +89,9 @@
       "cos_mean": -0.9658900686457331,
       "sd": 0.013533165712860982,
       "max_gap": 0.008732887379388266,
+      "main_sd": 0.010556912393848204,
+      "gap_over_main_sd": 0.8272198398157735,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": false,
       "cos_zipper_tail_median": -0.6401103487214804,
       "n_antiparallel": 20,
@@ -94,6 +106,9 @@
       "cos_mean": 0.8340829946621844,
       "sd": 0.035454104914094925,
       "max_gap": 0.04208568879812913,
+      "main_sd": 0.01712421111253471,
+      "gap_over_main_sd": 2.4576716861031294,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": true,
       "cos_zipper_tail_median": 0.907283936846671,
       "n_antiparallel": 0,
@@ -108,6 +123,9 @@
       "cos_mean": 0.766388987487418,
       "sd": 0.34589549075772463,
       "max_gap": 0.612066539818739,
+      "main_sd": 0.0887459649045021,
+      "gap_over_main_sd": 6.896837963025954,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": true,
       "cos_zipper_tail_median": 0.9259379722447133,
       "n_antiparallel": 1,
@@ -122,6 +140,9 @@
       "cos_mean": -0.9659600543851876,
       "sd": 0.01425693843656945,
       "max_gap": 0.01042564100732124,
+      "main_sd": 0.012869727651398242,
+      "gap_over_main_sd": 0.8100902590730844,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": false,
       "cos_zipper_tail_median": -0.6016104416979482,
       "n_antiparallel": 20,
@@ -136,6 +157,9 @@
       "cos_mean": -0.9647835355151241,
       "sd": 0.014669383246533345,
       "max_gap": 0.009755662319090863,
+      "main_sd": 0.013238202179229698,
+      "gap_over_main_sd": 0.7369325673539852,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": false,
       "cos_zipper_tail_median": -0.5841589283250803,
       "n_antiparallel": 20,
@@ -150,6 +174,9 @@
       "cos_mean": 0.82851725806658,
       "sd": 0.01875633518753031,
       "max_gap": 0.009458861525567297,
+      "main_sd": 0.011375884129334622,
+      "gap_over_main_sd": 0.8314836383728662,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": false,
       "cos_zipper_tail_median": 0.8977135775006053,
       "n_antiparallel": 0,
@@ -164,6 +191,9 @@
       "cos_mean": 0.6403571358626843,
       "sd": 0.4511310442615006,
       "max_gap": 0.5460271638145121,
+      "main_sd": 0.06818314364411622,
+      "gap_over_main_sd": 8.008242721463764,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": true,
       "cos_zipper_tail_median": 0.9124455623033791,
       "n_antiparallel": 2,
@@ -178,6 +208,9 @@
       "cos_mean": -0.9618987379544752,
       "sd": 0.009571239492173549,
       "max_gap": 0.025945918722478645,
+      "main_sd": 0.005360579642279378,
+      "gap_over_main_sd": 4.840133055358572,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": true,
       "cos_zipper_tail_median": -0.5553464413256581,
       "n_antiparallel": 20,
@@ -192,6 +225,9 @@
       "cos_mean": -0.961027796533117,
       "sd": 0.009347824240660305,
       "max_gap": 0.026831680612256825,
+      "main_sd": 0.004661412306250065,
+      "gap_over_main_sd": 5.7561268665894785,
+      "gap_crit_95": 1.9780911115390203,
       "multimodal": true,
       "cos_zipper_tail_median": -0.5623637452334129,
       "n_antiparallel": 20,
@@ -238,42 +274,55 @@
     "MAFF": "parallel"
   },
   "V3_shape": {
+    "statistic": "最大間隔 ÷ 主群 sd，臨界值按 n 由模擬給出（306 的 shape()）",
     "multimodal_cells": [
       {
         "target": "MAFG",
         "binder": "CTRLNEG_scram",
         "sd": 0.2781781782711145,
-        "max_gap": 1.133665583515589
+        "main_sd": 0.05633407116294659,
+        "gap_over_main_sd": 20.12397755234937,
+        "gap_crit_95": 1.9780911115390203
       },
       {
         "target": "MAFK",
         "binder": "CTRLPOS_NRF2",
         "sd": 0.035454104914094925,
-        "max_gap": 0.04208568879812913
+        "main_sd": 0.01712421111253471,
+        "gap_over_main_sd": 2.4576716861031294,
+        "gap_crit_95": 1.9780911115390203
       },
       {
         "target": "MAFK",
         "binder": "CTRLNEG_scram",
         "sd": 0.34589549075772463,
-        "max_gap": 0.612066539818739
+        "main_sd": 0.0887459649045021,
+        "gap_over_main_sd": 6.896837963025954,
+        "gap_crit_95": 1.9780911115390203
       },
       {
         "target": "MAFF",
         "binder": "CTRLNEG_scram",
         "sd": 0.4511310442615006,
-        "max_gap": 0.5460271638145121
+        "main_sd": 0.06818314364411622,
+        "gap_over_main_sd": 8.008242721463764,
+        "gap_crit_95": 1.9780911115390203
       },
       {
         "target": "MAFF",
         "binder": "D1_best",
         "sd": 0.009571239492173549,
-        "max_gap": 0.025945918722478645
+        "main_sd": 0.005360579642279378,
+        "gap_over_main_sd": 4.840133055358572,
+        "gap_crit_95": 1.9780911115390203
       },
       {
         "target": "MAFF",
         "binder": "M_R70A",
         "sd": 0.009347824240660305,
-        "max_gap": 0.026831680612256825
+        "main_sd": 0.004661412306250065,
+        "gap_over_main_sd": 5.7561268665894785,
+        "gap_crit_95": 1.9780911115390203
       }
     ]
   },

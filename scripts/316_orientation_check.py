@@ -12,6 +12,7 @@ bZIP 的白胺酸拉鍊必然平行，所以**正確的尺必須判它平行**�
 """
 # preflight-env: env/protdes
 import glob
+import importlib.util
 import json
 import os
 import sys
@@ -134,12 +135,28 @@ def af3_cell(name):
     return np.asarray(prim), np.asarray(sec)
 
 
+_sp6 = importlib.util.spec_from_file_location(
+    "_m306", f"{BASE}/scripts/306_gate_validator.py")
+_m306 = importlib.util.module_from_spec(_sp6)
+try:
+    _sp6.loader.exec_module(_m306)
+except SystemExit:
+    pass
+
+
 def shape(v):
+    """沿用 `scripts/306_gate_validator.py` 的 `shape()`，**不要自己再寫一份**。
+
+    原本這裡自己算 sd 與最大間隔，於是結論稽核引用的 `主群 sd` 與
+    `間隔／主群 sd` 在輸出檔裡查不到（A10 抓到）。改成呼叫 306，
+    順便讓 V3 的判定與修正後的統計量一致。
+    """
     v = np.asarray([x for x in v if np.isfinite(x)], dtype=float)
     if len(v) < 3:
-        return float("nan"), float("nan")
-    s = np.sort(v)
-    return float(np.std(s, ddof=1)), float(np.max(np.diff(s)))
+        return {"sd": float("nan"), "max_gap": float("nan"),
+                "main_sd": float("nan"), "gap_over_main_sd": float("nan"),
+                "gap_crit_95": float("nan"), "suspected_multimodal": False}
+    return _m306.shape(v)
 
 
 def main():
@@ -198,13 +215,17 @@ def main():
             if len(prim) < N_MIN:
                 missing.append("%s(%d)" % (name, len(prim)))
                 continue
-            sd, gap = shape(prim)
+            sh = shape(prim)
+            sd, gap = sh["sd"], sh["max_gap"]
             med = float(np.median(prim))
             out["af3_rows"].append(
                 {"target": t, "binder": b, "n_samples": int(len(prim)),
                  "cos_median": med, "call": call(med),
                  "cos_mean": float(np.mean(prim)), "sd": sd, "max_gap": gap,
-                 "multimodal": bool(np.isfinite(sd) and gap > sd),
+                 "main_sd": sh["main_sd"],
+                 "gap_over_main_sd": sh["gap_over_main_sd"],
+                 "gap_crit_95": sh["gap_crit_95"],
+                 "multimodal": bool(sh["suspected_multimodal"]),
                  "cos_zipper_tail_median": (float(np.median(sec))
                                             if len(sec) else float("nan")),
                  "n_antiparallel": int(np.sum(prim < -BAND)),
@@ -258,8 +279,11 @@ def main():
         "反平行就不是『只要是設計序列就會發生』" % out["negative_control"])
 
     mm = df[df.multimodal]
-    out["V3_shape"] = {"multimodal_cells":
-                       mm[["target", "binder", "sd", "max_gap"]].to_dict("records")}
+    out["V3_shape"] = {
+        "statistic": "最大間隔 ÷ 主群 sd，臨界值按 n 由模擬給出（306 的 shape()）",
+        "multimodal_cells": mm[["target", "binder", "sd", "main_sd",
+                                "gap_over_main_sd", "gap_crit_95"]]
+        .to_dict("records")}
     if len(mm):
         log("V3 提醒：%d 格疑似多峰，那些格只看正負號與中位數" % len(mm))
 
