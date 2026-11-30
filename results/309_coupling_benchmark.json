@@ -1,0 +1,96 @@
+{
+  "prereg": "results/309_PREREGISTRATION.md",
+  "truth_source": "Reinke 2013 via Potapov 2015 S2 Data (CC-BY)",
+  "energy_source": "Vinson, Acharya & Taparowsky, BBA 1759:4-12 (2006) Table 1",
+  "zero_gpu": true,
+  "no_score_threshold": true,
+  "G1_register": {
+    "n_with_annotation": 29,
+    "n_agree": 25,
+    "agreement_rate": 0.8620689655172413,
+    "min_required": 0.6,
+    "per_protein": {
+      "ATF2": 0.7142857142857143,
+      "ATF3": 1.0,
+      "ATF4": 1.0,
+      "ATF5": 1.0,
+      "ATF6": 1.0,
+      "ATF6B": 0.3333333333333333,
+      "BACH2": 1.0,
+      "BATF": 0.8,
+      "BATF2": 0.8,
+      "BATF3": 0.8333333333333334,
+      "CEBPA": 0.8333333333333334,
+      "CEBPE": 0.0,
+      "CEBPG": 0.6666666666666666,
+      "CREB1": 0.8,
+      "CREB3": 0.5,
+      "CREB3L1": 0.6666666666666666,
+      "CREB3L3": 0.5,
+      "CREBZF": 1.0,
+      "DBP": 0.6666666666666666,
+      "DDIT3": 0.0,
+      "FOSL1": 1.0,
+      "JUNB": 0.8333333333333334,
+      "MAF": 0.8,
+      "MAFB": 1.0,
+      "NFE2": 0.5,
+      "NFE2L1": 1.0,
+      "NFE2L3": 1.0,
+      "NFIL3": 0.3333333333333333,
+      "XBP1": 0.6666666666666666
+    },
+    "operationalisation_added_at_implementation": true,
+    "pass": true
+  },
+  "G2_coverage": {
+    "n_pairs": 639,
+    "n_scorable": 602,
+    "n_binders": 185,
+    "n_nonbinders": 417,
+    "median_scorable_a_pairs": 3.0,
+    "pass": true
+  },
+  "G3_discrimination": {
+    "score_aa": {
+      "auc": 0.8074340527577938,
+      "ci95": [
+        0.7728073711271879,
+        0.8401191583029338
+      ],
+      "boot_used": 10000,
+      "discriminates": true,
+      "mean_score_binders": -0.9964864864864866,
+      "mean_score_nonbinders": 1.73621103117506
+    },
+    "score_aa_ge": {
+      "auc": 0.7695443645083933,
+      "ci95": [
+        0.7306536461679759,
+        0.8066067996709998
+      ],
+      "boot_used": 10000,
+      "discriminates": true,
+      "mean_score_binders": -1.6462162162162164,
+      "mean_score_nonbinders": 1.1083932853717027
+    }
+  },
+  "G4_same_40_pairs": {
+    "n": 38,
+    "auc": 0.8227146814404432,
+    "ci95": [
+      0.6722677404295052,
+      0.9333333333333333
+    ],
+    "note": "與步驟 307 的結構模型可直接並列"
+  },
+  "verdict": {
+    "call": "coupling_energy_discriminates",
+    "auc": 0.8074340527577938,
+    "ci95": [
+      0.7728073711271879,
+      0.8401191583029338
+    ],
+    "caveat": "這是「會不會結合」的區辨力，不等於可以排序0.01–0.2 量級的候選；加總不完整，不可當絕對親和力"
+  }
+}
