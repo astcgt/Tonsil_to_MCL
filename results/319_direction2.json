@@ -1,0 +1,125 @@
+{
+  "prereg": "results/319_PREREGISTRATION.md",
+  "data": "DepMap 24Q4（本機）",
+  "zero_gpu": true,
+  "instrument": "dom = z(log1p BACH1 TPM) − z(NRF2 活性分數)；活性分數 = 七個經典 NRF2 標的表現量 z 分數的平均",
+  "nrf2_targets": [
+    "NQO1",
+    "GCLM",
+    "GCLC",
+    "TXNRD1",
+    "HMOX1",
+    "SRXN1",
+    "AKR1C1"
+  ],
+  "excluded_genes_and_why": {
+    "SLC7A11": "本專案自己的主軸，放進去會循環論證",
+    "MAFG": "被判定的那條線本身",
+    "MAFF": "被判定的那條線本身",
+    "MAFK": "被判定的那條線本身"
+  },
+  "sign_convention": "gene effect 負值 = 依賴；若 BACH1 主導使擋 MAFG 變無害 → 正相關（與步驟 308 同向）",
+  "prior_attempt": {
+    "step": 308,
+    "r": 0.0282,
+    "empirical_p": 0.513,
+    "verdict": "無檢定力，風險維持開放"
+  },
+  "commitments": [
+    "預測符號與 308 相同",
+    "只換這一次儀器；若再失敗則判無檢定力，不再換第三個",
+    "C3 是可能失敗的決定性守門，答案是否不看 H1"
+  ],
+  "C1_lines": {
+    "n_lines": 1103,
+    "min_required": 500,
+    "pass": true
+  },
+  "C0_reproduce_308": {
+    "r": 0.02818264684782101,
+    "reference": 0.0282,
+    "tol": 0.002,
+    "n": 1103,
+    "pass": true
+  },
+  "C4_component_share": {
+    "shares": {
+      "NQO1": 0.15052424419750016,
+      "GCLM": 0.16043420829545457,
+      "GCLC": 0.11633313706284282,
+      "TXNRD1": 0.15174783523746116,
+      "HMOX1": 0.11464067948608862,
+      "SRXN1": 0.16509954808793764,
+      "AKR1C1": 0.1412203476327149
+    },
+    "max_gene": "SRXN1",
+    "max_share": 0.16509954808793764,
+    "share_sum": 0.9999999999999998,
+    "limit": 0.5,
+    "pass": true,
+    "formula": "cov(z_g, act) / (k · var(act))，k = 標的數"
+  },
+  "C3_instrument_validated": {
+    "n_keap1_lof": 30,
+    "n_nfe2l2_hotspot": 29,
+    "n_active_lines": 37,
+    "n_other_lines": 1066,
+    "median_act_active": 1.2047375616667606,
+    "median_act_other": -0.05122110341424292,
+    "mannwhitney_one_sided_p": 6.818942305719791e-17,
+    "alpha": 0.01,
+    "pass": true,
+    "mutation_rows_read": 165
+  },
+  "V7_known_detectable": {
+    "statistic": "Pearson(NQO1, GCLM) 表現量，同一批細胞株",
+    "r": 0.47148178428321835,
+    "n": 1103,
+    "detectable_r_at_alpha05": 0.0591
+  },
+  "H1": {
+    "r": 0.05878518999874728,
+    "n": 1103,
+    "statistic": "Pearson(dom, MAFG gene effect)",
+    "vs_step308_r": 0.0282,
+    "larger_than_308": true
+  },
+  "C2_empirical_null": {
+    "n_null_genes": 1000,
+    "seed": 0,
+    "null_median": 0.05612732311937739,
+    "null_sd": 0.029886498122789484,
+    "null_max_gap": 0.02177928899807069,
+    "null_main_sd": 0.029711155650108307,
+    "null_gap_over_main_sd": 0.7330340581347026,
+    "null_gap_crit_95": 1.021043103693931,
+    "suspected_multimodal": false,
+    "null_p95": 0.10588346128836774,
+    "percentile_of_H1": 0.54,
+    "empirical_p_two_sided": 0.9199999999999999
+  },
+  "H2_binary": {
+    "hypothesis": "NRF2 組成性活化的細胞株對 MAFG 依賴更深（gene effect 更負）",
+    "median_eff_active": -0.1418541617237904,
+    "median_eff_other": -0.15595812758914404,
+    "n_active": 37,
+    "n_other": 1066,
+    "mannwhitney_one_sided_p": 0.3844876941219785,
+    "note": "事先聲明不設門檻，只報效應與 p"
+  },
+  "posthoc_decomposition": {
+    "label": "事後描述性，不改判定",
+    "r_dom": 0.05878518999874728,
+    "r_bach1_term_alone": 0.0058480749161743594,
+    "r_minus_nrf2_activity_term_alone": 0.07468425513760114,
+    "null_median": 0.05612732311937739,
+    "bach1_own_contribution": 0.002657866879369891,
+    "reading": "虛無的每一次抽樣都共用同一個 NRF2 活性項，所以虛無中位數就是那一項單獨能給的相關性。H1 與虛無中位數的差，才是 BACH1 本身的貢獻。"
+  },
+  "verdict": {
+    "call": "direction_risk_still_not_detected",
+    "r": 0.05878518999874728,
+    "empirical_p": 0.9199999999999999,
+    "meaning": "換對儀器之後仍未達經驗顯著；依預先註冊判**無檢定力、風險維持開放**，且不再換第三個儀器。**不得解讀為風險不存在。**"
+  }
+}

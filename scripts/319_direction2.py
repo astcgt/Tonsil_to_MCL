@@ -314,6 +314,28 @@ def main():
         % (out["H2_binary"]["median_eff_active"],
            out["H2_binary"]["median_eff_other"], p2))
 
+    # --- 事後描述性分解（**不改任何判定**，判定由上面的事先規則決定）---
+    # 為什麼需要這一段：經驗虛無的中位數與 H1 幾乎相同，而虛無的每一次抽樣都
+    # **共用同一個 NRF2 活性項**。所以要直接量「活性項單獨貢獻多少」，
+    # 否則「r 從 0.028 升到 0.059」會被誤讀成換儀器有效。
+    r_bach_only, _ = pearson(z(D["BACH1"].values), eff)
+    r_act_only, _ = pearson(-zact, eff)
+    out["posthoc_decomposition"] = {
+        "label": "事後描述性，不改判定",
+        "r_dom": r1,
+        "r_bach1_term_alone": r_bach_only,
+        "r_minus_nrf2_activity_term_alone": r_act_only,
+        "null_median": float(np.median(null_r)),
+        "bach1_own_contribution": float(r1 - np.median(null_r)),
+        "reading": ("虛無的每一次抽樣都共用同一個 NRF2 活性項，"
+                    "所以虛無中位數就是那一項單獨能給的相關性。"
+                    "H1 與虛無中位數的差，才是 BACH1 本身的貢獻。")}
+    log("\n事後分解（描述性，不改判定）：BACH1 項單獨 r = %+.4f、"
+        "負的活性項單獨 r = %+.4f、合成 dom r = %+.4f、虛無中位 %+.4f"
+        % (r_bach_only, r_act_only, r1, np.median(null_r)))
+    log("   → H1 減虛無中位 = %+.4f，這才是 BACH1 本身的貢獻"
+        % (r1 - float(np.median(null_r))))
+
     passed = bool(r1 > 0 and emp_p < 0.05)
     out["verdict"] = {
         "call": ("direction_risk_detected" if passed

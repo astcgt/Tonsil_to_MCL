@@ -95,6 +95,8 @@ def _nums(s):
     「-」；不先換掉，`-0.969` 會被讀成正的 0.969，A10 就永遠對不上（實際發生過）。
     """
     s = s.replace("\u2212", "-").replace("\u2013", "-").replace("\uff0d", "-")
+    # 千分位逗號會把 1,066 讀成 1 和 066（步驟 319 踩到）
+    s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)
     out = []
     for m in re.finditer(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?", s):
         try:
@@ -249,7 +251,13 @@ def a6_background(text, rep):
         return
     bad = []
     for ln in items:
-        if "矛盾" in ln and len(ln.split("矛盾")[-1].strip(" —-：:*＊")) < 10:
+        # **只看判定詞本身**。第一版用「'矛盾' in ln」，於是一句
+        # 「…兩件事，不矛盾」的相容條目被誤判成未處理的矛盾（步驟 319 踩到）。
+        m = re.search(r"[：:]\s*[*＊]{0,2}\s*(相容|矛盾|待定)", ln)
+        if not m or m.group(1) != "矛盾":
+            continue
+        after = ln[m.end():].strip(" —-：:*＊")
+        if len(after) < 10:
             bad.append(ln.strip())
     if bad:
         rep.add(FAIL, "A6", "有條目判「矛盾」但沒寫清楚怎麼處理：%s"
@@ -286,6 +294,34 @@ def a8_scale(text, rep):
     sec = _section(text, "## 五、尺度")
     if "**尺度例外**" in sec:
         rep.add(WARN, "A8", "作者宣告尺度例外 —— 人工覆核這段的理由")
+        return
+    # **虛無結論的尺度要求是反過來的。** 宣稱「沒有效應」時，V7 的問題不是
+    # 「效應會不會太小看不到」，而是「這個檢定有沒有能力看到值得在意的效應」。
+    # 第一版只處理前者，於是一個有檢定力的虛無結論會被自己的稽核擋下
+    # （步驟 319 實際踩到）。所以虛無結論改檢查：可偵測下限必須寫出來，
+    # 而且**關切效應要高於那個下限** —— 否則才是真的沒有檢定力。
+    if "**虛無結論**" in sec:
+        mf = re.search(r"可偵測下限：\s*(-?[\d.eE+-]+)", sec)
+        mc = re.search(r"關切效應：\s*(-?[\d.eE+-]+)", sec)
+        if not mf or not mc:
+            rep.add(FAIL, "A8",
+                    "宣告為虛無結論，但沒有同時給「可偵測下限：」與「關切效應：」"
+                    "—— 沒有這兩個數，「沒看到」與「看不到」分不開")
+            return
+        try:
+            floor, care = float(mf.group(1)), float(mc.group(1))
+        except ValueError:
+            rep.add(FAIL, "A8", "可偵測下限或關切效應讀不出來")
+            return
+        if abs(care) < abs(floor):
+            rep.add(FAIL, "A8",
+                    "關切效應 %.4g 低於可偵測下限 %.4g —— 這個檢定連值得在意的"
+                    "效應都看不到，所以「沒看到」不能當結論（只能寫無檢定力）"
+                    % (care, floor))
+        else:
+            rep.add(OK, "A8",
+                    "虛無結論：關切效應 %.4g 高於可偵測下限 %.4g，"
+                    "所以「沒看到」是有檢定力的" % (care, floor))
         return
     m = re.search(r"比值：\s*(-?[\d.eE+-]+)", sec)
     if not m:
@@ -330,14 +366,18 @@ def a9_limits(text, rep):
 
 
 def a10_numbers(text, rep):
-    """A10 結論句裡的數字，必須在被引用的檔案裡找得到。"""
-    concl = _section(text, "## 結論句")
+    """A10 結論句**與資料段**裡的數字，必須在被引用的檔案裡找得到。
+
+    一開始只檢查結論句，結果步驟 319 的稽核在資料段把「最大相鄰間隔」
+    寫成 0.00717（實際 0.0218）而沒有被抓到 —— 那正是這一關該抓的錯。
+    """
+    concl = _section(text, "## 結論句") + "\n" + _section(text, "## 二、資料")
     cited = set()
     for p in _paths(text):
         cited.add(p)
     want = [n for n in _nums(concl) if abs(n) < 1e6 and ("." in str(n))]
     if not want:
-        rep.add(WARN, "A10", "結論句裡沒有數字（描述性結論可以，但要確認是故意的）")
+        rep.add(WARN, "A10", "結論句與資料段裡都沒有數字（描述性結論可以，但要確認是故意的）")
         return
     blob = ""
     for p in sorted(cited):
@@ -358,10 +398,10 @@ def a10_numbers(text, rep):
             lost.append("%g" % n)
     if lost:
         rep.add(WARN, "A10",
-                "結論句的這些數字在引用檔裡找不到（可能是四捨五入或打錯）：%s"
+                "結論句／資料段的這些數字在引用檔裡找不到（可能是四捨五入或打錯）：%s"
                 % "、".join(lost))
     else:
-        rep.add(OK, "A10", "結論句的 %d 個數字都在引用檔裡找到" % len(want))
+        rep.add(OK, "A10", "結論句與資料段的 %d 個數字都在引用檔裡找到" % len(want))
 
 
 CHECKS = [a1_structure, a2_placeholders, a3_verdict, a4_dimension,
@@ -571,6 +611,18 @@ CASES = [
     ("T4 第 151 列的另一半：效應不到已知可偵測效應的十分之一",
      dict(eff="0.0008", known="0.0422", ratio="0.019"), "A8"),
     ("T5 乾淨對照（應該全過）", dict(), None),
+    ("T6 有檢定力的虛無結論（應該全過）",
+     dict(concl="BACH1 項本身對這個依賴沒有可偵測的貢獻。",
+          eff="0.0027",
+          known="**虛無結論**：這一節是虛無結論，所以尺度的問題是檢定力\n"
+                "- 可偵測下限：0.059\n- 關切效應：0.075",
+          ratio="0.0057"), None),
+    ("T7 沒有檢定力卻寫成虛無結論",
+     dict(concl="沒有可偵測的貢獻。",
+          eff="0.0027",
+          known="**虛無結論**：這一節是虛無結論\n"
+                "- 可偵測下限：0.200\n- 關切效應：0.075",
+          ratio="0.0057"), "A8"),
 ]
 
 
