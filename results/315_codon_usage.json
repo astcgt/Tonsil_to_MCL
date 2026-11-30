@@ -1,0 +1,498 @@
+{
+  "source": "GENCODE v44 MANE_Select CDS on GRCh38.primary_assembly",
+  "n_transcripts_used": 19028,
+  "n_transcripts_dropped": 33,
+  "drop_reasons": {
+    "frame_or_start": 33
+  },
+  "n_codons": 11056176,
+  "gc3": 0.5804991707802046,
+  "stop_usage": {
+    "TAG": 4274,
+    "TAA": 5413,
+    "TGA": 9341
+  },
+  "most_used_per_aa": {
+    "M": "ATG",
+    "K": "AAG",
+    "V": "GTG",
+    "T": "ACC",
+    "A": "GCC",
+    "E": "GAG",
+    "I": "ATC",
+    "S": "AGC",
+    "W": "TGG",
+    "N": "AAC",
+    "F": "TTC",
+    "L": "CTG",
+    "G": "GGC",
+    "D": "GAC",
+    "Q": "CAG",
+    "Y": "TAC",
+    "H": "CAC",
+    "P": "CCC",
+    "R": "AGA",
+    "C": "TGC",
+    "*": "TGA"
+  },
+  "gates": {
+    "G1_frame_ok_frac": 0.9982687162268506,
+    "G2_min_codons": 1000000,
+    "G3_known_answers": [
+      {
+        "check": "Leu \u6700\u5e38\u7528 = CTG",
+        "got": "CTG",
+        "want": "CTG",
+        "pass": true
+      },
+      {
+        "check": "Glu \u6700\u5e38\u7528 = GAG",
+        "got": "GAG",
+        "want": "GAG",
+        "pass": true
+      },
+      {
+        "check": "\u6700\u5e38\u7528\u7d42\u6b62 = TGA",
+        "got": "TGA",
+        "want": "TGA",
+        "pass": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "codon": "TGA",
+      "aa": "*",
+      "count": 34,
+      "frac_in_family": 1.0,
+      "per_thousand": 0.003075204302102282
+    },
+    {
+      "codon": "GCC",
+      "aa": "A",
+      "count": 310388,
+      "frac_in_family": 0.40010828091162215,
+      "per_thousand": 28.073720968262446
+    },
+    {
+      "codon": "GCT",
+      "aa": "A",
+      "count": 202832,
+      "frac_in_family": 0.26146230793028774,
+      "per_thousand": 18.345583500117943
+    },
+    {
+      "codon": "GCA",
+      "aa": "A",
+      "count": 177698,
+      "frac_in_family": 0.22906311230277404,
+      "per_thousand": 16.07228394338151
+    },
+    {
+      "codon": "GCG",
+      "aa": "A",
+      "count": 84842,
+      "frac_in_family": 0.10936629885531608,
+      "per_thousand": 7.673720099969465
+    },
+    {
+      "codon": "TGC",
+      "aa": "C",
+      "count": 134988,
+      "frac_in_family": 0.5346694656790906,
+      "per_thousand": 12.209284656828908
+    },
+    {
+      "codon": "TGT",
+      "aa": "C",
+      "count": 117482,
+      "frac_in_family": 0.46533053432090943,
+      "per_thousand": 10.625916229987656
+    },
+    {
+      "codon": "GAC",
+      "aa": "D",
+      "count": 279153,
+      "frac_in_family": 0.5293033521237323,
+      "per_thousand": 25.248603133669363
+    },
+    {
+      "codon": "GAT",
+      "aa": "D",
+      "count": 248244,
+      "frac_in_family": 0.4706966478762678,
+      "per_thousand": 22.45297108150232
+    },
+    {
+      "codon": "GAG",
+      "aa": "E",
+      "count": 450554,
+      "frac_in_family": 0.5685195279771459,
+      "per_thousand": 40.751341150864455
+    },
+    {
+      "codon": "GAA",
+      "aa": "E",
+      "count": 341950,
+      "frac_in_family": 0.43148047202285417,
+      "per_thousand": 30.928415032466923
+    },
+    {
+      "codon": "TTC",
+      "aa": "F",
+      "count": 214374,
+      "frac_in_family": 0.5312506969793843,
+      "per_thousand": 19.389524913496313
+    },
+    {
+      "codon": "TTT",
+      "aa": "F",
+      "count": 189153,
+      "frac_in_family": 0.46874930302061574,
+      "per_thousand": 17.10835645163391
+    },
+    {
+      "codon": "GGC",
+      "aa": "G",
+      "count": 246791,
+      "frac_in_family": 0.3402516685761713,
+      "per_thousand": 22.321551321180127
+    },
+    {
+      "codon": "GGA",
+      "aa": "G",
+      "count": 182257,
+      "frac_in_family": 0.2512784030199126,
+      "per_thousand": 16.484632661419283
+    },
+    {
+      "codon": "GGG",
+      "aa": "G",
+      "count": 179011,
+      "frac_in_family": 0.24680313076039645,
+      "per_thousand": 16.19104109775387
+    },
+    {
+      "codon": "GGT",
+      "aa": "G",
+      "count": 117260,
+      "frac_in_family": 0.1616667976435196,
+      "per_thousand": 10.605836954838635
+    },
+    {
+      "codon": "CAC",
+      "aa": "H",
+      "count": 166474,
+      "frac_in_family": 0.5743532772575781,
+      "per_thousand": 15.057104734946332
+    },
+    {
+      "codon": "CAT",
+      "aa": "H",
+      "count": 123372,
+      "frac_in_family": 0.4256467227424218,
+      "per_thousand": 11.158650151734198
+    },
+    {
+      "codon": "ATC",
+      "aa": "I",
+      "count": 218698,
+      "frac_in_family": 0.45603886896321627,
+      "per_thousand": 19.780618542975436
+    },
+    {
+      "codon": "ATT",
+      "aa": "I",
+      "count": 176550,
+      "frac_in_family": 0.3681499708065727,
+      "per_thousand": 15.968450574592879
+    },
+    {
+      "codon": "ATA",
+      "aa": "I",
+      "count": 84312,
+      "frac_in_family": 0.17581116023021104,
+      "per_thousand": 7.625783091730812
+    },
+    {
+      "codon": "AAG",
+      "aa": "K",
+      "count": 354848,
+      "frac_in_family": 0.5560198874008333,
+      "per_thousand": 32.095002829187955
+    },
+    {
+      "codon": "AAA",
+      "aa": "K",
+      "count": 283345,
+      "frac_in_family": 0.4439801125991667,
+      "per_thousand": 25.627757734681502
+    },
+    {
+      "codon": "CTG",
+      "aa": "L",
+      "count": 433874,
+      "frac_in_family": 0.3938465839772265,
+      "per_thousand": 39.24268209912722
+    },
+    {
+      "codon": "CTC",
+      "aa": "L",
+      "count": 209497,
+      "frac_in_family": 0.19016967553593214,
+      "per_thousand": 18.948413990515345
+    },
+    {
+      "codon": "CTT",
+      "aa": "L",
+      "count": 147535,
+      "frac_in_family": 0.1339240327078371,
+      "per_thousand": 13.344125491490006
+    },
+    {
+      "codon": "TTG",
+      "aa": "L",
+      "count": 143801,
+      "frac_in_family": 0.13053451606344044,
+      "per_thousand": 13.00639570137089
+    },
+    {
+      "codon": "TTA",
+      "aa": "L",
+      "count": 87882,
+      "frac_in_family": 0.07977437111485505,
+      "per_thousand": 7.948679543451552
+    },
+    {
+      "codon": "CTA",
+      "aa": "L",
+      "count": 79043,
+      "frac_in_family": 0.07175082060070877,
+      "per_thousand": 7.149216872090314
+    },
+    {
+      "codon": "ATG",
+      "aa": "M",
+      "count": 235101,
+      "frac_in_family": 1.0,
+      "per_thousand": 21.264223724369078
+    },
+    {
+      "codon": "AAC",
+      "aa": "N",
+      "count": 206366,
+      "frac_in_family": 0.5186574010078289,
+      "per_thousand": 18.66522385316587
+    },
+    {
+      "codon": "AAT",
+      "aa": "N",
+      "count": 191519,
+      "frac_in_family": 0.4813425989921711,
+      "per_thousand": 17.322354492186086
+    },
+    {
+      "codon": "CCC",
+      "aa": "P",
+      "count": 223787,
+      "frac_in_family": 0.3219873442126679,
+      "per_thousand": 20.240904269251864
+    },
+    {
+      "codon": "CCT",
+      "aa": "P",
+      "count": 197989,
+      "frac_in_family": 0.28486888109372704,
+      "per_thousand": 17.90754778143908
+    },
+    {
+      "codon": "CCA",
+      "aa": "P",
+      "count": 192260,
+      "frac_in_family": 0.2766259291126273,
+      "per_thousand": 17.389375856534844
+    },
+    {
+      "codon": "CCG",
+      "aa": "P",
+      "count": 80982,
+      "frac_in_family": 0.11651784558097776,
+      "per_thousand": 7.3245939644955005
+    },
+    {
+      "codon": "CAG",
+      "aa": "Q",
+      "count": 385625,
+      "frac_in_family": 0.730656202690899,
+      "per_thousand": 34.878695852888015
+    },
+    {
+      "codon": "CAA",
+      "aa": "Q",
+      "count": 142154,
+      "frac_in_family": 0.26934379730910096,
+      "per_thousand": 12.857429187089641
+    },
+    {
+      "codon": "AGA",
+      "aa": "R",
+      "count": 133929,
+      "frac_in_family": 0.21480950410439503,
+      "per_thousand": 12.113501087536957
+    },
+    {
+      "codon": "AGG",
+      "aa": "R",
+      "count": 130383,
+      "frac_in_family": 0.20912205402596404,
+      "per_thousand": 11.79277536826476
+    },
+    {
+      "codon": "CGG",
+      "aa": "R",
+      "count": 127063,
+      "frac_in_family": 0.20379708666544769,
+      "per_thousand": 11.492490712883008
+    },
+    {
+      "codon": "CGC",
+      "aa": "R",
+      "count": 115144,
+      "frac_in_family": 0.18468013306002778,
+      "per_thousand": 10.414450710625445
+    },
+    {
+      "codon": "CGA",
+      "aa": "R",
+      "count": 67624,
+      "frac_in_family": 0.10846252794805912,
+      "per_thousand": 6.116400462510727
+    },
+    {
+      "codon": "CGT",
+      "aa": "R",
+      "count": 49335,
+      "frac_in_family": 0.07912869419610635,
+      "per_thousand": 4.462211889535767
+    },
+    {
+      "codon": "AGC",
+      "aa": "S",
+      "count": 220100,
+      "frac_in_family": 0.23972431159586033,
+      "per_thousand": 19.90742549684448
+    },
+    {
+      "codon": "TCC",
+      "aa": "S",
+      "count": 194921,
+      "frac_in_family": 0.2123003295800849,
+      "per_thousand": 17.630055816767026
+    },
+    {
+      "codon": "TCT",
+      "aa": "S",
+      "count": 171622,
+      "frac_in_family": 0.18692397003500563,
+      "per_thousand": 15.52272684515876
+    },
+    {
+      "codon": "TCA",
+      "aa": "S",
+      "count": 140872,
+      "frac_in_family": 0.15343227270845994,
+      "per_thousand": 12.741475895463314
+    },
+    {
+      "codon": "AGT",
+      "aa": "S",
+      "count": 140182,
+      "frac_in_family": 0.15268075169527892,
+      "per_thousand": 12.679067337567709
+    },
+    {
+      "codon": "TCG",
+      "aa": "S",
+      "count": 50441,
+      "frac_in_family": 0.054938364385310266,
+      "per_thousand": 4.562246476539447
+    },
+    {
+      "codon": "ACC",
+      "aa": "T",
+      "count": 203027,
+      "frac_in_family": 0.3467174662593136,
+      "per_thousand": 18.363220701262353
+    },
+    {
+      "codon": "ACA",
+      "aa": "T",
+      "count": 167905,
+      "frac_in_family": 0.28673819823112223,
+      "per_thousand": 15.186534657190697
+    },
+    {
+      "codon": "ACT",
+      "aa": "T",
+      "count": 148849,
+      "frac_in_family": 0.2541954919061631,
+      "per_thousand": 13.462973093047722
+    },
+    {
+      "codon": "ACG",
+      "aa": "T",
+      "count": 65788,
+      "frac_in_family": 0.11234884360340114,
+      "per_thousand": 5.950339430197204
+    },
+    {
+      "codon": "GTG",
+      "aa": "V",
+      "count": 303502,
+      "frac_in_family": 0.46021829518677004,
+      "per_thousand": 27.450901649901375
+    },
+    {
+      "codon": "GTC",
+      "aa": "V",
+      "count": 154481,
+      "frac_in_family": 0.23424881041557363,
+      "per_thousand": 13.97237164097243
+    },
+    {
+      "codon": "GTT",
+      "aa": "V",
+      "count": 122104,
+      "frac_in_family": 0.18515362243242342,
+      "per_thousand": 11.043963120702854
+    },
+    {
+      "codon": "GTA",
+      "aa": "V",
+      "count": 79387,
+      "frac_in_family": 0.1203792719652329,
+      "per_thousand": 7.180330703852761
+    },
+    {
+      "codon": "TGG",
+      "aa": "W",
+      "count": 132440,
+      "frac_in_family": 1.0,
+      "per_thousand": 11.978825228541949
+    },
+    {
+      "codon": "TAC",
+      "aa": "Y",
+      "count": 161657,
+      "frac_in_family": 0.5478932527147757,
+      "per_thousand": 14.621420643086724
+    },
+    {
+      "codon": "TAT",
+      "aa": "Y",
+      "count": 133395,
+      "frac_in_family": 0.4521067472852243,
+      "per_thousand": 12.06520229055688
+    }
+  ]
+}

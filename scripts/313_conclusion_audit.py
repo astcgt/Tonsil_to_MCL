@@ -89,7 +89,12 @@ def _section(text, head):
 
 
 def _nums(s):
-    """抓出字串裡的數值（含負號與科學記號）。"""
+    """抓出字串裡的數值（含負號與科學記號）。
+
+    報告正文用的是 Unicode 的減號「−」（U+2212）與連字號「–」，不是 ASCII 的
+    「-」；不先換掉，`-0.969` 會被讀成正的 0.969，A10 就永遠對不上（實際發生過）。
+    """
+    s = s.replace("\u2212", "-").replace("\u2013", "-").replace("\uff0d", "-")
     out = []
     for m in re.finditer(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?", s):
         try:
@@ -310,11 +315,14 @@ def a10_numbers(text, rep):
                     blob += fh.read().decode("utf-8", "replace")
             except OSError:
                 pass
+    # 檔案裡是全精度（0.8197958…），結論句裡是四捨五入後的（0.820），
+    # 所以不能用字串比對 —— 要把檔案裡的數字按**宣稱的位數**四捨五入再比。
+    have = _nums(blob)
     lost = []
     for n in want:
-        s = ("%g" % n)
-        if s not in blob and ("%.4f" % n).rstrip("0") not in blob:
-            lost.append(s)
+        dec = len(("%r" % n).split(".")[-1]) if "." in ("%r" % n) else 0
+        if not any(round(h, dec) == round(n, dec) for h in have):
+            lost.append("%g" % n)
     if lost:
         rep.add(WARN, "A10",
                 "結論句的這些數字在引用檔裡找不到（可能是四捨五入或打錯）：%s"
