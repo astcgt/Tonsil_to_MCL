@@ -85,6 +85,12 @@ def drop_cache(path):
     `memory.current`**，所以它以為帳號只剩 27 MiB，拒絕排任何宣告記憶體的工作 ——
     我們的 GPU 工作因此被自己的下載擋住。
     `posix_fadvise(DONTNEED)` 之後實測降到 7,398 MiB。
+
+    **刻意只掃最上層，不遞迴進 mmcif 的 20 萬個檔**：2026-12-01 實測，
+    在這個 NFS 掛載上逐檔 fadvise 只有 **每秒 2.8 個**（95 秒 269 個），
+    整棵樹要約 20 小時，而走訪本身還會讓快取上升（71,579 → 73,277 MiB）。
+    GB 數集中在少數大檔（`.fa`／`.fasta`／`.tar`／`.zst`），掃它們就夠；
+    小檔的快取是可回收的，不值得用 20 小時的 stat 去換。
     """
     import glob as _g
     n = 0
@@ -106,6 +112,60 @@ def drop_cache(path):
     log("  已請求釋放 %d 個檔案的頁快取（避免填滿 cgroup 記帳）" % n)
 
 
+def mmcif_dir():
+    """回傳**真正裝著 .cif 的那個目錄**。
+
+    **這個 tar 自己帶了一層 `mmcif_files/`**，而本支是用 `--directory=mmcif_files`
+    解壓的，所以實際路徑是 `mmcif_files/mmcif_files/*.cif` —— 深了一層。
+    2026-12-01 實測確認（`/mnt/af3_databases/mmcif_files/mmcif_files/5obw.cif`）。
+    兩種版面都要認得：已經攤平的，以及還巢狀的。
+    """
+    outer = os.path.join(DB_DIR, "mmcif_files")
+    inner = os.path.join(outer, "mmcif_files")
+    if os.path.isdir(inner) and count_upto(inner, 1) > 0:
+        return inner
+    return outer
+
+
+def count_upto(d, limit):
+    """數到 limit 就停。**不要用 `os.listdir`** —— 這個目錄有約 20 萬個檔，
+    而且在 NFS 上，整個列出來既慢又會把頁快取灌滿。"""
+    n = 0
+    try:
+        with os.scandir(d) as it:
+            for e in it:
+                if e.is_file():
+                    n += 1
+                    if n >= limit:
+                        return n
+    except OSError:
+        return 0
+    return n
+
+
+def flatten_mmcif():
+    """把巢狀的 `mmcif_files/mmcif_files` 搬上一層，用兩次 rename，不搬檔案。
+
+    **為什麼一定要做**：AF3 的 `--db_dir` 預期 `<db_dir>/mmcif_files/*.cif`，
+    巢狀之後路徑不對，資料等於放錯地方。
+    rename 是同一個檔案系統內的目錄改名，O(1)，不會複製 20 萬個檔。
+    **只在 `.zst` 已經不存在（解壓完成）時才做**，否則會打斷正在進行的解壓。
+    """
+    outer = os.path.join(DB_DIR, "mmcif_files")
+    inner = os.path.join(outer, "mmcif_files")
+    if not (os.path.isdir(inner) and count_upto(inner, 1) > 0):
+        return False
+    if os.path.exists(os.path.join(DB_DIR, "pdb_2022_09_28_mmcif_files.tar.zst")):
+        log("  mmcif 還在解壓（.zst 仍在），先不攤平")
+        return False
+    tmp = os.path.join(DB_DIR, "_mmcif_flatten")
+    os.rename(inner, tmp)
+    os.rmdir(outer)                      # 這時應該是空的；不空就讓它噴錯
+    os.rename(tmp, outer)
+    log("  已把 mmcif_files 攤平一層（AF3 的 --db_dir 需要這個版面）")
+    return True
+
+
 def done_marker(name, is_tar):
     """已完成的判斷。
 
@@ -121,8 +181,9 @@ def done_marker(name, is_tar):
     if os.path.exists(zst):
         return False                      # 殘留壓縮檔 ⇒ 上一次沒解完
     if is_tar:
-        d = os.path.join(DB_DIR, "mmcif_files")
-        return os.path.isdir(d) and len(os.listdir(d)) > 1000
+        # 第一版數的是 `mmcif_files/` 底下的項目，而那裡只有一個巢狀目錄，
+        # 所以 `> 1000` 永遠為假 —— 這個 53 GB 的檔會**每次重跑都重抓重解**。
+        return count_upto(mmcif_dir(), 1001) > 1000
     p = os.path.join(DB_DIR, name)
     if not (os.path.exists(p) and os.path.getsize(p) > 0):
         return False
@@ -189,6 +250,8 @@ def fetch_one(name, is_tar, st):
         log("  %s 解壓失敗 rc=%d" % (name, rc))
         return False
     os.remove(zst)
+    if is_tar:
+        flatten_mmcif()
     drop_cache(DB_DIR)
     # tar 那一支不記 final_size（目錄裡上萬個檔，逐一加總太慢且沒必要 ——
     # 它的完整性由「沒有殘留 .zst」＋「目錄裡超過 1000 個檔」判斷）。
@@ -224,6 +287,10 @@ def main():
     if a.status:
         return status()
     os.makedirs(DB_DIR, exist_ok=True)
+    # **先攤平**：若上一次是用舊版（會留下巢狀的 mmcif_files/mmcif_files）解壓的，
+    # 這裡補做。放在 fetch_one 之外，因為 done_marker 判完成時會跳過 fetch_one，
+    # 攤平就永遠不會被執行。
+    flatten_mmcif()
     st = load_state()
     log("目標 %s；%d 個檔案（壓縮後合計約 222 GB、解壓後約 630 GB）"
         % (DB_DIR, len(FILES)))
