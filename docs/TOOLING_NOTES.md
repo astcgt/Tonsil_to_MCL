@@ -582,3 +582,35 @@ for j in m.live_jobs():
 **注意**：改完這支之後，**正在跑的池仍用舊程式碼**（Python 啟動時就讀完了），
 所以要等「執行中 0」的窗口再重啟，否則正在跑的工作會變成孤兒
 （紀錄不會寫進 `done.jsonl`）。
+
+---
+
+## 排程器已換成全帳號共用的 `gpusched`（2026-11-30）
+
+`scripts/260_scheduler.py` 停用。手上最後的工作跑完後佇列與執行中都歸零，已下停止哨兵，
+兩個池確認結束。**新工作一律用 `gpusched add`**，在專案目錄下排：
+
+```
+gpusched add --res gpu --vram 20000 --ram 12000 --threads 4 --name <名稱> \
+  --cmd 'env/tonsilmcl/bin/python -I scripts/NNN.py --gpu {GPU}' \
+  --done '<完成檢查>'
+```
+
+- `--vram` 必填；`--threads` 照實寫，GPU 工作的執行緒也算進帳號的 32 核上限。
+- 守門擋下而以 rc=1 退出的腳本要加 `--ok-codes 0,1`，否則會被記成 crashed。
+- 白名單 GPU 0–6、3–6 優先；使用率 > 25% 或顯存不足的卡自動跳過。
+- 工作在下 `add` 的那個目錄執行，輸出寫進 `~/.local/state/gpusched/logs/<專案>/`。
+- 完成事件用 `Monitor` 掛 `gpusched events --project Tonsil_to_MCL`，**取代 `279_job_events.sh`**
+  （279 的名稱篩選是壞的，已由另一個工作階段查證）。
+- 要重啟 260 必須先 `rm -f results/sched/STOP`，那支刻意不自己移除哨兵。
+
+**`status=ok` 不等於成功。** 分批跑的工作要自己數產出 —— 步驟 314 的做法是：
+每一格確認有 20 個 `*_summary_confidences.json` 之後才寫哨兵檔
+`results/314_batch_<構築>.done`，並把逐格樣本數寫進去，排程器的 `--done` 只認那個檔。
+
+## 跑完之後多了一道關卡（2026-11-30）
+
+寫 `results/NNN_CONCLUSION_AUDIT.md`，用
+`python3 -I scripts/313_conclusion_audit.py --check <那份>` 通過，才可以把結論說出去。
+`112_build_report.py` 會呼叫 `--pairing`，稽核沒齊備就不建置交件報告。
+規則與自我檢定見 `docs/CONCLUSION_AUDIT.md`。
