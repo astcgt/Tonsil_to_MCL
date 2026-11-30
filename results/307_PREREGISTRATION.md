@@ -126,3 +126,16 @@ ipTM 的 AUC 為 0.566（AF2-Multimer）、0.736（Boltz-1）
 程式：`scripts/307_measured_benchmark.py`；
 閘門可失敗性實測：`scripts/307_gatetest.py`（**先跑 gatetest 再跑真資料**）。
 第三方資料：Reinke/Keating 的 S2 Data 僅供本專案內部分析，**不進版控、不再散布**。
+
+---
+
+## 加註（2026-11-30 11:05，不改寫上文）
+
+上文「第三方資料僅供本專案內部分析，不進版控、不再散布」是**查授權之前**的預防性措辭。
+查證後：來源論文以 **Creative Commons Attribution License（CC-BY）** 發表，
+**再散布是允許的，但必須標註出處**。
+
+因此：①取樣後的 40 列衍生資料（`results/307_pairs.csv`）**收錄進版控**，
+出處與授權寫在 `results/307_pairs_SOURCE.md`；
+②完整的 933 列原始檔**仍然不進版控**（沒有必要，也避免無謂的再散布）；
+③我在提交 `307_pairs.csv`（commit `9d170d6`）時漏了標註，由本加註與來源檔補上。
