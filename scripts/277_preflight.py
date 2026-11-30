@@ -341,6 +341,9 @@ MANUAL = [
     "機制翻成統計量的**方向**寫對了嗎？（270 的 H3 符號寫反）",
     "這個守門**有可能失敗**嗎？拿虛無／亂序輸入餵它會不會真的判否？（275 的假閘門）",
     "切分給多個 worker 的子集**互斥**嗎？（同目錄並行會互相破壞）",
+    "**跑完之後**：寫 `results/NNN_CONCLUSION_AUDIT.md`，"
+    "跑 `python3 -I scripts/313_conclusion_audit.py --check <那份>`，"
+    "過了才可以把結論說出去（負責人 2026-11-30 指示）",
 ]
 
 
@@ -362,7 +365,54 @@ def check(path):
     c8_isolation(rep)
     c9_binaries(src, rep)
     c10_yardstick(src, rep)
+    c12_background(src, rep)
     return rep
+
+
+# 制度上線（2026-11-30 15:00）前就已提交的註冊，不追溯 —— 事後改寫已提交的
+# 註冊等於破壞「規則先寫定」本身。名單寫死以便審計。
+PREREG_BEFORE_C12 = {
+    "220", "230", "240", "250", "255", "256", "262", "263", "265", "267",
+    "269", "270", "271", "272", "273", "274", "275", "276", "278", "280",
+    "281", "283", "285", "286", "287", "289", "290", "292", "294", "295",
+    "297", "301", "302", "304", "307", "308", "309", "310", "312",
+}
+
+
+def c12_background(src, rep):
+    """C12 背景一致性：預先註冊必須指名這個預測要與哪些既有結果相容。
+
+    負責人 2026-11-30 指示「所有結論檢查和方法、背景、邏輯是否相符」。
+    方法由 C10（七關尺規驗證）管、邏輯由 C5／C6 管，**背景原本沒有關卡** ——
+    報告各節之間的數字互相矛盾，正是第 5 節要主動回報的情況之一。
+    這一關在跑之前就要求把「要對得上誰」寫下來，跑完之後由
+    `scripts/313_conclusion_audit.py` 的 A6 核對。
+    """
+    m = re.findall(r"results/(\d+)\w*_PREREGISTRATION\.md", src)
+    if not m:
+        return
+    for step in sorted(set(m)):
+        cand = glob.glob(os.path.join(BASE, "results",
+                                      "%s*_PREREGISTRATION.md" % step))
+        if not cand:
+            continue
+        with open(cand[0], encoding="utf-8") as fh:
+            txt = fh.read()
+        name = os.path.basename(cand[0])
+        old = step in PREREG_BEFORE_C12
+        if "背景一致性" not in txt:
+            rep.add(WARN if old else FAIL, "C12",
+                    "%s 沒有「背景一致性」節 —— 要先寫下這個預測必須與哪些"
+                    "既有結果／文獻相容，以及若矛盾該怎麼處理%s"
+                    % (name, "（制度上線前的既有註冊，不追溯）" if old else ""))
+            continue
+        hits = re.findall(r"[：:]\s*(相容|矛盾|待定)", txt)
+        if not hits:
+            rep.add(WARN if old else FAIL, "C12",
+                    "%s 的背景一致性節沒有任何「<出處>：相容／矛盾／待定」條目"
+                    % name)
+        else:
+            rep.add(OK, "C12", "%s 的背景一致性有 %d 項比對" % (name, len(hits)))
 
 
 

@@ -16,6 +16,7 @@ Run:  env/tonsilmcl/bin/python -I scripts/112_build_report.py
 import os
 import re
 import sys
+import subprocess
 from html.parser import HTMLParser
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -374,9 +375,28 @@ def check_quoted(total, tally):
         sys.exit("figures quoted outside section 6 are out of step:\n  %s" % "\n  ".join(bad))
 
 
+def check_conclusion_audits():
+    """建置期閘門：制度上線後的每一份預先註冊，都要有通過的結論稽核。
+
+    出處：負責人 2026-11-30 指示「所有分析後都要檢查」。
+    承諾放在人身上會忘，所以把它綁在**交件報告的建置**上 ——
+    稽核沒寫或沒過，報告就建不出來。判定邏輯在
+    `scripts/313_conclusion_audit.py`（本支只呼叫，不複製規則）。
+    """
+    audit = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "313_conclusion_audit.py")
+    if not os.path.exists(audit):
+        sys.exit("missing scripts/313_conclusion_audit.py, which this gate needs")
+    r = subprocess.run([sys.executable, "-I", audit, "--pairing"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        sys.exit("結論稽核未齊備，報告不建置：\n%s%s" % (r.stdout, r.stderr))
+
+
 def main():
     tpl = open(TPL).read()
     check_no_traces()
+    check_conclusion_audits()
     total, tally = count_verdicts()
     check_quoted(total, tally)
     check_story_count()
