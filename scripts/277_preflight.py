@@ -27,9 +27,13 @@ def sh(cmd):
 
 
 def mask_strings_and_comments(src):
-    """把註解與字串常數換成同長度的空白，保留行號與欄位對齊。
+    """把註解與「單獨成句、沒被使用的字串」（docstring 之類）換成同長度的空白，保留行號。
 
     這樣 C4 的樣式比對只會打到真正會執行的程式碼。
+
+    **當參數用的字串要留著**（2026-11-30 用合成腳本實測修正）：舊版把所有字串常數都遮掉，
+    而在 Python 裡 `pgrep -f`、`git add -A` 正是寫在傳給 subprocess 的字串裡 ——
+    所以這幾條在 Python 腳本上永遠抓不到；金鑰更只會以字串出現，金鑰檢查等於從來沒有作用。
     """
     import io
     import tokenize
@@ -38,10 +42,15 @@ def mask_strings_and_comments(src):
         toks = list(tokenize.generate_tokens(io.StringIO(src).readline))
     except Exception:
         return src
-    for t in toks:
-        if t.type not in (tokenize.STRING, tokenize.COMMENT):
-            continue
-        (r1, c1), (r2, c2) = t.start, t.end
+    spans = [(t.start, t.end) for t in toks if t.type == tokenize.COMMENT]
+    try:
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, ast.Expr) and isinstance(getattr(node, "value", None), ast.Constant) \
+                    and isinstance(node.value.value, str):
+                spans.append(((node.lineno, node.col_offset), (node.end_lineno, node.end_col_offset)))
+    except SyntaxError:
+        pass
+    for (r1, c1), (r2, c2) in spans:
         for r in range(r1, r2 + 1):
             i = r - 1
             if i >= len(lines):
@@ -161,7 +170,8 @@ def c3_prereg(src, rep):
         git_t = git_t[-1] if git_t else ""
         if mt and git_t:
             said = "%s-%s-%s %s:%s" % mt.groups()
-            # 允許 15 分鐘誤差（先寫檔、稍後 commit 是正常流程）
+            # 允許 30 分鐘誤差（1800 秒；先寫檔、稍後 commit 是正常流程）。
+            # 舊註解寫 15 分鐘，與程式碼不一致；負責人 2026-11-30 裁示維持實際執行的 30 分鐘（D-017）。
             try:
                 import datetime as _dt
                 a = _dt.datetime.strptime(said, "%Y-%m-%d %H:%M")
@@ -210,8 +220,10 @@ def c4_landmines(src, rep):
         return
     hit = False
     for pat, level, msg in rules:
-        for mt in re.finditer(pat, scan):
-            ln = scan[:mt.start()].count("\n") + 1
+        # 金鑰本來就藏在字串裡，要比對原文；其餘規則比對遮掉註解與 docstring 後的程式碼
+        target = src if pat.startswith("AIzaSy") else scan
+        for mt in re.finditer(pat, target):
+            ln = target[:mt.start()].count("\n") + 1
             rep.add(level, "C4", "第 %d 行：%s" % (ln, msg))
             hit = True
     if not hit:
