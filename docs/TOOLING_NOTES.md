@@ -524,7 +524,7 @@ for j in m.live_jobs():
 `run/*.json` 會留成殘檔。所以重啟要挑「沒有工作在跑」的時機，
 或接受那一筆要手動數產物確認。
 
-## 背景池要用 `setsid`，否則工作階段一結束就全沒了（2026-11-30 實測）
+## 背景池會整批被殺 —— 原因是 JupyterHub 的閒置清除器，不是 nohup（2026-11-30）
 
 **現象**：工作階段重啟後，`gpu_pool` 與 `cpu_pool` 的 PID 都已死，
 而 `results/sched/run/` 裡留著 **5 筆紀錄** —— 狀態查詢因此顯示「執行中 5」。
@@ -532,7 +532,18 @@ for j in m.live_jobs():
 （這次沒有孤兒，但孤兒也可能發生 —— 工作自成 process group，
 若池先死而工作還活著，紀錄就永遠不會被更新。）
 
-**原因**：`nohup ... &` 只擋 SIGHUP，**擋不住工作階段收尾時對整個 process group 送的訊號**。
+**原因（2026-11-30 13:28 更正，本節原本寫錯）**：我原本歸因於
+「`nohup` 只擋 SIGHUP，擋不住工作階段收尾對 process group 送的訊號」。
+**那個診斷是錯的。** 另一個工作階段查證出真正的原因是
+**JupyterHub 的閒置清除器停掉整個 `jupyter-alz.ee09.service`**，
+而該 unit 是 `KillMode=control-group` —— **cgroup 裡的 process 全部被殺**，
+連本來就脫離終端的 tmux 與 VSCode tunnel 也一樣。
+**`setsid` 擋不住這種停機。**
+
+**所以**：加 `setsid` 沒有壞處（也可能擋得住 Claude 工作階段自己收尾時送的訊號），
+但**不要以為加了就安全** —— 長批次仍然會在閒置清除時整批中斷。
+真正的對策是：①執行腳本一律做到「跳過已完成的格」（本專案都已如此），
+②每個工作階段開始時都當作「池可能已死」去檢查與重排。
 
 **做法**：啟動池一律加 `setsid` 並重導 stdin：
 `setsid nohup <python> -I scripts/260_scheduler.py run --pool gpu_pool
