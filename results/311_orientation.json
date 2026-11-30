@@ -1,0 +1,123 @@
+{
+  "descriptive_only": true,
+  "zero_new_compute": true,
+  "method": "主要 = 座標法（每條鏈首尾 CA 的 N→C 向量夾角 cos）；次要 = 接觸法（binder 位置 vs 接觸到的 target 位置的相關）",
+  "why": "bZIP 的白胺酸拉鍊是必然平行的捲曲螺旋，所以若設計序列預測成反平行，則「候選 vs 天然」的比較不是同一種幾何",
+  "n_cells": 209,
+  "by_binder": {
+    "CTRLNEG_scram": {
+      "sMAF_cos": 0.7601904047360964,
+      "AP1_cos": -0.22707036236778289,
+      "sMAF_orientation": "parallel",
+      "AP1_orientation": "unclear"
+    },
+    "CTRLPOS_NRF2": {
+      "sMAF_cos": 0.8227819464729805,
+      "AP1_cos": 0.6951303652316275,
+      "sMAF_orientation": "parallel",
+      "AP1_orientation": "parallel"
+    },
+    "D1_best": {
+      "sMAF_cos": -0.9609147127370239,
+      "AP1_cos": -0.030299493652942322,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "unclear"
+    },
+    "M_E67A": {
+      "sMAF_cos": -0.9623299044221675,
+      "AP1_cos": -0.05925440304448729,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "unclear"
+    },
+    "M_R70A": {
+      "sMAF_cos": -0.9582092411270106,
+      "AP1_cos": -0.01585983965307945,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "unclear"
+    },
+    "M_R70A_E67A": {
+      "sMAF_cos": -0.9613254413795597,
+      "AP1_cos": -0.08504544374956709,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "unclear"
+    },
+    "M_RRRtoAAA": {
+      "sMAF_cos": -0.9644757206683803,
+      "AP1_cos": -0.17240548552857662,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "unclear"
+    },
+    "M_RRRtoEEE": {
+      "sMAF_cos": -0.9624032667701291,
+      "AP1_cos": -0.2806162567887114,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "unclear"
+    },
+    "M_allArgA": {
+      "sMAF_cos": -0.9596308621671765,
+      "AP1_cos": -0.36575717488617626,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "R1_M29N": {
+      "sMAF_cos": -0.9640446014854137,
+      "AP1_cos": -0.40837428139933313,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "R2_A50N": {
+      "sMAF_cos": -0.9591084275788448,
+      "AP1_cos": -0.45834483041573987,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "R3_M29N_A50N": {
+      "sMAF_cos": -0.9621806223882688,
+      "AP1_cos": -0.6969683622432433,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "R4_M29N_A50N_L36V": {
+      "sMAF_cos": -0.9672818578890764,
+      "AP1_cos": -0.8907374764634849,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "R5_M29N_A50N_L36V_L43N": {
+      "sMAF_cos": -0.9671007698520454,
+      "AP1_cos": -0.9006889705946661,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "R6_L15N": {
+      "sMAF_cos": -0.9644857800001394,
+      "AP1_cos": -0.35974271618453163,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "R7_Q44E": {
+      "sMAF_cos": -0.9632455138795786,
+      "AP1_cos": -0.3506125984699154,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "R8_M29N_A50N_Q44E": {
+      "sMAF_cos": -0.964324559043377,
+      "AP1_cos": -0.8902759046817574,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "antiparallel"
+    },
+    "S1_M29I": {
+      "sMAF_cos": -0.9639879987088987,
+      "AP1_cos": -0.08009483905421412,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "unclear"
+    },
+    "S2_M29V": {
+      "sMAF_cos": -0.9668526882588876,
+      "AP1_cos": -0.21793054478039006,
+      "sMAF_orientation": "antiparallel",
+      "AP1_orientation": "unclear"
+    }
+  }
+}
