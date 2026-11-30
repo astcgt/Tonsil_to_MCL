@@ -290,7 +290,8 @@ def write_queue(jobs):
     os.replace(tmp, Q)
 
 
-def take_job(cpu_cap, gpus, max_util=None, ram_margin=8192, prefer_gpu=None):
+def take_job(cpu_cap, gpus, max_util=None, ram_margin=8192, prefer_gpu=None,
+             prefer_tier=()):
     """取一個**當下資源滿足**的工作；高優先、先排先取。原子操作。
 
     資源有三種：CPU 執行緒、GPU 顯存、**cgroup 記憶體**。
@@ -300,6 +301,11 @@ def take_job(cpu_cap, gpus, max_util=None, ram_margin=8192, prefer_gpu=None):
     避免卡被別人搶走」）。剛跑完工作的 worker 把那張卡傳進來，在資源條件
     **同樣**滿足的前提下優先用它。**不放寬任何檢查** ——
     使用率門檻與記憶體檢查照舊，否則會擠掉別人的工作（這台機器是共用的）。
+
+    `prefer_tier`：**分層優先**（負責人 2026-11-30：「gpu0-6 都可以用，但 3-6 優先」）。
+    同樣滿足資源條件時，先從這一層挑（層內挑最空的），這一層沒有才用其餘的卡。
+    接力與分層的關係：**剛用過的卡若本身就在優先層、或優先層此刻無卡可用，
+    才沿用它**；否則讓位給優先層 —— 兩條指示都照顧到。
     """
     with Flock():
         jobs = read_queue()
@@ -322,11 +328,14 @@ def take_job(cpu_cap, gpus, max_util=None, ram_margin=8192, prefer_gpu=None):
                 need = int(j.get("vram", 0))
                 cand = [g for g in gpus if free.get(g, 0) >= need]
                 if cand:
-                    # 接力：剛用過的那張卡若同樣滿足條件就優先，否則挑最空的
-                    if prefer_gpu is not None and prefer_gpu in cand:
-                        g = prefer_gpu
+                    tier1 = [g for g in cand if g in prefer_tier]
+                    if (prefer_gpu is not None and prefer_gpu in cand
+                            and (prefer_gpu in prefer_tier or not tier1)):
+                        g = prefer_gpu          # 接力（且不違反分層優先）
+                    elif tier1:
+                        g = max(tier1, key=lambda x: free.get(x, 0))  # 優先層最空的
                     else:
-                        g = max(cand, key=lambda x: free.get(x, 0))
+                        g = max(cand, key=lambda x: free.get(x, 0))  # 後備層最空的
                     jobs.pop(k)
                     write_queue(jobs)
                     # 立刻登記保留額，避免另一個 worker 看到同一塊空閒顯存
@@ -350,7 +359,7 @@ GRACE_SLEEP = 2          # 每次間隔（秒）—— 合計約 16 秒，覆蓋
 
 
 def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None,
-           ram_margin=8192):
+           ram_margin=8192, prefer_tier=()):
     idle = 0
     last_gpu = None          # 剛跑完的那張卡（接力用）
     grace = 0                # 接力寬限：剛放手時用短間隔快速重試，不要睡滿
@@ -359,7 +368,7 @@ def worker(wid, cpu_cap, gpus, idle_sleep, max_util=None,
             log("worker %d 收到停止哨兵，收工" % wid)
             return
         got = take_job(cpu_cap, gpus, max_util, ram_margin,
-                       prefer_gpu=last_gpu)
+                       prefer_gpu=last_gpu, prefer_tier=prefer_tier)
         if not got:
             # **接力（負責人 2026-11-30 要求）**：一個工作剛跑完時，
             # `nvidia-smi` 讀到的使用率還可能是我們自己那個工作的殘影，
@@ -486,17 +495,20 @@ def run(args):
               "確認要啟動就先 rm -f %s" % (STOP, STOP))
         return 1
     gpus = [int(x) for x in args.gpus.split(",") if x.strip() != ""]
-    log("排程器[%s]啟動：CPU 上限 %d 執行緒｜GPU %s（使用率 > %d%% 視為他人佔用）｜"
-        "%d 個 worker｜佇列 %d 項"
-        % (pool, args.cpu_threads, gpus, args.gpu_max_util, args.workers,
-           len(read_queue())))
+    tier = [int(x) for x in getattr(args, "gpus_preferred", "").split(",")
+            if x.strip() != ""]
+    tier = [g for g in tier if g in gpus]     # 優先層必須是可用卡的子集
+    log("排程器[%s]啟動：CPU 上限 %d 執行緒｜GPU %s（優先層 %s；"
+        "使用率 > %d%% 視為他人佔用）｜%d 個 worker｜佇列 %d 項"
+        % (pool, args.cpu_threads, gpus, tier or "無", args.gpu_max_util,
+           args.workers, len(read_queue())))
     import threading
     ths = []
     for i in range(args.workers):
         t = threading.Thread(target=worker,
                              args=(i + 1, args.cpu_threads, gpus,
                                    args.idle_sleep, args.gpu_max_util,
-                                   args.ram_margin),
+                                   args.ram_margin, tuple(tier)),
                              daemon=False)
         t.start()
         ths.append(t)
@@ -620,6 +632,9 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--cpu-threads", type=int, default=200)
     r.add_argument("--gpus", default="3,4,5,6")
+    r.add_argument("--gpus-preferred", default="3,4,5,6",
+                   help="優先使用的卡（負責人 2026-11-30：0–6 都可用，但 3–6 優先）。"
+                        "同樣滿足資源條件時先用這一層，層內挑最空的")
     r.add_argument("--workers", type=int, default=10)
     r.add_argument("--pool", default="scheduler",
                    help="池名，決定 PID 檔名。要跑 CPU 專用池就給不同的名字並把 "
