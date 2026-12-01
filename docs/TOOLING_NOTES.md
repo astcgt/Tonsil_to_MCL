@@ -659,3 +659,52 @@ XLA_CLIENT_MEM_FRACTION=<倍數>
 本專案的 AF3 工作幾乎都是**很多個小格**（每格 20 樣本、一格一個複合體），
 所以每一格都在重複編譯。這個快取應該能明顯縮短整批時間。
 **還沒實測**，下一個 AF3 工作會帶上並記錄前後差異。
+
+## HMMER 與排版器（2026-12-02 裝，負責人同意）
+
+兩個都用 `mamba create --prefix env/<名>`，**而且一定要先設**
+`CONDA_PKGS_DIRS=/raid/jupyter-alz.ee09/Tonsil_to_MCL/env/pkgs`：
+conda 設定裡第一個 `pkgs_dirs` 是 `/opt/tljh/user/pkgs`，**不可寫**，
+而不可寫的 pkgs cache 會把環境弄壞（既有的 549 筆快取就在 `env/pkgs`）。
+
+### `env/hmmer` —— AF3 的 MSA 管線（147 MB）
+
+```
+CONDA_PKGS_DIRS=.../env/pkgs mamba create -y --prefix env/hmmer \
+    -c conda-forge -c bioconda 'hmmer=3.4'
+```
+
+`jackhmmer`／`nhmmer`／`hmmalign`／`hmmsearch`／`hmmbuild` 五個都在
+`env/hmmer/bin/`，實測 `jackhmmer` 可跑（HMMER 3.4，自比小檔結束碼 0）。
+AF3 的旗標預設是 `shutil.which()`，所以要嘛把 `env/hmmer/bin` 放進 `PATH`，
+要嘛傳 `--jackhmmer_binary_path=...` 等四個路徑。
+資料庫在 `/mnt/af3_databases`（9/9 完成），AF3 用 `--db_dir=/mnt/af3_databases`。
+
+### `env/render` —— 真實排版檢查（Chromium）
+
+```
+mamba create -y --prefix env/render -c conda-forge python=3.11 pip
+PLAYWRIGHT_BROWSERS_PATH=.../env/render/browsers env/render/bin/pip install playwright pypdf
+PLAYWRIGHT_BROWSERS_PATH=... env/render/bin/playwright install chromium
+mamba install -y --prefix env/render -c conda-forge xorg-libxdamage
+```
+
+**兩個坑**：
+
+1. `conda-forge` **沒有叫 `chromium` 的套件**（`mamba create ... chromium` 會說
+   「does not exist」）。走 playwright，它會抓 `chrome-headless-shell`。
+2. 抓下來的 Chromium **缺一個系統函式庫** `libXdamage.so.1`，而
+   `playwright install-deps` 要 root。用 `ldd` 列出來只缺這一個，
+   conda-forge 的 `xorg-libxdamage` 補上即可，**不需 root**。
+   跑的時候必須設 `LD_LIBRARY_PATH=env/render/lib`，否則 Chromium 起不來
+   （錯誤訊息是 `TargetClosedError`，真正的原因要往下看 browser logs 才看得到）。
+
+檢查用 `scripts/114_render_check.py`（它會自己確認那兩個環境變數有設）：
+
+```
+LD_LIBRARY_PATH=.../env/render/lib env/render/bin/python -I scripts/114_render_check.py
+```
+
+**為什麼要這一關**：`113_estimate_pages.py` 是估算器，它說「96%、放得下」
+只是估計；交件的硬性條件是「每語言五頁 A4」，那件事只有排版引擎能答。
+用 Chromium 是因為驗收時看的是瀏覽器列印預覽，而那就是同一個引擎。
