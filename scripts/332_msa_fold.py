@@ -57,7 +57,14 @@ TARGET = "MAFG"
 IFACE_P = 0.5
 MIN_IFACE_POS = 10
 RETAIN_MIN = 0.80
-MSA_THREADS = 16
+# AF3 把四個資料庫的搜尋**平行**跑，每個都吃 `--jackhmmer_n_cpu` 條執行緒，
+# 所以尖峰是 4 × 這個值。帳號上限是 32 核（cgroup CPUQuota=3200%），
+# 2026-12-02 第一次排程時我寫 16 → 尖峰 64，既超過上限又向排程器宣告不實。
+# 6 × 4 = 24，留 8 核給別的專案；而且這一段的瓶頸是 NFS I/O
+# （實測 284 MB/s，約 305 GB 要讀），不是 CPU，所以降執行緒代價很小。
+MSA_THREADS = 6
+MSA_PARALLEL_DBS = 4              # uniprot／uniref90／bfd／mgnify 同時跑
+DECLARED_THREADS = MSA_THREADS * MSA_PARALLEL_DBS
 
 # --- 守門（事先寫死，見註冊第 5 節）---
 G1_MIN_MODULE_DEPTH = 100     # 模組區段的 MSA 深度下限
