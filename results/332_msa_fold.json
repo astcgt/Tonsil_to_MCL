@@ -1,0 +1,80 @@
+{
+  "prereg": "results/332_PREREGISTRATION.md",
+  "question": "用 MSA（鏈上不掛 template）把模組摺起來之後，SPOP 與 RNF4 在主標的上的保留率是多少",
+  "design": "省略 unpairedMsa／pairedMsa 讓 AF3 搜尋，明確給 templates: [] 讓它**不**搜 template；分母同條件重跑",
+  "depth_definition": "一條對位序列在該區段 query 欄位上有 ≥ 50% 非 gap 殘基才計入（註冊修訂一）",
+  "ref_other_conditions": {
+    "S1_SPOP": {
+      "module_plddt_nomsa": 38.4442,
+      "module_plddt_tmpl": 79.2176,
+      "binder_plddt_nomsa": 78.753,
+      "binder_plddt_tmpl": 73.4888,
+      "retention_nomsa": 0.9068,
+      "retention_tmpl": 0.7493,
+      "afdb_module": 90.0
+    },
+    "F2_RING_NLS": {
+      "module_plddt_nomsa": 63.7202,
+      "module_plddt_tmpl": 77.2563,
+      "binder_plddt_nomsa": 84.9211,
+      "binder_plddt_tmpl": 85.5224,
+      "retention_nomsa": 0.939,
+      "retention_tmpl": 0.9341,
+      "afdb_module": 91.6
+    }
+  },
+  "gates": {
+    "G4_coverage": {
+      "missing": [],
+      "pass": true
+    },
+    "G2_msa_module_specific": {
+      "max_binder_depth": 10,
+      "observed": {
+        "MSA_MAFG__M_R70A": 61,
+        "MSA_MAFG__S1_SPOP": 9,
+        "MSA_MAFG__F2_RING_NLS": 36
+      },
+      "failing": {
+        "MSA_MAFG__M_R70A": 61,
+        "MSA_MAFG__F2_RING_NLS": 36
+      },
+      "pass": false,
+      "why": "黏合劑是 de novo 序列，不該有同源物；若它也拿到深 MSA，MSA 就不是模組專一的操弄，本步驟與 template 犯同一個毛病"
+    }
+  },
+  "rows": [],
+  "msa_depth": {
+    "MSA_MAFG__M_R70A": {
+      "a3m_lines_unpaired": 142,
+      "a3m_lines_paired": 64,
+      "binder_depth": 61,
+      "binder_depth_loose": 141
+    },
+    "MSA_MAFG__S1_SPOP": {
+      "a3m_lines_unpaired": 16692,
+      "a3m_lines_paired": 50000,
+      "binder_depth": 9,
+      "binder_depth_loose": 170,
+      "module_depth": 14019,
+      "module_depth_loose": 16688,
+      "total_aligned": 16691
+    },
+    "MSA_MAFG__F2_RING_NLS": {
+      "a3m_lines_unpaired": 1955,
+      "a3m_lines_paired": 2278,
+      "binder_depth": 36,
+      "binder_depth_loose": 217,
+      "module_depth": 1918,
+      "module_depth_loose": 1941,
+      "total_aligned": 1954
+    }
+  },
+  "verdict": {
+    "call": "VOID_msa_not_module_specific",
+    "failing": {
+      "MSA_MAFG__M_R70A": 61,
+      "MSA_MAFG__F2_RING_NLS": 36
+    }
+  }
+}
