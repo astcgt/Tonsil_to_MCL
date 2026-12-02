@@ -113,8 +113,11 @@ so a reader can recompute ipSAE, ipTM, pDockQ, pDockQ2 and LIS from them directl
   the wrong one.** Measured affinities (`Reinke et al.`, *Science* 2013) show small Mafs never pair
   with the Jun family (0/4), the Fos family (0/3) or the large Mafs (0/4), while pairing with their
   own partners in every case (small Maf 3/3, BACH 4/4, NFE2-like 8/8). The design was scored for
-  months on its margin against AP-1, which costs nothing; not crossing to `NFE2L2` and `BACH1` is
-  the hard half. Targeting the extended homology region instead does not help: that surface is
+  months on its margin against AP-1, and the best enumerated designs reject the Jun and Fos
+  families by +14.1 and +6.65 in measured coupling energy, so that specification was free. What
+  cannot be designed away is mechanistic: the same zipper face carries the small Mafs' pairings
+  with the NFE2-like proteins (8/8), BACH (4/4) and each other (3/3), so blocking it takes those
+  with it in every cell type. Targeting the extended homology region instead does not help: that surface is
   shared across the whole Maf family (identity to large Mafs 0.6667, the same as within the small
   Mafs).
 - **Family-level toxicity, stated at the family level.** 93.5% of 1,178 DepMap lines depend on none
@@ -236,7 +239,10 @@ ipSAE、ipTM、pDockQ、pDockQ2 與 LIS。
   實測親和力（`Reinke et al.`, *Science* 2013）顯示小 Maf 與 Jun 家族（0/4）、
   Fos 家族（0/3）、大 Maf（0/4）**從不配對**，而與自己的夥伴則全部配對
   （小 Maf 之間 3/3、BACH 4/4、NFE2 類 8/8）。這個設計長期以來是用「對 AP-1 的邊際」
-  評分的，而那一側不花成本；難的那一半是**不交叉到 `NFE2L2` 與 `BACH1`**。
+  評分的，而窮舉出來的最佳設計對 Jun **+14.1**、對 Fos **+6.65**（正值 = 不利於結合），
+  **所以那條規格不花成本**。避不開的是機制性的代價：同一塊拉鍊面同時連著小 MAF 與
+  NFE2 類（8/8）、BACH（4/4）、小 MAF 彼此（3/3）的配對，擋住它就一起擋住那些，
+  而且在每一種細胞裡都如此。
   改打 extended homology region 也幫不上：那塊面是整個 MAF 家族共有的
   （對大 MAF 的同一性 0.6667，與小 MAF 彼此之間相同）。
 - **毒性要按家族講。** 1,178 株 DepMap 細胞株裡，93.5% 對三個小 Maf**個別**都不依賴，

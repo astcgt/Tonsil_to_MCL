@@ -167,12 +167,18 @@ Evolutionary constraint (a protein language model) and the crystal interface con
 > against AP-1, and the measured affinities say small Mafs and the Jun family **never pair in the
 > first place**: 0 of 4 Jun-family pairings, 0 of 3 Fos-family and 0 of 4 large Maf, against 3 of 3
 > within the small Mafs, 4 of 4 to BACH and 8 of 8 to the NFE2-like partners (`Reinke et al.`,
-> *Science* 2013, Kd < 5000 nM). Not crossing to AP-1 costs nothing. **Not crossing to its own
-> partners — `NFE2L2` and `BACH1` — is the hard half, and this project never treated it as the
-> main problem** (§2.62). Measured coupling energies put that specificity on one or two `a`
-> positions rather than on a separate surface, which is also why targeting the extended homology
-> region does not buy small-Maf specificity: that region is shared across the whole Maf family
-> (§2.63).
+> *Science* 2013, Kd < 5000 nM), and the best enumerated designs reject the Jun and Fos families
+> by +14.1 and +6.65 in measured coupling energy. **That specification was free, and this project
+> spent three rounds of redesign on it** (§2.62).
+>
+> The cost that cannot be designed away is mechanistic, not an off-target. Occupying the small Maf
+> zipper face necessarily breaks the small Mafs' pairings with the NFE2-like proteins (8/8), BACH
+> (4/4) and each other (3/3). Breaking `MafG`×NRF2 **is** the intended mechanism; the rest of that
+> face comes with it, in every cell type, which is a toxicity question (Caveat 1) rather than an
+> objective-function question. Measured coupling energies put the family specificity on one or two
+> `a` positions through an Asn pairing rather than on a separate surface, which is also why
+> targeting the extended homology region does not buy small-Maf specificity: that region is shared
+> across the whole Maf family (§2.63).
 
 <p align="center">
   <picture>
@@ -221,7 +227,7 @@ produced a result that looked clean and was wrong.
 - **Delivery is out of scope by design.** A 90-residue protein does not cross a membrane by itself. Every design here assumes it reaches the nucleus.
 - **The structure model cannot score single mutations on a protein–DNA interface.** 0 of 24 mutations passed the noise floor; the baseline is saturated.
 - **It cannot rank them on a protein–protein interface either.** An orthogonal binding-energy model, calibrated against measured energies, gives a ranking that does not correlate with ours (Spearman +0.17, p = 0.58). Use the co-folding score for which positions sit in the interface, not for which mutation is worse.
-- **The binder is a family binder, not a MafG binder.** See Caveat 2 above. The decisive experiment is one week of SPR against MafG, MafF and MafK. Step 340 did the family-level toxicity reasoning that follows from this: no single small Maf is a dependency (93.5% of lines depend on none), but all three are expressed almost everywhere (93.25% of lines, 34 of 34 lineages), so there is no tumour-specific window at the target level, and losing all three in mice is embryonic lethal (PMID 22158967). The measured affinities also move the selectivity problem: small Mafs never pair with AP-1 (0/7 across the Jun and Fos families), so the hard half is not crossing to `NFE2L2` and `BACH1`.
+- **The binder is a family binder, not a MafG binder.** See Caveat 2 above. The decisive experiment is one week of SPR against MafG, MafF and MafK. Step 340 did the family-level toxicity reasoning that follows from this: no single small Maf is a dependency (93.5% of lines depend on none), but all three are expressed almost everywhere (93.25% of lines, 34 of 34 lineages), so there is no tumour-specific window at the target level, and losing all three in mice is embryonic lethal (PMID 22158967). The measured affinities also move the selectivity problem: small Mafs never pair with AP-1 (0/7 across the Jun and Fos families), so that specification was free — what cannot be designed away is that the same zipper face carries the small Mafs' pairings with the NFE2-like proteins, BACH and each other.
 - **`MAFG` is not a genetic dependency anywhere.** See Caveat 1 above.
 - **Co-folding scores disagree with each other on this target.** On the specificity panel Boltz-2's own negative control scored 0.647 on MafK — nearly as high as the real design — so its "no selectivity" verdict is not usable. ESMFold's complex mode fails its positive control (natural NRF2 on MafG scores 0.060 against the design's 0.466), so it is usable only for monomer foldability. Chai-1 passes both controls and is the one we weight.
 - **The best design is the worst folder.** ESMFold single-chain pLDDT: 0.735 for the lead, against 0.781 for a design that Boltz-2 ranked as a failure and 0.808 for native NRF2. Only 51% of its residues exceed pLDDT 0.70. A binder that only folds when bound is harder to express and more prone to aggregate.
@@ -385,9 +391,14 @@ AP-1 與 BACH1 家族成員彼此冗餘，但都需要同一個夥伴：**MafG**
 > Jun 家族 0/4、Fos 家族 0/3、大 MAF 0/4；
 > 反觀小 MAF 之間 3/3、對 BACH 4/4、對 NFE2 類夥伴 8/8
 > （`Reinke et al.`, *Science* 2013，Kd < 5000 nM 算會結合）。
-> **「不交叉到 AP-1」不花成本；「不碰自己的夥伴」（`NFE2L2`／`BACH1`）才是難的那一半，
-> 而本專案從未把它當成主要難題**（2.62 節）。
-> 實測耦合能顯示這個專一性住在一兩個 `a` 位上，而不是住在另一塊面上 ——
+> 而窮舉出來的最佳設計對 Jun 家族 **+14.1**、對 Fos 家族 **+6.65**（正值 = 不利於結合）。
+> **所以那條規格不花成本，而本專案為它改了三輪分子**（2.62 節）。
+>
+> **真正避不開的代價是機制性的，不是脫靶。** 佔住小 MAF 的拉鍊面，
+> 就同時拆掉小 MAF 與 NFE2 類（8/8）、BACH（4/4）以及小 MAF 彼此（3/3）的配對。
+> 拆掉 `MafG`×NRF2 **正是這個藥想要的**；同一塊面連著的其他配對是免費附帶的，
+> 而且在每一種細胞裡都附帶 —— 那是**毒性問題**（保留一），不是目標函數問題。
+> 實測耦合能顯示這個家族專一性住在一兩個 `a` 位的 Asn 配對上，而不是住在另一塊面上 ——
 > 這也正是「改打 extended homology region」換不到小 MAF 專一性的原因：
 > 那一段是整個 MAF 家族共有的（2.63 節）。
 
@@ -435,7 +446,7 @@ GC 含量與 peak 寬度。每一次都得到表面乾淨而實際錯誤的結�
 - **遞送問題依設計排除於範圍之外。** 90 殘基的蛋白質無法自行穿過細胞膜，所有設計均預設可到達細胞核。
 - **結構模型無法為蛋白質–DNA 介面上的單點突變評分。** 24 個突變中 0 個高於雜訊地板，基線已飽和。
 - **蛋白質–蛋白質介面同樣不能用它來排名。** 以實測結合能校準過的正交模型重跑後，其排名與本研究的互不相關（Spearman +0.17, p = 0.58）。共摺疊分數只能指出「哪些位置位於介面上」，不能指出「哪個突變較為嚴重」。
-- **結合劑是家族結合劑，而非 MafG 結合劑。** 見前述保留二。決定性的實驗是為期一週的 SPR，分別測定 MafG、MafF、MafK。步驟 340 補做了由此而來的家族層級毒性推理：沒有任何單一小 MAF 是遺傳依賴（93.5% 的細胞株對三個都不依賴），但三個幾乎處處同時表現（93.25% 的細胞株、34 個譜系全部），所以**標的層面沒有腫瘤專一的窗口**；小鼠身上三個全部剔除為胚胎致死（PMID 22158967）。實測親和力也把選擇性問題換了一邊：小 MAF 與 AP-1 **從不配對**（Jun 與 Fos 家族合計 0/7），所以難的那一半是不交叉到 `NFE2L2` 與 `BACH1`。
+- **結合劑是家族結合劑，而非 MafG 結合劑。** 見前述保留二。決定性的實驗是為期一週的 SPR，分別測定 MafG、MafF、MafK。步驟 340 補做了由此而來的家族層級毒性推理：沒有任何單一小 MAF 是遺傳依賴（93.5% 的細胞株對三個都不依賴），但三個幾乎處處同時表現（93.25% 的細胞株、34 個譜系全部），所以**標的層面沒有腫瘤專一的窗口**；小鼠身上三個全部剔除為胚胎致死（PMID 22158967）。實測親和力也把選擇性問題換了一邊：小 MAF 與 AP-1 **從不配對**（Jun 與 Fos 家族合計 0/7），所以那條規格不花成本 —— 避不開的是「同一塊拉鍊面同時連著小 MAF 與 NFE2 類、BACH、小 MAF 彼此的配對」。
 - **`MAFG` 在任何情境下都不是遺傳依賴。** 見前述保留一。
 - **共摺疊模型在這個標的上彼此矛盾。** 在特異性檢定盤上，Boltz-2 自身的陰性對照對 MafK 得到 0.647，幾乎與真正的設計品相當，因此它所判定的「無選擇性」不可採用。ESMFold 的複合體模式則是**陽性對照失敗**（天然 NRF2 對 MafG 僅 0.060，設計品 0.466），因此它只能用於單體可摺疊性。Chai-1 兩個對照均通過，是本研究採信的模型。
 - **最佳設計同時也是最不易自行摺疊的一個。** ESMFold 單鏈 pLDDT：領先設計為 0.735，而被 Boltz-2 判為失敗的另一個設計為 0.781，天然 NRF2 為 0.808。其殘基中僅 51% 的 pLDDT 高於 0.70。一個僅在結合時才形成構型的分子，表現與純化都更困難，也更容易聚集。
