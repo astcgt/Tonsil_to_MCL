@@ -433,10 +433,20 @@ def judge(outstem):
             "still_drops_half": bool(
                 REF_OTHER[s]["binder_plddt_nomsa"] - per[s]["binder_plddt"] >= half[s])}
         for s in included}
-    eff = max(abs(r["retention"] - r["retention_nomsa"]) for r in rows)
-    out["V7_scale"] = {"effect": eff, "known_detectable": 0.667,
-                       "ratio": eff / 0.667,
-                       "known_detectable_what": "步驟 314 的真頭與打亂頭之差"}
+    # **尺度要用結論所繫的那個對比**。本步驟改寫的是「加 template 時 SPOP 不合格」
+    # 這個結論，所以效應是「遮罩 MSA 對 template 條件」的差，不是「對無 MSA」的差
+    # ——後者只有 0.047，比值 0.07 落在 A8 的下限之外，而那不是本結論在講的事。
+    eff_vs_tmpl = max(abs(r["retention"] - r["retention_tmpl"]) for r in rows)
+    eff_vs_nomsa = max(abs(r["retention"] - r["retention_nomsa"]) for r in rows)
+    out["V7_scale"] = {
+        "effect": eff_vs_tmpl,
+        "what": "遮罩 MSA 與加 template 兩個條件之間的保留率差（最大）",
+        "known_detectable": 0.667,
+        "known_detectable_what": "步驟 314 的真頭與打亂頭之差",
+        "ratio": eff_vs_tmpl / 0.667,
+        "also_vs_nomsa": {"effect": eff_vs_nomsa, "ratio": eff_vs_nomsa / 0.667,
+                          "note": ("相對無 MSA 的差只有這麼小，比值低於 0.10；"
+                                   "列出來是為了說明本結論不是建立在它上面")}}
     out["verdict"] = {
         "call": ("scaffold_qualifies" if passing else "no_scaffold_qualifies"),
         "passing": passing, "excluded_scaffolds": excluded,

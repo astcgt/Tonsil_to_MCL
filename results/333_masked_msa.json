@@ -1,0 +1,201 @@
+{
+  "prereg": "results/333_PREREGISTRATION.md",
+  "new_msa_search": false,
+  "question": "把 MSA 遮成只餵模組之後，保留率是多少，以及黏合劑的 pLDDT 會不會像 332 那樣掉",
+  "ref_332_unmasked": {
+    "S1_SPOP": {
+      "module_depth": 14019,
+      "binder_depth": 9,
+      "module_plddt": 82.6043,
+      "binder_plddt": 64.5042
+    },
+    "F2_RING_NLS": {
+      "module_depth": 1918,
+      "binder_depth": 36,
+      "module_plddt": 73.9646,
+      "binder_plddt": 84.6428
+    }
+  },
+  "ref_other_conditions": {
+    "S1_SPOP": {
+      "retention_nomsa": 0.9068,
+      "retention_tmpl": 0.7493,
+      "binder_plddt_nomsa": 78.753,
+      "binder_plddt_tmpl": 73.4888
+    },
+    "F2_RING_NLS": {
+      "retention_nomsa": 0.939,
+      "retention_tmpl": 0.9341,
+      "binder_plddt_nomsa": 84.9211,
+      "binder_plddt_tmpl": 85.5224
+    }
+  },
+  "gates": {
+    "G4_coverage": {
+      "missing": [],
+      "pass": true
+    },
+    "G2_mask_worked": {
+      "required_exact": 0,
+      "leaked": {},
+      "pass": true,
+      "why": "非零表示欄位對映寫錯（off-by-one）"
+    },
+    "G1_module_depth": {
+      "min": 100,
+      "failing": {},
+      "pass": true
+    },
+    "per_scaffold": {
+      "S1_SPOP": {
+        "cell": "MSK_MAFG__S1_SPOP",
+        "module_plddt": 80.54304694835682,
+        "module_plddt_332_unmasked": 82.6043,
+        "binder_plddt": 76.67270555555555,
+        "binder_plddt_sd": 0.6295738373945119,
+        "binder_plddt_332_unmasked": 64.5042,
+        "binder_plddt_nomsa": 78.753,
+        "binder_plddt_tmpl": 73.4888,
+        "module_sd": 0.5987369066089033,
+        "module_range": 2.516525821596261,
+        "max_gap": 0.5976525821596397,
+        "main_sd": 0.47687481813304167,
+        "gap_over_main_sd": 1.2532693265277486,
+        "gap_crit_95": 1.9780911115390203,
+        "multimodal": false,
+        "G3_pass": true
+      },
+      "F2_RING_NLS": {
+        "cell": "MSK_MAFG__F2_RING_NLS",
+        "module_plddt": 76.00939436619717,
+        "module_plddt_332_unmasked": 73.9646,
+        "binder_plddt": 85.69442222222223,
+        "binder_plddt_sd": 0.575860291653779,
+        "binder_plddt_332_unmasked": 84.6428,
+        "binder_plddt_nomsa": 84.9211,
+        "binder_plddt_tmpl": 85.5224,
+        "module_sd": 2.002773906709426,
+        "module_range": 6.949718309859165,
+        "max_gap": 1.4684507042253614,
+        "main_sd": 1.7258446208029667,
+        "gap_over_main_sd": 0.8508591599295595,
+        "gap_crit_95": 1.9780911115390203,
+        "multimodal": false,
+        "G3_pass": true
+      }
+    },
+    "G6_denominator": {
+      "cell": "MAFG__M_R70A",
+      "root": "/var/tmp/af3_290/out",
+      "same_as_steps": [
+        314,
+        327,
+        330
+      ],
+      "n_iface_pos": 41
+    },
+    "G5_iface_support": {
+      "min": 10,
+      "observed": 41,
+      "pass": true
+    }
+  },
+  "rows": [
+    {
+      "scaffold": "S1_SPOP",
+      "retention": 0.8596874360199277,
+      "parent_iface_contact": 0.8934756097560975,
+      "iface_contact": 0.7681097560975609,
+      "n_iface_pos": 41,
+      "n_seeds": 4,
+      "per_seed_range": 0.004222222222222183,
+      "retention_nomsa": 0.9068,
+      "retention_tmpl": 0.7493,
+      "module_plddt": 80.54304694835682,
+      "binder_plddt": 76.67270555555555
+    },
+    {
+      "scaffold": "F2_RING_NLS",
+      "retention": 0.984371800996383,
+      "parent_iface_contact": 0.8934756097560975,
+      "iface_contact": 0.8795121951219512,
+      "n_iface_pos": 41,
+      "n_seeds": 4,
+      "per_seed_range": 0.003333333333333355,
+      "retention_nomsa": 0.939,
+      "retention_tmpl": 0.9341,
+      "module_plddt": 76.00939436619717,
+      "binder_plddt": 85.69442222222223
+    }
+  ],
+  "msa_depth_after_mask": {
+    "MSK_MAFG__S1_SPOP": {
+      "module_depth": 14019,
+      "module_depth_loose": 16688,
+      "binder_depth": 0,
+      "binder_depth_loose": 0,
+      "ref_unmasked_module": 14019,
+      "ref_unmasked_binder": 9
+    },
+    "MSK_MAFG__F2_RING_NLS": {
+      "module_depth": 1918,
+      "module_depth_loose": 1941,
+      "binder_depth": 0,
+      "binder_depth_loose": 0,
+      "ref_unmasked_module": 1918,
+      "ref_unmasked_binder": 36
+    }
+  },
+  "excluded_scaffolds": [],
+  "H1": {
+    "threshold": 0.8,
+    "passing": [
+      "S1_SPOP",
+      "F2_RING_NLS"
+    ],
+    "retention": {
+      "S1_SPOP": 0.8596874360199277,
+      "F2_RING_NLS": 0.984371800996383
+    }
+  },
+  "H2_binder_degradation_source": {
+    "S1_SPOP": {
+      "binder_plddt_masked": 76.67270555555555,
+      "binder_plddt_332_unmasked": 64.5042,
+      "binder_plddt_nomsa": 78.753,
+      "drop_vs_nomsa": 2.0802944444444478,
+      "half_of_332_drop": 7.124400000000001,
+      "still_drops_half": false
+    },
+    "F2_RING_NLS": {
+      "binder_plddt_masked": 85.69442222222223,
+      "binder_plddt_332_unmasked": 84.6428,
+      "binder_plddt_nomsa": 84.9211,
+      "drop_vs_nomsa": -0.7733222222222338,
+      "half_of_332_drop": 0.13915000000000077,
+      "still_drops_half": false
+    }
+  },
+  "V7_scale": {
+    "effect": 0.11038743601992773,
+    "what": "遮罩 MSA 與加 template 兩個條件之間的保留率差（最大）",
+    "known_detectable": 0.667,
+    "known_detectable_what": "步驟 314 的真頭與打亂頭之差",
+    "ratio": 0.16549840482747785,
+    "also_vs_nomsa": {
+      "effect": 0.04711256398007235,
+      "ratio": 0.07063352920550577,
+      "note": "相對無 MSA 的差只有這麼小，比值低於 0.10；列出來是為了說明本結論不是建立在它上面"
+    }
+  },
+  "verdict": {
+    "call": "scaffold_qualifies",
+    "passing": [
+      "S1_SPOP",
+      "F2_RING_NLS"
+    ],
+    "excluded_scaffolds": [],
+    "comparable_to": "步驟 314／327／330（同一個分母、同一個門檻）",
+    "meaning": "在模組有 MSA、黏合劑恰好沒有、不掛 template 的條件下，這些骨架在 MAFG 上 ≥ 0.80：['S1_SPOP', 'F2_RING_NLS']"
+  }
+}
