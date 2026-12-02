@@ -1,0 +1,483 @@
+{
+  "prereg": "results/340_PREREGISTRATION.md",
+  "what_this_does": "補上 README 第 151 行自己承諾、但從未做過的那半句：re-do the toxicity reasoning accordingly",
+  "zero_gpu": true,
+  "Q1_who_gets_engaged": {
+    "source": "results/338_negative_design.json（實測親和力，不是模型分數）",
+    "engaged_families": [
+      {
+        "partner_family": "sMAF",
+        "n_pairs": 3,
+        "n_binding": 3,
+        "bind_rate": 1.0,
+        "strongest": [
+          {
+            "p1": "MAFF",
+            "p2": "MAFG",
+            "kd": 4.738299
+          },
+          {
+            "p1": "MAFG",
+            "p2": "MAFG",
+            "kd": 14.657822
+          },
+          {
+            "p1": "MAFF",
+            "p2": "MAFF",
+            "kd": 22.215305
+          }
+        ]
+      },
+      {
+        "partner_family": "BACH",
+        "n_pairs": 4,
+        "n_binding": 4,
+        "bind_rate": 1.0,
+        "strongest": [
+          {
+            "p1": "BACH1",
+            "p2": "MAFG",
+            "kd": 1.0
+          },
+          {
+            "p1": "BACH2",
+            "p2": "MAFG",
+            "kd": 1.0
+          },
+          {
+            "p1": "BACH2",
+            "p2": "MAFF",
+            "kd": 2.01088
+          }
+        ]
+      },
+      {
+        "partner_family": "NFE2-like",
+        "n_pairs": 8,
+        "n_binding": 8,
+        "bind_rate": 1.0,
+        "strongest": [
+          {
+            "p1": "MAFG",
+            "p2": "NFE2L1",
+            "kd": 1.0
+          },
+          {
+            "p1": "MAFG",
+            "p2": "NFE2L3",
+            "kd": 1.0
+          },
+          {
+            "p1": "MAFF",
+            "p2": "NFE2L1",
+            "kd": 1.115531
+          }
+        ]
+      }
+    ],
+    "spared_families": [
+      {
+        "partner_family": "Jun",
+        "n_pairs": 4,
+        "n_binding": 0,
+        "bind_rate": 0.0,
+        "strongest": [
+          {
+            "p1": "JUN",
+            "p2": "MAFF",
+            "kd": 5000.0
+          },
+          {
+            "p1": "JUN",
+            "p2": "MAFG",
+            "kd": 5000.0
+          },
+          {
+            "p1": "JUNB",
+            "p2": "MAFF",
+            "kd": 5000.0
+          }
+        ]
+      },
+      {
+        "partner_family": "largeMAF",
+        "n_pairs": 4,
+        "n_binding": 0,
+        "bind_rate": 0.0,
+        "strongest": [
+          {
+            "p1": "MAF",
+            "p2": "MAFF",
+            "kd": 5000.0
+          },
+          {
+            "p1": "MAF",
+            "p2": "MAFG",
+            "kd": 5000.0
+          },
+          {
+            "p1": "MAFB",
+            "p2": "MAFF",
+            "kd": 5000.0
+          }
+        ]
+      },
+      {
+        "partner_family": "Fos",
+        "n_pairs": 3,
+        "n_binding": 0,
+        "bind_rate": 0.0,
+        "strongest": [
+          {
+            "p1": "FOS",
+            "p2": "MAFG",
+            "kd": 5000.0
+          },
+          {
+            "p1": "FOSL1",
+            "p2": "MAFF",
+            "kd": 5000.0
+          },
+          {
+            "p1": "FOSL1",
+            "p2": "MAFG",
+            "kd": 5000.0
+          }
+        ]
+      }
+    ],
+    "reading": "打在小 MAF 拉鍊面上的分子，依實測會影響的是小 MAF 自己與NFE2 類／BACH 這些**夥伴側**的配對；Jun／Fos 那一側本來就沒有配對"
+  },
+  "G1_depmap_controls": {
+    "per_gene": {
+      "RPL13A": {
+        "n": 349,
+        "median": -1.89694651588039,
+        "frac_dependent": 1.0
+      },
+      "MAFA": {
+        "n": 1178,
+        "median": 0.036061789479491804,
+        "frac_dependent": 0.0008488964346349745
+      }
+    },
+    "requirements": {
+      "positive": "RPL13A 中位 ≤ -0.50 且依賴株比例 ≥ 0.90",
+      "negative": "MAFA 中位 ≥ -0.25"
+    },
+    "pass": true
+  },
+  "Q2_dependency": {
+    "dep_cut": -0.5,
+    "per_gene": {
+      "MAFG": {
+        "n": 1178,
+        "median": -0.15684926734158272,
+        "frac_dependent": 0.02461799660441426,
+        "n_dependent": 29
+      },
+      "MAFK": {
+        "n": 1178,
+        "median": -0.07886852850603754,
+        "frac_dependent": 0.011035653650254669,
+        "n_dependent": 13
+      },
+      "MAFF": {
+        "n": 1178,
+        "median": -0.17679433666219802,
+        "frac_dependent": 0.029711375212224108,
+        "n_dependent": 35
+      }
+    },
+    "n_lines_with_all_three_measured": 1178,
+    "frac_lines_dependent_on_any_small_MAF": 0.06536502546689305,
+    "frac_lines_dependent_on_none": 0.934634974533107,
+    "single_knockout_caveat": "**這是單基因剔除的結果，與同時阻斷三個的效果無關。** DepMap 沒有三基因同時剔除的資料，所以這些數字不能當成家族層級藥物的安全性證據（G4）"
+  },
+  "Q2_expression_breadth": {
+    "expr_cut_log2tpm1": 1.0,
+    "n_lines": 1673,
+    "frac_lines_expressing_all_three": 0.9324566646742379,
+    "per_gene_frac_expressing": {
+      "MAFG": 1.0,
+      "MAFK": 0.9892408846383742,
+      "MAFF": 0.9390316796174537
+    },
+    "n_lineages": 34,
+    "n_lineages_with_all_three_in_majority": 34,
+    "reading": "若三個小 MAF 幾乎處處同時表現，**標的層面沒有腫瘤專一的窗口**；腫瘤專一性只能靠遞送或靠下游（SLC7A11 的表現窗口）"
+  },
+  "Q2_paralogue_buffer": {
+    "statistic": "Spearman(合併旁系緩衝量, MAFG gene effect)",
+    "direction": "正值 = 旁系量多則 MAFG 依賴較淺（gene effect 較接近 0）",
+    "n_lines": 1103,
+    "rho_combined": 0.07799978657570365,
+    "rho_MAFK_only": 0.09355480674686655,
+    "rho_MAFF_only": 0.047874137948031525,
+    "step234_rho_MAFK": 0.094,
+    "null": {
+      "n": 500,
+      "sd": 0.036144377381996114,
+      "mean": 0.014003685040027327,
+      "matched_on": "平均表現百分位（容差 0.10）",
+      "reference_means_log2tpm1": [
+        3.96344817224077,
+        3.4138168097148784
+      ],
+      "shape": {
+        "n": 500,
+        "sd": 0.036144377381996114,
+        "max_gap": 0.01785657868302136,
+        "main_n": 499,
+        "main_sd": 0.0357795290894751,
+        "gap_over_main_sd": 0.4990724902601932,
+        "gap_crit_95": 1.0691536501554533,
+        "shape_verdict": "否",
+        "shape_verdict_why": "間隔／主群 sd = 0.4991，臨界值 1.0692"
+      }
+    },
+    "empirical_p": 0.036,
+    "v7_vs_step234": {
+      "reference_rho": 0.094,
+      "ratio": 0.8297849635713155,
+      "indistinguishable_from_single": false
+    },
+    "call": "paralogue_buffer_supported",
+    "G2_pass": true
+  },
+  "Q3_literature": {
+    "source": "PubMed E-utilities，只取摘要文字",
+    "rule": "每一條毒性陳述都要指到一段**同時含基因型、表現型與斷言詞**的摘要句；取不到就標「未能逐字查證」，不得寫成已知事實",
+    "verifier_limits": "比對是關鍵詞層級的，**精度有限**：第一版只要求基因型＋表現型，四條全部「通過」，但其中兩句並沒有在斷言該陳述（三基因剔除那條撈到的是「developed normally until embryonic day 9.5」）。加了斷言詞之後仍然可能撈到否定句或方法句，所以每條都把前三個候選句一併存進輸出，而且我逐句讀過才寫結論。**關鍵詞比對不能代替閱讀。**",
+    "claims": {
+      "triple_ko_embryonic_lethal": {
+        "label": "三個小 MAF 全剔除 → 胚胎致死",
+        "query": "(MafF[tiab] AND MafG[tiab] AND MafK[tiab]) AND (knockout[tiab] OR deficient[tiab]) AND (embryonic[tiab] OR lethal[tiab] OR liver[tiab])",
+        "verified": true,
+        "evidence": {
+          "pmid": "22158967",
+          "sentence": "Embryonic lethality and fetal liver apoptosis in mice lacking all three small Maf proteins.",
+          "has_assertion_word": true
+        },
+        "n_abstracts_scanned": 1,
+        "pmids": [
+          "22158967"
+        ],
+        "n_candidate_sentences": 2,
+        "candidates_kept": [
+          {
+            "pmid": "22158967",
+            "sentence": "Embryonic lethality and fetal liver apoptosis in mice lacking all three small Maf proteins.",
+            "has_assertion_word": true
+          },
+          {
+            "pmid": "22158967",
+            "sentence": "Thereafter, however, the triple-knockout embryos showed severe growth retardation and liver hypoplasia, and the embryos died around E13.5.",
+            "has_assertion_word": true
+          }
+        ],
+        "status": "逐字查證通過"
+      },
+      "mafg_single_ko_mild": {
+        "label": "`Mafg` 單獨剔除 → 輕度表現型",
+        "query": "MafG[tiab] AND (knockout[tiab] OR null[tiab] OR deficient[tiab]) AND (thrombocytopenia[tiab] OR ataxia[tiab] OR platelet[tiab])",
+        "verified": false,
+        "evidence": null,
+        "n_abstracts_scanned": 6,
+        "pmids": [
+          "36092713",
+          "20974807",
+          "20813153",
+          "18523149",
+          "10716933",
+          "9679061"
+        ],
+        "n_candidate_sentences": 1,
+        "candidates_kept": [
+          {
+            "pmid": "20813153",
+            "sentence": "Extrinsic effects: When mafG-deficient mice were transplant recipients, there were delays in recovery of normal levels of marrow and splenic hematopoiesis as well as circulating leukocytes and platelets.",
+            "has_assertion_word": false
+          }
+        ],
+        "status": "未能逐字查證"
+      },
+      "mafg_mafk_compound_severe": {
+        "label": "`Mafg`／`Mafk` 複合剔除 → 血小板低下等多重缺陷",
+        "query": "MafG[tiab] AND MafK[tiab] AND (thrombocytopenia[tiab] OR platelet[tiab] OR megakaryocyte[tiab])",
+        "verified": true,
+        "evidence": {
+          "pmid": "36092713",
+          "sentence": "Deficiency of the small Maf proteins Mafg and Mafk cause multiple defects, namely, progressive neuronal degeneration, cataract, thrombocytopenia and mid-gestational/perinatal lethality.",
+          "has_assertion_word": true
+        },
+        "n_abstracts_scanned": 7,
+        "pmids": [
+          "36092713",
+          "22855609",
+          "22721719",
+          "10716933",
+          "9679061",
+          "9516460",
+          "9150357"
+        ],
+        "n_candidate_sentences": 1,
+        "candidates_kept": [
+          {
+            "pmid": "36092713",
+            "sentence": "Deficiency of the small Maf proteins Mafg and Mafk cause multiple defects, namely, progressive neuronal degeneration, cataract, thrombocytopenia and mid-gestational/perinatal lethality.",
+            "has_assertion_word": true
+          }
+        ],
+        "status": "逐字查證通過"
+      },
+      "nfe2_arm_loss_causes_cytopenia": {
+        "label": "小 MAF 的夥伴臂 `NFE2`（p45）**被擾動**時與血小板低下／貧血相關（**人類**遺傳學的關聯，不是小鼠；而且取回的那一篇是**同型接合 in-frame 重複**，不是功能喪失 —— 所以這條只能支持「擾動 NFE2 臂在血液學上有代價」，不能支持「阻斷 NFE2 臂等於這個表現型」）",
+        "query": "(NFE2[tiab] OR NF-E2[tiab] OR p45[tiab]) AND (thrombocytopenia[tiab] OR platelet[tiab] OR anemia[tiab]) AND (deficien*[tiab] OR knockout[tiab] OR variant[tiab] OR mutation[tiab] OR duplication[tiab])",
+        "verified": true,
+        "evidence": {
+          "pmid": "42152485",
+          "sentence": "Neonatal-Onset Refractory Thrombocytopenia and Anemia Associated With a Homozygous In-Frame NFE2 Duplication.",
+          "has_assertion_word": true
+        },
+        "n_abstracts_scanned": 8,
+        "pmids": [
+          "42533097",
+          "42395532",
+          "42364821",
+          "42329073",
+          "42152485",
+          "41792765",
+          "41300788",
+          "40886238"
+        ],
+        "n_candidate_sentences": 7,
+        "candidates_kept": [
+          {
+            "pmid": "42152485",
+            "sentence": "Neonatal-Onset Refractory Thrombocytopenia and Anemia Associated With a Homozygous In-Frame NFE2 Duplication.",
+            "has_assertion_word": true
+          }
+        ],
+        "status": "逐字查證通過"
+      }
+    },
+    "n_verified": 3,
+    "n_total": 4,
+    "mouse_to_human_caveat": "基因剔除是全身、永久、發育期的；藥是部分、可逆、成年的。小鼠表現型**不是**人類用藥毒性的預測值，只是「活體層級已知的後果」",
+    "G3_pass": true
+  },
+  "predictions": {
+    "rows": [
+      {
+        "id": "P1",
+        "text": "G1 會過",
+        "conf": 0.9,
+        "hit": true
+      },
+      {
+        "id": "P2",
+        "text": "三個小 MAF 各自的依賴株比例都 < 5%",
+        "conf": 0.8,
+        "hit": true,
+        "observed": {
+          "MAFG": 0.02461799660441426,
+          "MAFK": 0.011035653650254669,
+          "MAFF": 0.029711375212224108
+        }
+      },
+      {
+        "id": "P3",
+        "text": "合併緩衝量的 |ρ| 大於 MAFK 單獨版的 0.094",
+        "conf": 0.6,
+        "hit": false,
+        "observed": {
+          "combined": 0.07799978657570365,
+          "step234_MAFK": 0.094
+        }
+      },
+      {
+        "id": "P4",
+        "text": "G2 的經驗 p < 0.05",
+        "conf": 0.6,
+        "hit": true,
+        "observed": 0.036
+      },
+      {
+        "id": "P5",
+        "text": "四條文獻陳述至少三條能逐字取回",
+        "conf": 0.8,
+        "hit": true,
+        "observed": 3
+      },
+      {
+        "id": "P6",
+        "text": "三個小 MAF 同時表現的細胞株比例 > 0.90",
+        "conf": 0.7,
+        "hit": true,
+        "observed": 0.9324566646742379
+      }
+    ],
+    "n_hit": 5,
+    "n_total": 6
+  },
+  "redone_toxicity_reasoning": {
+    "rows": [
+      {
+        "level": "實測的分子範圍",
+        "statement": "打在小 MAF 拉鍊面上的分子，依實測親和力會進入的配對是小 MAF 彼此（3/3）、NFE2 類（8/8）與 BACH（4/4）；Jun／Fos 那一側實測 0/7，**本來就不在範圍內**",
+        "evidence": "results/338_negative_design.json",
+        "confidence": "實測（已發表親和力）"
+      },
+      {
+        "level": "細胞株層級",
+        "statement": "單獨敲掉任一小 MAF，1178 株裡有 93.5% 對三個都不依賴；各自的依賴株比例 {'MAFG': '2.5%', 'MAFK': '1.1%', 'MAFF': '3.0%'}。**但這是單基因剔除，與同時阻斷三個無關**",
+        "evidence": "results/340_family_positioning.json 的 Q2_dependency",
+        "confidence": "實測（DepMap 24Q4），但只覆蓋單基因剔除"
+      },
+      {
+        "level": "有沒有腫瘤專一的窗口",
+        "statement": "三個小 MAF 在 93.2% 的細胞株裡同時表現（34 個譜系中 34 個是多數株都同時表現）→ **標的層面沒有腫瘤專一窗口**；腫瘤專一性只能靠遞送或下游",
+        "evidence": "results/340_family_positioning.json 的 Q2_expression_breadth",
+        "confidence": "實測（DepMap 表現），細胞株不等於正常組織"
+      },
+      {
+        "level": "活體層級（小鼠遺傳學）",
+        "statement": "triple_ko_embryonic_lethal：Embryonic lethality and fetal liver apoptosis in mice lacking all three small Maf proteins.",
+        "evidence": "PMID 22158967",
+        "confidence": "逐字查證通過"
+      },
+      {
+        "level": "活體層級（小鼠遺傳學）",
+        "statement": "mafg_single_ko_mild：未能逐字查證，寫為未知",
+        "evidence": "無",
+        "confidence": "未能逐字查證"
+      },
+      {
+        "level": "活體層級（小鼠遺傳學）",
+        "statement": "mafg_mafk_compound_severe：Deficiency of the small Maf proteins Mafg and Mafk cause multiple defects, namely, progressive neuronal degeneration, cataract, thrombocytopenia and mid-gestational/perinatal lethality.",
+        "evidence": "PMID 36092713",
+        "confidence": "逐字查證通過"
+      },
+      {
+        "level": "活體層級（小鼠遺傳學）",
+        "statement": "nfe2_arm_loss_causes_cytopenia：Neonatal-Onset Refractory Thrombocytopenia and Anemia Associated With a Homozygous In-Frame NFE2 Duplication.",
+        "evidence": "PMID 42152485",
+        "confidence": "逐字查證通過"
+      }
+    ],
+    "bottom_line": "家族定位把毒性的問法從「會不會打到 Jun」改成「同時壓住三個小 MAF、連帶壓住 NFE2 類與 BACH 的配對，在一個沒有組織窗口的標的上，代價是什麼」。實測與細胞株能回答前半，活體層級只能引小鼠遺傳學，而小鼠剔除不是人類用藥毒性的預測值。",
+    "what_would_decide": "劑量可控的部分抑制（不是剔除）＋ 血小板與紅血球生成的讀出；這不是計算能回答的"
+  },
+  "verdict": {
+    "call": "family_level_toxicity_reasoning_rewritten",
+    "reason": "Jun 那一側實測本來就沒有配對（0/7），所以家族定位的代價全部落在小 MAF 自己與夥伴側；細胞株層級沒有腫瘤專一窗口（93.2% 同時表現）；活體層級 3/4 條文獻陳述逐字查證通過。",
+    "cannot_claim": [
+      "不可以把「細胞株對單一小 MAF 不依賴」讀成「這個藥安全」——單基因剔除與同時阻斷三個是兩件事。",
+      "不可以把小鼠剔除表現型當成人類用藥的毒性預測。",
+      "不可以把 DepMap 的方向外推到病人腫瘤（風險 R4）。",
+      "不可以宣稱我們的分子真的會以什麼程度結合三個小 MAF（三個共摺疊模型差距 −0.011～+0.051、方向不一致）。",
+      "標成「未能逐字查證」的文獻陳述不得寫成已知事實。"
+    ]
+  }
+}

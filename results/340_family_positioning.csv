@@ -1,0 +1,8 @@
+level,statement,evidence,confidence
+實測的分子範圍,打在小 MAF 拉鍊面上的分子，依實測親和力會進入的配對是小 MAF 彼此（3/3）、NFE2 類（8/8）與 BACH（4/4）；Jun／Fos 那一側實測 0/7，**本來就不在範圍內**,results/338_negative_design.json,實測（已發表親和力）
+細胞株層級,"單獨敲掉任一小 MAF，1178 株裡有 93.5% 對三個都不依賴；各自的依賴株比例 {'MAFG': '2.5%', 'MAFK': '1.1%', 'MAFF': '3.0%'}。**但這是單基因剔除，與同時阻斷三個無關**",results/340_family_positioning.json 的 Q2_dependency,實測（DepMap 24Q4），但只覆蓋單基因剔除
+有沒有腫瘤專一的窗口,三個小 MAF 在 93.2% 的細胞株裡同時表現（34 個譜系中 34 個是多數株都同時表現）→ **標的層面沒有腫瘤專一窗口**；腫瘤專一性只能靠遞送或下游,results/340_family_positioning.json 的 Q2_expression_breadth,實測（DepMap 表現），細胞株不等於正常組織
+活體層級（小鼠遺傳學）,triple_ko_embryonic_lethal：Embryonic lethality and fetal liver apoptosis in mice lacking all three small Maf proteins.,PMID 22158967,逐字查證通過
+活體層級（小鼠遺傳學）,mafg_single_ko_mild：未能逐字查證，寫為未知,無,未能逐字查證
+活體層級（小鼠遺傳學）,"mafg_mafk_compound_severe：Deficiency of the small Maf proteins Mafg and Mafk cause multiple defects, namely, progressive neuronal degeneration, cataract, thrombocytopenia and mid-gestational/perinatal lethality.",PMID 36092713,逐字查證通過
+活體層級（小鼠遺傳學）,nfe2_arm_loss_causes_cytopenia：Neonatal-Onset Refractory Thrombocytopenia and Anemia Associated With a Homozygous In-Frame NFE2 Duplication.,PMID 42152485,逐字查證通過
