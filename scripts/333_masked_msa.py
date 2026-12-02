@@ -97,12 +97,23 @@ def mask_region(a3m, lo, hi):
     """把 a3m 裡 query 位置 [lo,hi]（1-based 閉區間）的欄位全部改成 gap。
 
     **小寫是相對 query 的插入**：落在被遮區間裡的插入要**丟掉**（它們是那一段的
-    插入），落在區間外的保留。query 自己（第一條）也要一起遮，否則 AF3 看到的
-    query 與 sequence 不一致。
+    插入），落在區間外的保留。
+
+    **第一條（query 自己）不遮。** 我第一版把它也遮了，理由寫成「否則 AF3 看到的
+    query 與 sequence 不一致」—— **那個推理正好反了**：AF3 的 `msa.py` 要求
+    a3m 的第一條**必須等於**鏈的 `sequence`，遮了就會丟
+    `ValueError: First MSA sequence ...`（2026-12-02 實際踩到，GPU 上 0.6 分鐘就掛）。
+    而不遮 query 不影響設計意圖：深度函式本來就跳過第一條，
+    區段的資訊量來自**其他**對位序列，它們仍然被遮成 gap。
     """
     out_lines = []
+    seen_seq = 0
     for block in a3m.split("\n"):
         if block.startswith(">") or not block.strip():
+            out_lines.append(block)
+            continue
+        seen_seq += 1
+        if seen_seq == 1:                 # query 行：原樣保留（AF3 的硬性要求）
             out_lines.append(block)
             continue
         qpos, buf = 0, []
@@ -182,7 +193,17 @@ def build_masked(name, cell):
     if b["sequence"] != cell["construct"]:
         raise SystemExit("[333] 332 的 B 鏈序列與本步驟的構築不同 → 不跑")
     lo, hi = cell["binder"]
-    return mask_region(b.get("unpairedMsa") or "", lo, hi)
+    masked = mask_region(b.get("unpairedMsa") or "", lo, hi)
+    # **上 GPU 之前就檢查 AF3 的硬性要求**：a3m 第一條必須等於鏈的 sequence。
+    # 不加這道，錯誤要等到 featurisation 才爆，而那已經排進卡了。
+    first = next((l for l in masked.split("\n")
+                  if l.strip() and not l.startswith(">")), "")
+    if first.replace("-", "").replace("\n", "") and first != cell["construct"]:
+        raise SystemExit(
+            "[333] 遮罩後 a3m 的第一條與構築序列不同 → 不跑。"
+            "AF3 的 msa.py 要求第一條必須等於 sequence。\n  第一條前 60：%s\n"
+            "  構築前 60：%s" % (first[:60], cell["construct"][:60]))
+    return masked
 
 
 def write_input(name, cell, tgt, masked_a3m):
