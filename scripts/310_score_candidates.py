@@ -44,6 +44,7 @@ D1_LEN = 90
 NAT_LEN = 108
 CORE = [15, 22, 29, 36, 43, 50]     # 步驟 299 由兩個模型的接觸矩陣量出
 NSHUF = 100
+NULL_SD_FLOOR = 1e-9          # 虛無 sd 的容差；見 G2（浮點殘渣不算變異）
 SHUF_SEED = 0
 
 # V4／V7 的尺度參照：步驟 309 實測「會結合」平均 −1.00、「不結合」+1.74
@@ -494,11 +495,20 @@ def main():
         "null_is_pipeline_level": ("打亂後**重新定框**再計分 —— 虛無走完整條管線，"
                                    "不是只換殘基"),
         "per_candidate_sd": {r["candidate"]: r["null_sd"] for r in rows},
-        "pass": bool(all(r["null_sd"] > 0 for r in rows)),
+        "per_candidate_n_distinct": {n: int(len(np.unique(np.round(nulls[n], 10))))
+                                     for n in nulls},
+        # **容差不可以是 0。** poly-L 這種退化序列打亂後每次都一樣，
+        # 但 np.std 會給 2.8e-17 的浮點殘渣，`> 0` 於是放行 ——
+        # 由 scripts/310_gatetest.py 的情境 3 實測抓到。
+        "sd_floor": NULL_SD_FLOOR,
+        "pass": bool(all(r["null_sd"] > NULL_SD_FLOOR for r in rows)
+                     and all(len(np.unique(np.round(nulls[n], 10))) >= 2
+                             for n in nulls)),
     }
     if not out["G2_null"]["pass"]:
         out["verdict"] = {"call": "VOID_null_degenerate",
-                          "reason": "有候選的打亂虛無 sd = 0"}
+                          "reason": ("有候選的打亂虛無退化（sd ≤ %g 或只有一個不同值）"
+                                     % NULL_SD_FLOOR)}
         log("*** 判定：VOID_null_degenerate ***")
         return write(1)
     log("G2 打亂虛無 sd 範圍 %.3f–%.3f → 過"
@@ -526,6 +536,14 @@ def main():
     spread = float(np.abs(d).max())
     n_distinct = int(len(np.unique(np.round(cand_rows["sel"].to_numpy(), 10))))
     n_pos = int((cand_rows["sel"] > 0).sum())
+    # **框內差 vs 框間差。** `best_frame()` 是逐條序列各自選的，所以一個
+    # 計分器讀不到的突變仍可能把整條序列換到另一個七肽框、讓分數跳動。
+    # 那種跳動不是「這個設計比較好」，是尺在量定框。
+    by_frame = {}
+    for r in cand_rows.itertuples():
+        by_frame.setdefault(int(r.frame), []).append(round(float(r.sel), 10))
+    within = max(max(v) - min(v) for v in by_frame.values())
+    frame_artefact = bool(spread > 0 and within == 0.0 and len(by_frame) > 1)
     out["G3_selectivity"] = {
         "definition": "sel = mean(對六個 AP-1) − mean(對三個小 MAF)；正值 = 好",
         "rows": cand_rows.to_dict("records"),
@@ -533,6 +551,14 @@ def main():
         "n_distinct_sel_values": n_distinct,
         "max_abs_difference_vs_D1": spread,
         "n_sel_positive": n_pos, "n_candidates": int(len(cand_rows)),
+        "frame_grouping": {
+            "sel_values_by_frame": {str(k): sorted(set(v))
+                                    for k, v in by_frame.items()},
+            "max_within_frame_spread": float(within),
+            "spread_is_frame_reassignment": frame_artefact,
+            "why": ("框內差 0 而框間差 > 0 表示分數完全由 best_frame 選到的"
+                    "七肽框決定，與被設計的殘基無關"),
+        },
         "max_sel": float(cand_rows["sel"].max()),
     }
     out["V7_scale"] = {
@@ -620,7 +646,17 @@ def main():
     # ---------------- 判定 ----------------
     blind = out["A_register_layer_diagnostic"][
         "n_candidates_with_any_mutation_read"] == 0
-    if blind and spread == 0.0:
+    if blind and frame_artefact:
+        # 這一支是 scripts/310_gatetest.py 情境 1 抓到的：G4 若過，
+        # 原本的邏輯會因為 0.65 的框間差而判「候選在校準過的尺上有差別」，
+        # 而那 0.65 完全來自重新定框（框內差 0）。
+        call = "ruler_sees_only_frame_reassignment"
+        reason = ("候選的分數只有 %d 個不同值，且**框內差為 0**："
+                  "差別完全由 best_frame 選到的七肽框造成，"
+                  "沒有任何被設計的位置落在計分器讀得到的 a 位上。"
+                  "所以 %.4f kcal/mol 的「候選間差距」不是選擇性訊號。"
+                  % (n_distinct, spread))
+    elif blind and spread == 0.0:
         call = "ruler_cannot_see_these_candidates"
         reason = ("17 條候選在這把尺上的分數**逐位元相同**：沒有任何一個被改過的"
                   "位置落在計分器讀得到的 a 位上。這不是「候選等價」，"
