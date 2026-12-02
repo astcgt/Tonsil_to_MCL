@@ -206,7 +206,7 @@ LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEA
 
 ### The test record
 
-230 tests are recorded one per row, each carrying its verdict, of which 47 are conclusions of our own
+235 tests are recorded one per row, each carrying its verdict, of which 47 are conclusions of our own
 that we published and then withdrew or corrected. The rest are hypotheses we rejected, method
 artefacts we fixed, claims that were challenged and held, and tests that could not decide; the
 breakdown and the full table are in the report and the showcase page.
@@ -247,7 +247,7 @@ Massoni-Badosa *et al.* claim by claim, three pages on the extension above, one 
 |---|---|
 | `REPORT_assignment.html` | The report, English. Open it in a browser; print to PDF for a paper copy. |
 | `REPORT_assignment.zh.html` | The same report in Chinese. |
-| `REPORT_v3.md` | The long version, with all 230 entries of the test record (Chinese). |
+| `REPORT_v3.md` | The long version, with all 235 entries of the test record (Chinese). |
 | `docs/FOR_STUDENTS.md` | The same study written for a middle-school reader (Chinese), including the mistakes we caught in ourselves. |
 
 Both HTML files are built from one bilingual source, `docs/report_template.html`, by
@@ -427,7 +427,7 @@ LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEA
 
 ### 檢定紀錄
 
-報告逐列記錄 230 項檢定並標明判定，其中 47 項是我們自己發表後又撤回或更正的結論。
+報告逐列記錄 235 項檢定並標明判定，其中 47 項是我們自己發表後又撤回或更正的結論。
 其餘為我們提出後被否決的假設、發現並修正的方法陷阱、受質疑後維持的結論，以及檢定力不足者；
 逐類數目與完整表格見報告與展示頁。
 
@@ -466,7 +466,7 @@ GC 含量與 peak 寬度。每一次都得到表面乾淨而實際錯誤的結�
 |---|---|
 | `REPORT_assignment.html` | 報告英文版。以瀏覽器開啟；需紙本時列印為 PDF。 |
 | `REPORT_assignment.zh.html` | 同一份報告的中文版。 |
-| `REPORT_v3.md` | 加長版，含全部 230 項檢定紀錄（中文）。 |
+| `REPORT_v3.md` | 加長版，含全部 235 項檢定紀錄（中文）。 |
 | `docs/FOR_STUDENTS.md` | 同一份研究的國中生版（中文），含我們自己抓到的錯誤。 |
 
 兩份 HTML 均由同一份雙語來源 `docs/report_template.html` 透過 `scripts/112_build_report.py`

@@ -145,7 +145,7 @@ def ca_by_chain(cif):
     label_asym_id 位置也不同）。步驟 311 第一版就是數錯欄位、整批回 NaN。
     """
     cols, out, in_loop = [], {}, False
-    with open(cif) as fh:
+    with open(cif, encoding="utf-8") as fh:
         for ln in fh:
             if ln.startswith("_atom_site."):
                 cols.append(ln.strip().split(".", 1)[1])
@@ -234,7 +234,7 @@ AA3 = {"ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C", "GLN": "Q",
 
 def _crystal_ca():
     ca = {}
-    with open(CRYSTAL) as fh:
+    with open(CRYSTAL, encoding="utf-8") as fh:
         for ln in fh:
             if not ln.startswith("ATOM") or ln[12:16].strip() != "CA":
                 continue
@@ -326,7 +326,7 @@ def af3_input(name, tgt_seq, bnd_seq):
                           "unpairedMsa": "", "pairedMsa": "", "templates": []}}],
          "dialect": "alphafold3", "version": 4}
     p = f"{AF3_WORK}/in/{name}.json"
-    json.dump(j, open(p, "w"), indent=1)
+    json.dump(j, open(p, "w", encoding="utf-8"), indent=1)
     return p
 
 
@@ -352,7 +352,7 @@ def run_af3(binders, win):
             env["XLA_PYTHON_CLIENT_PREALLOCATE"] = "false"
             # **不設 CUDA_VISIBLE_DEVICES**：排程器只給一張卡，工作裡就是 device 0。
             lg = f"{RES}/342_af3_{nm}.log"
-            with open(lg, "w") as fh:
+            with open(lg, "w", encoding="utf-8") as fh:
                 rc = subprocess.call(
                     [AF3_PY, AF3_RUN, "--json_path=%s" % p, "--output_dir=%s" % od,
                      "--model_dir=%s" % AF3_MODEL,
@@ -504,7 +504,7 @@ def main():
     }
 
     def write(rc):
-        json.dump(out, open(f"{a_.outstem}.json", "w"), indent=2,
+        json.dump(out, open(f"{a_.outstem}.json", "w", encoding="utf-8"), indent=2,
                   ensure_ascii=False, default=str)
         log("輸出：%s.json" % a_.outstem)
         return rc

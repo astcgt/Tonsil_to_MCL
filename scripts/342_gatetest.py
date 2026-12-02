@@ -246,7 +246,7 @@ def main():
            "n_pass": sum(1 for r in rows if r["pass"]),
            "n_total": len(rows)}
     out["pass"] = bool(out["n_pass"] == out["n_total"])
-    json.dump(out, open(f"{BASE}/results/342_gatetest.json", "w"),
+    json.dump(out, open(f"{BASE}/results/342_gatetest.json", "w", encoding="utf-8"),
               indent=2, ensure_ascii=False)
     for d in tmproots:
         shutil.rmtree(d, ignore_errors=True)

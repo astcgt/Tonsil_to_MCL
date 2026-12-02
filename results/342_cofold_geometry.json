@@ -1,0 +1,1434 @@
+{
+  "prereg": "results/342_PREREGISTRATION.md",
+  "prereg_commit": "ac01e52",
+  "reads_only_geometry": true,
+  "why_no_confidence_scores": "本專案實測：同一組實測真值上 AF3 的 AUC 0.509 [0.323, 0.691]、Chai-1 0.66 [0.48, 0.82]（results/307_benchmark.json），兩者都不區辨；步驟 301 另外量到兩模型都看不見 4.6 kcal/mol 的刻意破壞。文獻同向：Mitic et al., Protein Science 2025（PMC12723748）。",
+  "orientation_ruler": "步驟 311 的公式（兩鏈首尾 CA 的 N→C 向量夾角餘弦），帶寬 0.20 由步驟 316 用 7X5E 共結晶校準（實測 0.820／0.870 判平行）",
+  "binder_sequences": {
+    "NAT_NFE2L2": "NIVELEQDLDHLKDEKEKLLKEKGENDKSLHLLKKQLSTL",
+    "D_4ASN": "NNVELEQDNDHLKDEVEKLLKENGENDKSLHLLKKQNSTL",
+    "D_1ASN": "NIVELEQDIDHLKDEVEKLLKENGENDKSLHLLKKQLSTL",
+    "CTRLNEG_scram": "LKLEGVEKLIHNKDSHSTKNEQDQLNLLIEDKDLEELKVL"
+  },
+  "target_windows": {
+    "MAFG": "QKEELEKQKAELQQEVEKLASENASMKLELDALRSKYEAL",
+    "MAFK": "QKEELERQRVELQQEVEKLARENSSMRLELDALRSKYEAL",
+    "MAFF": "QKEELQKQKSELEREVDKLARENAAMRLELDALRGKCEAL"
+  },
+  "scaffold_a_positions_0based": [
+    1,
+    8,
+    15,
+    22,
+    29,
+    36
+  ],
+  "scramble_seed": 0,
+  "sequence_crosscheck_vs_prereg": {
+    "all_match": true,
+    "mismatches": {}
+  },
+  "register_cutoff_amendment": {
+    "prereg_value_A": 12.0,
+    "used_value_A": 8.0,
+    "amended_before_any_main_result": true,
+    "evidence": "12 Å 版在共結晶上對**完全暴露的 f 層**（binder 取樣位置 a−2）兩套複本都給 1.000 —— 沒有解析度。8 Å 版對同一個位移回報「無資料」（分母 0），這才是正確行為。",
+    "where_recorded": [
+      "results/342_cofold_geometry.json",
+      "results/342_CONCLUSION_AUDIT.md",
+      "REPORT_v3.md 第六節"
+    ]
+  },
+  "register_resolution_scan": {
+    "-3": {
+      "source": "data/structures/7x5e.pdb（NRF2–MafG 共結晶，兩套獨立複本）",
+      "added_at_implementation": true,
+      "why": "預先註冊 V4 把定框的可達性寫成「跑之前不確定」。這一段把它測掉，並讓這個讀數有外部校準（與 316 對方向做的事相同）。",
+      "rows": [
+        {
+          "copy": "A-B",
+          "n_scored": 3,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": 0.0,
+          "pairs": [
+            {
+              "binder_res": 526,
+              "binder_aa": "E",
+              "nearest_target_res": 79,
+              "target_aa": "L",
+              "distance_A": 7.31,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 533,
+              "binder_aa": "K",
+              "nearest_target_res": 86,
+              "target_aa": "L",
+              "distance_A": 7.56,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 540,
+              "binder_aa": "L",
+              "nearest_target_res": 93,
+              "target_aa": "L",
+              "distance_A": 7.65,
+              "on_target_a_layer": false
+            }
+          ]
+        },
+        {
+          "copy": "E-F",
+          "n_scored": 3,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": 0.0,
+          "pairs": [
+            {
+              "binder_res": 526,
+              "binder_aa": "E",
+              "nearest_target_res": 79,
+              "target_aa": "L",
+              "distance_A": 7.31,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 533,
+              "binder_aa": "K",
+              "nearest_target_res": 86,
+              "target_aa": "L",
+              "distance_A": 7.04,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 540,
+              "binder_aa": "L",
+              "nearest_target_res": 93,
+              "target_aa": "L",
+              "distance_A": 7.43,
+              "on_target_a_layer": false
+            }
+          ]
+        }
+      ],
+      "min_required": 0.5,
+      "min_seen": 0.0,
+      "pass": false
+    },
+    "-2": {
+      "source": "data/structures/7x5e.pdb（NRF2–MafG 共結晶，兩套獨立複本）",
+      "added_at_implementation": true,
+      "why": "預先註冊 V4 把定框的可達性寫成「跑之前不確定」。這一段把它測掉，並讓這個讀數有外部校準（與 316 對方向做的事相同）。",
+      "rows": [
+        {
+          "copy": "A-B",
+          "n_scored": 0,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": null,
+          "pairs": []
+        },
+        {
+          "copy": "E-F",
+          "n_scored": 0,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": null,
+          "pairs": []
+        }
+      ],
+      "min_required": 0.5,
+      "min_seen": null,
+      "pass": false
+    },
+    "-1": {
+      "source": "data/structures/7x5e.pdb（NRF2–MafG 共結晶，兩套獨立複本）",
+      "added_at_implementation": true,
+      "why": "預先註冊 V4 把定框的可達性寫成「跑之前不確定」。這一段把它測掉，並讓這個讀數有外部校準（與 316 對方向做的事相同）。",
+      "rows": [
+        {
+          "copy": "A-B",
+          "n_scored": 4,
+          "n_on_a_layer": 4,
+          "aa_register_fraction": 1.0,
+          "pairs": [
+            {
+              "binder_res": 528,
+              "binder_aa": "D",
+              "nearest_target_res": 83,
+              "target_aa": "K",
+              "distance_A": 7.01,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 535,
+              "binder_aa": "E",
+              "nearest_target_res": 90,
+              "target_aa": "V",
+              "distance_A": 7.02,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 542,
+              "binder_aa": "E",
+              "nearest_target_res": 97,
+              "target_aa": "N",
+              "distance_A": 7.72,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 549,
+              "binder_aa": "S",
+              "nearest_target_res": 104,
+              "target_aa": "L",
+              "distance_A": 7.98,
+              "on_target_a_layer": true
+            }
+          ]
+        },
+        {
+          "copy": "E-F",
+          "n_scored": 3,
+          "n_on_a_layer": 3,
+          "aa_register_fraction": 1.0,
+          "pairs": [
+            {
+              "binder_res": 528,
+              "binder_aa": "D",
+              "nearest_target_res": 83,
+              "target_aa": "K",
+              "distance_A": 7.16,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 535,
+              "binder_aa": "E",
+              "nearest_target_res": 90,
+              "target_aa": "V",
+              "distance_A": 7.01,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 542,
+              "binder_aa": "E",
+              "nearest_target_res": 97,
+              "target_aa": "N",
+              "distance_A": 7.49,
+              "on_target_a_layer": true
+            }
+          ]
+        }
+      ],
+      "min_required": 0.5,
+      "min_seen": 1.0,
+      "pass": true
+    },
+    "0": {
+      "source": "data/structures/7x5e.pdb（NRF2–MafG 共結晶，兩套獨立複本）",
+      "added_at_implementation": true,
+      "why": "預先註冊 V4 把定框的可達性寫成「跑之前不確定」。這一段把它測掉，並讓這個讀數有外部校準（與 316 對方向做的事相同）。",
+      "rows": [
+        {
+          "copy": "A-B",
+          "n_scored": 5,
+          "n_on_a_layer": 5,
+          "aa_register_fraction": 1.0,
+          "pairs": [
+            {
+              "binder_res": 522,
+              "binder_aa": "I",
+              "nearest_target_res": 76,
+              "target_aa": "K",
+              "distance_A": 6.85,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 529,
+              "binder_aa": "L",
+              "nearest_target_res": 83,
+              "target_aa": "K",
+              "distance_A": 5.85,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 536,
+              "binder_aa": "K",
+              "nearest_target_res": 90,
+              "target_aa": "V",
+              "distance_A": 5.59,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 543,
+              "binder_aa": "K",
+              "nearest_target_res": 97,
+              "target_aa": "N",
+              "distance_A": 6.03,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 550,
+              "binder_aa": "L",
+              "nearest_target_res": 104,
+              "target_aa": "L",
+              "distance_A": 6.3,
+              "on_target_a_layer": true
+            }
+          ]
+        },
+        {
+          "copy": "E-F",
+          "n_scored": 5,
+          "n_on_a_layer": 5,
+          "aa_register_fraction": 1.0,
+          "pairs": [
+            {
+              "binder_res": 522,
+              "binder_aa": "I",
+              "nearest_target_res": 76,
+              "target_aa": "K",
+              "distance_A": 6.78,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 529,
+              "binder_aa": "L",
+              "nearest_target_res": 83,
+              "target_aa": "K",
+              "distance_A": 5.94,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 536,
+              "binder_aa": "K",
+              "nearest_target_res": 90,
+              "target_aa": "V",
+              "distance_A": 5.57,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 543,
+              "binder_aa": "K",
+              "nearest_target_res": 97,
+              "target_aa": "N",
+              "distance_A": 6.14,
+              "on_target_a_layer": true
+            },
+            {
+              "binder_res": 550,
+              "binder_aa": "L",
+              "nearest_target_res": 104,
+              "target_aa": "L",
+              "distance_A": 7.64,
+              "on_target_a_layer": true
+            }
+          ]
+        }
+      ],
+      "min_required": 0.5,
+      "min_seen": 1.0,
+      "pass": true
+    },
+    "1": {
+      "source": "data/structures/7x5e.pdb（NRF2–MafG 共結晶，兩套獨立複本）",
+      "added_at_implementation": true,
+      "why": "預先註冊 V4 把定框的可達性寫成「跑之前不確定」。這一段把它測掉，並讓這個讀數有外部校準（與 316 對方向做的事相同）。",
+      "rows": [
+        {
+          "copy": "A-B",
+          "n_scored": 0,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": null,
+          "pairs": []
+        },
+        {
+          "copy": "E-F",
+          "n_scored": 0,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": null,
+          "pairs": []
+        }
+      ],
+      "min_required": 0.5,
+      "min_seen": null,
+      "pass": false
+    },
+    "2": {
+      "source": "data/structures/7x5e.pdb（NRF2–MafG 共結晶，兩套獨立複本）",
+      "added_at_implementation": true,
+      "why": "預先註冊 V4 把定框的可達性寫成「跑之前不確定」。這一段把它測掉，並讓這個讀數有外部校準（與 316 對方向做的事相同）。",
+      "rows": [
+        {
+          "copy": "A-B",
+          "n_scored": 0,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": null,
+          "pairs": []
+        },
+        {
+          "copy": "E-F",
+          "n_scored": 0,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": null,
+          "pairs": []
+        }
+      ],
+      "min_required": 0.5,
+      "min_seen": null,
+      "pass": false
+    },
+    "3": {
+      "source": "data/structures/7x5e.pdb（NRF2–MafG 共結晶，兩套獨立複本）",
+      "added_at_implementation": true,
+      "why": "預先註冊 V4 把定框的可達性寫成「跑之前不確定」。這一段把它測掉，並讓這個讀數有外部校準（與 316 對方向做的事相同）。",
+      "rows": [
+        {
+          "copy": "A-B",
+          "n_scored": 5,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": 0.0,
+          "pairs": [
+            {
+              "binder_res": 525,
+              "binder_aa": "L",
+              "nearest_target_res": 79,
+              "target_aa": "L",
+              "distance_A": 6.48,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 532,
+              "binder_aa": "L",
+              "nearest_target_res": 86,
+              "target_aa": "L",
+              "distance_A": 6.45,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 539,
+              "binder_aa": "L",
+              "nearest_target_res": 93,
+              "target_aa": "L",
+              "distance_A": 6.5,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 546,
+              "binder_aa": "N",
+              "nearest_target_res": 101,
+              "target_aa": "K",
+              "distance_A": 7.07,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 553,
+              "binder_aa": "L",
+              "nearest_target_res": 108,
+              "target_aa": "R",
+              "distance_A": 7.88,
+              "on_target_a_layer": false
+            }
+          ]
+        },
+        {
+          "copy": "E-F",
+          "n_scored": 4,
+          "n_on_a_layer": 0,
+          "aa_register_fraction": 0.0,
+          "pairs": [
+            {
+              "binder_res": 525,
+              "binder_aa": "L",
+              "nearest_target_res": 79,
+              "target_aa": "L",
+              "distance_A": 6.57,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 532,
+              "binder_aa": "L",
+              "nearest_target_res": 86,
+              "target_aa": "L",
+              "distance_A": 6.21,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 539,
+              "binder_aa": "L",
+              "nearest_target_res": 93,
+              "target_aa": "L",
+              "distance_A": 6.43,
+              "on_target_a_layer": false
+            },
+            {
+              "binder_res": 546,
+              "binder_aa": "N",
+              "nearest_target_res": 101,
+              "target_aa": "K",
+              "distance_A": 7.54,
+              "on_target_a_layer": false
+            }
+          ]
+        }
+      ],
+      "min_required": 0.5,
+      "min_seen": 0.0,
+      "pass": false
+    },
+    "reading": "這把尺解析得出 +1 以上與 ±2 以上的定框錯誤，但**對 −1 是盲的**：a−1 就是 g 層，而 g 層本來就緊貼核心（g↔e′ 靜電就是這麼來的），所以它與 a 層的最近鄰相同是物理事實，不是程式錯誤。**後果**：定框結論只能說「不是差 2 個以上的大錯」，不能說「正好是 a 對 a′ 而不是 g 對 a′」。"
+  },
+  "G0_crystal_register_control": {
+    "source": "data/structures/7x5e.pdb（NRF2–MafG 共結晶，兩套獨立複本）",
+    "added_at_implementation": true,
+    "why": "預先註冊 V4 把定框的可達性寫成「跑之前不確定」。這一段把它測掉，並讓這個讀數有外部校準（與 316 對方向做的事相同）。",
+    "rows": [
+      {
+        "copy": "A-B",
+        "n_scored": 5,
+        "n_on_a_layer": 5,
+        "aa_register_fraction": 1.0,
+        "pairs": [
+          {
+            "binder_res": 522,
+            "binder_aa": "I",
+            "nearest_target_res": 76,
+            "target_aa": "K",
+            "distance_A": 6.85,
+            "on_target_a_layer": true
+          },
+          {
+            "binder_res": 529,
+            "binder_aa": "L",
+            "nearest_target_res": 83,
+            "target_aa": "K",
+            "distance_A": 5.85,
+            "on_target_a_layer": true
+          },
+          {
+            "binder_res": 536,
+            "binder_aa": "K",
+            "nearest_target_res": 90,
+            "target_aa": "V",
+            "distance_A": 5.59,
+            "on_target_a_layer": true
+          },
+          {
+            "binder_res": 543,
+            "binder_aa": "K",
+            "nearest_target_res": 97,
+            "target_aa": "N",
+            "distance_A": 6.03,
+            "on_target_a_layer": true
+          },
+          {
+            "binder_res": 550,
+            "binder_aa": "L",
+            "nearest_target_res": 104,
+            "target_aa": "L",
+            "distance_A": 6.3,
+            "on_target_a_layer": true
+          }
+        ]
+      },
+      {
+        "copy": "E-F",
+        "n_scored": 5,
+        "n_on_a_layer": 5,
+        "aa_register_fraction": 1.0,
+        "pairs": [
+          {
+            "binder_res": 522,
+            "binder_aa": "I",
+            "nearest_target_res": 76,
+            "target_aa": "K",
+            "distance_A": 6.78,
+            "on_target_a_layer": true
+          },
+          {
+            "binder_res": 529,
+            "binder_aa": "L",
+            "nearest_target_res": 83,
+            "target_aa": "K",
+            "distance_A": 5.94,
+            "on_target_a_layer": true
+          },
+          {
+            "binder_res": 536,
+            "binder_aa": "K",
+            "nearest_target_res": 90,
+            "target_aa": "V",
+            "distance_A": 5.57,
+            "on_target_a_layer": true
+          },
+          {
+            "binder_res": 543,
+            "binder_aa": "K",
+            "nearest_target_res": 97,
+            "target_aa": "N",
+            "distance_A": 6.14,
+            "on_target_a_layer": true
+          },
+          {
+            "binder_res": 550,
+            "binder_aa": "L",
+            "nearest_target_res": 104,
+            "target_aa": "L",
+            "distance_A": 7.64,
+            "on_target_a_layer": true
+          }
+        ]
+      }
+    ],
+    "min_required": 0.5,
+    "min_seen": 1.0,
+    "pass": true
+  },
+  "per_cell": [
+    {
+      "model": "AF3",
+      "target": "MAFG",
+      "binder": "NAT_NFE2L2",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9424879403,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0026148733,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0022025548,
+      "cos_main_sd": 0.0023301376,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 0.9722222222,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFG",
+      "binder": "D_4ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9344718411,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0072422461,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0028282388,
+      "cos_main_sd": 0.0045664752,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFG",
+      "binder": "D_1ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9410702283,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0024995076,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0036722258,
+      "cos_main_sd": 0.0019127502,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFG",
+      "binder": "CTRLNEG_scram",
+      "n_samples": 20,
+      "cos_orientation_median": -0.9476930499,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.8752272142,
+      "cos_shape_verdict": "是",
+      "cos_max_gap": 1.528258504,
+      "cos_main_sd": 0.0256439217,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": true,
+      "n_parallel": 6,
+      "n_antiparallel": 14,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 0.0,
+      "aa_register_fraction_n": 5,
+      "helix_fraction_binder_median": 0.9305555556,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "antiparallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFK",
+      "binder": "NAT_NFE2L2",
+      "n_samples": 20,
+      "cos_orientation_median": 0.939062052,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0022447298,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0028105046,
+      "cos_main_sd": 0.001821785,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 0.9722222222,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFK",
+      "binder": "D_4ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9275292106,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0091538857,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0031108666,
+      "cos_main_sd": 0.0047643403,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFK",
+      "binder": "D_1ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9382659763,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0025694961,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0024389513,
+      "cos_main_sd": 0.0021875633,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFK",
+      "binder": "CTRLNEG_scram",
+      "n_samples": 20,
+      "cos_orientation_median": -0.9672021825,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.9537536508,
+      "cos_shape_verdict": "是",
+      "cos_max_gap": 1.6657419134,
+      "cos_main_sd": 0.0149981975,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": true,
+      "n_parallel": 8,
+      "n_antiparallel": 12,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 0.0,
+      "aa_register_fraction_n": 4,
+      "helix_fraction_binder_median": 0.9444444444,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "antiparallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFF",
+      "binder": "NAT_NFE2L2",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9475914812,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0025908868,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0024816367,
+      "cos_main_sd": 0.002200371,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFF",
+      "binder": "D_4ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.926069664,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0565897791,
+      "cos_shape_verdict": "是",
+      "cos_max_gap": 0.0409422578,
+      "cos_main_sd": 0.0110889185,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": true,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFF",
+      "binder": "D_1ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9459619455,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0026280303,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0027824644,
+      "cos_main_sd": 0.0021973705,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "AF3",
+      "target": "MAFF",
+      "binder": "CTRLNEG_scram",
+      "n_samples": 20,
+      "cos_orientation_median": 0.0813618491,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.9111873723,
+      "cos_shape_verdict": "是",
+      "cos_max_gap": 1.4913217493,
+      "cos_main_sd": 0.1204069914,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": true,
+      "n_parallel": 10,
+      "n_antiparallel": 10,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 0.0,
+      "aa_register_fraction_n": 1,
+      "helix_fraction_binder_median": 0.9444444444,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "unclear",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFG",
+      "binder": "NAT_NFE2L2",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9455766167,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0032522816,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0016908498,
+      "cos_main_sd": 0.0029376325,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFG",
+      "binder": "D_4ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9443676547,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0193867971,
+      "cos_shape_verdict": "是",
+      "cos_max_gap": 0.0144614369,
+      "cos_main_sd": 0.003381734,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": true,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 0.9305555556,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFG",
+      "binder": "D_1ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9446320224,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0026186035,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0013010852,
+      "cos_main_sd": 0.0022863134,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 0.9722222222,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFG",
+      "binder": "CTRLNEG_scram",
+      "n_samples": 20,
+      "cos_orientation_median": -0.9348978729,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0223470434,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0213696492,
+      "cos_main_sd": 0.0136027179,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 0,
+      "n_antiparallel": 20,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 0.0,
+      "aa_register_fraction_n": 15,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "antiparallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFK",
+      "binder": "NAT_NFE2L2",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9474668453,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0028188381,
+      "cos_shape_verdict": "是",
+      "cos_max_gap": 0.0047370219,
+      "cos_main_sd": 0.0021813207,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": true,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFK",
+      "binder": "D_4ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9226190087,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0073462597,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0041498822,
+      "cos_main_sd": 0.0066280302,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 0.9444444444,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFK",
+      "binder": "D_1ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.945444311,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0029365393,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0025416506,
+      "cos_main_sd": 0.0025002806,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 0.9722222222,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFK",
+      "binder": "CTRLNEG_scram",
+      "n_samples": 20,
+      "cos_orientation_median": -0.9457849909,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.6871546745,
+      "cos_shape_verdict": "是",
+      "cos_max_gap": 1.8203565113,
+      "cos_main_sd": 0.0257109752,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": true,
+      "n_parallel": 3,
+      "n_antiparallel": 17,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 0.0,
+      "aa_register_fraction_n": 7,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "antiparallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFF",
+      "binder": "NAT_NFE2L2",
+      "n_samples": 20,
+      "cos_orientation_median": 0.9408767676,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0022493805,
+      "cos_shape_verdict": "是",
+      "cos_max_gap": 0.0035433422,
+      "cos_main_sd": 0.0017618729,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": true,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 1.0,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFF",
+      "binder": "D_4ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.882910601,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0067291397,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.004864305,
+      "cos_main_sd": 0.0061880208,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 0.9444444444,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFF",
+      "binder": "D_1ASN",
+      "n_samples": 20,
+      "cos_orientation_median": 0.937357632,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0030989831,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0044430856,
+      "cos_main_sd": 0.0024430638,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 20,
+      "n_antiparallel": 0,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 1.0,
+      "aa_register_fraction_n": 20,
+      "helix_fraction_binder_median": 0.9722222222,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "parallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    },
+    {
+      "model": "Chai-1",
+      "target": "MAFF",
+      "binder": "CTRLNEG_scram",
+      "n_samples": 20,
+      "cos_orientation_median": -0.9489555547,
+      "cos_orientation_n": 20,
+      "cos_sd": 0.0298837986,
+      "cos_shape_verdict": "否",
+      "cos_max_gap": 0.0160620058,
+      "cos_main_sd": 0.0237898541,
+      "cos_gap_crit_95": 1.9780911115,
+      "cos_multimodal": false,
+      "n_parallel": 0,
+      "n_antiparallel": 20,
+      "n_unclear": 0,
+      "aa_register_fraction_median": 0.0,
+      "aa_register_fraction_n": 6,
+      "helix_fraction_binder_median": 0.9722222222,
+      "helix_fraction_binder_n": 20,
+      "orientation_call": "antiparallel",
+      "fields_the_verdict_read": [
+        "aa_register_fraction",
+        "cos_orientation",
+        "helix_fraction_binder"
+      ]
+    }
+  ],
+  "n_samples_parsed": 480,
+  "G5_coverage": {
+    "n_min": 20,
+    "n_cells": 24,
+    "cells_short": [],
+    "pass": true
+  },
+  "G6_no_confidence_fields": {
+    "fields_allowed": [
+      "cos_orientation",
+      "aa_register_fraction",
+      "helix_fraction_binder"
+    ],
+    "fields_the_verdict_read": [
+      "aa_register_fraction",
+      "cos_orientation",
+      "helix_fraction_binder"
+    ],
+    "probe_call": "parallel",
+    "offending_fields": [],
+    "parsed_columns": [
+      "aa_register_fraction",
+      "binder",
+      "cell",
+      "cif",
+      "cos_orientation",
+      "helix_fraction_binder",
+      "model",
+      "n_ca_binder",
+      "n_ca_target",
+      "register_denominator",
+      "target"
+    ],
+    "forbidden_in_parsed_columns": [],
+    "pass": true
+  },
+  "G1_orientation_known_answer": {
+    "AF3": {
+      "cos_median": 0.9424879402585852,
+      "call": "parallel",
+      "band": 0.2,
+      "pass": true
+    },
+    "Chai-1": {
+      "cos_median": 0.9455766167103126,
+      "call": "parallel",
+      "band": 0.2,
+      "pass": true
+    },
+    "reference_316_af3": 0.7842065673985473,
+    "reference_7X5E_crystal": [
+      0.819843708700957,
+      0.8699661788747179
+    ],
+    "pass": true
+  },
+  "G3_register_known_answer": {
+    "AF3": {
+      "median": 1.0,
+      "min_required": 0.5,
+      "chance_level": 0.15,
+      "pass": true
+    },
+    "Chai-1": {
+      "median": 1.0,
+      "min_required": 0.5,
+      "chance_level": 0.15,
+      "pass": true
+    },
+    "pass": true
+  },
+  "G4_helix_known_answer": {
+    "AF3": {
+      "median": 0.9722222222222222,
+      "min_required": 0.8,
+      "pass": true
+    },
+    "Chai-1": {
+      "median": 1.0,
+      "min_required": 0.8,
+      "pass": true
+    },
+    "pass": true
+  },
+  "G2_negative_control_on_register": {
+    "AF3": {
+      "natural": 1.0,
+      "scrambled": 0.0,
+      "gap": 1.0,
+      "min_gap": 0.15,
+      "pass": true
+    },
+    "Chai-1": {
+      "natural": 1.0,
+      "scrambled": 0.0,
+      "gap": 1.0,
+      "min_gap": 0.15,
+      "pass": true
+    },
+    "pass": true,
+    "why_not_on_orientation": "步驟 316 已量到亂序序列在**方向**上 cos 中位 0.808、19/20 判平行 —— 方向這個讀數對「序列有沒有意義」是盲的，所以把陰性對照掛在方向上等於「對照沒有訊號可降」。預先註冊 V2 已先寫明這一點。"
+  },
+  "G7_models_reported_separately": {
+    "models": [
+      "AF3",
+      "Chai-1"
+    ],
+    "n_agree": 11,
+    "n_disagree": 1,
+    "disagreeing_cells": [
+      {
+        "cell": "MAFF__CTRLNEG_scram",
+        "calls": {
+          "AF3": "unclear",
+          "Chai-1": "antiparallel"
+        }
+      }
+    ],
+    "rule": "不取多數。不一致的格不產生方向結論，「不一致」本身當成結果報出來。"
+  },
+  "V7_scale": {
+    "AF3": {
+      "orientation_effect_vs_natural": 0.008016099123424936,
+      "orientation_known_scale": 1.753,
+      "orientation_ratio": 0.004572789003665109,
+      "register_known_scale": 0.85,
+      "v7_fraction": 0.1
+    },
+    "Chai-1": {
+      "orientation_effect_vs_natural": 0.0012089619639645832,
+      "orientation_known_scale": 1.753,
+      "orientation_ratio": 0.0006896531454447138,
+      "register_known_scale": 0.85,
+      "v7_fraction": 0.1
+    }
+  },
+  "helix_readout_power": {
+    "AF3": {
+      "natural": 0.9722222222222222,
+      "scrambled": 0.9305555555555556,
+      "contrast": 0.04166666666666663,
+      "min_contrast": 0.1,
+      "powered": false
+    },
+    "Chai-1": {
+      "natural": 1.0,
+      "scrambled": 1.0,
+      "contrast": 0.0,
+      "min_contrast": 0.1,
+      "powered": false
+    }
+  },
+  "verdict": {
+    "call": "cofold_geometry_measured",
+    "orientation_by_model": {
+      "AF3": {
+        "MAFG__NAT_NFE2L2": "parallel",
+        "MAFG__D_4ASN": "parallel",
+        "MAFG__D_1ASN": "parallel",
+        "MAFG__CTRLNEG_scram": "antiparallel",
+        "MAFK__NAT_NFE2L2": "parallel",
+        "MAFK__D_4ASN": "parallel",
+        "MAFK__D_1ASN": "parallel",
+        "MAFK__CTRLNEG_scram": "antiparallel",
+        "MAFF__NAT_NFE2L2": "parallel",
+        "MAFF__D_4ASN": "parallel",
+        "MAFF__D_1ASN": "parallel",
+        "MAFF__CTRLNEG_scram": "unclear"
+      },
+      "Chai-1": {
+        "MAFG__NAT_NFE2L2": "parallel",
+        "MAFG__D_4ASN": "parallel",
+        "MAFG__D_1ASN": "parallel",
+        "MAFG__CTRLNEG_scram": "antiparallel",
+        "MAFK__NAT_NFE2L2": "parallel",
+        "MAFK__D_4ASN": "parallel",
+        "MAFK__D_1ASN": "parallel",
+        "MAFK__CTRLNEG_scram": "antiparallel",
+        "MAFF__NAT_NFE2L2": "parallel",
+        "MAFF__D_4ASN": "parallel",
+        "MAFF__D_1ASN": "parallel",
+        "MAFF__CTRLNEG_scram": "antiparallel"
+      }
+    },
+    "register_conclusions_allowed": true,
+    "register_blocked_because": null,
+    "helix_conclusions_allowed": {
+      "AF3": false,
+      "Chai-1": false
+    },
+    "cannot_claim": [
+      "不可以讀成親和力、Kd 或 ΔG —— 本步驟只有形狀。",
+      "不可以說任何設計「會結合」或「有選擇性」：沒有量結合，也沒有比較標的。",
+      "不可以用模型的信心分數支持任何結論（G6 強制，判定只讀三個幾何欄位）。",
+      "不可以把「判平行」讀成「這條分子可用」—— 平行只是那把能量尺適用的前提；亂序對照預期也判平行。",
+      "不可以用本步驟推翻或復活既有 17 條 90 殘基候選的任何判定（不同的分子類別，預先註冊 V5）。",
+      "不可以把 helix_fraction_binder 讀成「這條肽在溶液裡是螺旋」——它是模型座標的幾何統計，不是圓二色或 NMR。",
+      "不可以把兩個模型一致讀成「所以是對的」：它們共享訓練資料與歸納偏誤。",
+      "不可以因為看到螺旋就說 4-Asn 那條沒問題：模型傾向把任何序列折成理想螺旋（Mitic 2025 的批評內容）。"
+    ]
+  }
+}
