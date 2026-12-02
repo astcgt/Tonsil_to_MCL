@@ -3,6 +3,18 @@
  "cannot_be_recomputed": [
   "exp_frac_gcmatched：GC 配對期望比例，產生它的程式不在倉庫"
  ],
+ "enr_shape_of_independent_groups": {
+  "gap_crit": 1.4712,
+  "gap_over_main_sd": 0.6684,
+  "main_sd": 0.1171,
+  "max": 1.5639,
+  "max_gap": 0.0782,
+  "min": 1.0797,
+  "n": 49,
+  "sd": 0.1329,
+  "verdict": "否",
+  "why": "間隔／主群 sd = 0.6684，臨界值 1.4712"
+ },
  "families_enriched": {
   "AP-1／MARE（TGACTCA）": {
    "groups": 11,

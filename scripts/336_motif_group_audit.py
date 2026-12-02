@@ -166,6 +166,21 @@ def main():
                      "depleted_after_correction": bool(r["padj_dn"] < ALPHA),
                      "identical_rows": same}
 
+    # 49 群的 enr 值自己是什麼形狀 —— 結論稽核的 A5 要這一行，而且它會決定
+    # 結論敢寫到什麼程度：若呈雙峰，「AP-1 一堆、其餘一堆」才講得通；
+    # 若連續，就只能比區塊大小與平均值。判定規則不在這裡複製，呼叫步驟 306。
+    import importlib.util as _u
+    _sp = _u.spec_from_file_location("gv", os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "306_gate_validator.py"))
+    _gv = _u.module_from_spec(_sp)
+    _argv, sys.argv = sys.argv, ["306"]
+    try:
+        _sp.loader.exec_module(_gv)
+    except SystemExit:
+        pass
+    sys.argv = _argv
+    _sh = _gv.shape(sorted(g[0]["enr"] for g in gu))
+
     top = sorted(gu, key=lambda g: -g[0]["enr"])[:6]
     out = {
         "step": 336,
@@ -186,6 +201,15 @@ def main():
              "tfs": sorted(r["tf"] for r in g),
              "family": family_of([r["tf"] for r in g])} for g in top],
         "quoted_in_deliverable": quoted,
+        "enr_shape_of_independent_groups": {
+            "n": int(_sh["n"]), "sd": round(float(_sh["sd"]), 4),
+            "max_gap": round(float(_sh["max_gap"]), 4),
+            "main_sd": round(float(_sh["main_sd"]), 4),
+            "gap_over_main_sd": round(float(_sh["gap_over_main_sd"]), 4),
+            "gap_crit": round(float(_sh["gap_crit_95"]), 4),
+            "verdict": _sh["shape_verdict"], "why": _sh["shape_verdict_why"],
+            "min": round(min(g[0]["enr"] for g in gu), 4),
+            "max": round(max(g[0]["enr"] for g in gu), 4)},
         "cannot_be_recomputed": [
             "exp_frac_gcmatched：GC 配對期望比例，產生它的程式不在倉庫"],
     }
@@ -229,6 +253,9 @@ def main():
     for f, v in sorted(families.items(), key=lambda kv: -kv[1]["groups"]):
         print("    %-22s %2d 群（%4.1f%%）平均 enr %.2f 最高 %.2f"
               % (f, v["groups"], v["pct_of_groups"], v["mean_enr"], v["max_enr"]))
+    sh = out["enr_shape_of_independent_groups"]
+    print("  49 群 enr 的形狀：sd %.4f、最大相鄰間隔 %.4f、主群 sd %.4f → 多峰判定「%s」"
+          % (sh["sd"], sh["max_gap"], sh["main_sd"], sh["verdict"]))
     print("  最強的三群：")
     for g in out["top_groups_enriched"][:3]:
         print("    enr %.4f  %-28s %s" % (g["enr"], "、".join(g["tfs"]), g["family"]))
