@@ -42,7 +42,43 @@ EXPR_CUT = 1.0
 N_NULL = 500
 NULL_SEED = 0
 G1_POS_MEDIAN, G1_POS_FRAC, G1_NEG_MEDIAN = -0.5, 0.90, -0.25
-S234_RHO_MAFK = 0.094        # 步驟 234 的 MAFK 單獨版（V7 的比較基準）
+S234_RHO_MAFK = 0.094        # 步驟 234 的 MAFK 單獨版（V7 的比較基準，註冊寫定）
+S234_JSON = f"{RES}/234_mafg_dossier.json"   # 合併版的原始數字從這裡讀，不寫死
+
+
+def _s234_replication(rho_comb):
+    """把本步驟的合併版與步驟 234 的合併版並排。
+
+    **為什麼要有這一段**：預先註冊把「兩個旁系合計」寫成從未做過的檢定，
+    而 234 的 S3 其實做過了。錯誤留在已提交的註冊裡改不掉，
+    所以在輸出裡把它說清楚，並把它當成複驗來報。
+    """
+    try:
+        with open(S234_JSON, encoding="utf-8") as fh:
+            s3 = json.load(fh)["S3_family_redundancy"]
+    except (OSError, KeyError, ValueError):
+        return {"status": "讀不到 results/234_mafg_dossier.json 的 S3"}
+    r234 = float(s3["spearman_r"])
+    return {
+        "prereg_said": ("步驟 234 只測過 `MAFK` 單獨（ρ = +0.094）——"
+                        "**這句是錯的**，見下"),
+        "step234_combined_rho": r234,
+        "step234_combined_empirical_p": float(s3["empirical_p"]),
+        "step234_null": {"n": int(s3["null_n"]), "matched": False,
+                         "note": "999 個隨機基因，未依表現量配對"},
+        "step234_method": "把 MAFF 與 MAFK 的 log2(TPM+1) **直接相加**",
+        "this_step_method": "先轉回線性 TPM 相加、再取 log2(x+1)（容量相加）",
+        "this_step_rho": float(rho_comb),
+        "abs_difference": abs(float(rho_comb) - r234),
+        "reading": ("所以本步驟的 Q2 **不是新檢定，是換算法重測**。"
+                    "兩種算法差 %.4f，所以那個相關不是「把 log 相加」造成的假象 ——"
+                    "這是複驗，而複驗的價值在於它本來可能不一致。"
+                    % abs(float(rho_comb) - r234)),
+        "what_this_changes_about_P3": ("P3 預測「合併版 > MAFK 單獨版」，而 234 的"
+                                       "自有數字（合併 0.0776 < MAFK 0.0936）"
+                                       "**本來就已經指向判否**。"
+                                       "所以 P3 不是一個未知問題，是我沒去讀自己的舊結果。"),
+    }
 V7_FRACTION = 0.10
 
 _SYS_CA = "/etc/ssl/certs/ca-certificates.crt"
@@ -377,6 +413,13 @@ def main():
         "rho_combined": rho_comb, "rho_MAFK_only": rho_mafk,
         "rho_MAFF_only": rho_maff,
         "step234_rho_MAFK": S234_RHO_MAFK,
+        # **預先註冊寫錯了一件事，照實記在這裡。** 註冊第 2 節說「步驟 234 只測過
+        # `MAFK` 單獨」。不對：234 的 S3 **已經**測過兩個旁系合計（ρ = +0.07756、
+        # 經驗 p = 0.0190），只是它把 log2(TPM+1) **直接相加**，而本步驟是先轉回
+        # 線性 TPM 相加再取 log（容量相加）。所以本步驟的 Q2 不是新檢定，
+        # 是**換算法重測**，而兩者差 0.0005 —— 這反而是一次有用的複驗：
+        # 那個相關不是「把 log 相加」造成的假象。
+        "replication_of_step234": _s234_replication(rho_comb),
         "null": {"n": int(len(null_rho)),
                  "sd": float(null_rho.std(ddof=1)) if len(null_rho) > 2 else None,
                  "mean": float(null_rho.mean()) if len(null_rho) else None,

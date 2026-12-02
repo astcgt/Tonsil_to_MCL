@@ -215,6 +215,22 @@
     "rho_MAFK_only": 0.09355480674686655,
     "rho_MAFF_only": 0.047874137948031525,
     "step234_rho_MAFK": 0.094,
+    "replication_of_step234": {
+      "prereg_said": "步驟 234 只測過 `MAFK` 單獨（ρ = +0.094）——**這句是錯的**，見下",
+      "step234_combined_rho": 0.07755517687238353,
+      "step234_combined_empirical_p": 0.01901901901901902,
+      "step234_null": {
+        "n": 999,
+        "matched": false,
+        "note": "999 個隨機基因，未依表現量配對"
+      },
+      "step234_method": "把 MAFF 與 MAFK 的 log2(TPM+1) **直接相加**",
+      "this_step_method": "先轉回線性 TPM 相加、再取 log2(x+1)（容量相加）",
+      "this_step_rho": 0.07799978657570365,
+      "abs_difference": 0.00044460970332012295,
+      "reading": "所以本步驟的 Q2 **不是新檢定，是換算法重測**。兩種算法差 0.0004，所以那個相關不是「把 log 相加」造成的假象 ——這是複驗，而複驗的價值在於它本來可能不一致。",
+      "what_this_changes_about_P3": "P3 預測「合併版 > MAFK 單獨版」，而 234 的自有數字（合併 0.0776 < MAFK 0.0936）**本來就已經指向判否**。所以 P3 不是一個未知問題，是我沒去讀自己的舊結果。"
+    },
     "null": {
       "n": 500,
       "sd": 0.036144377381996114,

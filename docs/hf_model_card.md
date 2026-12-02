@@ -109,7 +109,21 @@ so a reader can recompute ipSAE, ipTM, pDockQ, pDockQ2 and LIS from them directl
   signal was retracted after peak accessibility explained it, and its gained coupling failed two
   chromatin tests. Of the four interface residues we first called critical, only **L79** is ranked
   critical by two methods.
-- The study's own report carries a test record of 201 entries, each with its verdict, including the
+- **The binder is a small-Maf-family binder, and the selectivity question it was built around was
+  the wrong one.** Measured affinities (`Reinke et al.`, *Science* 2013) show small Mafs never pair
+  with the Jun family (0/4), the Fos family (0/3) or the large Mafs (0/4), while pairing with their
+  own partners in every case (small Maf 3/3, BACH 4/4, NFE2-like 8/8). The design was scored for
+  months on its margin against AP-1, which costs nothing; not crossing to `NFE2L2` and `BACH1` is
+  the hard half. Targeting the extended homology region instead does not help: that surface is
+  shared across the whole Maf family (identity to large Mafs 0.6667, the same as within the small
+  Mafs).
+- **Family-level toxicity, stated at the family level.** 93.5% of 1,178 DepMap lines depend on none
+  of the three small Mafs individually, but that is single-knockout data and says nothing about
+  blocking three at once. 93.25% of lines express all three, in 34 of 34 lineages, so there is no
+  tumour-specific window at the target level — tumour specificity has to come from delivery. In
+  mice, losing all three is embryonic lethal (PMID 22158967); the `Mafg`/`Mafk` compound knockout
+  has multiple defects including thrombocytopenia (PMID 36092713).
+- The study's own report carries a test record of 224 entries, each with its verdict, including the
   authors' own conclusions that were withdrawn. Read that section before building on any single
   number here.
 
@@ -218,7 +232,20 @@ ipSAE、ipTM、pDockQ、pDockQ2 與 LIS。
   「MafG 為可成藥樞紐」這一主張則較弱：其接觸訊號在被 peak 可及性解釋之後已撤回，
   其獲得的協同性在兩項染色質檢定中均未通過。我們最初認定為關鍵的四個介面殘基中，
   僅 **L79** 被兩種方法同時列為關鍵。
-- 本研究的報告載有 201 項檢定紀錄，每一項都標明判定，其中包含作者自己撤回的結論。
+- **這是 small Maf 家族結合劑，而且它當初圍繞的那個選擇性問題問錯了方向。**
+  實測親和力（`Reinke et al.`, *Science* 2013）顯示小 Maf 與 Jun 家族（0/4）、
+  Fos 家族（0/3）、大 Maf（0/4）**從不配對**，而與自己的夥伴則全部配對
+  （小 Maf 之間 3/3、BACH 4/4、NFE2 類 8/8）。這個設計長期以來是用「對 AP-1 的邊際」
+  評分的，而那一側不花成本；難的那一半是**不交叉到 `NFE2L2` 與 `BACH1`**。
+  改打 extended homology region 也幫不上：那塊面是整個 MAF 家族共有的
+  （對大 MAF 的同一性 0.6667，與小 MAF 彼此之間相同）。
+- **毒性要按家族講。** 1,178 株 DepMap 細胞株裡，93.5% 對三個小 Maf**個別**都不依賴，
+  但那是單基因剔除的資料，對「同時阻斷三個」沒有發言權。
+  93.25% 的細胞株同時表現三個、34 個譜系全部如此，
+  所以**標的層面沒有腫瘤專一的窗口**，腫瘤專一性只能靠遞送取得。
+  小鼠層級：三個全部剔除為胚胎致死（PMID 22158967）、
+  `Mafg`／`Mafk` 複合剔除有多重缺陷含血小板低下（PMID 36092713）。
+- 本研究的報告載有 224 項檢定紀錄，每一項都標明判定，其中包含作者自己撤回的結論。
   在引用本倉庫任何單一數字之前，建議先閱讀該節。
 
 ### 原始資料來源
