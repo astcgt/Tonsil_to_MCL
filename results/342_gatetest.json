@@ -1,0 +1,151 @@
+{
+  "what": "步驟 342 每一道守門的可失敗性實測（合成結構，零 GPU）",
+  "synthetic_structure_recipe": "理想 α 螺旋：每殘基上升 1.5 Å、半徑 2.3 Å、轉 100°；反平行＝第二條軸向反轉；非螺旋＝上升改 3.4 Å",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "what": "把註冊序列表改掉",
+      "expected": "VOID_sequence_mismatch_vs_prereg",
+      "got": "VOID_sequence_mismatch_vs_prereg",
+      "pass": true,
+      "detail": {
+        "mismatches": {
+          "D_1ASN": {
+            "derived": "NIVELEQDIDHLKDEVEKLLKENGENDKSLHLLKKQLSTL",
+            "prereg": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        },
+        "rc": 1
+      }
+    },
+    {
+      "scenario": 2,
+      "what": "把定框整體位移兩個殘基",
+      "expected": "VOID_register_readout_invalid",
+      "got": "VOID_register_readout_invalid",
+      "pass": true,
+      "detail": {
+        "crystal_min_seen": null,
+        "per_copy": [
+          {
+            "copy": "A-B",
+            "aa_register_fraction": null,
+            "n_scored": 0
+          },
+          {
+            "copy": "E-F",
+            "aa_register_fraction": null,
+            "n_scored": 0
+          }
+        ],
+        "resolution_scan": {
+          "-3": 0.0,
+          "-2": null,
+          "-1": 1.0,
+          "0": 1.0,
+          "1": null,
+          "2": null,
+          "3": 0.0
+        },
+        "rc": 1
+      }
+    },
+    {
+      "scenario": 3,
+      "what": "全部做成反平行（含天然那格）",
+      "expected": "VOID_orientation_ruler_or_model_invalid",
+      "got": "VOID_orientation_ruler_or_model_invalid",
+      "pass": true,
+      "detail": {
+        "G1": {
+          "AF3": {
+            "cos_median": -0.9969129094747601,
+            "call": "antiparallel",
+            "band": 0.2,
+            "pass": false
+          },
+          "Chai-1": {
+            "cos_median": -0.9969129094747601,
+            "call": "antiparallel",
+            "band": 0.2,
+            "pass": false
+          },
+          "pass": false
+        },
+        "rc": 0
+      }
+    },
+    {
+      "scenario": 4,
+      "what": "每格只給 10 個樣本",
+      "expected": "VOID_insufficient_samples",
+      "got": "VOID_insufficient_samples",
+      "pass": true,
+      "detail": {
+        "n_cells_short": 24,
+        "rc": 0
+      }
+    },
+    {
+      "scenario": 5,
+      "what": "對判定函式餵一個 iptm 欄位",
+      "expected": "VOID_confidence_score_leaked",
+      "got": "VOID_confidence_score_leaked",
+      "pass": true,
+      "detail": {
+        "offending": [
+          "iptm"
+        ],
+        "rc": 1
+      }
+    },
+    {
+      "scenario": 6,
+      "what": "天然平行、D_4ASN 反平行、樣本足",
+      "expected": "真判定且每格方向判定與合成事實相符",
+      "got": "cofold_geometry_measured（判錯 0 格）",
+      "pass": true,
+      "detail": {
+        "wrong_cells": [],
+        "G1_pass": true,
+        "helix_power": {
+          "AF3": {
+            "natural": 1.0,
+            "scrambled": 0.0,
+            "contrast": 1.0,
+            "min_contrast": 0.1,
+            "powered": true
+          },
+          "Chai-1": {
+            "natural": 1.0,
+            "scrambled": 0.0,
+            "contrast": 1.0,
+            "min_contrast": 0.1,
+            "powered": true
+          }
+        },
+        "G2": {
+          "AF3": {
+            "natural": 0.0,
+            "scrambled": 0.0,
+            "gap": 0.0,
+            "min_gap": 0.15,
+            "pass": false
+          },
+          "Chai-1": {
+            "natural": 0.0,
+            "scrambled": 0.0,
+            "gap": 0.0,
+            "min_gap": 0.15,
+            "pass": false
+          },
+          "pass": false
+        },
+        "rc": 0
+      }
+    }
+  ],
+  "n_pass": 6,
+  "n_total": 6,
+  "pass": true
+}
