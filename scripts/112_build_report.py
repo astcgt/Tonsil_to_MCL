@@ -196,6 +196,11 @@ def build(tpl, lang):
         sys.exit("could not pin <html lang> / <body data-lang>")
     html = re.sub(r"<title>.*?</title>", "<title>%s</title>" % title, html, count=1, flags=re.S)
 
+    # 出處標記（data-src／data-verdict）只存在樣板裡：它是給閘門看的，
+    # 不是給讀者看的，也不該把內部列號帶進公開檔。屬性不影響版面，
+    # 所以剝掉之後 113／114 的頁數判定不變。
+    html = re.sub(r' data-(?:src|verdict)="[^"]*"', "", html)
+
     bal = Balance()
     bal.feed(html)
     if bal.errors or bal.stack:
@@ -393,10 +398,28 @@ def check_conclusion_audits():
         sys.exit("結論稽核未齊備，報告不建置：\n%s%s" % (r.stdout, r.stderr))
 
 
+def check_claim_provenance():
+    """建置期閘門：交件版每個帶數字的主張都要指得出出處，而出處不能已被推翻。
+
+    出處：第 185 列與第 198 列是同一個缺口的兩次發作 ——「交件版的某句話是否仍與
+    長版一致」沒有任何閘門在看，而交件版是外部讀者唯一會讀的那一份。
+    判定邏輯在 `scripts/115_claim_provenance.py`（本支只呼叫，不複製規則）。
+    """
+    tool = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "115_claim_provenance.py")
+    if not os.path.exists(tool):
+        sys.exit("missing scripts/115_claim_provenance.py, which this gate needs")
+    r = subprocess.run([sys.executable, "-I", tool, "--check"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        sys.exit("交件版的出處對不上，報告不建置：\n%s%s" % (r.stdout, r.stderr))
+
+
 def main():
     tpl = open(TPL).read()
     check_no_traces()
     check_conclusion_audits()
+    check_claim_provenance()
     total, tally = count_verdicts()
     check_quoted(total, tally)
     check_story_count()
