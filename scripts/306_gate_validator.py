@@ -112,6 +112,34 @@ def shape(v):
     crit = gap_crit(len(v))
     ratio = (gap / msd) if (np.isfinite(gap) and np.isfinite(msd) and msd > 0) \
         else float("nan")
+
+    # **主群變異為 0 的兩種情形必須分開**（D-024，負責人 2026-12-02 核准修）。
+    # 舊版兩種都讓 ratio 變 nan、`suspected_multimodal` 回 False，
+    # 於是 `shape([1,1,1,1,5,5,5,5])` 這種**完美雙峰**被判成非多峰。
+    # 這不是純理論：同 seed 的 AF3 `contact_probs` 逐位元相同，
+    # 而被量化很粗的指標（`iptm` 只存兩位小數）會讓多數值落在同一點上。
+    #   ① 主群是一個尖峰（msd == 0）**而且** gap > 0
+    #      → 分離在 sd 單位上是無限大 → **確定多峰**。
+    #   ② 全部值相同（gap == 0）→ 退化，**形狀判定不適用**，
+    #      交給稽核 A5 的「sd = 0」那一關擋。
+    #   ③ 主群點數 ≤ 2（msd 是 nan）→ 估不出 sd → **不適用**。
+    spike_with_gap = bool(np.isfinite(gap) and gap > 0
+                          and np.isfinite(msd) and msd == 0)
+    all_identical = bool(np.isfinite(gap) and gap == 0)
+    too_few_in_main = bool(not np.isfinite(msd)) and not all_identical
+    multimodal = bool((np.isfinite(ratio) and np.isfinite(crit) and ratio > crit)
+                      or spike_with_gap)
+    if all_identical:
+        verdict, why = "不適用", "全部值相同（退化），形狀判定不適用；由 A5 的 sd = 0 擋"
+    elif spike_with_gap:
+        verdict, why = "是", "主群是單一尖峰（主群 sd = 0）而且有正的間隔 → 分離無限大"
+    elif too_few_in_main:
+        verdict, why = "不適用", "主群點數 ≤ 2，估不出 sd"
+    elif not np.isfinite(crit):
+        verdict, why = "不適用", "n < 6，臨界值未定義"
+    else:
+        verdict = "是" if multimodal else "否"
+        why = "間隔／主群 sd = %.4f，臨界值 %.4f" % (ratio, crit)
     return {"n": int(len(v)), "sd": sd, "max_gap": gap,
             "gap_over_sd": ((gap / sd) if (np.isfinite(gap) and sd > 0)
                             else float("nan")),
@@ -119,8 +147,11 @@ def shape(v):
             "main_n": int(len(main)), "main_sd": msd,
             "power_note": ("相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時"
                            "本檢定沒有檢定力"),
-            "suspected_multimodal": bool(np.isfinite(ratio) and np.isfinite(crit)
-                                         and ratio > crit)}
+            # 三態判定（新增）：舊的布林欄位保留，但尖峰＋間隔的情形現在回 True
+            "shape_verdict": verdict, "shape_verdict_why": why,
+            "degenerate_all_identical": all_identical,
+            "spike_main_cluster": spike_with_gap,
+            "suspected_multimodal": multimodal}
 
 
 def validate_gate(name, null, quantum=None, threshold_in_sd=None,
@@ -286,9 +317,40 @@ def chai_vals(root, t, b):
     return np.array(out)
 
 
+# D-024 的常駐檢定：主群變異為 0 的三種情形（負責人 2026-12-02 核准修）。
+# 舊版把前兩種都判成「非多峰」，於是 `[1,1,1,1,5,5,5,5]` 這種完美雙峰被漏掉。
+SHAPE_CASES = [
+    ("完美雙峰：主群尖峰＋間隔", [1, 1, 1, 1, 5, 5, 5, 5], "是"),
+    ("全部值相同（退化）", [3] * 8, "不適用"),
+    ("主群尖峰＋微小間隔（量化資料的形狀）", [1] * 7 + [1.0001], "是"),
+    ("乾淨單峰", [0.1, 0.2, 0.25, 0.3, 0.31, 0.35, 0.4, 0.42, 0.5, 0.55], "否"),
+    ("n < 6", [1, 2, 3], "不適用"),
+]
+
+
+def selftest_shape():
+    """回傳 (失敗數, 總數)。三態判定的正反對照。"""
+    bad = 0
+    print("--- shape() 的零變異情形（D-024）---")
+    for title, v, want in SHAPE_CASES:
+        r = shape(v)
+        ok = (r["shape_verdict"] == want)
+        if not ok:
+            bad += 1
+        print("%s %-38s 判「%s」（預期「%s」）｜主群sd %s｜間隔 %s"
+              % ("  ok " if ok else "FAIL", title, r["shape_verdict"], want,
+                 r["main_sd"], r["max_gap"]))
+    # **量化資料會被判「是」，而那是刻意的**：粗量化的指標本來就不該用 sd 當尺度，
+    # 讓守門逼作者寫出這件事是對的（步驟 323 當初是靠人工察覺的）。
+    print("     註：第 3 列示範量化資料會判「是」—— 刻意如此，"
+          "因為粗量化的 sd 本來就不是可用的尺度（V2 也會獨立擋）")
+    return bad, len(SHAPE_CASES)
+
+
 def selftest():
     AF3 = "/var/tmp/af3_290/out"
     rows = []
+    n_shape_bad, n_shape_tot = selftest_shape()
 
     # 第 134 列：ranking_score 的雜訊尺度（複合分數）
     rs = af3_vals(AF3, "MAFG", "CTRLNEG_scram", "ranking_score")
