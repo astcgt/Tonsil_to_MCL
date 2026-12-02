@@ -308,7 +308,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="en">2.6 From a DNA site to a protein target</h3>
   
 
-  <p lang="en">A seven-letter site is not a drug target. The proteins that read it are, but AP-1 and BACH1 family members are mutually redundant — knock out one and another takes over. They share one requirement: at a MARE, the small Maf protein <b>MafG</b> is the obligate partner. MafG is therefore the single point where the whole set converges, and the reason the axis is reachable at all. Two independent sources pick out the same residues: a structure-blind language model ranked MafG's least-changeable positions, and fourteen of the fifteen DNA-binding residues computed from the co-crystal are in its top twenty (interface constraint percentile 17.3 against a whole-protein baseline of 50, p = 8.3 &times; 10<sup>-11</sup>). The agreement is over <i>which</i> positions matter and not over how damaging a given substitution is, where the two disagree outright (Spearman &minus;0.10, p = 0.71).</p>
+  <p lang="en">A seven-letter site is not a drug target. The proteins that read it are, but AP-1 and BACH1 family members are mutually redundant — knock out one and another takes over. They share one requirement: at a MARE, the small Maf protein <b>MafG</b> is the obligate partner. MafG is therefore the single point where the whole set converges, and the reason the axis is reachable at all. Two independent sources pick out the same residues: a structure-blind language model put fourteen of the fifteen DNA-binding residues computed from the co-crystal in its top twenty (p = 8.3 &times; 10<sup>-11</sup>), though the two disagree on how damaging a given substitution is (Spearman &minus;0.10).</p>
   
 
   <p lang="en">Two independent kinds of evidence point at the same residues. A protein language model (ESM-2; 7 proteins, &gt;60,000 variants) measures evolutionary constraint from sequence alone, knowing nothing about structure; the co-crystal 7X5E measures the interface from coordinates, knowing nothing about evolution. For MafG, the median constraint percentile of the 34 interface residues is <b>17.3</b> against <b>59.6</b> elsewhere (<i>p</i> = 8.3 × 10<sup>−11</sup>); for FSP1, 26.5 against 56.3 (<i>p</i> = 2.1 × 10<sup>−11</sup>). Those positions are also poor ground for resistance: the MafG interface tolerates <b>10.5%</b> of substitutions against 42.4% across the whole protein.</p>
@@ -340,7 +340,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
     </tbody>
   </table>
 
-  <p lang="en">The design beats the protein's own natural partner on interface confidence (<i>p</i> = 3.5 × 10<sup>−4</sup> against scrambled controls) — the single most encouraging number here, and the one most in need of a wet-lab test.</p>
+  <p lang="en">The design beats the protein's own natural partner on interface confidence (<i>p</i> = 3.5 × 10<sup>−4</sup> against scrambled controls) — the single most encouraging number here, and the one most in need of a wet-lab test. A second model does not support this. Re-scored on AlphaFold 3 with ipTM under a rule registered before the re-analysis and with no new computation, the design clears one of six AP-1 selectivity margins, binding five off-target factors better than their own natural partners (by 0.043 to 0.154); the positive control passes and both metrics agree.</p>
   
 
   <div class="seq">LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEAPLHRVRRRPL</div>
@@ -353,12 +353,12 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="en">2.8 What the test record holds, and what we still cannot explain</h3>
   
 
-  <p lang="en">One hundred and ninety-seven tests are recorded one per row, each with its verdict: 41 published conclusions of our own withdrawn or corrected, 57 hypotheses rejected, 50 artefacts fixed, 41 claims upheld under challenge, 8 undecided. What held is listed as precisely as what failed.</p>
+  <p lang="en">One hundred and ninety-eight tests are recorded one per row, each with its verdict: 42 published conclusions of our own withdrawn or corrected, 57 hypotheses rejected, 50 artefacts fixed, 41 claims upheld under challenge, 8 undecided. What held is listed as precisely as what failed.</p>
   
 
   <table class="tight">
     <caption><b lang="en">Table 5 | Selected rejected hypotheses.</b>
-      <span lang="en">The full list of 197 is in the repository report.</span></caption>
+      <span lang="en">The full list of 198 is in the repository report.</span></caption>
     <thead><tr>
       <th style="width:30%"><span lang="en">Hypothesis</span></th>
       <th style="width:70%"><span lang="en">How it died</span></th>

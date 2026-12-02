@@ -309,7 +309,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="zh-Hant">2.6 從 DNA 位點到蛋白質標的</h3>
 
   
-  <p lang="zh-Hant">七個字母的位點不是藥物標的，讀取它的蛋白質才是；但 AP-1 與 BACH1 家族成員彼此冗餘，敲除其中一個，另一個即可替代。它們共有一項要求：在 MARE 上，small Maf 蛋白 <b>MafG</b> 是必要夥伴。MafG 因此成為整組蛋白唯一收斂的一點，也是這條軸線得以成為可及標的的原因。兩個互不相干的來源挑出同一組殘基：一個看不到結構的語言模型排出 MafG 最不可變動的位置，而共結晶算出的 15 個 DNA 結合殘基裡有 14 個落在它的前 20 名（介面約束百分位 17.3，全蛋白質基準 50，p = 8.3 &times; 10<sup>-11</sup>）。這個一致只在「<i>哪些</i>位置重要」這一層，不在「某個取代有多傷」—— 後者兩者完全不一致（Spearman &minus;0.10，p = 0.71）。</p>
+  <p lang="zh-Hant">七個字母的位點不是藥物標的，讀取它的蛋白質才是；但 AP-1 與 BACH1 家族成員彼此冗餘，敲除其中一個，另一個即可替代。它們共有一項要求：在 MARE 上，small Maf 蛋白 <b>MafG</b> 是必要夥伴。MafG 因此成為整組蛋白唯一收斂的一點，也是這條軸線得以成為可及標的的原因。兩個互不相干的來源挑出同一組殘基：一個看不到結構的語言模型把共結晶算出的 15 個 DNA 結合殘基中的 14 個排進前 20 名（p = 8.3 &times; 10<sup>-11</sup>），但兩者對「某個取代有多傷」完全不一致（Spearman &minus;0.10）。</p>
 
   
   <p lang="zh-Hant">兩種彼此獨立的證據指向同一組殘基。蛋白質語言模型（ESM-2；7 個蛋白質、超過 60,000 個變異）僅自序列測量演化約束，對結構一無所知；共結晶 7X5E 僅自座標測量介面，對演化一無所知。對 MafG 而言，34 個介面殘基的約束度中位百分位為 <b>17.3</b>，其餘位置為 <b>59.6</b>（<i>p</i> = 8.3 × 10<sup>−11</sup>）；FSP1 則為 26.5 對 56.3（<i>p</i> = 2.1 × 10<sup>−11</sup>）。這些位置也不利於抗藥性的產生：MafG 介面僅容許 <b>10.5%</b> 的取代，全蛋白質平均為 42.4%。</p>
@@ -341,7 +341,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   </table>
 
   
-  <p lang="zh-Hant">此設計在介面信心上優於該蛋白質自身的天然夥伴（對亂序對照 <i>p</i> = 3.5 × 10<sup>−4</sup>）。這是全報告中最具前景的數字，也是最需要濕實驗檢驗的數字。</p>
+  <p lang="zh-Hant">此設計在介面信心上優於該蛋白質自身的天然夥伴（對亂序對照 <i>p</i> = 3.5 × 10<sup>−4</sup>）。這是全報告中最具前景的數字，也是最需要濕實驗檢驗的數字。第二個模型並不支持這一點。在 AlphaFold 3 上以 ipTM 重新評分（規則在重新分析之前註冊、零新運算），六個 AP-1 選擇性邊際只過一個 —— 設計比五個脫靶因子自己的天然夥伴更會結合它們（差 0.043–0.154）；陽性對照通過，兩個指標一致。</p>
 
   <div class="seq">LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEAPLHRVRRRPL</div>
 
@@ -354,11 +354,11 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="zh-Hant">2.8 檢定紀錄的內容，以及仍無法解釋者</h3>
 
   
-  <p lang="zh-Hant">倉庫內的報告逐列記錄 197 項檢定並標明判定：41 項是我們發表後又撤回或更正的自家結論、57 項是我們提出後被否決的假設、50 項是發現並修正的方法陷阱、41 項在受質疑後原結論維持、8 項檢定力不足。維持與失敗以同樣的精度列出。</p>
+  <p lang="zh-Hant">倉庫內的報告逐列記錄 198 項檢定並標明判定：42 項是我們發表後又撤回或更正的自家結論、57 項是我們提出後被否決的假設、50 項是發現並修正的方法陷阱、41 項在受質疑後原結論維持、8 項檢定力不足。維持與失敗以同樣的精度列出。</p>
 
   <table class="tight">
     <caption><b lang="zh-Hant">表 5 ｜ 部分被推翻的假設。</b>
-      <span lang="zh-Hant">完整的 197 項清單見倉庫內的報告。</span></caption>
+      <span lang="zh-Hant">完整的 198 項清單見倉庫內的報告。</span></caption>
     <thead><tr>
       <th style="width:30%"><span lang="zh-Hant">假設</span></th>
       <th style="width:70%"><span lang="zh-Hant">它如何被推翻</span></th>
