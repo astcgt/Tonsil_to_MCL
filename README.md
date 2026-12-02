@@ -77,7 +77,7 @@ The strongest remaining signal is not a known cancer gene. It is a seven-letter 
 
 | Finding | Evidence |
 |---|---|
-| MCL opens TGACTCA sites genome-wide | AP-1 enriched 1.28–1.42×, BACH1 1.38× (background matched for length and GC) |
+| MCL opens TGACTCA sites genome-wide | AP-1 enriched 1.28–1.42×, BACH1 1.38× on the same 285 peaks as FOS::JUNB — one observation, not two (background matched for length and GC) |
 | B-cell identity factors lose their sites | POU family 0.70–0.85× |
 | `SLC7A11` gains new elements absent from normal cells | Five candidates; **three open in both patients**, two only in M102. Expected expression 0.001, measured 0.206 |
 | The residual survives three independent re-derivations — and the fourth method is measuring something else | Scored on each method's **own tumour-cell term**, three of the four place `SLC7A11` in the top 180 of 4,012 genes at **every one of 11 seeds** (A #176, B #22–104, D #22–106), at 4–9× that method's own noise floor. ContrastiveVI does not detect it at all (1.32× its floor, 0.92× on held-out seeds) because its score is the sign-flipped non-tumour residual (ρ = 0.967 against it, −0.012 against its own tumour term) — and that non-tumour comparator is 819 cells, 790 of them (96.5%) from a single donor. The tell: ContrastiveVI ranks `CCND1`, the t(11;14) product that defines the disease, **in the bottom 50 of 4,012 on its own tumour term at all 11 seeds** (last of all at three of them), and #2 once the subtraction is applied. Declared on seeds 0–4, confirmed on 6 seeds never looked at |
@@ -177,7 +177,7 @@ LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEA
 
 ### The test record
 
-200 tests are recorded one per row, each carrying its verdict, of which 44 are conclusions of our own
+201 tests are recorded one per row, each carrying its verdict, of which 45 are conclusions of our own
 that we published and then withdrew or corrected. The rest are hypotheses we rejected, method
 artefacts we fixed, claims that were challenged and held, and tests that could not decide; the
 breakdown and the full table are in the report and the showcase page.
@@ -218,7 +218,7 @@ Massoni-Badosa *et al.* claim by claim, three pages on the extension above, one 
 |---|---|
 | `REPORT_assignment.html` | The report, English. Open it in a browser; print to PDF for a paper copy. |
 | `REPORT_assignment.zh.html` | The same report in Chinese. |
-| `REPORT_v3.md` | The long version, with all 200 entries of the test record (Chinese). |
+| `REPORT_v3.md` | The long version, with all 201 entries of the test record (Chinese). |
 
 Both HTML files are built from one bilingual source, `docs/report_template.html`, by
 `scripts/112_build_report.py`; `scripts/113_estimate_pages.py` checks that each language still
@@ -275,7 +275,7 @@ fits on five A4 pages.
 
 | 發現 | 證據 |
 |---|---|
-| MCL 在全基因組範圍開放 TGACTCA 位點 | AP-1 富集 1.28–1.42×、BACH1 1.38×（背景已就長度與 GC 含量配對） |
+| MCL 在全基因組範圍開放 TGACTCA 位點 | AP-1 富集 1.28–1.42×、BACH1 1.38× 命中與 FOS::JUNB 相同的 285 個 peak，是同一筆觀察而非兩筆（背景已就長度與 GC 含量配對） |
 | B 細胞身分因子的位點則流失 | POU 家族 0.70–0.85× |
 | `SLC7A11` 新生出正常細胞所無的調控元件 | 五個候選元件，其中**三個在兩位病人皆為開放**，兩個僅見於 M102。期望表現量 0.001，實測 0.206 |
 | 殘差可通過三種獨立重算的檢驗，而第四種方法所測量的是另一回事 | 改以各方法**自身的腫瘤項**評分後，四種方法中有三種在**全部 11 個種子**都把 `SLC7A11` 排進 4,012 個基因的前 180 名（A #176、B #22–104、D #22–106），且落在各自雜訊底的 **4–9 倍**。`ContrastiveVI` 則完全未偵測到它（1.32× 雜訊底，保留集 0.92×，低於自身雜訊底），原因是它的分數即為非腫瘤殘差的反號（兩者 ρ = 0.967，與自身腫瘤項則為 −0.012），而該非腫瘤比較組僅有 819 個細胞，其中 790 個（96.5%）來自**單一捐贈者**。最明確的證據是：`ContrastiveVI` 在自身腫瘤項上，把定義本疾病的 t(11;14) 產物 `CCND1` 在**全部 11 個種子都排在 4,012 名的倒數 50 名之內**（其中三次為最後一名），相減之後卻升至第 2 名。本結論宣告於種子 0–4，並在 6 個從未檢視過的種子上得到確認 |
@@ -369,7 +369,7 @@ LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEA
 
 ### 檢定紀錄
 
-報告逐列記錄 200 項檢定並標明判定，其中 44 項是我們自己發表後又撤回或更正的結論。
+報告逐列記錄 201 項檢定並標明判定，其中 45 項是我們自己發表後又撤回或更正的結論。
 其餘為我們提出後被否決的假設、發現並修正的方法陷阱、受質疑後維持的結論，以及檢定力不足者；
 逐類數目與完整表格見報告與展示頁。
 
@@ -408,7 +408,7 @@ GC 含量與 peak 寬度。每一次都得到表面乾淨而實際錯誤的結�
 |---|---|
 | `REPORT_assignment.html` | 報告英文版。以瀏覽器開啟；需紙本時列印為 PDF。 |
 | `REPORT_assignment.zh.html` | 同一份報告的中文版。 |
-| `REPORT_v3.md` | 加長版，含全部 200 項檢定紀錄（中文）。 |
+| `REPORT_v3.md` | 加長版，含全部 201 項檢定紀錄（中文）。 |
 
 兩份 HTML 均由同一份雙語來源 `docs/report_template.html` 透過 `scripts/112_build_report.py`
 產生；`scripts/113_estimate_pages.py` 則負責檢查兩種語言各自仍為恰好五頁 A4。

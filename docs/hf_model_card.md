@@ -78,7 +78,7 @@ so a reader can recompute ipSAE, ipTM, pDockQ, pDockQ2 and LIS from them directl
 
 ## Headline results these files support
 
-- MCL opens `TGACTCA` sites genome-wide: AP-1 enriched 1.28–1.42×, BACH1 1.38×, against a background
+- MCL opens `TGACTCA` sites genome-wide: AP-1 enriched 1.28–1.42×, BACH1 1.38× on the same peaks as FOS::JUNB (one observation, not two), against a background
   matched for **both length and GC content**. Without that matching, 503 motifs look significant; with
   it, 25 do.
 - `SLC7A11` gains five regulatory elements absent from normal B cells. Expected expression at the
@@ -109,7 +109,7 @@ so a reader can recompute ipSAE, ipTM, pDockQ, pDockQ2 and LIS from them directl
   signal was retracted after peak accessibility explained it, and its gained coupling failed two
   chromatin tests. Of the four interface residues we first called critical, only **L79** is ranked
   critical by two methods.
-- The study's own report carries a test record of 200 entries, each with its verdict, including the
+- The study's own report carries a test record of 201 entries, each with its verdict, including the
   authors' own conclusions that were withdrawn. Read that section before building on any single
   number here.
 
@@ -192,7 +192,7 @@ ipSAE、ipTM、pDockQ、pDockQ2 與 LIS。
 
 ### 這些檔案所支持的主要結果
 
-- MCL 在全基因組範圍開放 `TGACTCA` 位點：AP-1 富集 1.28–1.42×、BACH1 1.38×，背景**同時就長度與
+- MCL 在全基因組範圍開放 `TGACTCA` 位點：AP-1 富集 1.28–1.42×、BACH1 1.38×（與 FOS::JUNB 同一組 peak，是同一筆觀察），背景**同時就長度與
   GC 含量配對**。未做此層配對時有 503 個 motif 達到顯著；配對之後僅餘 25 個。
 - `SLC7A11` 新生出五個正常 B 細胞所無的調控元件。在分化配對的正常狀態下，其期望表現量為 0.001，
   而在腫瘤細胞中實測為 0.206。
@@ -218,7 +218,7 @@ ipSAE、ipTM、pDockQ、pDockQ2 與 LIS。
   「MafG 為可成藥樞紐」這一主張則較弱：其接觸訊號在被 peak 可及性解釋之後已撤回，
   其獲得的協同性在兩項染色質檢定中均未通過。我們最初認定為關鍵的四個介面殘基中，
   僅 **L79** 被兩種方法同時列為關鍵。
-- 本研究的報告載有 200 項檢定紀錄，每一項都標明判定，其中包含作者自己撤回的結論。
+- 本研究的報告載有 201 項檢定紀錄，每一項都標明判定，其中包含作者自己撤回的結論。
   在引用本倉庫任何單一數字之前，建議先閱讀該節。
 
 ### 原始資料來源
