@@ -1,0 +1,516 @@
+{
+  "prereg": "results/341_PREREGISTRATION.md",
+  "prereg_commit": "4088bcb",
+  "zero_gpu": true,
+  "representation": "兩邊都是 UniProt bZIP 標註的 C 端 40 殘基視窗（與 307／309／338 相同）",
+  "truth_source": "Reinke 2013 via Potapov 2015 S2 Data (CC-BY)",
+  "energy_sources": {
+    "a_a_prime": "Vinson, Acharya & Taparowsky, BBA 1759:4-12 (2006) Table 1",
+    "g_e_prime": "Krylov et al. via the same Table 1",
+    "helix_propensity": "Pace & Scholtz, Biophys J 75:422-427 (1998) abstract (19 residues, Ala = 0)"
+  },
+  "not_bCIPA": "不照抄 bCIPA 的擬合係數：Mason 2006 自述係數量級取決於所用的尺，Williams 1987 的表取不到逐字數值，InsiliCoil 2025 的係數與 Mason 不同且同頁兩式相差 273.15。本步驟的分數**不得**稱為 bCIPA，也不預測 Tm。",
+  "hp_table": {
+    "values": {
+      "A": 0.0,
+      "L": 0.21,
+      "R": 0.21,
+      "M": 0.24,
+      "K": 0.26,
+      "Q": 0.39,
+      "E": 0.4,
+      "I": 0.41,
+      "W": 0.49,
+      "S": 0.5,
+      "Y": 0.53,
+      "F": 0.54,
+      "V": 0.61,
+      "H": 0.61,
+      "N": 0.65,
+      "T": 0.66,
+      "C": 0.68,
+      "D": 0.69,
+      "G": 1.0
+    },
+    "no_value_for": [
+      "P"
+    ],
+    "flagged": {
+      "Y": "取回文字為「0. 53」（中間有空格），記為 0.53，待與 PDF 核對"
+    },
+    "domain_mismatch": "這張尺是對「暴露在螺旋中段」的殘基量的，而拉鍊核心 a／d 位是**埋藏**的 —— 預先註冊 V5 已把這一條列為已知錯配，所以 HP 只對整個視窗取平均，不單獨用在核心位。"
+  },
+  "models": {
+    "M0": "Σ a–a′（＝步驟 309 的 score_aa）",
+    "M1": "M0 ＋ Σ g↔e′（＝步驟 309 的 score_aa_ge）",
+    "M2": "M1 ＋ 兩條鏈各一份的視窗平均 HP 相加",
+    "M3": "M2 三項各給一個權重，10 折交叉驗證，只報 held-out"
+  },
+  "prereg_defect_P1_not_blind": {
+    "what": "預先註冊的 P1 寫「M1 的 AUC 高於 M0，六成」，但 M1 **就是**步驟 309 的 score_aa_ge，而它的 AUC 0.7695 早已在已提交的 results/309_coupling_benchmark.json 裡。",
+    "consequence": "P1 不是盲預測，判定一律記 `不適用（註冊時答案已在 repo 內）`。",
+    "repair": "改成第二道已知答案檢查：M1 必須重現 0.7695（容差 ±0.001）。註冊時沒想到這一點，是我的規格錯誤，記進誠實清單。",
+    "known_M1_auc": 0.7695443645083933,
+    "source": "results/309_coupling_benchmark.json G3_discrimination"
+  },
+  "coverage": {
+    "n_pairs_truth": 933,
+    "n_pairs_with_windows": 639,
+    "n_scorable": 602,
+    "n_binders": 185,
+    "n_nonbinders": 417,
+    "window_lengths": [
+      40
+    ]
+  },
+  "G3_hp_coverage": {
+    "min_required": 0.95,
+    "n_pairs_ok": 602,
+    "n_pairs_excluded": 0,
+    "min_coverage_seen": 1.0,
+    "median_coverage": 1.0,
+    "residues_without_hp_value_seen": {},
+    "pass": true
+  },
+  "no_rounding_why": "分數不捨入：M0 有 398 對同分，捨到 10 位會變成 452 對 —— 捨入造出 309 沒有的同分，已知答案就重現不了。數字見 rounding_counterexample。",
+  "rounding_counterexample": {
+    "m0_auc_unrounded": 0.8074340527577938,
+    "m0_auc_rounded_10dp": 0.8069349925465034,
+    "n_tied_pairs_unrounded": 398,
+    "n_tied_pairs_rounded_10dp": 452,
+    "why": "捨入造出 309 沒有的同分，所以已知答案重現不了 —— 故本步驟不捨入。"
+  },
+  "auc_implementation_crosscheck": {
+    "max_abs_diff": 0.0,
+    "note": "秩次法與 307 的 Mann-Whitney 實作比對；兩者相同才用快版做重抽樣"
+  },
+  "G4_all_models_reported": {
+    "registered_order": [
+      "M0",
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "all_present": true,
+    "note": "預先註冊 G4：四個模型全部報出，不得事後只報最好的"
+  },
+  "model_auc": {
+    "M0": {
+      "auc": 0.8074340527577938,
+      "ci95": [
+        0.7728073711271879,
+        0.8401191583029338
+      ],
+      "boot_used": 10000,
+      "n_pairs": 602,
+      "discriminates": true
+    },
+    "M1": {
+      "auc": 0.7695443645083933,
+      "ci95": [
+        0.7306536461679759,
+        0.8066067996709998
+      ],
+      "boot_used": 10000,
+      "n_pairs": 602,
+      "discriminates": true
+    },
+    "M2": {
+      "auc": 0.7702184198587076,
+      "ci95": [
+        0.731290878258017,
+        0.8072760505309762
+      ],
+      "boot_used": 10000,
+      "n_pairs": 602,
+      "discriminates": true
+    },
+    "M3": {
+      "auc": 0.8114978287640158,
+      "ci95": [
+        0.7775348097634104,
+        0.8439691793499973
+      ],
+      "boot_used": 10000,
+      "n_pairs": 602,
+      "discriminates": true
+    }
+  },
+  "M3_coefficients_full_fit": {
+    "features": [
+      "aa",
+      "ge",
+      "hp"
+    ],
+    "standardised_coef": [
+      -2.0540492887873962,
+      -0.004405740500165427,
+      -0.3044124975071859
+    ],
+    "intercept": -1.477538147827738,
+    "feature_sd": [
+      2.661307543840922,
+      1.5153376041850335,
+      0.04079190030517905
+    ],
+    "caveat": "這組係數是在全部資料上配適的，**不可**與 held-out AUC 並列當成效能；只用來看三項各佔多少權重。正號 = 該項越大越像會結合。"
+  },
+  "G1_known_answer": {
+    "M0": {
+      "observed": 0.8074340527577938,
+      "known": 0.8074340527577938,
+      "abs_diff": 0.0,
+      "tol": 0.001,
+      "pass": true
+    },
+    "M1": {
+      "observed": 0.7695443645083933,
+      "known": 0.7695443645083933,
+      "abs_diff": 0.0,
+      "tol": 0.001,
+      "pass": true
+    },
+    "source": "results/309_coupling_benchmark.json G3_discrimination",
+    "pass": true
+  },
+  "G2_null": {
+    "M0": {
+      "n": 1000,
+      "mean": 0.5008316935640676,
+      "sd": 0.025226172931668633,
+      "ci95": [
+        0.45136269362888065,
+        0.5511695508458099
+      ],
+      "contains_half": true,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 0.4831，臨界值 1.0210",
+      "max_gap": 0.011983926372415576,
+      "main_sd": 0.024807929802786163,
+      "gap_crit_95": 1.021043103693931,
+      "sd_nonzero": true
+    },
+    "M1": {
+      "n": 1000,
+      "mean": 0.5007102858253937,
+      "sd": 0.025689101149267105,
+      "ci95": [
+        0.4497961630695444,
+        0.5479269557327111
+      ],
+      "contains_half": true,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 0.7166，臨界值 1.0210",
+      "max_gap": 0.018283751377276558,
+      "main_sd": 0.025514154602190305,
+      "gap_crit_95": 1.021043103693931,
+      "sd_nonzero": true
+    },
+    "M2": {
+      "n": 1000,
+      "mean": 0.5007232160217772,
+      "sd": 0.02571779239456853,
+      "ci95": [
+        0.44980215827338127,
+        0.5476516624538207
+      ],
+      "contains_half": true,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 0.7590，臨界值 1.0210",
+      "max_gap": 0.019385572622982683,
+      "main_sd": 0.025541623036442484,
+      "gap_crit_95": 1.021043103693931,
+      "sd_nonzero": true
+    },
+    "M3": {
+      "n": 1000,
+      "mean": 0.49498391340981274,
+      "sd": 0.037824702528500675,
+      "ci95": [
+        0.41090057683582865,
+        0.5603684619871669
+      ],
+      "contains_half": true,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 0.2200，臨界值 1.0210",
+      "max_gap": 0.008296065850022738,
+      "main_sd": 0.03770295427802874,
+      "gap_crit_95": 1.021043103693931,
+      "sd_nonzero": true
+    },
+    "nshuf": 1000,
+    "pass": true
+  },
+  "V7_delta_auc_vs_M0": {
+    "M1": {
+      "delta_auc_point": -0.03788968824940053,
+      "ci95": [
+        -0.06716268095908315,
+        -0.008923477733564394
+      ],
+      "n_boot": 10000,
+      "verdict": "變差"
+    },
+    "M2": {
+      "delta_auc_point": -0.03721563289908614,
+      "ci95": [
+        -0.06667404431769712,
+        -0.008356429600970898
+      ],
+      "n_boot": 10000,
+      "verdict": "變差"
+    },
+    "M3": {
+      "delta_auc_point": 0.004063776006221986,
+      "ci95": [
+        -0.006358630503678949,
+        0.014450112364140162
+      ],
+      "n_boot": 10000,
+      "verdict": "沒有改善（區間含 0）"
+    }
+  },
+  "V7_rule": "預先註冊 V7：區間含 0 一律判「沒有改善」，不得因點估計較高就說有改善",
+  "V6_term_contributions": {
+    "mean_abs_aa": 2.0218438538205983,
+    "mean_abs_ge": 1.302325581395349,
+    "mean_abs_hp": 0.7557487541528238,
+    "sd_aa": 2.663520689789998,
+    "sd_ge": 1.5165977604146061,
+    "sd_hp": 0.040825822889257846,
+    "reading": "HP 項是『視窗平均』而 a–a′ 是『6 個位置相加』 —— 兩者量級本來就差一個數量級以上。這是註冊時定下的選擇，後果寫在 registered_spec_weakness。"
+  },
+  "registered_spec_weakness_hp_is_a_mean": {
+    "what": "註冊把 HP 定成視窗平均（除以 40），而 a–a′ 是 6 個位置的和。所以不加權相加時 HP 幾乎不可能改變排序。",
+    "why_it_was_registered_that_way": "bCIPA 也是用平均，但它乘一個很大的係數（Mason 189.8）。我拿掉係數卻留下平均，等於把 HP 縮小了約 40/2 倍。",
+    "how_it_is_handled": "M3 的配適權重就是在問這個；另有一個事後診斷（下方）用視窗總和。",
+    "recorded_as": "規格錯誤，記進誠實清單"
+  },
+  "Q2_rerank_338": {
+    "what": "把 g↔e′ 與 HP 加進去之後，步驟 338 的 4-Asn 冠軍還是冠軍嗎",
+    "winner_338": {
+      "scaffold": "NFE2L2",
+      "a_layer": "NNVNLN"
+    },
+    "n_designs": 31250,
+    "complete": true,
+    "margin_shift_is_constant_within_scaffold": {
+      "NFE2L2:M1-M0": {
+        "mean": 0.20000000000000012,
+        "max_abs_deviation_from_constant": 4.385380947269368e-15
+      },
+      "NFE2L2:M2-M0": {
+        "mean": 0.23941666666666678,
+        "max_abs_deviation_from_constant": 5.051514762044462e-15
+      },
+      "MAFG:M1-M0": {
+        "mean": 2.216666666666668,
+        "max_abs_deviation_from_constant": 4.884981308350689e-15
+      },
+      "MAFG:M2-M0": {
+        "mean": 2.256083333333334,
+        "max_abs_deviation_from_constant": 4.884981308350689e-15
+      }
+    },
+    "algebraic_reason": "邊際 = 平均(AP-1) − 平均(小 MAF)。binder 自己的 HP 對每個標的都一樣，**在相減時完全抵銷**；標的的 HP 與 g↔e′ 只跟標的和骨架有關，跟被設計的 6 個 a 位無關。所以新增兩項對**同一個骨架**內的每一條設計都加同一個常數 → 同骨架內的排序**完全不動**。兩個骨架拿到的常數不同，所以唯一會變的是『整個骨架相對另一個骨架』的位置，不是骨架內哪一條設計比較好。",
+    "ranking": {
+      "M0": {
+        "winner_rank_global": 1,
+        "winner_margin": 12.591666666666665,
+        "top1pct_cutoff_rank": 313,
+        "best_per_scaffold": {
+          "NFE2L2": {
+            "best_a_layer": "NNVNLN",
+            "best_margin": 12.591666666666665,
+            "best_n_asn": 4
+          },
+          "MAFG": {
+            "best_a_layer": "NNVNLN",
+            "best_margin": 12.591666666666665,
+            "best_n_asn": 4
+          }
+        }
+      },
+      "M1": {
+        "winner_rank_global": 21,
+        "winner_margin": 12.791666666666666,
+        "top1pct_cutoff_rank": 313,
+        "best_per_scaffold": {
+          "NFE2L2": {
+            "best_a_layer": "NNVNLN",
+            "best_margin": 12.791666666666666,
+            "best_n_asn": 4
+          },
+          "MAFG": {
+            "best_a_layer": "NNVNLN",
+            "best_margin": 14.808333333333332,
+            "best_n_asn": 4
+          }
+        }
+      },
+      "M2": {
+        "winner_rank_global": 21,
+        "winner_margin": 12.831083333333332,
+        "top1pct_cutoff_rank": 313,
+        "best_per_scaffold": {
+          "NFE2L2": {
+            "best_a_layer": "NNVNLN",
+            "best_margin": 12.831083333333332,
+            "best_n_asn": 4
+          },
+          "MAFG": {
+            "best_a_layer": "NNVNLN",
+            "best_margin": 14.847749999999998,
+            "best_n_asn": 4
+          }
+        }
+      }
+    },
+    "spearman_within_scaffold_M0_vs_M2": {
+      "NFE2L2": 0.9999996338246587,
+      "MAFG": 0.999999647572275
+    },
+    "spearman_within_scaffold_M0_vs_M2_rounded": {
+      "NFE2L2": 1.0,
+      "MAFG": 1.0
+    },
+    "tie_round_decimals": 9,
+    "n_designs_sharing_a_tied_margin": {
+      "NFE2L2": 13388,
+      "MAFG": 13388
+    },
+    "why_raw_spearman_is_not_exactly_one": "同骨架內有 {'NFE2L2': 13388, 'MAFG': 13388} 條設計的 M0 邊際與別人完全同分。平移常數的浮點殘渣（~5e-15）把這些同分打破成有序，所以原始 Spearman 差 1 大約 4e-7。捨到 9 位之後是 ['1.000000000000', '1.000000000000'] —— 那才是代數上該有的答案。",
+    "spearman_global_M0_vs_M2": 0.9641956972171617,
+    "top1pct_overlap": 0.6261980830670927,
+    "winner_still_in_top1pct_under_M2": true,
+    "reading": "註冊的目標函數（邊際）在**同一個骨架內看不到**新增的兩項，所以「加上穩定度項會把 4-Asn 冠軍擠掉」在這個目標函數下不可能成立 ——這不是實證結果，是代數結果。冠軍的全域排名會動（第 1 → 第 21），但那是另一個骨架整批被平移上去，不是它自己被穩定度扣分。要讓穩定度咬得住，必須把**絕對**分數放進目標函數，見下方事後診斷。",
+    "post_hoc_on_target_and_hp_sum": {
+      "added_after_seeing_result": true,
+      "why": "邊際抵銷掉 HP，所以換一個會受穩定度影響的量：**on-target 絕對分數** （小 MAF 側的 M2 分數，越負越穩定）。這**不是**註冊的判準。",
+      "M0_on_target": {
+        "winner_rank": 311,
+        "winner_score": -2.2166666666666663,
+        "best_a_layer": "IIVNLI",
+        "best_score": -2.716666666666667,
+        "best_n_asn": 1
+      },
+      "M2_on_target": {
+        "winner_rank": 3153,
+        "winner_score": -2.270916666666667,
+        "best_a_layer": "IIVNLL",
+        "best_score": -4.610416666666667,
+        "best_n_asn": 1
+      },
+      "hp_as_window_sum": {
+        "n_residues": 40,
+        "winner_hp_sum": 18.18,
+        "scaffold_native_a_layer_hp_sum": 16.32,
+        "difference": 1.8599999999999994,
+        "reading": "把 4 個 Asn 放進核心，整個視窗的 HP 總和上升這麼多 kcal/mol（正值 = 去穩定）。拿它跟邊際 +12.59 並排看，就知道這把尺為什麼不會自己擋下 4-Asn：量級差太多，而且邊際根本看不到它。"
+      }
+    },
+    "designs_csv": "results/341_stability_term_designs.csv.gz"
+  },
+  "Q3_absolute_free_energy": {
+    "can_we": false,
+    "why": [
+      "三張表全部是**相對**量：a–a′／g↔e′ 相對 A↔A，HP 相對 Ala。相對量相加還是相對量。",
+      "Tm 不等於 ΔG。要從 Tm 換到 ΔG 需要 ΔH 與濃度依賴性，我們兩個都沒有。",
+      "本專案沒有自己量到的任何熱力學資料可以錨定絕對值。",
+      "表格的 host 構築（A-RR34／B-EE34）不是我們的序列，截距不可移植。"
+    ],
+    "what_we_can_say": "只能說『在這把尺上誰比誰更可能結合』（AUC），不能說 Kd 或 ΔG。"
+  },
+  "predictions": {
+    "rows": [
+      {
+        "id": "P1",
+        "text": "M1 的 AUC 高於 M0",
+        "conf": 0.6,
+        "hit": null,
+        "observed": {
+          "M1": 0.7695443645083933,
+          "M0": 0.8074340527577938
+        },
+        "note": "不適用：註冊時這個數字已在已提交的 309 輸出裡，不是盲預測（見 prereg_defect_P1_not_blind）"
+      },
+      {
+        "id": "P2",
+        "text": "M2 的 AUC 高於 M1",
+        "conf": 0.5,
+        "hit": true,
+        "observed": {
+          "M2": 0.7702184198587076,
+          "M1": 0.7695443645083933,
+          "delta_vs_M0_verdict": "變差"
+        }
+      },
+      {
+        "id": "P3",
+        "text": "加上 HP 之後，338 的 4-Asn 冠軍掉出前 1%",
+        "conf": 0.85,
+        "hit": false,
+        "observed": {
+          "winner_rank_M2": 21,
+          "top1pct_cutoff_rank": 313
+        },
+        "note": "不中。同骨架內**代數上不可能中**（HP 在邊際相減時抵銷）；全域排名確實從第 1 掉到第 21，但那是另一個骨架整批被平移上去，不是穩定度扣了這條設計的分。"
+      },
+      {
+        "id": "P4",
+        "text": "重排後的冠軍 Asn 數 ≤ 2",
+        "conf": 0.7,
+        "hit": null,
+        "observed": {
+          "margin_objective_winner_n_asn": 4,
+          "post_hoc_on_target_winner_n_asn": 1
+        },
+        "note": "不適用：註冊沒寫清楚「重排」用哪個目標函數，而邊際目標函數下排序不變"
+      },
+      {
+        "id": "P5",
+        "text": "給不出絕對二聚化自由能",
+        "conf": 0.95,
+        "hit": true,
+        "observed": [
+          "三張表全部是**相對**量：a–a′／g↔e′ 相對 A↔A，HP 相對 Ala。相對量相加還是相對量。",
+          "Tm 不等於 ΔG。要從 Tm 換到 ΔG 需要 ΔH 與濃度依賴性，我們兩個都沒有。",
+          "本專案沒有自己量到的任何熱力學資料可以錨定絕對值。",
+          "表格的 host 構築（A-RR34／B-EE34）不是我們的序列，截距不可移植。"
+        ]
+      },
+      {
+        "id": "P6",
+        "text": "M3 的 held-out AUC 不超過 0.90",
+        "conf": 0.7,
+        "hit": true,
+        "observed": {
+          "M3_auc": 0.8114978287640158
+        }
+      }
+    ],
+    "n_hit": 3,
+    "n_miss": 1,
+    "n_not_applicable": 2
+  },
+  "verdict": {
+    "call": "stability_term_does_not_improve_discrimination",
+    "reason": "四個模型裡沒有一個的 ΔAUC 區間離開 0 的正側（變差：M1、M2），所以在這個表示法下補上 g↔e′ 與螺旋傾向**沒有**讓尺變好。",
+    "best_auc": {
+      "M0": 0.8074340527577938,
+      "M1": 0.7695443645083933,
+      "M2": 0.7702184198587076,
+      "M3": 0.8114978287640158
+    },
+    "cannot_claim": [
+      "不可以稱本步驟的分數為 bCIPA，也不可以說它預測 Tm。",
+      "不可以把 AUC 當成 Kd 或 ΔG 的預測值 —— AUC 是「有無」的區辨力。",
+      "不可以說任何設計「會摺疊」：本步驟只加了一個螺旋傾向項，那不是摺疊計算。",
+      "不可以給出絕對二聚化自由能（理由見 Q3_absolute_free_energy）。",
+      "不可以把本步驟的分數用在既有 17 條 90 殘基候選上 —— 它們是反平行的（步驟 316），而這類評分只對平行二聚體有效。",
+      "不可以把 Pace & Scholtz 的尺當成對埋藏的核心殘基有效（見 hp_table.domain_mismatch）。",
+      "不可以用本步驟復活任何既有候選的規格判定。",
+      "不可以把 Q2 的「排序不變」讀成「4 個 Asn 沒問題」——那是目標函數看不到穩定度，不是穩定度沒問題。"
+    ]
+  }
+}

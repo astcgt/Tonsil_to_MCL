@@ -1,0 +1,110 @@
+{
+  "what": "步驟 341 每一道守門的可失敗性實測",
+  "nshuf_used": 40,
+  "note": "情境 1–4 期待 VOID；情境 5 期待一個被量出來的非零偏離；情境 6 期待真判定",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "what": "把 I↔N 的耦合能改成 0",
+      "expected": "VOID_baseline_not_reproduced",
+      "got": "VOID_baseline_not_reproduced",
+      "pass": true,
+      "detail": {
+        "observed_M0_auc": 0.7731285242076609,
+        "known": 0.8074340527577938,
+        "rc": 1
+      }
+    },
+    {
+      "scenario": 2,
+      "what": "秩次法 AUC 整體偏 +0.01",
+      "expected": "VOID_auc_implementations_disagree",
+      "got": "VOID_auc_implementations_disagree",
+      "pass": true,
+      "detail": {
+        "max_abs_diff": 0.010000000000000009,
+        "rc": 1
+      }
+    },
+    {
+      "scenario": 3,
+      "what": "只把虛無附近的 AUC 推到 0.55 以上",
+      "expected": "VOID_null_not_centred",
+      "got": "VOID_null_not_centred",
+      "pass": true,
+      "detail": {
+        "crosscheck_passed": true,
+        "G2_M0_ci95": [
+          0.55,
+          0.5500857962278826
+        ],
+        "rc": 1
+      }
+    },
+    {
+      "scenario": 4,
+      "what": "把 HP 覆蓋強制壓到 0.50",
+      "expected": "VOID_hp_coverage_too_low",
+      "got": "VOID_hp_coverage_too_low",
+      "pass": true,
+      "detail": {
+        "n_pairs_ok": 0,
+        "rc": 1
+      }
+    },
+    {
+      "scenario": 5,
+      "what": "binder 的 HP 只加到小 MAF 側",
+      "expected": "平移不再是常數、收同分後的同骨架 Spearman < 1",
+      "got": "最大偏離 0.0333、Spearman 最小 0.999995577",
+      "pass": true,
+      "detail": {
+        "deviation": {
+          "NFE2L2:M1-M0": {
+            "mean": 0.20000000000000012,
+            "max_abs_deviation_from_constant": 4.385380947269368e-15
+          },
+          "NFE2L2:M2-M0": {
+            "mean": -0.19378333333333314,
+            "max_abs_deviation_from_constant": 0.033299999999997054
+          },
+          "MAFG:M1-M0": {
+            "mean": 2.216666666666668,
+            "max_abs_deviation_from_constant": 4.884981308350689e-15
+          },
+          "MAFG:M2-M0": {
+            "mean": 1.939383333333334,
+            "max_abs_deviation_from_constant": 0.033299999999999885
+          }
+        },
+        "spearman_within_scaffold_rounded": {
+          "NFE2L2": 0.9999955767802621,
+          "MAFG": 0.9999955767802621
+        },
+        "rc": 0
+      }
+    },
+    {
+      "scenario": 6,
+      "what": "不動任何東西",
+      "expected": "真判定 ＋ G1 逐位元重現 ＋ 收同分後同骨架 Spearman = 1",
+      "got": "stability_term_does_not_improve_discrimination（G1 逐位元 是）",
+      "pass": true,
+      "detail": {
+        "auc": 0.8074340527577938,
+        "spearman_within_scaffold_rounded": {
+          "NFE2L2": 1.0,
+          "MAFG": 1.0
+        },
+        "spearman_raw": {
+          "NFE2L2": 0.9999996338246587,
+          "MAFG": 0.999999647572275
+        },
+        "rc": 0
+      }
+    }
+  ],
+  "n_pass": 6,
+  "n_total": 6,
+  "pass": true
+}
