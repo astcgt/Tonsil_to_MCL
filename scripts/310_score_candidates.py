@@ -376,8 +376,14 @@ def main():
         d2_vals = [v["mean_sMAF"] for v in d2.values()]
         n_neg = sum(1 for v in d2_vals if v < 0)
 
+        V_ = _load("_m306", f"{BASE}/scripts/306_gate_validator.py")
+        d2_shape = V_.shape(d2_vals)
         out["diagnosis_of_G4_failure"] = {
             "added_at_implementation": True,
+            "D2_shape": {k: d2_shape[k] for k in
+                         ("n", "sd", "max_gap", "main_n", "main_sd",
+                          "gap_over_main_sd", "gap_crit_95", "shape_verdict",
+                          "shape_verdict_why")},
             "D1_calibrated_representation": {
                 "what": ("把天然 NRF2 換成這把尺被校準時用的表示法："
                          "UniProt bZIP 標註的 C 端 40 殘基視窗（NFE2L2）"),

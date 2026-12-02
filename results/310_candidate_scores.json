@@ -559,6 +559,17 @@
   },
   "diagnosis_of_G4_failure": {
     "added_at_implementation": true,
+    "D2_shape": {
+      "n": 15,
+      "sd": 1.7087992008994823,
+      "max_gap": 1.5833333333333333,
+      "main_n": 14,
+      "main_sd": 1.5113449686168987,
+      "gap_over_main_sd": 1.047631987541742,
+      "gap_crit_95": 2.3262959141611774,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 1.0476，臨界值 2.3263"
+    },
     "D1_calibrated_representation": {
       "what": "把天然 NRF2 換成這把尺被校準時用的表示法：UniProt bZIP 標註的 C 端 40 殘基視窗（NFE2L2）",
       "per_target": {
