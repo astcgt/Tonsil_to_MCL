@@ -329,7 +329,21 @@ def judge(outstem):
     out["H3_size_vs_loss"] = {k: {"size": v["size"],
                                   "binder_delta_tmpl": v["binder_delta_tmpl"]}
                               for k, v in MODULES.items()}
+    # **結論所繫的對比是「GFP 的損失 vs SPOP 的損失」**，不是「有無 template 的保留率差」
+    # ——後者只有 0.035、比值 0.053 落在 A8 下限之外，而本結論不是建立在它上面。
     out["V7_scale"] = {
+        "h1_contrast": {
+            "effect": abs(delta),
+            "known_detectable": abs(MODULES["SPOP"]["binder_delta_tmpl"]),
+            "what": ("GFP 讓黏合劑掉的量，以 SPOP 讓它掉的量為尺度"
+                     "（同一把尺、同一個條件、同一個黏合劑）"),
+            "ratio": abs(delta) / abs(MODULES["SPOP"]["binder_delta_tmpl"])},
+        "architecture_confound": {
+            "binder_offset": {"RNF4": 0, "SPOP": 0, "GFP": 0, "TRIM21": 244},
+            "note": ("**TRIM21 是四個構築裡唯一把黏合劑放在 C 端的**，而它的損失最大"
+                     "（−15.3194）。所以「損失隨大小」那個四點樣式本身混淆了架構；"
+                     "註冊第 7 節 V5① 已揭露這件事，但 H3 的表沒有重述。"
+                     "只比較三個同架構的構築：RNF4 +0.6013、SPOP −5.2642、GFP −0.8004")},
         "binder_plddt": {
             "effect": abs(delta), "known_detectable": out["H1_binder_delta"]["binder_sd_notmpl"],
             "what": "黏合劑 pLDDT 的變化，以同批格內 sd 為尺度",

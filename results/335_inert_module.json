@@ -1,0 +1,168 @@
+{
+  "prereg": "results/335_PREREGISTRATION.md",
+  "question": "黏合劑的損失追的是模組大小還是骨架身分 —— 用一個不相關、238 殘基、AFDB pLDDT 96.6 的結構域當對照",
+  "inert_assumption": "avGFP 在這個構築裡對泛素化系統是惰性的 —— 這是設計前提，本步驟不檢定它",
+  "construct_len": 347,
+  "gfp_len": 238,
+  "modules_reference": {
+    "RNF4": {
+      "size": 71,
+      "binder_delta_tmpl": 0.6013,
+      "afdb": 91.6,
+      "retention_notmpl": 0.939,
+      "retention_tmpl": 0.9341
+    },
+    "SPOP": {
+      "size": 213,
+      "binder_delta_tmpl": -5.2642,
+      "afdb": 90.0,
+      "retention_notmpl": 0.9068,
+      "retention_tmpl": 0.7493
+    },
+    "TRIM21": {
+      "size": 238,
+      "binder_delta_tmpl": -15.3194,
+      "afdb": 89.6,
+      "retention_notmpl": 0.682,
+      "retention_tmpl": null
+    },
+    "GFP": {
+      "size": 238,
+      "binder_delta_tmpl": -0.8004277777777702,
+      "afdb": 96.6,
+      "retention_notmpl": 0.8666484678905344,
+      "retention_tmpl": 0.83150208148502
+    }
+  },
+  "gates": {
+    "G3_coverage": {
+      "missing": [],
+      "pass": true
+    },
+    "G2_template_effective": {
+      "module_plddt_tmpl": 89.43368067226892,
+      "module_plddt_notmpl": 28.95548109243698,
+      "gain": 60.47819957983194,
+      "min_plddt": 60.0,
+      "min_gain": 10.0,
+      "afdb": 96.6,
+      "pass": true,
+      "sd": 0.4169077038080647,
+      "range": 1.7074369747898999,
+      "max_gap": 0.7160924369747761,
+      "main_sd": 0.3285767625592662,
+      "gap_over_main_sd": 2.179376384979789,
+      "gap_crit_95": 1.9780911115390203,
+      "multimodal": true,
+      "why": "本步驟的問題就是「模組從不清楚變清楚」，所以要證明轉變發生了"
+    },
+    "G5_denominator": {
+      "cell": "MAFG__M_R70A",
+      "same_as_steps": [
+        314,
+        327,
+        330,
+        333
+      ],
+      "n_iface_pos": 41
+    },
+    "G4_iface_support": {
+      "min": 10,
+      "observed": 41,
+      "pass": true
+    }
+  },
+  "rows": [
+    {
+      "cell": "GFP_MAFG_notmpl",
+      "condition": "notmpl",
+      "retention": 0.8666484678905344,
+      "parent_iface_contact": 0.8934756097560975,
+      "iface_contact": 0.7743292682926829,
+      "n_iface_pos": 41,
+      "n_seeds": 4,
+      "per_seed_range": 0.0021111111111110636,
+      "module_plddt": 28.95548109243698,
+      "binder_plddt": 76.54059444444445
+    },
+    {
+      "cell": "GFP_MAFG_tmpl",
+      "condition": "tmpl",
+      "retention": 0.83150208148502,
+      "parent_iface_contact": 0.8934756097560975,
+      "iface_contact": 0.7429268292682926,
+      "n_iface_pos": 41,
+      "n_seeds": 4,
+      "per_seed_range": 0.004111111111111121,
+      "module_plddt": 89.43368067226892,
+      "binder_plddt": 75.74016666666668
+    }
+  ],
+  "H1_binder_delta": {
+    "binder_plddt_notmpl": 76.54059444444445,
+    "binder_plddt_tmpl": 75.74016666666668,
+    "delta": -0.8004277777777702,
+    "binder_sd_notmpl": 0.49566118019828553,
+    "binder_sd_tmpl": 0.5169976849443509,
+    "spop_delta": -5.2642,
+    "half_spop_drop": -2.6321,
+    "reaches_half": false,
+    "meaning": "達到 ⇒ 損失是任何同大小被解析結構域都會造成的，與 E3 身分無關；沒達到 ⇒ 損失與模組身分有關"
+  },
+  "H2_retention": {
+    "notmpl": 0.8666484678905344,
+    "tmpl": 0.83150208148502
+  },
+  "H3_size_vs_loss": {
+    "RNF4": {
+      "size": 71,
+      "binder_delta_tmpl": 0.6013
+    },
+    "SPOP": {
+      "size": 213,
+      "binder_delta_tmpl": -5.2642
+    },
+    "TRIM21": {
+      "size": 238,
+      "binder_delta_tmpl": -15.3194
+    },
+    "GFP": {
+      "size": 238,
+      "binder_delta_tmpl": -0.8004277777777702
+    }
+  },
+  "V7_scale": {
+    "h1_contrast": {
+      "effect": 0.8004277777777702,
+      "known_detectable": 5.2642,
+      "what": "GFP 讓黏合劑掉的量，以 SPOP 讓它掉的量為尺度（同一把尺、同一個條件、同一個黏合劑）",
+      "ratio": 0.1520511716457905
+    },
+    "architecture_confound": {
+      "binder_offset": {
+        "RNF4": 0,
+        "SPOP": 0,
+        "GFP": 0,
+        "TRIM21": 244
+      },
+      "note": "**TRIM21 是四個構築裡唯一把黏合劑放在 C 端的**，而它的損失最大（−15.3194）。所以「損失隨大小」那個四點樣式本身混淆了架構；註冊第 7 節 V5① 已揭露這件事，但 H3 的表沒有重述。只比較三個同架構的構築：RNF4 +0.6013、SPOP −5.2642、GFP −0.8004"
+    },
+    "binder_plddt": {
+      "effect": 0.8004277777777702,
+      "known_detectable": 0.49566118019828553,
+      "what": "黏合劑 pLDDT 的變化，以同批格內 sd 為尺度",
+      "ratio_in_sd": 1.6148688050526068
+    },
+    "retention": {
+      "effect": 0.035146386405514374,
+      "known_detectable": 0.667,
+      "ratio": 0.05269323299177567,
+      "known_detectable_what": "步驟 314 的真頭與打亂頭之差"
+    }
+  },
+  "verdict": {
+    "call": "loss_depends_on_module_identity",
+    "binder_delta": -0.8004277777777702,
+    "meaning": "一個與泛素化無關的同大小結構域只讓黏合劑變化 -0.8004，沒達到 SPOP 降幅（-5.2642）的一半 ⇒ 損失與模組身分有關，不是單純的大小效應"
+  }
+}
