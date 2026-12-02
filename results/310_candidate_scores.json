@@ -1,0 +1,723 @@
+{
+  "prereg": "results/310_PREREGISTRATION.md",
+  "prereg_commit": "c5cb5ee",
+  "scorer": "步驟 309 的函式，逐字匯入（Vinson 2006 BBA Table 1 的 a–a′ 耦合能，兩方向平均，7 框法定框）",
+  "scorer_calibration": {
+    "source": "步驟 309",
+    "auc": 0.8074340527577938,
+    "ci95": [
+      0.7728073711271879,
+      0.8401191583029338
+    ],
+    "n_measured_pairs": 602
+  },
+  "zero_gpu": true,
+  "zero_new_compute": true,
+  "added_at_implementation": [
+    "A 定框層位診斷（突變位置落在七肽哪一位、計分器實際讀到哪些位置）",
+    "B 軸向位移敏感度（score_pair 的按序號配對等於固定一個軸向框）",
+    "C 步驟 300 的層位對照（接觸面在標的定框裡是哪一位）"
+  ],
+  "targets": {
+    "MAFG": {
+      "window": "QKEELEKQKAELQQEVEKLASENASMKLELDALRSKYEAL",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "MAFK": {
+      "window": "QKEELERQRVELQQEVEKLARENSSMRLELDALRSKYEAL",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "MAFF": {
+      "window": "QKEELQKQKSELEREVDKLARENAAMRLELDALRGKCEAL",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "JUN": {
+      "window": "RIARLEEKVKTLKAQNSELASTANMLREQVAQLKQKVMNH",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "JUNB": {
+      "window": "RIARLEDKVKTLKAENAGLSSTAGLLREQVAQLKQKVMTH",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "JUND": {
+      "window": "RISRLEEKVKTLKSQNTELASTASLLREQVAQLKQKVLSH",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "FOS": {
+      "window": "LTDTLQAETDQLEDEKSALQTEIANLLKEKEKLEFILAAH",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "FOSL1": {
+      "window": "LTDFLQAETDKLEDEKSGLQREIEELQKQKERLELVLEAH",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "FOSL2": {
+      "window": "LTEKLQAETEELEEEKSGLQKEIAELQKEKEKLEFMLVAH",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "BACH1": {
+      "window": "CIQNLESEIEKLQSEKESLLKERDHILSTLGETKQNLTGL",
+      "frame": 1,
+      "n_a_positions": 6
+    },
+    "NFE2L2": {
+      "window": "NIVELEQDLDHLKDEKEKLLKEKGENDKSLHLLKKQLSTL",
+      "frame": 1,
+      "n_a_positions": 6
+    }
+  },
+  "sequence_sources": {
+    "D1_best": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "M_R70A": {
+      "dir": "150_chai_mut",
+      "n_fasta_cross_checked": 11
+    },
+    "M_R70A_E67A": {
+      "dir": "150_chai_mut",
+      "n_fasta_cross_checked": 11
+    },
+    "M_E67A": {
+      "dir": "150_chai_mut",
+      "n_fasta_cross_checked": 11
+    },
+    "M_allArgA": {
+      "dir": "150_chai_mut",
+      "n_fasta_cross_checked": 11
+    },
+    "M_RRRtoAAA": {
+      "dir": "150_chai_mut",
+      "n_fasta_cross_checked": 11
+    },
+    "M_RRRtoEEE": {
+      "dir": "150_chai_mut",
+      "n_fasta_cross_checked": 11
+    },
+    "R1_M29N": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "R2_A50N": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "R3_M29N_A50N": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "R4_M29N_A50N_L36V": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "R5_M29N_A50N_L36V_L43N": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "R6_L15N": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "R7_Q44E": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "R8_M29N_A50N_Q44E": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "S1_M29I": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "S2_M29V": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "CTRLPOS_NRF2": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    },
+    "CTRLNEG_scram": {
+      "dir": "150_chai_redesign",
+      "n_fasta_cross_checked": 11
+    }
+  },
+  "n_candidates_scored": 17,
+  "prereg_said_16": {
+    "listed_in_prereg": 17,
+    "note": "預先註冊的文字列出 D1_best ＋ M_R70A ＋ 295 的五個 ＋ 301 的八個 ＋ 兩個靈敏度對照 = **17** 條，但摘要句寫「合計 16 條」。**算術筆誤，照清單跑 17 條**，差異記在這裡而不是悄悄對齊。"
+  },
+  "G1_sequences": {
+    "required_len": 90,
+    "bad_len": {},
+    "native_len": 108,
+    "native_len_required": 108,
+    "D1_best_frame": 4,
+    "core_positions": [
+      15,
+      22,
+      29,
+      36,
+      43,
+      50
+    ],
+    "core_layer_under_D1_frame": {
+      "15": "d",
+      "22": "d",
+      "29": "d",
+      "36": "d",
+      "43": "d",
+      "50": "d"
+    },
+    "core_in_a_or_d": true,
+    "frames": {
+      "D1_best": 4,
+      "M_R70A": 4,
+      "M_R70A_E67A": 4,
+      "M_E67A": 4,
+      "M_allArgA": 4,
+      "M_RRRtoAAA": 4,
+      "M_RRRtoEEE": 4,
+      "R1_M29N": 1,
+      "R2_A50N": 4,
+      "R3_M29N_A50N": 1,
+      "R4_M29N_A50N_L36V": 1,
+      "R5_M29N_A50N_L36V_L43N": 1,
+      "R6_L15N": 1,
+      "R7_Q44E": 4,
+      "R8_M29N_A50N_Q44E": 1,
+      "S1_M29I": 4,
+      "S2_M29V": 4,
+      "CTRLPOS_NRF2": 1,
+      "CTRLNEG_scram": 1
+    },
+    "pass": true
+  },
+  "A_register_layer_diagnostic": {
+    "added_at_implementation": true,
+    "a_positions_read_by_scorer": [
+      5,
+      12,
+      19,
+      26,
+      33,
+      40
+    ],
+    "per_candidate": {
+      "M_R70A": {
+        "n_mut": 1,
+        "mutations": [
+          {
+            "pos": 70,
+            "from": "R",
+            "to": "A",
+            "layer": "c",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "M_R70A_E67A": {
+        "n_mut": 2,
+        "mutations": [
+          {
+            "pos": 67,
+            "from": "E",
+            "to": "A",
+            "layer": "g",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 70,
+            "from": "R",
+            "to": "A",
+            "layer": "c",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "M_E67A": {
+        "n_mut": 1,
+        "mutations": [
+          {
+            "pos": 67,
+            "from": "E",
+            "to": "A",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "M_allArgA": {
+        "n_mut": 4,
+        "mutations": [
+          {
+            "pos": 70,
+            "from": "R",
+            "to": "A",
+            "layer": "c",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 86,
+            "from": "R",
+            "to": "A",
+            "layer": "e",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 87,
+            "from": "R",
+            "to": "A",
+            "layer": "f",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 88,
+            "from": "R",
+            "to": "A",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "M_RRRtoAAA": {
+        "n_mut": 3,
+        "mutations": [
+          {
+            "pos": 86,
+            "from": "R",
+            "to": "A",
+            "layer": "e",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 87,
+            "from": "R",
+            "to": "A",
+            "layer": "f",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 88,
+            "from": "R",
+            "to": "A",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "M_RRRtoEEE": {
+        "n_mut": 3,
+        "mutations": [
+          {
+            "pos": 86,
+            "from": "R",
+            "to": "E",
+            "layer": "e",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 87,
+            "from": "R",
+            "to": "E",
+            "layer": "f",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 88,
+            "from": "R",
+            "to": "E",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "R1_M29N": {
+        "n_mut": 1,
+        "mutations": [
+          {
+            "pos": 29,
+            "from": "M",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "R2_A50N": {
+        "n_mut": 1,
+        "mutations": [
+          {
+            "pos": 50,
+            "from": "A",
+            "to": "N",
+            "layer": "d",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "R3_M29N_A50N": {
+        "n_mut": 2,
+        "mutations": [
+          {
+            "pos": 29,
+            "from": "M",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 50,
+            "from": "A",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "R4_M29N_A50N_L36V": {
+        "n_mut": 3,
+        "mutations": [
+          {
+            "pos": 29,
+            "from": "M",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 36,
+            "from": "L",
+            "to": "V",
+            "layer": "g",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 50,
+            "from": "A",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "R5_M29N_A50N_L36V_L43N": {
+        "n_mut": 4,
+        "mutations": [
+          {
+            "pos": 29,
+            "from": "M",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 36,
+            "from": "L",
+            "to": "V",
+            "layer": "g",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 43,
+            "from": "L",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 50,
+            "from": "A",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "R6_L15N": {
+        "n_mut": 1,
+        "mutations": [
+          {
+            "pos": 15,
+            "from": "L",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "R7_Q44E": {
+        "n_mut": 1,
+        "mutations": [
+          {
+            "pos": 44,
+            "from": "Q",
+            "to": "E",
+            "layer": "e",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "R8_M29N_A50N_Q44E": {
+        "n_mut": 3,
+        "mutations": [
+          {
+            "pos": 29,
+            "from": "M",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 44,
+            "from": "Q",
+            "to": "E",
+            "layer": "a",
+            "read_by_scorer": false
+          },
+          {
+            "pos": 50,
+            "from": "A",
+            "to": "N",
+            "layer": "g",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "S1_M29I": {
+        "n_mut": 1,
+        "mutations": [
+          {
+            "pos": 29,
+            "from": "M",
+            "to": "I",
+            "layer": "d",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      },
+      "S2_M29V": {
+        "n_mut": 1,
+        "mutations": [
+          {
+            "pos": 29,
+            "from": "M",
+            "to": "V",
+            "layer": "d",
+            "read_by_scorer": false
+          }
+        ],
+        "n_read_by_scorer": 0
+      }
+    },
+    "n_candidates_with_any_mutation_read": 0,
+    "n_candidates_with_mutations": 16
+  },
+  "G4_known_case": {
+    "native_NRF2_vs_sMAF_mean": 2.0500000000000003,
+    "per_target": {
+      "MAFG": 2.0500000000000003,
+      "MAFK": 2.0500000000000003,
+      "MAFF": 2.0500000000000003
+    },
+    "binders_mean_ref": -0.9964864864864866,
+    "nonbinders_mean_ref": 1.73621103117506,
+    "requirement": "< 0（落在實測會結合側）",
+    "pass": false
+  },
+  "G2_null": {
+    "status": "未執行（G4 不過，依預先註冊不得評候選）"
+  },
+  "G3_selectivity": {
+    "status": "未執行（G4 不過，依預先註冊不得評候選）"
+  },
+  "diagnosis_of_G4_failure": {
+    "added_at_implementation": true,
+    "D1_calibrated_representation": {
+      "what": "把天然 NRF2 換成這把尺被校準時用的表示法：UniProt bZIP 標註的 C 端 40 殘基視窗（NFE2L2）",
+      "per_target": {
+        "MAFG": {
+          "score": -2.0500000000000003,
+          "n_a_pairs": 5
+        },
+        "MAFK": {
+          "score": -1.9,
+          "n_a_pairs": 4
+        },
+        "MAFF": {
+          "score": -2.0500000000000003,
+          "n_a_pairs": 5
+        }
+      },
+      "mean_sMAF": -2.0,
+      "lands_on_binding_side": true
+    },
+    "D2_axial_offset_scan_of_native_fragment": {
+      "what": "108 殘基的天然片段對 40 殘基視窗，a 位按序號配對等於固定一個軸向框；把所有框都算一遍",
+      "per_offset": {
+        "0": {
+          "mean_sMAF": 2.0500000000000003,
+          "first_binder_pos_1based": 2
+        },
+        "1": {
+          "mean_sMAF": 2.6,
+          "first_binder_pos_1based": 9
+        },
+        "2": {
+          "mean_sMAF": 2.9333333333333336,
+          "first_binder_pos_1based": 16
+        },
+        "3": {
+          "mean_sMAF": -0.4166666666666667,
+          "first_binder_pos_1based": 23
+        },
+        "4": {
+          "mean_sMAF": -0.04999999999999999,
+          "first_binder_pos_1based": 30
+        },
+        "5": {
+          "mean_sMAF": 2.9500000000000006,
+          "first_binder_pos_1based": 37
+        },
+        "6": {
+          "mean_sMAF": -0.25,
+          "first_binder_pos_1based": 44
+        },
+        "7": {
+          "mean_sMAF": 3.166666666666666,
+          "first_binder_pos_1based": 51
+        },
+        "8": {
+          "mean_sMAF": 2.5500000000000003,
+          "first_binder_pos_1based": 58
+        },
+        "9": {
+          "mean_sMAF": -0.2666666666666667,
+          "first_binder_pos_1based": 65
+        },
+        "10": {
+          "mean_sMAF": -2.0,
+          "first_binder_pos_1based": 72
+        },
+        "11": {
+          "mean_sMAF": 1.6500000000000001,
+          "first_binder_pos_1based": 79
+        },
+        "12": {
+          "mean_sMAF": 3.4,
+          "first_binder_pos_1based": 86
+        },
+        "13": {
+          "mean_sMAF": 0.39999999999999997,
+          "first_binder_pos_1based": 93
+        },
+        "14": {
+          "mean_sMAF": -0.25000000000000006,
+          "first_binder_pos_1based": 100
+        }
+      },
+      "range": [
+        -2.0,
+        3.4
+      ],
+      "n_offsets_on_binding_side": 6,
+      "n_offsets": 15
+    },
+    "reading": "這把尺在**它被校準的表示法**上成立與否，見 D1；在**我們的構築表示法**（90／108 殘基片段）上，分數由一個沒有證據的軸向框決定，見 D2。"
+  },
+  "predictions": {
+    "rows": [
+      {
+        "id": "P1",
+        "text": "G4 會過",
+        "conf": 0.8,
+        "hit": false
+      },
+      {
+        "id": "P2",
+        "text": "G1 定框一致會過",
+        "conf": 0.7,
+        "hit": true
+      },
+      {
+        "id": "P3",
+        "text": "sel 為正的候選不到一半",
+        "conf": 0.65,
+        "hit": null,
+        "status": "未評（G4 不過，不得評候選）"
+      },
+      {
+        "id": "P4",
+        "text": "sel 的最大值 < 1.0 kcal/mol",
+        "conf": 0.7,
+        "hit": null,
+        "status": "未評（G4 不過，不得評候選）"
+      },
+      {
+        "id": "P5",
+        "text": "S1_M29I 對小 MAF 的分數比 D1_best 高 ≥ 2",
+        "conf": 0.85,
+        "hit": false,
+        "status": "**結構上不可能中**：A 顯示第 29 位是 d 位，計分器讀的是 a 位（[5, 12, 19, 26, 33, 40]），所以任何在 29 位的替換對分數的影響恰好是 0 —— 不是尺不靈敏，是尺讀不到。"
+      }
+    ],
+    "n_hit": 1,
+    "n_evaluable": 3,
+    "n_total": 5
+  },
+  "verdict": {
+    "call": "VOID_scorer_fails_known_case",
+    "reason": "這把尺把天然 NRF2–小 MAF（實測 2.9 nM 的強配對）算到**不結合側**（+2.050）。依預先註冊：它在我們這個系統上不成立，**不得用它評候選**。",
+    "what_this_does_not_mean": [
+      "不代表步驟 309 的 AUC 0.807 有錯 —— 那是在 40 殘基視窗對 40 殘基視窗、定框有 UniProt 標註可錨的條件下量的。",
+      "不代表候選有或沒有選擇性 —— 本步驟沒有評候選。"
+    ],
+    "cannot_claim": [
+      "不可以用本步驟推翻或復活步驟 294／295／301／304 的任何判定。",
+      "不可以把這把尺用在 90 殘基的設計序列上 —— 它的已知答案對照不過。"
+    ]
+  },
+  "C_step300_layer_check": {
+    "added_at_implementation": true,
+    "why": "步驟 300 用同一張 a–a′ 表挑設計位置，配對取自 299 的接觸面。a–a′ 的量測基礎只涵蓋 a 位 —— 所以要查那些面實際上是哪一位。",
+    "n_face_pairs": 39,
+    "n_faces_outside_window": 321,
+    "core_positions_binder_layer": [
+      "d"
+    ],
+    "core_faces_target_layer_counts": {
+      "g": 9
+    },
+    "all_faces_target_layer_counts": {
+      "g": 20,
+      "c": 19
+    },
+    "a_to_a_prime_fraction_at_core": 0.0
+  }
+}
