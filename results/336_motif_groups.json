@@ -1,0 +1,292 @@
+{
+ "alpha": 0.05,
+ "cannot_be_recomputed": [
+  "exp_frac_gcmatched：GC 配對期望比例，產生它的程式不在倉庫"
+ ],
+ "families_enriched": {
+  "AP-1／MARE（TGACTCA）": {
+   "groups": 11,
+   "max_enr": 1.4307,
+   "mean_enr": 1.3264,
+   "pct_of_groups": 22.4
+  },
+  "CREB／ATF（TGACGTCA）": {
+   "groups": 4,
+   "max_enr": 1.4408,
+   "mean_enr": 1.3673,
+   "pct_of_groups": 8.2
+  },
+  "GC-box（SP／KLF 等）": {
+   "groups": 20,
+   "max_enr": 1.3977,
+   "mean_enr": 1.1505,
+   "pct_of_groups": 40.8
+  },
+  "其他": {
+   "groups": 12,
+   "max_enr": 1.315,
+   "mean_enr": 1.1322,
+   "pct_of_groups": 24.5
+  },
+  "干擾素（STAT／IRF）": {
+   "groups": 2,
+   "max_enr": 1.5639,
+   "mean_enr": 1.5415,
+   "pct_of_groups": 4.1
+  }
+ },
+ "n_depleted_tf": 2,
+ "n_duplicate_groups_whole_table": 43,
+ "n_enriched_tf": 54,
+ "n_independent_groups_depleted": 2,
+ "n_independent_groups_enriched": 49,
+ "n_tf_in_duplicate_groups": 137,
+ "n_tf_rows": 577,
+ "quoted_in_deliverable": {
+  "BACH1": {
+   "depleted_after_correction": false,
+   "enr": 1.3833,
+   "enriched_after_correction": true,
+   "gained": 150,
+   "identical_rows": [
+    "FOS::JUNB"
+   ],
+   "lost": 134,
+   "padj_dn": 1.0,
+   "padj_up": 0.00022837712074806496
+  },
+  "FOS::JUN": {
+   "depleted_after_correction": false,
+   "enr": 1.3899,
+   "enriched_after_correction": false,
+   "gained": 37,
+   "identical_rows": [],
+   "lost": 6,
+   "padj_dn": 1.0,
+   "padj_up": 0.27945211127643105
+  },
+  "FOS::JUNB": {
+   "depleted_after_correction": false,
+   "enr": 1.3833,
+   "enriched_after_correction": true,
+   "gained": 150,
+   "identical_rows": [
+    "BACH1"
+   ],
+   "lost": 134,
+   "padj_dn": 1.0,
+   "padj_up": 0.00022837712074806496
+  },
+  "FOS::JUND": {
+   "depleted_after_correction": false,
+   "enr": 1.3619,
+   "enriched_after_correction": true,
+   "gained": 215,
+   "identical_rows": [],
+   "lost": 175,
+   "padj_dn": 1.0,
+   "padj_up": 2.1985722247489004e-06
+  },
+  "FOSL1::JUN": {
+   "depleted_after_correction": false,
+   "enr": 1.297,
+   "enriched_after_correction": true,
+   "gained": 254,
+   "identical_rows": [],
+   "lost": 234,
+   "padj_dn": 1.0,
+   "padj_up": 3.9738609230803316e-05
+  },
+  "JUN": {
+   "depleted_after_correction": false,
+   "enr": 1.3163,
+   "enriched_after_correction": true,
+   "gained": 359,
+   "identical_rows": [],
+   "lost": 324,
+   "padj_dn": 1.0,
+   "padj_up": 1.0084233447267156e-08
+  },
+  "POU2F3": {
+   "depleted_after_correction": true,
+   "enr": 0.6964,
+   "enriched_after_correction": false,
+   "gained": 159,
+   "identical_rows": [],
+   "lost": 595,
+   "padj_dn": 5.003918006628555e-06,
+   "padj_up": 1.0
+  },
+  "POU5F1": {
+   "depleted_after_correction": true,
+   "enr": 0.8311,
+   "enriched_after_correction": false,
+   "gained": 447,
+   "identical_rows": [],
+   "lost": 1197,
+   "padj_dn": 0.00041228402732300227,
+   "padj_up": 1.0
+  }
+ },
+ "recompute_from_primary_files": {
+  "counting_unit": "帶該 motif 的不重複 peak 數（試出來的定義，見 docstring）",
+  "differ_abs_max": 10,
+  "differ_abs_median": 2,
+  "differ_direction": "重算一律 ≥ 表格",
+  "differ_examples": {
+   "AHR::ARNT": {
+    "recomputed": {
+     "gained": 1482,
+     "lost": 1305
+    },
+    "table": {
+     "gained": 1474,
+     "lost": 1297
+    }
+   },
+   "ALX1": {
+    "recomputed": {
+     "gained": 121,
+     "lost": 185
+    },
+    "table": {
+     "gained": 120,
+     "lost": 184
+    }
+   },
+   "ALX3": {
+    "recomputed": {
+     "gained": 814,
+     "lost": 1350
+    },
+    "table": {
+     "gained": 811,
+     "lost": 1347
+    }
+   },
+   "ARGFX": {
+    "recomputed": {
+     "gained": 121,
+     "lost": 185
+    },
+    "table": {
+     "gained": 120,
+     "lost": 184
+    }
+   },
+   "ARID3A": {
+    "recomputed": {
+     "gained": 1274,
+     "lost": 2141
+    },
+    "table": {
+     "gained": 1268,
+     "lost": 2135
+    }
+   },
+   "ARID3B": {
+    "recomputed": {
+     "gained": 700,
+     "lost": 1259
+    },
+    "table": {
+     "gained": 697,
+     "lost": 1256
+    }
+   },
+   "ARID5A": {
+    "recomputed": {
+     "gained": 275,
+     "lost": 470
+    },
+    "table": {
+     "gained": 273,
+     "lost": 468
+    }
+   },
+   "ARNT": {
+    "recomputed": {
+     "gained": 468,
+     "lost": 395
+    },
+    "table": {
+     "gained": 467,
+     "lost": 394
+    }
+   }
+  },
+  "n_gained_peaks": 2417,
+  "n_links_scanned": 217705,
+  "n_lost_peaks": 3624,
+  "n_motif_columns": 816,
+  "n_peaks_in_matrix": 6030,
+  "n_tf_agree": 235,
+  "n_tf_checked": 577,
+  "n_tf_differ": 342
+ },
+ "source_table": "results/81_eregulon_gc_adjusted.csv",
+ "source_table_has_no_script_in_repo": true,
+ "step": 336,
+ "top_groups_enriched": [
+  {
+   "enr": 1.5639,
+   "family": "干擾素（STAT／IRF）",
+   "gained": 75,
+   "lost": 59,
+   "padj_up": 0.0008776483030718276,
+   "tfs": [
+    "STAT1::STAT2"
+   ]
+  },
+  {
+   "enr": 1.519,
+   "family": "干擾素（STAT／IRF）",
+   "gained": 116,
+   "lost": 110,
+   "padj_up": 2.5261546389316195e-05,
+   "tfs": [
+    "IRF1"
+   ]
+  },
+  {
+   "enr": 1.4408,
+   "family": "CREB／ATF（TGACGTCA）",
+   "gained": 48,
+   "lost": 6,
+   "padj_up": 0.004963577526388956,
+   "tfs": [
+    "CREM"
+   ]
+  },
+  {
+   "enr": 1.4307,
+   "family": "AP-1／MARE（TGACTCA）",
+   "gained": 50,
+   "lost": 9,
+   "padj_up": 0.012713238011467233,
+   "tfs": [
+    "FOSL2::JUN"
+   ]
+  },
+  {
+   "enr": 1.4205,
+   "family": "AP-1／MARE（TGACTCA）",
+   "gained": 207,
+   "lost": 170,
+   "padj_up": 7.188121970087308e-08,
+   "tfs": [
+    "FOSL1"
+   ]
+  },
+  {
+   "enr": 1.3977,
+   "family": "GC-box（SP／KLF 等）",
+   "gained": 81,
+   "lost": 7,
+   "padj_up": 4.764279536611462e-06,
+   "tfs": [
+    "NRF1"
+   ]
+  }
+ ]
+}

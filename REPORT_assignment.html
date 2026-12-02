@@ -203,7 +203,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="en">2.1 The subtraction</h3>
   
 
-  <p lang="en">Almost every MCL study compares tumour cells with normal B cells in bulk. Because MCL resembles an early B cell, that comparison measures development at least as much as cancer. Section 1 showed it can be done properly: the tumour is pinned to one normal state, so the right control is that state, not the average B cell.</p>
+  <p lang="en">Almost every MCL study compares tumour cells with normal B cells in bulk. Because MCL resembles an early B cell, that measures development as much as cancer. Section 1 showed the alternative: the tumour is pinned to one normal state, so the right control is that state, not the average B cell.</p>
   
 
   <div class="flow">
@@ -220,7 +220,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <p lang="en">To ask what <i>drives</i> the residual rather than catalogue it, we rebuilt the regulatory network from both modalities. MCL ATAC was requantified onto the atlas's own <b>215,204</b> peak coordinates — the same intervals in tumour and normal, so no peak-calling difference can masquerade as biology — and peak–gene links were computed at metacell level against an empirical null, giving <b>217,705</b> links, of which <b>2,572</b> are gained and <b>3,845</b> lost in the tumour. We then asked which motifs sit under the gained links, against a background matched for both length and GC content.</p>
   
 
-  <p lang="en">Of 577 motifs tested, 54 are enriched among gained links after correction and 2 depleted. The enriched set is not a proliferation signature: it is one site, written from several directions — <b>TGACTCA</b>, the landing pad of the AP-1 and small-Maf families. <span class="gene">FOS::JUN</span> 1.39×, <span class="gene">FOS::JUNB</span> 1.38×, <span class="gene">FOS::JUND</span> 1.36×, <span class="gene">JUN</span> 1.32×, <span class="gene">FOSL1::JUN</span> 1.30×, and <span class="gene">BACH1</span> 1.38× (<i>p</i><sub>adj</sub> = 2.3 × 10<sup>−4</sup>). The other way, B-cell identity factors lose ground: <span class="gene">POU2F3</span> 0.70× (<i>p</i><sub>adj</sub> = 5 × 10<sup>−6</sup>) and <span class="gene">POU5F1</span> 0.83× (4 × 10<sup>−4</sup>), with seven further POU motifs at 0.75–0.88× that do not survive correction — a trend, not a result.</p>
+  <p lang="en">Of 577 motifs tested, 54 are enriched among gained links after correction and 2 depleted; motifs that share a binding profile give identical rows, so those 54 are 49 independent groups. The enriched set is not a proliferation signature, and its largest coherent block is <b>TGACTCA</b>, the landing pad of the AP-1 and small-Maf families: 11 of the 49 groups, at the highest mean enrichment of any large family (1.33× against 1.15× for the GC-box group, 41% of the set). <span class="gene">FOS::JUND</span> 1.36×, <span class="gene">JUN</span> 1.32×, <span class="gene">FOSL1::JUN</span> 1.30×, and <span class="gene">FOS::JUNB</span> with <span class="gene">BACH1</span> on identical links 1.38× (<i>p</i><sub>adj</sub> = 2.3 × 10<sup>−4</sup>). The two strongest groups are interferon-driven (<span class="gene">STAT1::STAT2</span> 1.56×), so the table does not single out AP-1 on its own; the three lines below do. The other way, B-cell identity factors lose ground: <span class="gene">POU2F3</span> 0.70× (<i>p</i><sub>adj</sub> = 5 × 10<sup>−6</sup>) and <span class="gene">POU5F1</span> 0.83× (4 × 10<sup>−4</sup>), with seven further POU motifs at 0.75–0.88× that do not survive correction — a trend, not a result.</p>
   
 
   <h3 lang="en">2.3 What the site switches on: a connected pathway</h3>
@@ -251,7 +251,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
     </tbody>
   </table>
 
-  <p lang="en">For scale, the same query returns 393 papers for <span class="gene">CCND1</span> + MCL, 134 for <span class="gene">ATM</span>, 32 for <span class="gene">ROR1</span>, 16 for <span class="gene">IRF4</span>. "System x<sub>c</sub><sup>−</sup>" and MCL together return zero.</p>
+  <p lang="en">The same query returns 393 papers for <span class="gene">CCND1</span> + MCL and 134 for <span class="gene">ATM</span>. "System x<sub>c</sub><sup>−</sup>" and MCL together return zero.</p>
   
 
   <h3 lang="en">2.4 Two negative results that change the interpretation</h3>
@@ -353,12 +353,12 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="en">2.8 What the test record holds, and what we still cannot explain</h3>
   
 
-  <p lang="en">One hundred and ninety-eight tests are recorded one per row, each with its verdict: 42 published conclusions of our own withdrawn or corrected, 57 hypotheses rejected, 50 artefacts fixed, 41 claims upheld under challenge, 8 undecided. What held is listed as precisely as what failed.</p>
+  <p lang="en">Two hundred tests are recorded one per row, each with its verdict: 44 published conclusions of our own withdrawn or corrected, 57 hypotheses rejected, 50 artefacts fixed, 41 claims upheld under challenge, 8 undecided. What held is listed as precisely as what failed.</p>
   
 
   <table class="tight">
     <caption><b lang="en">Table 5 | Selected rejected hypotheses.</b>
-      <span lang="en">The full list of 198 is in the repository report.</span></caption>
+      <span lang="en">The full list of 200 is in the repository report.</span></caption>
     <thead><tr>
       <th style="width:30%"><span lang="en">Hypothesis</span></th>
       <th style="width:70%"><span lang="en">How it died</span></th>
@@ -399,7 +399,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <p lang="en">All primary data is public; nothing was generated at the bench. Human Tonsil Atlas and the MCL multiome samples M102/M413 (Zenodo 8373756); MCL somatic mutations, 22 whole genomes (16098829); MCL subclones with inferCNV labels (18200523); an 11-patient MCL scRNA cohort (GEO GSE303064); GRCh38 with GENCODE v44; JASPAR2024 CORE vertebrates; PDB 7X5E and 8YOQ; DepMap CRISPR gene effect; PIONEER2 interface predictions (stream-filtered, not redistributed); PubMed E-utilities. Models: AlphaGenome 2, ESM-2 650M, Boltz-2, RFdiffusion3, ProteinMPNN, Borzoi, AlphaFold 3, and a reimplementation of IPSAE taken from the published code and <b>not</b> reconciled against the official tool. The binder screen was scored with Boltz-2, the open model of the AlphaFold 3 class; AlphaFold 3 weights were granted later and every co-folding re-test from that point on used it.</p>
   
 
-  <p lang="en">The repository holds every analysis script numbered in execution order, aggregate results, and the reports. Section 1 is reproduced end to end by <span class="mono">110_revisit_fig7.py</span> and <span class="mono">111_fig_revisit.py</span>; differentiation matching is <span class="mono">15_residual_core.py</span>, motif enrichment <span class="mono">27_motif_enrichment.py</span>, external validation <span class="mono">91_alphagenome.py</span> and <span class="mono">92_ag_cellcond.py</span>, interface scoring <span class="mono">93_ipsae.py</span>. Per-cell tables with barcodes, per-patient variant calls, raw sequencing data and model weights are deliberately excluded.</p>
+  <p lang="en">The repository holds the analysis scripts numbered in execution order, aggregate results, and the reports. Section 1 is reproduced end to end by <span class="mono">110_revisit_fig7.py</span> and <span class="mono">111_fig_revisit.py</span>; differentiation matching is <span class="mono">15_residual_core.py</span>, external validation <span class="mono">91_alphagenome.py</span> and <span class="mono">92_ag_cellcond.py</span>, interface scoring <span class="mono">93_ipsae.py</span>. The motif figures in 2.2 come from <span class="mono">81_eregulon_gc_adjusted.csv</span>, a GC-matched eRegulon table carried over from the project's first week whose generating script is not in the repository; <span class="mono">336_motif_group_audit.py</span> recovers its counts from the primary files. Per-cell tables with barcodes, per-patient variant calls, raw sequencing data and model weights are deliberately excluded.</p>
   
   </div>
 

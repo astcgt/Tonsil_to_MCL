@@ -22,11 +22,17 @@
            `results/` 下有 258 個檔、上萬個數字，全語料搜尋幾乎必然誤放
            （實測：24.3% 會「命中」`29_borzoi_results.json`，而真出處是
            `110_revisit_fig7.json`）。
-  R4 狀態：這是真正對應 185／198 的那一條，兩個方向：
+  R4 狀態：這是真正對應 185／198 的那一條，三個方向：
            (a) 若元素引的列（或節）後來被某列撤回／否決，元素必須**也引到**那一列；
-           (b) 任何對象欄點名交件版的撤回／否決列，交件版裡必須有元素引到它。
+           (b) 任何對象欄點名交件版的撤回／否決列，交件版裡必須有元素引到它；
+           (c) 元素若宣告了 `data-verdict`，它引到的列裡至少要有一列是那個判定。
            (b) 讓「記錄裡寫下的降級」對產出有強制力：下一次有人在第六節寫下
            一列「交件版某句話不實」，報告就建不出來，直到交件版真的改了。
+  R5 腳本存在：交件版點名的 `NNN_xxx.py` 要真的在 `scripts/` 裡。
+  R6 出處有程式認識：當作出處的結果檔，倉庫裡要有腳本**提到**它（以檔名比對）。
+           這是「可重現」的**弱代理** —— 它證明不了那支腳本真的會寫出那個檔，
+           只擋得住「整個倉庫沒有任何程式碼認識這個檔」。`rows:` 記號不在範圍內。
+           具名豁免見 `R6_KNOWN_NO_SCRIPT`，且豁免自己也要過檢查。
 
 錨點語法（寫在 `docs/report_template.html` 的元素屬性上）
 ----------------------------------------------------------
@@ -69,11 +75,11 @@ CLASSES = ("撤回", "否決", "陷阱", "維持", "無檢定力")
 
 # R6 的具名豁免。**只放已經在第六節記錄下來、並已在交件版方法段交代的檔**。
 # 放進來不代表問題解決，只代表它已經被寫下來、不必每次建置都再報一次。
-R6_KNOWN_NO_SCRIPT = {
-    "81_eregulon_gc_adjusted.csv":
-        "第 199 列：專案早期階段的產出，產生它的腳本從未進倉庫（git 歷史查證過）；"
-        "交件版方法段已改為指名此檔並說明這一點",
-}
+# R6 的具名豁免：檔名 → 第六節的列號。豁免**不是**宣告問題解決，而是宣告
+# 「這件事已經寫進記錄、而且交件版已經交代」。閘門會回頭檢查那一列真的存在、
+# 判定是撤回／否決、而且**文字裡點名了這個檔** —— 否則豁免不生效，R6 照響。
+# 這樣豁免才不會變成「篩選永遠放行」。
+R6_KNOWN_NO_SCRIPT = {"81_eregulon_gc_adjusted.csv": 200}
 KILLED = ("撤回", "否決")
 
 # 要掛錨點的元素；<td> 與 <p> 是數字實際住的地方，祖先 <tr>/<table>/<section>/<div>
@@ -355,7 +361,17 @@ def audit(tpl_html, rec_md=None, base=None):
                 has_leaf_desc.add(id(p))
     inner = [e for e in leaves if id(e) not in has_leaf_desc]
 
-    bad, cited_rows, n_checked, n_nums = [], set(), 0, 0
+    # 先收齊**所有**元素引到的列，R4a 才不會取決於元素出現的順序
+    # （原本邊累積邊比對，同一份樣板換個排列會給出不同答案）
+    cited_rows = set()
+    for el in els:
+        for tok in (el.attrs.get("data-src") or "").split():
+            if tok.startswith("row:"):
+                try:
+                    cited_rows.add(int(tok[4:]))
+                except ValueError:
+                    pass
+    bad, n_checked, n_nums = [], 0, 0
     for el in inner:
         txt = text_of(html, el)
         nums = numbers(txt)
@@ -376,8 +392,6 @@ def audit(tpl_html, rec_md=None, base=None):
                 bad.append("R2 第 %d 行 <%s> 的 data-src %s" % (el.line, el.name, err))
             else:
                 resolved.append(r)
-                if r[0] == "row":
-                    cited_rows.add(r[1])
         # R3 數字對帳
         for want in set(nums):
             if not any(covers(k, p, want) for k, _, p in resolved):
@@ -394,9 +408,18 @@ def audit(tpl_html, rec_md=None, base=None):
                                % (el.line, el.name, kind, key, m,
                                   rows[m]["verdict"], m, snip))
         v = verdict_of(el)
-        if v is not None and v not in CLASSES + ("引用",):
-            bad.append("R4 第 %d 行 <%s> 的 data-verdict %r 不在判定詞彙表（%s／引用）"
-                       % (el.line, el.name, v, "／".join(CLASSES)))
+        if v is not None:
+            if v not in CLASSES + ("引用",):
+                bad.append("R4 第 %d 行 <%s> 的 data-verdict %r 不在判定詞彙表（%s／引用）"
+                           % (el.line, el.name, v, "／".join(CLASSES)))
+            else:
+                keys = [key for k, key, _ in resolved if k == "row"]
+                if keys and v != "引用" and not any(rows[n]["verdict"] == v for n in keys):
+                    bad.append("R4c 第 %d 行 <%s> 宣告判定「%s」，但它引到的列"
+                               "（%s）沒有一列是這個判定（%s）"
+                               % (el.line, el.name, v,
+                                  "、".join("第 %d 列" % n for n in keys),
+                                  "、".join(rows[n]["verdict"] for n in keys)))
     # R5 交件版方法段點名的腳本要真的存在
     #     由來：2026-12-02 掛錨點時發現方法段把 2.2 節的數字歸給
     #     `27_motif_enrichment.py`，而那支算的是 peak 層級（FOS::JUN 1.94），
@@ -407,7 +430,7 @@ def audit(tpl_html, rec_md=None, base=None):
         if m.group(1) not in have:
             bad.append("R5 第 %d 行點名的腳本 scripts/%s 不存在"
                        % (html.count("\n", 0, m.start()) + 1, m.group(1)))
-    # R6 當作出處的結果檔，要有倉庫裡的腳本寫得出來 —— 否則那個數字不可重現
+    # R6 當作出處的結果檔，倉庫裡要有腳本提到它（弱代理，見 docstring）
     srcs = []
     for root, _, fs in os.walk(scripts_dir):
         for f in fs:
@@ -424,7 +447,19 @@ def audit(tpl_html, rec_md=None, base=None):
             continue
         name = os.path.basename(tok[5:].partition("#")[0])
         stem = name.rsplit(".", 1)[0]
-        if name in R6_KNOWN_NO_SCRIPT or name in seen_r6:
+        if name in seen_r6:
+            continue
+        n = R6_KNOWN_NO_SCRIPT.get(name)
+        if n is not None:
+            r = rows.get(n)
+            if r is not None and r["verdict"] in KILLED and name in r["line"]:
+                continue
+            seen_r6.add(name)
+            bad.append("R6 出處 %s 的豁免指向第 %d 列，而那一列%s —— 豁免不生效"
+                       % (name, n,
+                          "不存在" if r is None else
+                          ("的判定是「%s」而不是撤回／否決" % r["verdict"]
+                           if r["verdict"] not in KILLED else "沒有點名這個檔")))
             continue
         if name not in blob and stem not in blob:
             seen_r6.add(name)
@@ -488,6 +523,16 @@ CASES = [
      '<section><p data-src="row:1">方法：未使用 AlphaFold 3（信心 0.8666）。</p></section>',
      [(1, "維持", "信心 0.8666"),
       (2, "撤回", "交件版（`docs/report_template.html`）方法段兩句話")], "R4b"),
+    # R4c／R5／R6 各自的最小案例 —— 規則沒有案例咬住，等於沒驗證
+    ("宣告的判定與引到的列不符",
+     '<table><tr><td data-src="row:1" data-verdict="維持">保留率 0.8666</td></tr></table>',
+     [(1, "撤回", "保留率 0.8666 的某事")], "R4c"),
+    ("點名不存在的腳本",
+     '<table><tr><td data-src="row:1">見 999_nosuchscript.py 的 0.8666</td></tr></table>',
+     [(1, "維持", "保留率 0.8666")], "R5"),
+    ("R6 的豁免指向不存在的列時不生效",
+     '<table><tr><td data-src="file:results/81_eregulon_gc_adjusted.csv">1.3899</td></tr></table>',
+     [(1, "維持", "某事")], "R6"),
     ("重演 185：交件版引到那一列就放行",
      '<section><p data-src="row:1 row:2">方法：已使用 AlphaFold 3（信心 0.8666）。</p></section>',
      [(1, "維持", "信心 0.8666"),

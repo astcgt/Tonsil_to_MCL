@@ -133,10 +133,14 @@ def shape(v):
         verdict, why = "不適用", "全部值相同（退化），形狀判定不適用；由 A5 的 sd = 0 擋"
     elif spike_with_gap:
         verdict, why = "是", "主群是單一尖峰（主群 sd = 0）而且有正的間隔 → 分離無限大"
-    elif too_few_in_main:
-        verdict, why = "不適用", "主群點數 ≤ 2，估不出 sd"
     elif not np.isfinite(crit):
+        # n < 6 先判，順序與公用版 postflight 一致 —— n 太小時「沒有檢定力」
+        # 才是該告訴讀者的理由，「主群估不出 sd」只是它的後果。
         verdict, why = "不適用", "n < 6，臨界值未定義"
+    elif too_few_in_main:
+        # n ≥ 6 時主群 ≥ ⌈n/2⌉ ≥ 3，所以這一支走不到；留著只是萬一
+        # 將來把 n < 6 的規則放寬，不要靜靜地算出 NaN。
+        verdict, why = "不適用", "主群點數 ≤ 2，估不出 sd"
     else:
         verdict = "是" if multimodal else "否"
         why = "間隔／主群 sd = %.4f，臨界值 %.4f" % (ratio, crit)
