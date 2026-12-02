@@ -1,0 +1,605 @@
+{
+  "prereg": "results/339_PREREGISTRATION.md",
+  "structure": "data/structures/7x5e.pdb",
+  "segments": {
+    "EHR": [
+      21,
+      50
+    ],
+    "basic": [
+      51,
+      74
+    ],
+    "zipper": [
+      75,
+      114
+    ]
+  },
+  "segment_definition_source": "EHR = 晶體構築起點 21 ～ UniProt bZIP 標註（51–114）前一位 50；UniProt 沒有 EHR 這個 feature，所以不假裝有標註",
+  "method": "側鏈 SASA，Bio.PDB.SASA.ShrakeRupley，完整複合體與 MafG 單獨各算一次（與步驟 320 同一套）",
+  "zero_gpu": true,
+  "zero_new_compute": true,
+  "designs_nothing": true,
+  "coverage": {
+    "n_rows": 200,
+    "per_copy_n_res": {
+      "A": 99,
+      "E": 101
+    },
+    "n_res_per_segment": {
+      "zipper": 40,
+      "EHR": 28,
+      "basic": 24,
+      "other": 7
+    }
+  },
+  "G1_copy_agreement": {
+    "n_common_residues": 99,
+    "spearman": 0.8039765085431436,
+    "exposed_call_agreement": 0.9393939393939394,
+    "min_spearman": 0.8,
+    "min_agreement": 0.8,
+    "marginal": true,
+    "marginal_note": "Spearman 只比門檻高一點 —— 要寫成「勉強過」，較強的那一項是露出／埋藏二分類一致率",
+    "pass": true
+  },
+  "areas": {
+    "A": {
+      "EHR": {
+        "n_res": 28,
+        "available_area": 1395.067408442349,
+        "n_available_res": 24,
+        "exposed_area_including_dna_contacts": 1449.410678164145,
+        "n_exposed_res": 25,
+        "largest_patch_area": 1395.067408442349,
+        "largest_patch_n_res": 24,
+        "largest_patch_residues": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          31,
+          32,
+          33,
+          35,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "n_touching_dna": 1,
+        "frac_touching_dna": 0.03571428571428571,
+        "mean_buried_by_complex": 1.3801465326170472
+      },
+      "zipper": {
+        "n_res": 40,
+        "available_area": 2430.1349269226403,
+        "n_available_res": 38,
+        "exposed_area_including_dna_contacts": 2430.1349269226403,
+        "n_exposed_res": 38,
+        "largest_patch_area": 2430.1349269226403,
+        "largest_patch_n_res": 38,
+        "largest_patch_residues": [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ],
+        "n_touching_dna": 0,
+        "frac_touching_dna": 0.0,
+        "mean_buried_by_complex": 24.10003123676353
+      },
+      "basic": {
+        "n_res": 24,
+        "available_area": 710.6893182368265,
+        "n_available_res": 10,
+        "exposed_area_including_dna_contacts": 947.6822589978395,
+        "n_exposed_res": 18,
+        "largest_patch_area": 381.21461276240825,
+        "largest_patch_n_res": 5,
+        "largest_patch_residues": [
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "n_touching_dna": 12,
+        "frac_touching_dna": 0.5,
+        "mean_buried_by_complex": 28.828945413385124
+      }
+    },
+    "E": {
+      "EHR": {
+        "n_res": 30,
+        "available_area": 1686.2008856680372,
+        "n_available_res": 26,
+        "exposed_area_including_dna_contacts": 1761.0738350625122,
+        "n_exposed_res": 27,
+        "largest_patch_area": 1686.2008856680372,
+        "largest_patch_n_res": 26,
+        "largest_patch_residues": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          31,
+          32,
+          33,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "n_touching_dna": 1,
+        "frac_touching_dna": 0.03333333333333333,
+        "mean_buried_by_complex": 0.6843226557559523
+      },
+      "zipper": {
+        "n_res": 40,
+        "available_area": 2385.272594271889,
+        "n_available_res": 38,
+        "exposed_area_including_dna_contacts": 2385.272594271889,
+        "n_exposed_res": 38,
+        "largest_patch_area": 2385.272594271889,
+        "largest_patch_n_res": 38,
+        "largest_patch_residues": [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ],
+        "n_touching_dna": 0,
+        "frac_touching_dna": 0.0,
+        "mean_buried_by_complex": 20.723013912899024
+      },
+      "basic": {
+        "n_res": 24,
+        "available_area": 607.0197137654576,
+        "n_available_res": 9,
+        "exposed_area_including_dna_contacts": 935.3753713702965,
+        "n_exposed_res": 19,
+        "largest_patch_area": 394.6491059579191,
+        "largest_patch_n_res": 6,
+        "largest_patch_residues": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          59
+        ],
+        "n_touching_dna": 14,
+        "frac_touching_dna": 0.5833333333333334,
+        "mean_buried_by_complex": 26.132884005149474
+      }
+    }
+  },
+  "rigidity_and_geometry": {
+    "added_at_implementation": true,
+    "why": "面積夠不代表打得到：黏合劑要的是**剛性**抗原決定位。所以把 HELIX 記錄、沒解到的殘基、以及該面離 DNA 多遠一起報。",
+    "per_copy": {
+      "A": {
+        "EHR": {
+          "frac_in_helix": 0.6785714285714286,
+          "patch_frac_in_helix": 0.6666666666666666,
+          "min_dist_to_dna": 3.4077341556549072,
+          "median_dist_to_dna": 10.845205307006836,
+          "patch_min_dist_to_dna": 5.535033226013184
+        },
+        "zipper": {
+          "frac_in_helix": 1.0,
+          "patch_frac_in_helix": 1.0,
+          "min_dist_to_dna": 6.417531490325928,
+          "median_dist_to_dna": 31.859046936035156,
+          "patch_min_dist_to_dna": 6.417531490325928
+        },
+        "basic": {
+          "frac_in_helix": 1.0,
+          "patch_frac_in_helix": 1.0,
+          "min_dist_to_dna": 2.2782785892486572,
+          "median_dist_to_dna": 4.019833922386169,
+          "patch_min_dist_to_dna": 4.11412239074707
+        },
+        "helix_ranges": [
+          [
+            25,
+            31
+          ],
+          [
+            33,
+            38
+          ],
+          [
+            45,
+            121
+          ]
+        ],
+        "missing_residues": [
+          20,
+          21,
+          22,
+          122,
+          123
+        ]
+      },
+      "E": {
+        "EHR": {
+          "frac_in_helix": 0.7666666666666667,
+          "patch_frac_in_helix": 0.8076923076923077,
+          "min_dist_to_dna": 3.5802009105682373,
+          "median_dist_to_dna": 11.480626106262207,
+          "patch_min_dist_to_dna": 5.954923629760742
+        },
+        "zipper": {
+          "frac_in_helix": 1.0,
+          "patch_frac_in_helix": 1.0,
+          "min_dist_to_dna": 6.643759727478027,
+          "median_dist_to_dna": 33.86665725708008,
+          "patch_min_dist_to_dna": 6.643759727478027
+        },
+        "basic": {
+          "frac_in_helix": 1.0,
+          "patch_frac_in_helix": 1.0,
+          "min_dist_to_dna": 2.520327091217041,
+          "median_dist_to_dna": 3.9096568822860718,
+          "patch_min_dist_to_dna": 4.1649370193481445
+        },
+        "helix_ranges": [
+          [
+            25,
+            31
+          ],
+          [
+            33,
+            42
+          ],
+          [
+            45,
+            119
+          ]
+        ],
+        "missing_residues": [
+          20,
+          122,
+          123
+        ]
+      }
+    }
+  },
+  "G4_sasa_pipeline": {
+    "per_copy": {
+      "A": {
+        "sum_sasa_complex": 1456.656447460385,
+        "sum_sasa_no_dna": 1495.3005503736622,
+        "sum_sasa_alone": 1495.3005503736622,
+        "increases_when_dna_removed": true,
+        "increases_when_all_removed": true
+      },
+      "E": {
+        "sum_sasa_complex": 1761.0738350625122,
+        "sum_sasa_no_dna": 1781.6035147351909,
+        "sum_sasa_alone": 1781.6035147351909,
+        "increases_when_dna_removed": true,
+        "increases_when_all_removed": true
+      }
+    },
+    "as_preregistered": true,
+    "weak_control_note": "**這一關的訊號很小**：EHR 只有 1/28 個殘基碰得到 DNA，所以「移除 DNA 後面積會增加」在這個區段上本來就只增加 2–3%。這正是「對照放在沒有訊號可降的區段上」那一類設計錯誤，由 scripts/339_gatetest.py 抓出來。保留原註冊的這一關（它過了，但只能算勉強過），另加 G4b 當真正的管線對照。",
+    "pass": true
+  },
+  "G4b_pipeline_control_with_signal": {
+    "added_at_implementation": true,
+    "why": "原註冊的 G4 放在幾乎不碰 DNA 的區段上，訊號只有 2–3%；這一關改放在鹼性區（讀 DNA）與拉鍊面（被 NRF2 壓住），方向與幅度都是物理上必然的",
+    "per_copy": {
+      "A": {
+        "basic_gain_when_dna_removed": 672.9615676351189,
+        "zipper_gain_when_partner_removed": 964.0012494705411,
+        "min_required": 100.0,
+        "pass": true
+      },
+      "E": {
+        "basic_gain_when_dna_removed": 606.7735762642342,
+        "zipper_gain_when_partner_removed": 828.9205565159614,
+        "min_required": 100.0,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "G3_area_ratio": {
+    "per_copy": {
+      "A": {
+        "zipper_available_area": 2430.1349269226403,
+        "EHR_available_area": 1395.067408442349,
+        "ratio": 0.5740699386634341,
+        "patch_ratio": 0.5740699386634341,
+        "denominator_nonzero": true
+      },
+      "E": {
+        "zipper_available_area": 2385.272594271889,
+        "EHR_available_area": 1686.2008856680372,
+        "ratio": 0.7069216699665116,
+        "patch_ratio": 0.7069216699665116,
+        "denominator_nonzero": true
+      }
+    },
+    "min_ratio": 0.5,
+    "mean_ratio": 0.6404958043149729,
+    "pass": true,
+    "necessary_not_sufficient": "面積夠不代表打得到：形狀、極性、口袋深度與可設計性本步驟一項都沒做"
+  },
+  "V3_sasa_shape": {
+    "A_EHR": {
+      "n": 28,
+      "sd": 28.49853590777088,
+      "max_gap": 30.8715513608839,
+      "main_n": 27,
+      "main_sd": 25.504316721926596,
+      "gap_over_main_sd": 1.210444165098647,
+      "gap_crit_95": 1.7223874967678876,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 1.2104，臨界值 1.7224"
+    },
+    "A_zipper": {
+      "n": 40,
+      "sd": 35.52255007912289,
+      "max_gap": 17.088064920670945,
+      "main_n": 39,
+      "main_sd": 33.939684574480424,
+      "gap_over_main_sd": 0.5034833156204294,
+      "gap_crit_95": 1.5582957341042267,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 0.5035，臨界值 1.5583"
+    },
+    "E_EHR": {
+      "n": 30,
+      "sd": 42.2183677587453,
+      "max_gap": 34.485187160231476,
+      "main_n": 28,
+      "main_sd": 35.5398593236361,
+      "gap_over_main_sd": 0.9703242448485663,
+      "gap_crit_95": 1.6819931800226733,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 0.9703，臨界值 1.6820"
+    },
+    "E_zipper": {
+      "n": 40,
+      "sd": 34.566184645745004,
+      "max_gap": 11.66777458446758,
+      "main_n": 32,
+      "main_sd": 22.28456289475263,
+      "gap_over_main_sd": 0.5235810385679588,
+      "gap_crit_95": 1.5582957341042267,
+      "shape_verdict": "否",
+      "shape_verdict_why": "間隔／主群 sd = 0.5236，臨界值 1.5583"
+    }
+  },
+  "G2_specificity": {
+    "query": {
+      "EHR": {
+        "span": [
+          21,
+          50
+        ],
+        "seq": "GTSLTDEELVTMSVRELNQHLRGLSKEEIV"
+      },
+      "zipper": {
+        "span": [
+          75,
+          114
+        ],
+        "seq": "QKEELEKQKAELQQEVEKLASENASMKLELDALRSKYEAL"
+      }
+    },
+    "per_protein_identity": {
+      "EHR": {
+        "MAFK": 0.7333333333333333,
+        "MAFF": 0.6,
+        "MAF": 0.7333333333333333,
+        "MAFB": 0.6,
+        "JUN": 0.4,
+        "JUNB": 0.4,
+        "JUND": 0.26666666666666666,
+        "FOS": 0.4666666666666667,
+        "FOSL1": 0.4666666666666667,
+        "FOSL2": 0.4,
+        "NFE2L2": 0.4,
+        "BACH1": 0.4666666666666667
+      },
+      "zipper": {
+        "MAFK": 0.85,
+        "MAFF": 0.75,
+        "MAF": 0.45,
+        "MAFB": 0.425,
+        "JUN": 0.3,
+        "JUNB": 0.4,
+        "JUND": 0.375,
+        "FOS": 0.4,
+        "FOSL1": 0.375,
+        "FOSL2": 0.45,
+        "NFE2L2": 0.575,
+        "BACH1": 0.5
+      }
+    },
+    "by_group": {
+      "EHR": {
+        "within_small_MAF": 0.6666666666666666,
+        "to_large_MAF": 0.6666666666666666,
+        "to_AP1": 0.39999999999999997,
+        "to_partners": 0.43333333333333335
+      },
+      "zipper": {
+        "within_small_MAF": 0.8,
+        "to_large_MAF": 0.4375,
+        "to_AP1": 0.38333333333333336,
+        "to_partners": 0.5375
+      }
+    },
+    "family_fraction_threshold": 0.7,
+    "EHR_is_family_wide": true,
+    "call": "EHR_is_family_wide_not_small_MAF_specific",
+    "note": "同一性是序列事實，**不可**用來推論會不會交叉結合 —— 那要實測（步驟 338 的 Q1）"
+  },
+  "predictions": {
+    "rows": [
+      {
+        "id": "P1",
+        "text": "G1 兩套複本一致",
+        "conf": 0.85,
+        "hit": true,
+        "observed": {
+          "spearman": 0.8039765085431436,
+          "agreement": 0.9393939393939394
+        }
+      },
+      {
+        "id": "P2",
+        "text": "EHR 不是小 MAF 特有（對大 MAF ≥ 小 MAF 之間的 0.70 倍）",
+        "conf": 0.7,
+        "hit": true,
+        "observed": {
+          "within_small_MAF": 0.6666666666666666,
+          "to_large_MAF": 0.6666666666666666,
+          "ratio": 1.0
+        }
+      },
+      {
+        "id": "P3",
+        "text": "G3 會過（EHR 可用面積 ≥ 拉鍊面的一半）",
+        "conf": 0.5,
+        "hit": true,
+        "observed": 0.6404958043149729
+      },
+      {
+        "id": "P4",
+        "text": "EHR ≥ 1/3 的殘基直接碰 DNA",
+        "conf": 0.65,
+        "hit": false,
+        "observed": 0.034523809523809526
+      },
+      {
+        "id": "P5",
+        "text": "拉鍊面在複合體裡的可用面積明顯小於 EHR 的總露出面積",
+        "conf": 0.7,
+        "hit": false,
+        "observed": {
+          "zipper_available": 2407.7037605972646,
+          "EHR_exposed_total": 1605.2422566133287
+        }
+      }
+    ],
+    "n_hit": 3,
+    "n_total": 5
+  },
+  "verdict": {
+    "call": "surface_area_does_not_refute_the_route",
+    "area_ratio_mean": 0.6404958043149729,
+    "v7_band": "≥ 0.50",
+    "specificity": "EHR_is_family_wide_not_small_MAF_specific",
+    "frac_EHR_touching_dna": 0.034523809523809526,
+    "reason": "EHR 在 DNA 結合狀態下的可用面積是拉鍊面的 0.64 倍（≥ 0.50）；序列層級判定 EHR_is_family_wide_not_small_MAF_specific；EHR 有 3% 的殘基直接碰 DNA。",
+    "cannot_claim": [
+      "面積是必要非充分條件 —— 本步驟沒有做形狀、極性、口袋深度或可設計性。",
+      "沒有設計任何分子，也沒有評任何既有候選。",
+      "對 MafG 的 124–162 不做任何陳述（晶體沒涵蓋）。",
+      "晶體的靜態 SASA 不等於活體內的可及性（一個構象、一個條件）。",
+      "同一性是序列事實，不可用來推論會不會交叉結合。"
+    ]
+  }
+}
