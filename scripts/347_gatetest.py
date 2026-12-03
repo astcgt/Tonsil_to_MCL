@@ -86,5 +86,25 @@ expect("分箱邊界", M.dose_bin([-1, -0.5, 0, 0.5, 1, 1.5, 2]).tolist(), [0, 1
 s = M.stratum(np.array([1.5, 1.5, -0.1, 0.5, 2.0]), np.array([True, False, False, True, True]),
               np.array([True, True, True, True, False]))
 expect("分層", s.tolist(), ["UP", "AMBIG", "NOTUP", "AMBIG", "NOCOV"])
+
+# ---- 347b：互相重疊、標籤精確度、L1／L1b
+spec_b = importlib.util.spec_from_file_location("m347b", os.path.join(HERE, "347b_activation_control.py"))
+MB = importlib.util.module_from_spec(spec_b)
+spec_b.loader.exec_module(MB)
+atl = pd.DataFrame({"chrom": ["chr1"] * 3, "start": [1000, 3000, 5000], "end": [1400, 3400, 5100], "pid": [0, 1, 2]})
+cc, aa = MB.recip_pairs(atl, np.array(["chr1"] * 4), np.array([1100, 3350, 4000, 4990]), np.array([1500, 3800, 5200, 5110]))
+# 1100-1500 與 1000-1400：重疊 300 ≥ 200 且 ≥ 200 → 對；3350-3800 與 3000-3400：重疊 50 → 不對；
+# 4000-5200 與 5000-5100：重疊 100 ≥ 50 但 < 600 → 不對；4990-5110 與 5000-5100：重疊 100 ≥ 50 且 ≥ 60 → 對
+expect("互相重疊 ≥ 50%", sorted(zip(cc.tolist(), aa.tolist())), [(0, 0), (3, 2)])
+cc2, _ = MB.recip_pairs(atl, np.array(["chr1"] * 4), np.array([1100, 3350, 4000, 4990]), np.array([1500, 3800, 5200, 5110]),
+                        shift=50000)
+expect("互相重疊：平移後沒有對應", len(cc2), 0)
+expect("精確度：沒有偶然覆蓋 → 1", round(MB.precision(0.4, 0.0), 6), 1.0)
+expect("精確度：偶然覆蓋與實際一樣 → 低", bool(MB.precision(0.4, 0.4) < 0.5), True)
+expect("L1b：0.383／0.125 的算式", round(MB.precision(0.383, 0.125), 3), round((0.383 - 0.125 * 0.617) / 0.383, 3))
+expect("L1b：偶然覆蓋高擋下（精確度 0.55）", MB.l1b(0.4, 0.3)["pass"], False)
+expect("L1b：中點 ±250 規則的實測閘門量（0.724）會過", MB.l1b(0.615, 0.441)["pass"], True)
+expect("L1（347b）：比例 3 倍以下擋下", MB.l1(0.6, 0.25)["pass"], False)
+expect("L1（347b）：正常放行", MB.l1(0.7, 0.15)["pass"], True)
 print(f"\n{sum(results)}/{len(results)} 如預期")
 sys.exit(0 if all(results) else 1)
