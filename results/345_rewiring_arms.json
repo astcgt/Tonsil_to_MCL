@@ -1,0 +1,1091 @@
+{
+ "step": 345,
+ "prereg": "results/345_PREREGISTRATION.md",
+ "G2": {
+  "pass": true,
+  "spearman": 0.9910065941189263,
+  "min": 0.9,
+  "median_abs_diff": 0.004030528756932217,
+  "n_tf": 577
+ },
+ "A_full": {
+  "normal": {
+   "n_cells": 20304,
+   "n_metacells": 1015,
+   "state_counts": {
+    "ncsMBC": 6788,
+    "csMBC": 5836,
+    "DZ_LZ transition": 2007,
+    "GC-commited NBC": 1611,
+    "DZ non proliferative": 1338,
+    "csMBC FCRL4/5+": 1263,
+    "Reactivated proliferative MBCs": 561,
+    "Early GC-commited NBC": 452,
+    "Precursor MBCs": 448
+   }
+  },
+  "n_pairs": 217705,
+  "gained": 2572,
+  "lost": 3845
+ },
+ "G1": {
+  "pass": true,
+  "gained": 2572,
+  "lost": 3845,
+  "target": {
+   "gained": 2572,
+   "lost": 3845
+  },
+  "tol_frac": 0.02
+ },
+ "arm_states": {
+  "A9": [
+   "ncsMBC",
+   "GC-commited NBC",
+   "Early GC-commited NBC",
+   "Reactivated proliferative MBCs",
+   "csMBC",
+   "csMBC FCRL4/5+",
+   "DZ non proliferative",
+   "Precursor MBCs",
+   "DZ_LZ transition"
+  ],
+  "A9s1": [
+   "ncsMBC",
+   "GC-commited NBC",
+   "Early GC-commited NBC",
+   "Reactivated proliferative MBCs",
+   "csMBC",
+   "csMBC FCRL4/5+",
+   "DZ non proliferative",
+   "Precursor MBCs",
+   "DZ_LZ transition"
+  ],
+  "A4": [
+   "ncsMBC",
+   "GC-commited NBC",
+   "Early GC-commited NBC",
+   "Reactivated proliferative MBCs"
+  ],
+  "B": [
+   "ncsMBC"
+  ],
+  "C": [
+   "NBC early activation",
+   "NBC IFN-activated",
+   "NBC CD229+",
+   "Proliferative NBC",
+   "Early GC-commited NBC",
+   "GC-commited NBC",
+   "preGC"
+  ],
+  "D": [
+   "DZ cell cycle exit",
+   "DZ early G2Mphase",
+   "DZ early Sphase",
+   "DZ late G2Mphase",
+   "DZ late Sphase",
+   "DZ migratory PC precursor",
+   "DZ non proliferative",
+   "DZ_LZ transition",
+   "LZ",
+   "LZ proliferative",
+   "LZ_DZ reentry commitment",
+   "LZ_DZ transition"
+  ]
+ },
+ "arm_available_cells": {
+  "A9": 20304,
+  "A9s1": 20304,
+  "A4": 9412,
+  "B": 6788,
+  "C": 8736,
+  "D": 9995
+ },
+ "n_fixed": 5000,
+ "arms": {
+  "A9": {
+   "normal": {
+    "n_cells": 5000,
+    "n_metacells": 250,
+    "state_counts": {
+     "ncsMBC": 1653,
+     "csMBC": 1462,
+     "DZ_LZ transition": 509,
+     "GC-commited NBC": 370,
+     "csMBC FCRL4/5+": 347,
+     "DZ non proliferative": 314,
+     "Reactivated proliferative MBCs": 137,
+     "Precursor MBCs": 110,
+     "Early GC-commited NBC": 98
+    }
+   },
+   "R5_gained": 2927,
+   "R5_lost": 3614,
+   "n_gained_peaks": 2733,
+   "n_lost_peaks": 3413,
+   "R9_n_tf_padj_up": 157,
+   "R9_n_tf_padj_dn": 1,
+   "R6_AP1_MARE": {
+    "n_entries": 1423,
+    "gained": 816,
+    "obs": 0.573436401967674,
+    "exp": 0.459533040062249,
+    "enr": 1.247867622075652,
+    "excess": 0.24786762207565194,
+    "p_up": 4.7583736296215586e-18,
+    "p_bonf14": 6.661723081470182e-17,
+    "n_motifs": 21,
+    "top5_contrib": [
+     [
+      "ATF3",
+      1243
+     ],
+     [
+      "BATF",
+      1243
+     ],
+     [
+      "BATF::JUN",
+      1243
+     ],
+     [
+      "BATF3",
+      1243
+     ],
+     [
+      "BNC2",
+      1243
+     ]
+    ],
+    "enr_without_top_contributor": 1.2659682162609434,
+    "n_entries_without_top": 180
+   },
+   "R7_IFN": {
+    "n_entries": 1536,
+    "gained": 815,
+    "obs": 0.5305989583333334,
+    "exp": 0.44167923716212937,
+    "enr": 1.201321940652066,
+    "excess": 0.2013219406520661,
+    "p_up": 1.669601621606614e-12,
+    "p_bonf14": 2.3374422702492595e-11,
+    "n_motifs": 8,
+    "top5_contrib": [
+     [
+      "STAT3",
+      618
+     ],
+     [
+      "STAT2",
+      451
+     ],
+     [
+      "STAT4",
+      434
+     ],
+     [
+      "STAT1",
+      335
+     ],
+     [
+      "STAT6",
+      285
+     ]
+    ],
+    "enr_without_top_contributor": 1.2420124338490255,
+    "n_entries_without_top": 918
+   },
+   "top10_enriched": [
+    {
+     "tf": "STAT1::STAT2",
+     "enr": 1.4214,
+     "padj_up": 0.0408,
+     "n": 125
+    },
+    {
+     "tf": "FOSL1",
+     "enr": 1.4064,
+     "padj_up": 0.0,
+     "n": 388
+    },
+    {
+     "tf": "IRF1",
+     "enr": 1.4057,
+     "padj_up": 0.0007,
+     "n": 231
+    },
+    {
+     "tf": "ATF1",
+     "enr": 1.3993,
+     "padj_up": 0.0001,
+     "n": 152
+    },
+    {
+     "tf": "BACH1",
+     "enr": 1.3833,
+     "padj_up": 0.0,
+     "n": 289
+    },
+    {
+     "tf": "FOS::JUNB",
+     "enr": 1.3833,
+     "padj_up": 0.0,
+     "n": 289
+    },
+    {
+     "tf": "FOS::JUND",
+     "enr": 1.3774,
+     "padj_up": 0.0,
+     "n": 411
+    },
+    {
+     "tf": "FOSL1::JUNB",
+     "enr": 1.3627,
+     "padj_up": 0.0,
+     "n": 453
+    },
+    {
+     "tf": "FOSB::JUNB",
+     "enr": 1.3607,
+     "padj_up": 0.0,
+     "n": 573
+    },
+    {
+     "tf": "JUND",
+     "enr": 1.3522,
+     "padj_up": 0.01,
+     "n": 197
+    }
+   ],
+   "R8_S_vs_A9": 1.0,
+   "R8_n_motifs": 577
+  },
+  "A9s1": {
+   "normal": {
+    "n_cells": 5000,
+    "n_metacells": 250,
+    "state_counts": {
+     "ncsMBC": 1766,
+     "csMBC": 1420,
+     "DZ_LZ transition": 499,
+     "GC-commited NBC": 370,
+     "DZ non proliferative": 308,
+     "csMBC FCRL4/5+": 304,
+     "Reactivated proliferative MBCs": 127,
+     "Precursor MBCs": 105,
+     "Early GC-commited NBC": 101
+    }
+   },
+   "R5_gained": 3019,
+   "R5_lost": 3450,
+   "n_gained_peaks": 2822,
+   "n_lost_peaks": 3286,
+   "R9_n_tf_padj_up": 167,
+   "R9_n_tf_padj_dn": 0,
+   "R6_AP1_MARE": {
+    "n_entries": 1483,
+    "gained": 842,
+    "obs": 0.5677680377612947,
+    "exp": 0.4688760725962991,
+    "enr": 1.210912799660266,
+    "excess": 0.210912799660266,
+    "p_up": 1.4917808288074198e-14,
+    "p_bonf14": 2.0884931603303877e-13,
+    "n_motifs": 21,
+    "top5_contrib": [
+     [
+      "ATF3",
+      1297
+     ],
+     [
+      "BATF",
+      1297
+     ],
+     [
+      "BATF::JUN",
+      1297
+     ],
+     [
+      "BATF3",
+      1297
+     ],
+     [
+      "BNC2",
+      1297
+     ]
+    ],
+    "enr_without_top_contributor": 1.2100266709016458,
+    "n_entries_without_top": 186
+   },
+   "R7_IFN": {
+    "n_entries": 1509,
+    "gained": 826,
+    "obs": 0.5473823724320742,
+    "exp": 0.4603358430824647,
+    "enr": 1.18909352955602,
+    "excess": 0.1890935295560201,
+    "p_up": 7.673954234038126e-12,
+    "p_bonf14": 1.0743535927653376e-10,
+    "n_motifs": 8,
+    "top5_contrib": [
+     [
+      "STAT3",
+      596
+     ],
+     [
+      "STAT2",
+      454
+     ],
+     [
+      "STAT4",
+      405
+     ],
+     [
+      "STAT1",
+      323
+     ],
+     [
+      "STAT6",
+      279
+     ]
+    ],
+    "enr_without_top_contributor": 1.214829154550889,
+    "n_entries_without_top": 913
+   },
+   "top10_enriched": [
+    {
+     "tf": "STAT1::STAT2",
+     "enr": 1.5313,
+     "padj_up": 0.0002,
+     "n": 121
+    },
+    {
+     "tf": "IRF1",
+     "enr": 1.4393,
+     "padj_up": 0.0002,
+     "n": 218
+    },
+    {
+     "tf": "ERF",
+     "enr": 1.3936,
+     "padj_up": 0.0192,
+     "n": 59
+    },
+    {
+     "tf": "FEV",
+     "enr": 1.3936,
+     "padj_up": 0.0192,
+     "n": 59
+    },
+    {
+     "tf": "ETV5",
+     "enr": 1.3779,
+     "padj_up": 0.0105,
+     "n": 58
+    },
+    {
+     "tf": "ELK1",
+     "enr": 1.3779,
+     "padj_up": 0.0105,
+     "n": 58
+    },
+    {
+     "tf": "BACH1",
+     "enr": 1.3441,
+     "padj_up": 0.0,
+     "n": 312
+    },
+    {
+     "tf": "FOS::JUNB",
+     "enr": 1.3441,
+     "padj_up": 0.0,
+     "n": 312
+    },
+    {
+     "tf": "FOSL1",
+     "enr": 1.3434,
+     "padj_up": 0.0,
+     "n": 418
+    },
+    {
+     "tf": "JUND",
+     "enr": 1.3432,
+     "padj_up": 0.0111,
+     "n": 202
+    }
+   ],
+   "R8_S_vs_A9": 0.8010193767960587,
+   "R8_n_motifs": 577
+  },
+  "A4": {
+   "normal": {
+    "n_cells": 5000,
+    "n_metacells": 250,
+    "state_counts": {
+     "ncsMBC": 3593,
+     "GC-commited NBC": 861,
+     "Reactivated proliferative MBCs": 307,
+     "Early GC-commited NBC": 239
+    }
+   },
+   "R5_gained": 3163,
+   "R5_lost": 2702,
+   "n_gained_peaks": 2942,
+   "n_lost_peaks": 2583,
+   "R9_n_tf_padj_up": 210,
+   "R9_n_tf_padj_dn": 1,
+   "R6_AP1_MARE": {
+    "n_entries": 1369,
+    "gained": 858,
+    "obs": 0.6267348429510592,
+    "exp": 0.5408934630483143,
+    "enr": 1.158702934620375,
+    "excess": 0.158702934620375,
+    "p_up": 8.203008636513949e-11,
+    "p_bonf14": 1.1484212091119528e-09,
+    "n_motifs": 21,
+    "top5_contrib": [
+     [
+      "ATF3",
+      1182
+     ],
+     [
+      "BATF",
+      1182
+     ],
+     [
+      "BATF::JUN",
+      1182
+     ],
+     [
+      "BATF3",
+      1182
+     ],
+     [
+      "BNC2",
+      1182
+     ]
+    ],
+    "enr_without_top_contributor": 1.2380971409928119,
+    "n_entries_without_top": 187
+   },
+   "R7_IFN": {
+    "n_entries": 1394,
+    "gained": 869,
+    "obs": 0.6233859397417504,
+    "exp": 0.5313963452471071,
+    "enr": 1.173109196774522,
+    "excess": 0.17310919677452197,
+    "p_up": 2.572664370617586e-12,
+    "p_bonf14": 3.6017301188646204e-11,
+    "n_motifs": 8,
+    "top5_contrib": [
+     [
+      "STAT3",
+      556
+     ],
+     [
+      "STAT2",
+      398
+     ],
+     [
+      "STAT4",
+      393
+     ],
+     [
+      "STAT1",
+      306
+     ],
+     [
+      "STAT6",
+      273
+     ]
+    ],
+    "enr_without_top_contributor": 1.2248831746284277,
+    "n_entries_without_top": 838
+   },
+   "top10_enriched": [
+    {
+     "tf": "SPIB",
+     "enr": 1.4797,
+     "padj_up": 0.0069,
+     "n": 88
+    },
+    {
+     "tf": "SPI1",
+     "enr": 1.456,
+     "padj_up": 0.0358,
+     "n": 68
+    },
+    {
+     "tf": "IRF1",
+     "enr": 1.4252,
+     "padj_up": 0.0,
+     "n": 217
+    },
+    {
+     "tf": "ATF1",
+     "enr": 1.3239,
+     "padj_up": 0.0001,
+     "n": 152
+    },
+    {
+     "tf": "SOX11",
+     "enr": 1.3074,
+     "padj_up": 0.0001,
+     "n": 243
+    },
+    {
+     "tf": "GMEB2",
+     "enr": 1.297,
+     "padj_up": 0.0389,
+     "n": 118
+    },
+    {
+     "tf": "ZNF784",
+     "enr": 1.2731,
+     "padj_up": 0.0038,
+     "n": 195
+    },
+    {
+     "tf": "CREB1",
+     "enr": 1.2604,
+     "padj_up": 0.0,
+     "n": 327
+    },
+    {
+     "tf": "TFEC",
+     "enr": 1.251,
+     "padj_up": 0.008,
+     "n": 134
+    },
+    {
+     "tf": "NPAS4",
+     "enr": 1.2448,
+     "padj_up": 0.0401,
+     "n": 145
+    }
+   ],
+   "R8_S_vs_A9": 0.6474701321021306,
+   "R8_n_motifs": 577
+  },
+  "B": {
+   "normal": {
+    "n_cells": 5000,
+    "n_metacells": 250,
+    "state_counts": {
+     "ncsMBC": 5000
+    }
+   },
+   "R5_gained": 3440,
+   "R5_lost": 2301,
+   "n_gained_peaks": 3212,
+   "n_lost_peaks": 2225,
+   "R9_n_tf_padj_up": 274,
+   "R9_n_tf_padj_dn": 0,
+   "R6_AP1_MARE": {
+    "n_entries": 1358,
+    "gained": 983,
+    "obs": 0.7238586156111929,
+    "exp": 0.6004619118536518,
+    "enr": 1.2055029658361014,
+    "excess": 0.2055029658361014,
+    "p_up": 1.3245571657402841e-21,
+    "p_bonf14": 1.8543800320363978e-20,
+    "n_motifs": 21,
+    "top5_contrib": [
+     [
+      "ATF3",
+      1160
+     ],
+     [
+      "BATF",
+      1160
+     ],
+     [
+      "BATF::JUN",
+      1160
+     ],
+     [
+      "BATF3",
+      1160
+     ],
+     [
+      "BNC2",
+      1160
+     ]
+    ],
+    "enr_without_top_contributor": 1.236837782927073,
+    "n_entries_without_top": 198
+   },
+   "R7_IFN": {
+    "n_entries": 1377,
+    "gained": 924,
+    "obs": 0.6710239651416122,
+    "exp": 0.5858312338866063,
+    "enr": 1.1454219685246347,
+    "excess": 0.14542196852463474,
+    "p_up": 4.8618182206233426e-11,
+    "p_bonf14": 6.80654550887268e-10,
+    "n_motifs": 8,
+    "top5_contrib": [
+     [
+      "STAT3",
+      553
+     ],
+     [
+      "STAT2",
+      393
+     ],
+     [
+      "STAT4",
+      368
+     ],
+     [
+      "STAT1",
+      301
+     ],
+     [
+      "STAT6",
+      275
+     ]
+    ],
+    "enr_without_top_contributor": 1.1803401396728859,
+    "n_entries_without_top": 824
+   },
+   "top10_enriched": [
+    {
+     "tf": "SPIB",
+     "enr": 1.3581,
+     "padj_up": 0.0431,
+     "n": 97
+    },
+    {
+     "tf": "IRF1",
+     "enr": 1.3288,
+     "padj_up": 0.0003,
+     "n": 201
+    },
+    {
+     "tf": "MEIS2",
+     "enr": 1.3146,
+     "padj_up": 0.024,
+     "n": 162
+    },
+    {
+     "tf": "FOSL1",
+     "enr": 1.2859,
+     "padj_up": 0.0,
+     "n": 365
+    },
+    {
+     "tf": "FOXC1",
+     "enr": 1.2823,
+     "padj_up": 0.0149,
+     "n": 208
+    },
+    {
+     "tf": "CREB3L4",
+     "enr": 1.2775,
+     "padj_up": 0.0003,
+     "n": 101
+    },
+    {
+     "tf": "ARGFX",
+     "enr": 1.2759,
+     "padj_up": 0.0004,
+     "n": 265
+    },
+    {
+     "tf": "ALX1",
+     "enr": 1.2759,
+     "padj_up": 0.0004,
+     "n": 265
+    },
+    {
+     "tf": "FOSL1::JUND",
+     "enr": 1.2699,
+     "padj_up": 0.0,
+     "n": 195
+    },
+    {
+     "tf": "CEBPD",
+     "enr": 1.2686,
+     "padj_up": 0.0241,
+     "n": 169
+    }
+   ],
+   "R8_S_vs_A9": 0.41754678137180595,
+   "R8_n_motifs": 577
+  },
+  "C": {
+   "normal": {
+    "n_cells": 5000,
+    "n_metacells": 250,
+    "state_counts": {
+     "NBC early activation": 3127,
+     "GC-commited NBC": 942,
+     "NBC IFN-activated": 327,
+     "NBC CD229+": 266,
+     "Early GC-commited NBC": 264,
+     "preGC": 63,
+     "Proliferative NBC": 11
+    }
+   },
+   "R5_gained": 3172,
+   "R5_lost": 2045,
+   "n_gained_peaks": 2969,
+   "n_lost_peaks": 1949,
+   "R9_n_tf_padj_up": 255,
+   "R9_n_tf_padj_dn": 0,
+   "R6_AP1_MARE": {
+    "n_entries": 1210,
+    "gained": 833,
+    "obs": 0.6884297520661157,
+    "exp": 0.6032359967700602,
+    "enr": 1.1412279037594126,
+    "excess": 0.14122790375941263,
+    "p_up": 4.740513908993412e-10,
+    "p_bonf14": 6.6367194725907765e-09,
+    "n_motifs": 21,
+    "top5_contrib": [
+     [
+      "ATF3",
+      1040
+     ],
+     [
+      "BATF",
+      1040
+     ],
+     [
+      "BATF::JUN",
+      1040
+     ],
+     [
+      "BATF3",
+      1040
+     ],
+     [
+      "BNC2",
+      1040
+     ]
+    ],
+    "enr_without_top_contributor": 1.1706380814771966,
+    "n_entries_without_top": 170
+   },
+   "R7_IFN": {
+    "n_entries": 1328,
+    "gained": 898,
+    "obs": 0.6762048192771084,
+    "exp": 0.5964936475271501,
+    "enr": 1.1336328929577246,
+    "excess": 0.13363289295772462,
+    "p_up": 1.1947919047478434e-09,
+    "p_bonf14": 1.6727086666469808e-08,
+    "n_motifs": 8,
+    "top5_contrib": [
+     [
+      "STAT3",
+      536
+     ],
+     [
+      "STAT2",
+      379
+     ],
+     [
+      "STAT4",
+      349
+     ],
+     [
+      "STAT1",
+      292
+     ],
+     [
+      "STAT6",
+      270
+     ]
+    ],
+    "enr_without_top_contributor": 1.1710193373081013,
+    "n_entries_without_top": 792
+   },
+   "top10_enriched": [
+    {
+     "tf": "FOXO1::ELK1",
+     "enr": 1.4032,
+     "padj_up": 0.0464,
+     "n": 61
+    },
+    {
+     "tf": "GMEB2",
+     "enr": 1.3052,
+     "padj_up": 0.0025,
+     "n": 118
+    },
+    {
+     "tf": "MEF2A",
+     "enr": 1.2865,
+     "padj_up": 0.0048,
+     "n": 188
+    },
+    {
+     "tf": "FOSL1::JUND",
+     "enr": 1.2638,
+     "padj_up": 0.0002,
+     "n": 177
+    },
+    {
+     "tf": "YY1",
+     "enr": 1.2414,
+     "padj_up": 0.0,
+     "n": 432
+    },
+    {
+     "tf": "BARX2",
+     "enr": 1.2396,
+     "padj_up": 0.004,
+     "n": 273
+    },
+    {
+     "tf": "BARHL1",
+     "enr": 1.2359,
+     "padj_up": 0.0,
+     "n": 440
+    },
+    {
+     "tf": "ETV5::FOXO1",
+     "enr": 1.2312,
+     "padj_up": 0.0016,
+     "n": 252
+    },
+    {
+     "tf": "MIX-A",
+     "enr": 1.2261,
+     "padj_up": 0.0,
+     "n": 484
+    },
+    {
+     "tf": "LMX1B",
+     "enr": 1.2244,
+     "padj_up": 0.0006,
+     "n": 372
+    }
+   ],
+   "R8_S_vs_A9": 0.4271055082628355,
+   "R8_n_motifs": 577
+  },
+  "D": {
+   "normal": {
+    "n_cells": 5000,
+    "n_metacells": 250,
+    "state_counts": {
+     "DZ_LZ transition": 1013,
+     "DZ late Sphase": 787,
+     "DZ non proliferative": 697,
+     "DZ early Sphase": 508,
+     "DZ early G2Mphase": 428,
+     "DZ late G2Mphase": 423,
+     "LZ": 400,
+     "LZ proliferative": 230,
+     "LZ_DZ transition": 213,
+     "LZ_DZ reentry commitment": 164,
+     "DZ cell cycle exit": 129,
+     "DZ migratory PC precursor": 8
+    }
+   },
+   "R5_gained": 3388,
+   "R5_lost": 2486,
+   "n_gained_peaks": 3148,
+   "n_lost_peaks": 2377,
+   "R9_n_tf_padj_up": 161,
+   "R9_n_tf_padj_dn": 0,
+   "R6_AP1_MARE": {
+    "n_entries": 1388,
+    "gained": 930,
+    "obs": 0.670028818443804,
+    "exp": 0.5724871882467394,
+    "enr": 1.1703822062739764,
+    "excess": 0.17038220627397638,
+    "p_up": 6.125891876411876e-14,
+    "p_bonf14": 8.576248626976626e-13,
+    "n_motifs": 21,
+    "top5_contrib": [
+     [
+      "ATF3",
+      1199
+     ],
+     [
+      "BATF",
+      1199
+     ],
+     [
+      "BATF::JUN",
+      1199
+     ],
+     [
+      "BATF3",
+      1199
+     ],
+     [
+      "BNC2",
+      1199
+     ]
+    ],
+    "enr_without_top_contributor": 1.2120928687765016,
+    "n_entries_without_top": 189
+   },
+   "R7_IFN": {
+    "n_entries": 1430,
+    "gained": 930,
+    "obs": 0.6503496503496503,
+    "exp": 0.5655381332114959,
+    "enr": 1.1499660450066187,
+    "excess": 0.1499660450066187,
+    "p_up": 3.813303304897631e-11,
+    "p_bonf14": 5.338624626856684e-10,
+    "n_motifs": 8,
+    "top5_contrib": [
+     [
+      "STAT3",
+      577
+     ],
+     [
+      "STAT2",
+      398
+     ],
+     [
+      "STAT4",
+      382
+     ],
+     [
+      "STAT1",
+      323
+     ],
+     [
+      "STAT6",
+      301
+     ]
+    ],
+    "enr_without_top_contributor": 1.1864446188884377,
+    "n_entries_without_top": 853
+   },
+   "top10_enriched": [
+    {
+     "tf": "STAT1::STAT2",
+     "enr": 1.476,
+     "padj_up": 0.0,
+     "n": 103
+    },
+    {
+     "tf": "IRF1",
+     "enr": 1.3741,
+     "padj_up": 0.0,
+     "n": 206
+    },
+    {
+     "tf": "TEAD4",
+     "enr": 1.3302,
+     "padj_up": 0.0024,
+     "n": 143
+    },
+    {
+     "tf": "FOXJ2::ELF1",
+     "enr": 1.3271,
+     "padj_up": 0.0094,
+     "n": 136
+    },
+    {
+     "tf": "CREB3L4",
+     "enr": 1.2907,
+     "padj_up": 0.0326,
+     "n": 96
+    },
+    {
+     "tf": "CREB1",
+     "enr": 1.2664,
+     "padj_up": 0.0,
+     "n": 360
+    },
+    {
+     "tf": "TFEC",
+     "enr": 1.2588,
+     "padj_up": 0.0258,
+     "n": 126
+    },
+    {
+     "tf": "FOSL1",
+     "enr": 1.2443,
+     "padj_up": 0.0,
+     "n": 408
+    },
+    {
+     "tf": "FOSL1::JUND",
+     "enr": 1.2396,
+     "padj_up": 0.0065,
+     "n": 200
+    },
+    {
+     "tf": "FOS::JUNB",
+     "enr": 1.2329,
+     "padj_up": 0.0019,
+     "n": 307
+    }
+   ],
+   "R8_S_vs_A9": 0.5550758109561141,
+   "R8_n_motifs": 577
+  }
+ },
+ "G6": {
+  "pass": true,
+  "by_S": true,
+  "by_excess": false,
+  "S_D": 0.5550758109561141,
+  "S_A9s1": 0.8010193767960587,
+  "excess_D": 0.17038220627397638,
+  "excess_A9": 0.24786762207565194
+ },
+ "V7_AP1": {
+  "pass": true,
+  "noise": 0.036954822415385946,
+  "limit": 0.061966905518912985
+ },
+ "V7_IFN": {
+  "pass": true,
+  "noise": 0.012228411096045999,
+  "limit": 0.050330485163016525
+ },
+ "verdicts": {
+  "A4": {
+   "AP1_MARE": "維持",
+   "IFN": "維持"
+  },
+  "B": {
+   "AP1_MARE": "維持",
+   "IFN": "維持"
+  },
+  "C": {
+   "AP1_MARE": "維持",
+   "IFN": "維持"
+  }
+ },
+ "P4_C_AP1_maintained": true,
+ "P5_C_IFN_excess_smaller": true,
+ "P7_G6_pass": true,
+ "A9_enr_shape": {
+  "n": 577,
+  "sd": 0.09865977624735524,
+  "max_gap": 0.02915767994053764,
+  "gap_over_sd": 0.29553766539501214,
+  "gap_over_main_sd": 0.2982071346750848,
+  "gap_crit_95": 1.0517063512576288,
+  "main_n": 576,
+  "main_sd": 0.09777660072521988,
+  "power_note": "相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時本檢定沒有檢定力",
+  "shape_verdict": "否",
+  "shape_verdict_why": "間隔／主群 sd = 0.2982，臨界值 1.0517",
+  "degenerate_all_identical": false,
+  "spike_main_cluster": false,
+  "suspected_multimodal": false,
+  "computed_by": "scripts/306_gate_validator.py shape()，577 個 motif 中 n ≥ 20 者（稽核時寫回）"
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "step": 345,
+ "prereg": "results/345_PREREGISTRATION.md",
+ "n_markers_per_state": {
+  "DZ cell cycle exit": 50,
+  "DZ early G2Mphase": 50,
+  "DZ early Sphase": 50,
+  "DZ late G2Mphase": 50,
+  "DZ late Sphase": 50,
+  "DZ migratory PC precursor": 50,
+  "DZ non proliferative": 50,
+  "DZ_LZ transition": 50,
+  "Early GC-commited NBC": 50,
+  "Early MBC": 50,
+  "Early PC precursor": 50,
+  "GC-commited NBC": 50,
+  "IgD PC precursor": 50,
+  "IgG+ PC precursor": 50,
+  "IgM+ PC precursor": 50,
+  "IgM+ early PC precursor": 50,
+  "LZ": 50,
+  "LZ proliferative": 50,
+  "LZ_DZ reentry commitment": 50,
+  "LZ_DZ transition": 50,
+  "MBC FCRL5+": 50,
+  "MBC derived IgA+ PC": 50,
+  "MBC derived IgG+ PC": 50,
+  "MBC derived PC precursor": 50,
+  "MBC derived early PC precursor": 12,
+  "Mature IgA+ PC": 50,
+  "Mature IgG+ PC": 50,
+  "NBC": 50,
+  "NBC CD229+": 50,
+  "NBC IFN-activated": 50,
+  "NBC early activation": 50,
+  "PB": 50,
+  "PB committed early PC precursor": 50,
+  "PC committed Light Zone GCBC": 50,
+  "Precursor MBCs": 50,
+  "Proliferative NBC": 0,
+  "Reactivated proliferative MBCs": 50,
+  "Short lived IgM+ PC": 50,
+  "Transitional PB": 50,
+  "csMBC": 50,
+  "csMBC FCRL4/5+": 50,
+  "ncsMBC": 50,
+  "ncsMBC FCRL4/5+": 50,
+  "preGC": 50,
+  "preMature IgG+ PC": 50,
+  "preMature IgM+ PC": 50
+ },
+ "per_donor": {
+  "M102": {
+   "n_tumour": 10001,
+   "n_clusters": 103,
+   "frac_chrY_loss": 0.2430756924307569,
+   "state_fractions": {
+    "ncsMBC": 0.9974,
+    "Early GC-commited NBC": 0.0015,
+    "NBC early activation": 0.0005,
+    "preGC": 0.0002,
+    "Reactivated proliferative MBCs": 0.0002,
+    "NBC": 0.0002
+   },
+   "frac_naive_side": 0.0023997600239976003,
+   "frac_memory": 0.9976002399760024,
+   "frac_unassigned": 0.0,
+   "frac_cells_naive_side_coarse_top": 0.0014998500149985001,
+   "sensitivity_res1_frac_cells_state_changed": 0.0006999300069993001,
+   "sensitivity_res1_frac_naive_side": 0.0016998300169983002
+  },
+  "M413": {
+   "n_tumour": 9974,
+   "n_clusters": 50,
+   "frac_chrY_loss": 0.5731902947663926,
+   "state_fractions": {
+    "ncsMBC": 0.9986,
+    "NBC early activation": 0.0006,
+    "DZ_LZ transition": 0.0003,
+    "LZ": 0.0002,
+    "Early MBC": 0.0001,
+    "DZ non proliferative": 0.0001,
+    "NBC": 0.0001
+   },
+   "frac_naive_side": 0.0007018247443352717,
+   "frac_memory": 0.9986966111890916,
+   "frac_unassigned": 0.0,
+   "frac_cells_naive_side_coarse_top": 0.0010026067776218166,
+   "sensitivity_res1_frac_cells_state_changed": 0.0007018247443352717,
+   "sensitivity_res1_frac_naive_side": 0.0005013033888109083
+  }
+ },
+ "R10_overall": {
+  "state_fractions": {
+   "ncsMBC": 0.998,
+   "Early GC-commited NBC": 0.0008,
+   "NBC early activation": 0.0006,
+   "NBC": 0.0002,
+   "DZ_LZ transition": 0.0002,
+   "preGC": 0.0001,
+   "Reactivated proliferative MBCs": 0.0001,
+   "LZ": 0.0001,
+   "Early MBC": 0.0001,
+   "DZ non proliferative": 0.0001
+  },
+  "frac_naive_side": 0.0015519399249061326,
+  "frac_memory": 0.9981476846057572,
+  "frac_unassigned": 0.0
+ },
+ "R10_verdict": "原文方法也放在記憶",
+ "G5": {
+  "pass": false,
+  "frac_M102_tumour_cells_in_naive_side_clusters": 0.0014998500149985001
+ },
+ "B_arm_states_ge50": [
+  "ncsMBC"
+ ],
+ "G4": {
+  "pass": true,
+  "naive_to_memory": 0.06289517470881864,
+  "memory_to_naive": 0.04433437289793921,
+  "max": 0.25
+ },
+ "G4_corr_step15_same_test": {
+  "naive_to_memory": 0.04470327232390461,
+  "memory_to_naive": 0.09570109460037914,
+  "exact_state_acc": 0.6945869315845291,
+  "coarse_acc": 0.9369737895807632,
+  "unassigned": 0.0,
+  "per_donor": [
+   {
+    "donor": "BCLL-14-T",
+    "n": 6790,
+    "n_naive_side": 2298,
+    "n_memory": 3514,
+    "naive_to_memory": 0.02959094865100087,
+    "memory_to_naive": 0.14598747865680137,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.7086892488954345,
+    "coarse_acc": 0.9108983799705449
+   },
+   {
+    "donor": "BCLL-15-T",
+    "n": 3247,
+    "n_naive_side": 979,
+    "n_memory": 1163,
+    "naive_to_memory": 0.03983656792645557,
+    "memory_to_naive": 0.10060189165950129,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.704650446566061,
+    "coarse_acc": 0.946720049276255
+   },
+   {
+    "donor": "BCLL-25-T",
+    "n": 9674,
+    "n_naive_side": 3870,
+    "n_memory": 4296,
+    "naive_to_memory": 0.05116279069767442,
+    "memory_to_naive": 0.10730912476722533,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.6384122389911102,
+    "coarse_acc": 0.9219557577010544
+   },
+   {
+    "donor": "BCLL-26-T",
+    "n": 10231,
+    "n_naive_side": 6091,
+    "n_memory": 3652,
+    "naive_to_memory": 0.013462485634542769,
+    "memory_to_naive": 0.0832420591456736,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.7012999706773532,
+    "coarse_acc": 0.9587528100869905
+   },
+   {
+    "donor": "BCLL-8-T",
+    "n": 9309,
+    "n_naive_side": 2527,
+    "n_memory": 1959,
+    "naive_to_memory": 0.08349821923229125,
+    "memory_to_naive": 0.0408371618172537,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.7112471801482436,
+    "coarse_acc": 0.9419916210119239
+   },
+   {
+    "donor": "BCLL-9-T",
+    "n": 6952,
+    "n_naive_side": 2265,
+    "n_memory": 1769,
+    "naive_to_memory": 0.09183222958057395,
+    "memory_to_naive": 0.05087620124364047,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.7220943613348677,
+    "coarse_acc": 0.9400172612197929
+   }
+  ]
+ },
+ "G4_paper_marker_detail": {
+  "naive_to_memory": 0.06289517470881864,
+  "memory_to_naive": 0.04433437289793921,
+  "exact_state_acc": 0.37828712421271343,
+  "coarse_acc": 0.9423197627859663,
+  "unassigned": 0.0,
+  "per_donor": [
+   {
+    "donor": "BCLL-14-T",
+    "n": 6790,
+    "n_naive_side": 2298,
+    "n_memory": 3514,
+    "naive_to_memory": 0.07528285465622281,
+    "memory_to_naive": 0.0543540125213432,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.5237113402061856,
+    "coarse_acc": 0.938880706921944
+   },
+   {
+    "donor": "BCLL-15-T",
+    "n": 3247,
+    "n_naive_side": 979,
+    "n_memory": 1163,
+    "naive_to_memory": 0.05209397344228805,
+    "memory_to_naive": 0.06018916595012898,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.31536803202956576,
+    "coarse_acc": 0.9531875577456114
+   },
+   {
+    "donor": "BCLL-25-T",
+    "n": 9674,
+    "n_naive_side": 3870,
+    "n_memory": 4296,
+    "naive_to_memory": 0.08837209302325581,
+    "memory_to_naive": 0.050046554934823094,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.45896216663221007,
+    "coarse_acc": 0.9300186065743229
+   },
+   {
+    "donor": "BCLL-26-T",
+    "n": 10231,
+    "n_naive_side": 6091,
+    "n_memory": 3652,
+    "naive_to_memory": 0.027745854539484485,
+    "memory_to_naive": 0.02628696604600219,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.5990616753005571,
+    "coarse_acc": 0.966083471801388
+   },
+   {
+    "donor": "BCLL-8-T",
+    "n": 9309,
+    "n_naive_side": 2527,
+    "n_memory": 1959,
+    "naive_to_memory": 0.08705975464978236,
+    "memory_to_naive": 0.046452271567126086,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.11687614136856805,
+    "coarse_acc": 0.9313567515307767
+   },
+   {
+    "donor": "BCLL-9-T",
+    "n": 6952,
+    "n_naive_side": 2265,
+    "n_memory": 1769,
+    "naive_to_memory": 0.07902869757174392,
+    "memory_to_naive": 0.035048049745618995,
+    "unassigned": 0.0,
+    "exact_state_acc": 0.17850978135788262,
+    "coarse_acc": 0.937428078250863
+   }
+  ]
+ },
+ "P6_corr_naive_to_memory_le_025": true,
+ "B_arm_valid": true,
+ "B_arm_label": "本專案的操作化（G5 未過，不得稱為重現原文）",
+ "P1_naive_side_majority": false
+}

@@ -1,0 +1,108 @@
+{
+ "step": "346b",
+ "preregistered": false,
+ "note": "未預先註冊的探索；只能削弱步驟 346 的結論，不能支持新主張",
+ "atac": {
+  "memory": {
+   "n": 462,
+   "composition": {
+    "ncsMBC": 147,
+    "csMBC": 130,
+    "csMBC FCRL4/5+": 79,
+    "MBC FCRL5+": 37,
+    "Precursor MBCs": 31,
+    "ncsMBC FCRL4/5+": 19,
+    "Reactivated proliferative MBCs": 17,
+    "Early MBC": 2
+   },
+   "observed_t": 0.9862108552361019,
+   "matched_reference_t_median": 0.9011631753237593,
+   "matched_reference_t_p2.5": 0.8746578421425406,
+   "matched_reference_t_p97.5": 0.9350836784919913,
+   "shift": 0.08504767991234252
+  },
+  "naive_side": {
+   "n": 29,
+   "composition": {
+    "GC-commited NBC": 8,
+    "NBC IFN-activated": 8,
+    "NBC CD229+": 7,
+    "Early GC-commited NBC": 2,
+    "NBC early activation": 2,
+    "preGC": 1,
+    "NBC": 1
+   },
+   "observed_t": 0.7876726289498189,
+   "matched_reference_t_median": 0.5138359613099901,
+   "matched_reference_t_p2.5": 0.328987351437227,
+   "matched_reference_t_p97.5": 0.6932923762740612,
+   "shift": 0.27383666763982883
+  }
+ },
+ "rna": {
+  "memory": {
+   "n": 462,
+   "composition": {
+    "ncsMBC": 147,
+    "csMBC": 130,
+    "csMBC FCRL4/5+": 79,
+    "MBC FCRL5+": 37,
+    "Precursor MBCs": 31,
+    "ncsMBC FCRL4/5+": 19,
+    "Reactivated proliferative MBCs": 17,
+    "Early MBC": 2
+   },
+   "observed_t": 1.030608873067562,
+   "matched_reference_t_median": 0.936738262843536,
+   "matched_reference_t_p2.5": 0.907483373950648,
+   "matched_reference_t_p97.5": 0.9598875775199109,
+   "shift": 0.09387061022402599
+  },
+  "naive_side": {
+   "n": 29,
+   "composition": {
+    "GC-commited NBC": 8,
+    "NBC IFN-activated": 8,
+    "NBC CD229+": 7,
+    "Early GC-commited NBC": 2,
+    "NBC early activation": 2,
+    "preGC": 1,
+    "NBC": 1
+   },
+   "observed_t": 0.8301852456406551,
+   "matched_reference_t_median": 0.4155255195682369,
+   "matched_reference_t_p2.5": 0.2838847959514511,
+   "matched_reference_t_p97.5": 0.5680198596168532,
+   "shift": 0.4146597260724182
+  }
+ },
+ "contamination_check": {
+  "naive_side_CCND1_pos": 0.2413793103448276,
+  "nontumour_all_CCND1_pos": 0.24556962025316456,
+  "tumour_CCND1_pos": 0.7668939242029276,
+  "naive_side_SOX11_pos": 0.06896551724137931,
+  "tumour_SOX11_pos": 0.28654501704431523
+ },
+ "tumour_t_after_shift": {
+  "atac": {
+   "M102": {
+    "memory": 0.8799063423294328,
+    "naive_side": 0.6911173546019465
+   },
+   "M413": {
+    "memory": 0.8068203973740052,
+    "naive_side": 0.6180314096465189
+   }
+  },
+  "rna": {
+   "M102": {
+    "memory": 0.7642254740222297,
+    "naive_side": 0.44343635817383753
+   },
+   "M413": {
+    "memory": 0.8506768000498217,
+    "naive_side": 0.5298876842014295
+   }
+  }
+ }
+}
