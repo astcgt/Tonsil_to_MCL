@@ -84,6 +84,10 @@ CHECKS = [
      [SYS_PY, "-I", os.path.join(HOME, "tools/gpusched/selftest_block_reasons.py")],
      os.path.join(HOME, "tools/gpusched/selftest_block_reasons.py"),
      "七條「卡在哪個資源」的分支"),
+    ("gpusched 完成判定自我測試",
+     [SYS_PY, "-I", os.path.join(HOME, "tools/gpusched/selftest_classify.py")],
+     os.path.join(HOME, "tools/gpusched/selftest_classify.py"),
+     "rc × 完成檢查的四種組合，含「看起來像判定、其實是崩潰」那一種"),
 ]
 
 SLOW = {"114 真實渲染頁數", "112 建置與計數閘門", "336 motif 群稽核重跑"}
