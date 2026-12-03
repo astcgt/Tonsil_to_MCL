@@ -28,6 +28,8 @@
            (c) 元素若宣告了 `data-verdict`，它引到的列裡至少要有一列是那個判定。
            (b) 讓「記錄裡寫下的降級」對產出有強制力：下一次有人在第六節寫下
            一列「交件版某句話不實」，報告就建不出來，直到交件版真的改了。
+           (d) 撤回列點名交件版的**每一節**，那一節裡都要有元素引到它 ——
+           因為 R3 只驗數字，**不帶數字的句子它看不到**（第 242 列就是這樣漏掉一天的）。
   R5 腳本存在：交件版點名的 `NNN_xxx.py` 要真的在 `scripts/` 裡。
   R6 出處有程式認識：當作出處的結果檔，倉庫裡要有腳本**提到**它（以檔名比對）。
            這是「可重現」的**弱代理** —— 它證明不了那支腳本真的會寫出那個檔，
@@ -211,7 +213,7 @@ def load_record(md=None):
         nxt = md.find("\n### ", m.end())
         secs[m.group(1)] = md[m.start():nxt if nxt > 0 else len(md)]
     # 推翻索引：撤回／否決列的「對象」欄裡點到的列與節
-    over_row, over_sec, over_deliv = {}, {}, []
+    over_row, over_sec, over_deliv, deliv_secs = {}, {}, [], {}
     for n in sorted(rows):
         if rows[n]["verdict"] not in KILLED:
             continue
@@ -219,12 +221,17 @@ def load_record(md=None):
         hits_deliv = bool(re.search(r"report_template\.html|交件版", t))
         if hits_deliv:
             over_deliv.append(n)
+            # 這一列點名了交件版的哪幾節。R4d 會要求那幾節各自引到它 ——
+            # 2026-12-03 的實例：第 198 列的對象欄同時點了「2.7 節」與「第 3 節」，
+            # 當時只改了 2.7；第 3 節那句（沒有數字，所以 R3 看不到）留了一天。
+            deliv_secs[n] = (sorted(set(re.findall(r"(\d+\.\d+)\s*節", t)))
+                             + sorted(set("#" + x for x in re.findall(r"第\s*(\d+)\s*節", t))))
         for r in set(int(x) for x in re.findall(r"第\s*(\d+)\s*列", t)):
             over_row.setdefault(r, []).append(n)
         if not hits_deliv:            # 點名交件版時，節號指的是交件版自己的節
             for s in set(re.findall(r"(\d+\.\d+)\s*節", t)):
                 over_sec.setdefault(s, []).append(n)
-    return rows, secs, over_row, over_sec, over_deliv
+    return rows, secs, over_row, over_sec, over_deliv, deliv_secs
 
 
 def jpointer(obj, ptr):
@@ -349,7 +356,7 @@ def covers(kind, payload, want):
 
 def audit(tpl_html, rec_md=None, base=None):
     """回傳 (問題清單, 統計)。問題清單非空 = 閘門不過。"""
-    rows, secs, over_row, over_sec, over_deliv = load_record(rec_md)
+    rows, secs, over_row, over_sec, over_deliv, deliv_secs = load_record(rec_md)
     html, els = scan(tpl_html)
     leaves = [e for e in els if e.name in LEAF]
     leafset = set(id(e) for e in leaves)
@@ -474,6 +481,35 @@ def audit(tpl_html, rec_md=None, base=None):
                        " 記錄裡寫下的降級沒有落到交件版：%s"
                        % (n, rows[n]["verdict"],
                           re.sub(r"\s+", " ", rows[n]["target"])[:90]))
+    # R4d 撤回列點名的每一節，都要有元素引到那一列。
+    #     R3 只驗數字，所以**沒有數字的那種句子**它看不到（第 242 列就是這樣漏掉的）。
+    #     這一條改用「章節涵蓋」來補那個盲點。
+    #     區段要從「該節號的第一個標題」算到「節號不同的下一個標題」—— 每一節有
+    #     中英兩個 <h3>，只取到下一個標題會得到一個空區段（第一版就是這樣誤報的）。
+    heads = []
+    for m in re.finditer(r"<h([23])\b[^>]*>(.*?)</h\1>", html, re.S):
+        txt = re.sub(r"<[^>]+>", " ", m.group(2)).strip()
+        num = None
+        if m.group(1) == "3":
+            mm = re.match(r"(\d+\.\d+)\b", txt)
+            num = mm.group(1) if mm else None
+        else:
+            mm = re.match(r"(\d+)\b", txt)
+            num = "#" + mm.group(1) if mm else None
+        heads.append((m.start(), num))
+    for n, secs_named in deliv_secs.items():
+        for sec in secs_named:
+            at = next((k for k, (_, num) in enumerate(heads) if num == sec), None)
+            if at is None:
+                bad.append("R4d 第 %d 列點名交件版的「%s 節」，而樣板裡找不到那一節的標題"
+                           % (n, sec.lstrip("#")))
+                continue
+            end = next((pos for pos, num in heads[at + 1:] if num != sec), len(html))
+            seg = html[heads[at][0]:end]
+            if ("row:%d" % n) not in seg:
+                bad.append("R4d 第 %d 列（%s）點名交件版的「%s 節」，而那一節裡沒有任何元素"
+                           "引到它 —— 撤回只落在別節，這一節的句子還是舊的"
+                           % (n, rows[n]["verdict"], sec.lstrip("#")))
     stat = {"elements": n_checked, "numbers": n_nums, "rows": len(rows),
             "cited_rows": len(cited_rows), "deliverable_rows": len(over_deliv)}
     return bad, stat
@@ -523,6 +559,19 @@ CASES = [
      '<section><p data-src="row:1">方法：未使用 AlphaFold 3（信心 0.8666）。</p></section>',
      [(1, "維持", "信心 0.8666"),
       (2, "撤回", "交件版（`docs/report_template.html`）方法段兩句話")], "R4b"),
+    # R4d：撤回列點名了兩節，而只有一節改了（2026-12-03 的實際漏法）
+    ("重演 242：撤回點名兩節，只有一節引到它",
+     '<section><h3 lang="en">2.7 Designing</h3><p data-src="row:1 row:2">保留率 0.8666</p>'
+     '<h2><span class="n">3</span>Synthesis</h2><p>最重要的那個數字…</p></section>',
+     [(1, "維持", "保留率 0.8666"),
+      (2, "撤回", "交件版（`docs/report_template.html`）2.7 節的某句，以及第 3 節的某句")],
+     "R4d"),
+    ("重演 242：兩節都引到它就放行",
+     '<section><h3 lang="en">2.7 Designing</h3><p data-src="row:1 row:2">保留率 0.8666</p>'
+     '<h2><span class="n">3</span>Synthesis</h2><p data-src="row:2">已更正的句子</p></section>',
+     [(1, "維持", "保留率 0.8666"),
+      (2, "撤回", "交件版（`docs/report_template.html`）2.7 節的某句，以及第 3 節的某句")],
+     None),
     # R4c／R5／R6 各自的最小案例 —— 規則沒有案例咬住，等於沒驗證
     ("宣告的判定與引到的列不符",
      '<table><tr><td data-src="row:1" data-verdict="維持">保留率 0.8666</td></tr></table>',
