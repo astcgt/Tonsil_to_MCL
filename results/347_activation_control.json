@@ -1,0 +1,13 @@
+{
+ "step": 347,
+ "prereg": "results/347_PREREGISTRATION.md",
+ "prereg_commit": "2e7f2d6",
+ "n_calderon_peaks": 829942,
+ "n_lifted": 829883,
+ "L1": {
+  "frac_overlap": 0.17503672204395077,
+  "frac_overlap_shift50kb": 0.10702834013951364,
+  "pass": false
+ },
+ "verdict": "VOID_liftover"
+}

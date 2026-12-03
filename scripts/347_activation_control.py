@@ -229,7 +229,8 @@ def main():
     log(f"  轉換：{lifted.sum()}/{len(C)}")
 
     atlas = pd.read_csv(f"{PROC}/atlas_peaks_sorted.csv")
-    assert (atlas.pid.values == np.arange(len(atlas))).all()
+    # pid ＝ 圖譜 ATAC 矩陣的欄號（csv 的列只是照字典序排）；所有 peak 層級的陣列都以 pid 為索引
+    assert atlas.pid.is_unique and atlas.pid.min() == 0 and atlas.pid.max() == len(atlas) - 1
     li = np.flatnonzero(lifted)
     cc, aa = overlap_map(atlas, c38[li].astype(str), p38[li])
     frac = len(np.unique(cc)) / len(li)
@@ -350,7 +351,9 @@ def main():
 
     import anndata as ad
     Aa = ad.read_h5ad(f"{PROC}/tonsil_multiome_atac_B.h5ad")
-    assert (Aa.var.start.values == pd.read_csv(f"{PROC}/atlas_peaks_sorted.csv").start.values).all()
+    v = Aa.var.reset_index(drop=True)
+    assert (v.start.values[atlas.pid.values] == atlas.start.values).all()
+    assert (v.chrom.astype(str).values[atlas.pid.values] == atlas.chrom.values).all()
     R = ad.read_h5ad(f"{PROC}/ref_normalB_multiome.h5ad", backed="r")
     st = R.obs.annotation.astype(str).values
     Xa = Aa.X.tocsr()
