@@ -1,0 +1,348 @@
+{
+  "G1_known_answer": {
+    "abs_diff": 0.0,
+    "known": 0.8074340527577938,
+    "m0_auc": 0.8074340527577938,
+    "pass": true,
+    "source": "results/309_coupling_benchmark.json",
+    "tol": 0.001
+  },
+  "G2_core_specificity": {
+    "boot_used": 10000,
+    "ci95": [
+      0.027019798394417708,
+      0.1868834882972703
+    ],
+    "consequence_if_fail": "結論必須改寫成「Asn 的位置不重要，只是 Asn 多寡」，不是作廢",
+    "delta_auc_core_minus_noncore": 0.10695443645083924,
+    "pass": true,
+    "rule": "CI 不含 0 且為正"
+  },
+  "G3_coverage": {
+    "chains_dropped": 9,
+    "min_per_class": 50,
+    "min_required_pairs": 500,
+    "n_binders": 185,
+    "n_chains": 36,
+    "n_nonbinders": 417,
+    "n_pairs_truth": 933,
+    "n_pairs_with_windows": 639,
+    "n_scorable": 602,
+    "pass": true,
+    "scorability_filter": "n_scorable_a > 0（與 309／341 相同）"
+  },
+  "G4_collinearity": {
+    "max_abs": 0.9,
+    "pass": true,
+    "spearman_core_asn_vs_m0": 0.41934722999942553
+  },
+  "V6_components": {
+    "base_model_standardised_coef_m0": -2.0226611552413383,
+    "note": "兩個特徵都是位置層級的量（M0 是 a 位耦合能之和、Asn 是計數），不是 341 那種「視窗平均 vs 位置和」的量級錯配；係數與標準差都在上面"
+  },
+  "V7_scale": {
+    "known_detectable_effect": 0.3074340527577938,
+    "magnitude_sufficient": true,
+    "min_fraction": 0.1,
+    "ratio": 0.3776405110258463,
+    "this_effect": 0.11609955279020023,
+    "what_it_is": "M0 的 AUC 超出隨機的幅度（0.8074 − 0.50）"
+  },
+  "applicability_domain": {
+    "descriptive_not_a_test": "註冊第「我已經看過哪些數字」節已交代",
+    "designs": {
+      "CTRLNEG_scram": {
+        "a_asn": 0,
+        "a_layer": "LISQDK",
+        "core_asn": 1,
+        "d_asn": 1,
+        "d_layer": "VKNLL",
+        "frame": 2,
+        "n_a": 6,
+        "n_d": 5,
+        "n_noncore": 29,
+        "nc_asn": 2
+      },
+      "D_1ASN": {
+        "a_asn": 1,
+        "a_layer": "IIVNLL",
+        "core_asn": 2,
+        "d_asn": 1,
+        "d_layer": "LLLNLL",
+        "frame": 1,
+        "n_a": 6,
+        "n_d": 6,
+        "n_noncore": 28,
+        "nc_asn": 1
+      },
+      "D_4ASN": {
+        "a_asn": 4,
+        "a_layer": "NNVNLN",
+        "core_asn": 5,
+        "d_asn": 1,
+        "d_layer": "LLLNLL",
+        "frame": 1,
+        "n_a": 6,
+        "n_d": 6,
+        "n_noncore": 28,
+        "nc_asn": 1
+      },
+      "NAT_NFE2L2": {
+        "a_asn": 0,
+        "a_layer": "ILKKLL",
+        "core_asn": 1,
+        "d_asn": 1,
+        "d_layer": "LLLNLL",
+        "frame": 1,
+        "n_a": 6,
+        "n_d": 6,
+        "n_noncore": 28,
+        "nc_asn": 1
+      }
+    },
+    "designs_outside_measured_range": [
+      "D_4ASN"
+    ],
+    "measured_chain_core_asn_counts": {
+      "0": 9,
+      "1": 19,
+      "2": 5,
+      "3": 3
+    },
+    "measured_chain_core_asn_max": 3,
+    "measured_chain_core_asn_min": 0,
+    "n_measured_chains": 36
+  },
+  "coupling_table_facts": {
+    "A-L": null,
+    "I-I": -0.9,
+    "L-L": -0.6,
+    "N-L": 2.7,
+    "N-N": -0.5,
+    "V-N": 3.1,
+    "note": "正值 = 去穩定；表外殘基回 None 而被跳過"
+  },
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true
+  },
+  "increment_over_m0": {
+    "a_asn": {
+      "adds_information": false,
+      "boot_used": 10000,
+      "ci95": [
+        -0.0060822448872859345,
+        -0.0018872206154024608
+      ],
+      "cv_auc_base": 0.8060340916456025,
+      "cv_auc_with": 0.8021712359841856,
+      "delta_auc": -0.003862855661416864,
+      "feature_sd_after_scaling": [
+        1.0000000000000002,
+        1.0000000000000038
+      ],
+      "standardised_coef": {
+        "a_asn": 0.0054429304524613665,
+        "m0": -2.0228979353686216
+      }
+    },
+    "core_asn": {
+      "adds_information": false,
+      "boot_used": 10000,
+      "ci95": [
+        -0.00430381698006084,
+        -0.00035464858234501666
+      ],
+      "cv_auc_base": 0.8060340916456025,
+      "cv_auc_with": 0.8037526735368462,
+      "delta_auc": -0.0022814181087562613,
+      "feature_sd_after_scaling": [
+        1.0000000000000002,
+        0.9999999999999993
+      ],
+      "standardised_coef": {
+        "core_asn": 0.0183137213543547,
+        "m0": -2.0268521742458114
+      }
+    },
+    "d_asn": {
+      "adds_information": false,
+      "boot_used": 10000,
+      "ci95": [
+        -0.005062799647311683,
+        -0.00026415823722702737
+      ],
+      "cv_auc_base": 0.8060340916456025,
+      "cv_auc_with": 0.8034221271631343,
+      "delta_auc": -0.002611964482468143,
+      "feature_sd_after_scaling": [
+        1.0000000000000002,
+        1.0000000000000016
+      ],
+      "standardised_coef": {
+        "d_asn": 0.03000056133662612,
+        "m0": -2.0202942249786524
+      }
+    },
+    "nc_asn": {
+      "adds_information": true,
+      "boot_used": 10000,
+      "ci95": [
+        0.007926665233882291,
+        0.03512136795631628
+      ],
+      "cv_auc_base": 0.8060340916456025,
+      "cv_auc_with": 0.8273057229891763,
+      "delta_auc": 0.021271631343573794,
+      "feature_sd_after_scaling": [
+        1.0000000000000002,
+        0.9999999999999999
+      ],
+      "standardised_coef": {
+        "m0": -2.092898814138771,
+        "nc_asn": -0.3578952311894668
+      }
+    }
+  },
+  "predictions": {
+    "P1": {
+      "ci95": [
+        0.5694206623735621,
+        0.660851502228997
+      ],
+      "correct": true,
+      "observed_auc": 0.6160995527902002,
+      "said": "核心 Asn 單獨的 AUC CI 下界 > 0.50、方向為「多 = 不結合」（非盲）"
+    },
+    "P2": {
+      "ci95": [
+        -0.00430381698006084,
+        -0.00035464858234501666
+      ],
+      "correct": true,
+      "observed_delta": -0.0022814181087562613,
+      "said": "核心 Asn 在 M0 之外加不進資訊（ΔAUC 的 CI 含 0）"
+    },
+    "P3": {
+      "correct": true,
+      "observed_delta": 0.10695443645083924,
+      "said": "G2 過（核心的訊號強於非核心）"
+    },
+    "P4": {
+      "correct": true,
+      "observed": {
+        "a_asn": -0.003862855661416864,
+        "d_asn": -0.002611964482468143
+      },
+      "said": "d 層的增量比 a 層大（a 層已被 M0 看到）"
+    }
+  },
+  "prereg": "results/344_PREREGISTRATION.md",
+  "prereg_commit": "489e75b",
+  "seeds": {
+    "bootstrap": 0,
+    "cv": 0
+  },
+  "sign_convention": "AUC 一律餵負號；主方向 = 愈低／愈少愈該結合",
+  "single_feature_auc": {
+    "a_asn": {
+      "auc_main_direction": 0.627655713267224,
+      "auc_reversed": 0.3723442867327759,
+      "boot_used": 10000,
+      "ci95": [
+        0.5807981122350364,
+        0.6724955452843403
+      ],
+      "shape": {
+        "main_sd": 1.163067749751119,
+        "max_gap": 1.0,
+        "sd": 1.3020900080075393,
+        "verdict": "否"
+      },
+      "values_range": [
+        0.0,
+        6.0
+      ]
+    },
+    "core_asn": {
+      "auc_main_direction": 0.6160995527902002,
+      "auc_reversed": 0.3839004472097997,
+      "boot_used": 10000,
+      "ci95": [
+        0.5694206623735621,
+        0.660851502228997
+      ],
+      "shape": {
+        "main_sd": 1.1414864691080835,
+        "max_gap": 1.0,
+        "sd": 1.252369631374584,
+        "verdict": "否"
+      },
+      "values_range": [
+        0.0,
+        6.0
+      ]
+    },
+    "d_asn": {
+      "auc_main_direction": 0.47419145764469506,
+      "auc_reversed": 0.5258085423553049,
+      "boot_used": 10000,
+      "ci95": [
+        0.4446196478959062,
+        0.5016871379508834
+      ],
+      "shape": {
+        "main_sd": 0.0,
+        "max_gap": 1.0,
+        "sd": 0.32826909440018515,
+        "verdict": "是"
+      },
+      "values_range": [
+        0.0,
+        2.0
+      ]
+    },
+    "m0": {
+      "auc_main_direction": 0.8074340527577938,
+      "auc_reversed": 0.19256594724220624,
+      "boot_used": 10000,
+      "ci95": [
+        0.7728073711271879,
+        0.8401191583029338
+      ],
+      "shape": {
+        "main_sd": 2.223784749524097,
+        "max_gap": 0.40000000000000036,
+        "sd": 2.663520689789998,
+        "verdict": "否"
+      },
+      "values_range": [
+        -3.6999999999999997,
+        8.7
+      ]
+    },
+    "nc_asn": {
+      "auc_main_direction": 0.509145116339361,
+      "auc_reversed": 0.49085488366063906,
+      "boot_used": 10000,
+      "ci95": [
+        0.45894971862727885,
+        0.5583651506431739
+      ],
+      "shape": {
+        "main_sd": 1.2446586154875032,
+        "max_gap": 1.0,
+        "sd": 1.4158709018752964,
+        "verdict": "否"
+      },
+      "values_range": [
+        0.0,
+        8.0
+      ]
+    }
+  },
+  "verdict": "core_asn_adds_nothing_beyond_pairwise_coupling",
+  "zero_gpu": true
+}
