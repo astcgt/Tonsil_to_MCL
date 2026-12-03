@@ -1,0 +1,281 @@
+{
+  "G1_measured_known_answer": {
+    "auc": 0.544540886249429,
+    "boot_used": 10000,
+    "ci95": [
+      0.4961080203776719,
+      0.5924855015234354
+    ],
+    "kd_cut_nM": 5000.0,
+    "pass": false,
+    "rule": "CI 下界 > 0.50",
+    "statistic": "CQ_pair = CQ(chain1) + CQ(chain2)"
+  },
+  "G2_negative_control": {
+    "cq": -0.8904761904761903,
+    "note": "部分已看過（註冊第 1 節）",
+    "own_null_p5": -1.8904761904761904,
+    "pass": false,
+    "rule": "CQ(scram) < 自身重排虛無的第 5 百分位"
+  },
+  "G3_coverage": {
+    "min_kd_coverage": 1.0,
+    "min_required_pairs": 500,
+    "n_binders": 199,
+    "n_nonbinders": 440,
+    "n_pairs_truth": 933,
+    "n_scorable": 639,
+    "pass": true,
+    "proteins_dropped": 9
+  },
+  "G4_crystal_positive_control": {
+    "chains": {
+      "MAFG_A": {
+        "cq": 3.4547619047619045,
+        "identity_to_uniprot_window": 1.0,
+        "null_p95": 1.776785714285714,
+        "offset_in_observed": 52,
+        "overlap_len": 40,
+        "pass": true,
+        "percentile": 99.95,
+        "window": "QKEELEKQKAELQQEVEKLASENASMKLELDALRSKYEAL",
+        "window_usable_as_control": true
+      },
+      "MAFG_E": {
+        "cq": 3.4547619047619045,
+        "identity_to_uniprot_window": 1.0,
+        "null_p95": 1.776785714285714,
+        "offset_in_observed": 54,
+        "overlap_len": 40,
+        "pass": true,
+        "percentile": 99.95,
+        "window": "QKEELEKQKAELQQEVEKLASENASMKLELDALRSKYEAL",
+        "window_usable_as_control": true
+      },
+      "NFE2L2_B": {
+        "cq": 4.225925925925925,
+        "identity_to_uniprot_window": 1.0,
+        "null_p95": 2.1154545454545453,
+        "offset_in_observed": 68,
+        "overlap_len": 38,
+        "pass": true,
+        "percentile": 100.0,
+        "window": "NIVELEQDLDHLKDEKEKLLKEKGENDKSLHLLKKQLS",
+        "window_usable_as_control": true
+      },
+      "NFE2L2_F": {
+        "cq": 4.164285714285714,
+        "identity_to_uniprot_window": 1.0,
+        "null_p95": 1.9363474025974021,
+        "offset_in_observed": 66,
+        "overlap_len": 39,
+        "pass": true,
+        "percentile": 99.85,
+        "window": "NIVELEQDLDHLKDEKEKLLKEKGENDKSLHLLKKQLST",
+        "window_usable_as_control": true
+      }
+    },
+    "pass": true,
+    "rule": "CQ 高於自身重排虛無的第 95 百分位，且視窗對 UniProt 視窗的同一性 ≥ 0.95（否則這一臂不算對照）"
+  },
+  "V7_scale": {
+    "known_detectable_effect": 5.221428571428571,
+    "magnitude_sufficient": true,
+    "min_fraction": 0.1,
+    "n_core_asn_difference": 3,
+    "per_core_asn_cost": 0.6472222222222226,
+    "ratio": 0.12395500835993321,
+    "what_it_is": "CQ(NAT) − CQ(scram)：核心被打散時這把尺掉多少"
+  },
+  "a_positions_0based": [
+    1,
+    8,
+    15,
+    22,
+    29,
+    36
+  ],
+  "core_positions_0based": [
+    1,
+    4,
+    8,
+    11,
+    15,
+    18,
+    22,
+    25,
+    29,
+    32,
+    36,
+    39
+  ],
+  "design_cells": {
+    "CTRLNEG_scram": {
+      "a_layer_residues": "KLHDEL",
+      "cq": -0.8904761904761903,
+      "kd_coverage": 1.0,
+      "len": 40,
+      "n_asn_in_core": 2,
+      "n_asn_total": 3,
+      "null": {
+        "mean": -0.011636904761904767,
+        "n": 2000,
+        "p5": -1.8904761904761904,
+        "p95": 1.9071428571428568,
+        "sd": 1.182120741069984
+      },
+      "null_shape": {
+        "main_sd": 1.1732959534339238,
+        "max_gap": 1.1428571428571432,
+        "verdict": "是",
+        "why": "間隔／主群 sd = 0.9741，臨界值 0.9676"
+      },
+      "percentile_in_own_null": 23.8,
+      "seq": "LKLEGVEKLIHNKDSHSTKNEQDQLNLLIEDKDLEELKVL"
+    },
+    "D_1ASN": {
+      "a_layer_residues": "IIVNLL",
+      "cq": 5.097619047619048,
+      "kd_coverage": 1.0,
+      "len": 40,
+      "n_asn_in_core": 2,
+      "n_asn_total": 3,
+      "null": {
+        "mean": -0.037589285714285714,
+        "n": 2000,
+        "p5": -1.8547619047619046,
+        "p95": 1.883928571428571,
+        "sd": 1.1877759279180984
+      },
+      "null_shape": {
+        "main_sd": 1.1806021828174469,
+        "max_gap": 0.49999999999999956,
+        "verdict": "否",
+        "why": "間隔／主群 sd = 0.4235，臨界值 0.9676"
+      },
+      "percentile_in_own_null": 100.0,
+      "seq": "NIVELEQDIDHLKDEVEKLLKENGENDKSLHLLKKQLSTL"
+    },
+    "D_4ASN": {
+      "a_layer_residues": "NNVNLN",
+      "cq": 3.1559523809523804,
+      "kd_coverage": 1.0,
+      "len": 40,
+      "n_asn_in_core": 5,
+      "n_asn_total": 6,
+      "null": {
+        "mean": -0.05149999999999993,
+        "n": 2000,
+        "p5": -1.8321428571428569,
+        "p95": 1.7392857142857145,
+        "sd": 1.0767623814875729
+      },
+      "null_shape": {
+        "main_sd": 1.069431067230402,
+        "max_gap": 0.1904761904761898,
+        "verdict": "否",
+        "why": "間隔／主群 sd = 0.1781，臨界值 0.9676"
+      },
+      "percentile_in_own_null": 99.95,
+      "seq": "NNVELEQDNDHLKDEVEKLLKENGENDKSLHLLKKQNSTL"
+    },
+    "NAT_NFE2L2": {
+      "a_layer_residues": "ILKKLL",
+      "cq": 4.330952380952381,
+      "kd_coverage": 1.0,
+      "len": 40,
+      "n_asn_in_core": 1,
+      "n_asn_total": 2,
+      "null": {
+        "mean": -0.03919047619047616,
+        "n": 2000,
+        "p5": -1.8952380952380952,
+        "p95": 2.0452380952380955,
+        "sd": 1.1739517260192842
+      },
+      "null_shape": {
+        "main_sd": 1.1699861710341495,
+        "max_gap": 0.6309523809523814,
+        "verdict": "否",
+        "why": "間隔／主群 sd = 0.5393，臨界值 0.9676"
+      },
+      "percentile_in_own_null": 99.95,
+      "seq": "NIVELEQDLDHLKDEKEKLLKEKGENDKSLHLLKKQLSTL"
+    }
+  },
+  "design_cells_are_descriptive_not_a_test": "註冊第 1 節已交代：這四格的 CQ 在寫註冊之前的可行性探查裡就看過了",
+  "differs_from_341": "341 的 Pace–Scholtz 表是對暴露殘基量的，故不用在核心位；本步驟的 KD 問埋藏相容性，不是螺旋傾向",
+  "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": true,
+    "G4": true
+  },
+  "kd_source": "Kyte & Doolittle, J Mol Biol 157:105-132 (1982)",
+  "not_what_it_measures": [
+    "螺旋含量（342 的 B4）",
+    "ΔG",
+    "Kd",
+    "親和力",
+    "選擇性"
+  ],
+  "predictions": {
+    "P1": {
+      "correct": false,
+      "observed_auc": 0.544540886249429,
+      "said": "G1 過且 AUC 落在 0.55–0.75（低於 341 的 M0 0.8074）"
+    },
+    "P2": {
+      "correct": true,
+      "said": "G4 過"
+    },
+    "P3": {
+      "correct": true,
+      "observed": 0.6472222222222226,
+      "said": "每個核心 Asn 的代價 > 0.522（非盲）"
+    },
+    "P4": {
+      "correct": true,
+      "observed": -0.009020460485854156,
+      "said": "CQ_pair 與 341 的 M0 的 Spearman < 0.5"
+    }
+  },
+  "prereg": "results/343_PREREGISTRATION.md",
+  "prereg_commit": "7494b4b",
+  "probe_value_crosscheck": {
+    "CTRLNEG_scram": {
+      "abs_diff": 0.0,
+      "match": true,
+      "probe_seen": -0.8905,
+      "recomputed": -0.8905
+    },
+    "D_1ASN": {
+      "abs_diff": 0.0,
+      "match": true,
+      "probe_seen": 5.0976,
+      "recomputed": 5.0976
+    },
+    "D_4ASN": {
+      "abs_diff": 0.0,
+      "match": true,
+      "probe_seen": 3.156,
+      "recomputed": 3.156
+    },
+    "NAT_NFE2L2": {
+      "abs_diff": 0.0,
+      "match": true,
+      "probe_seen": 4.331,
+      "recomputed": 4.331
+    }
+  },
+  "readout": "CQ(s) = mean(KD at a∪d) − mean(KD elsewhere)",
+  "scram_is_shuffle_of": [
+    "D_1ASN"
+  ],
+  "seeds": {
+    "bootstrap": 0,
+    "shuffle": 0
+  },
+  "verdict": "VOID_ruler_fails_measured_known_answer",
+  "zero_gpu": true
+}
