@@ -224,8 +224,8 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
     <span lang="zh-Hant"><b>46,216</b> 個扁桃體 B 細胞 · 6 位捐贈者 · 同核 RNA + ATAC → <b>46</b> 個狀態，每狀態每捐贈者 pseudobulk<br><b>19,975</b> 個腫瘤細胞逐一 → 對每個狀態計算相關 → 取前 5 名 softmax → <b>期望的正常表現譜</b><br>實測 − 期望 = <b>殘差</b> → 以 RNA + ATAC 重建網絡 → 腫瘤與正常對比</span>
   </div>
 
-  <p data-src="sec:2.1 file:results/121_window.json" lang="en">The value of the step shows in one gene. After matching, the expected expression of <span class="gene">SLC7A11</span> in the corresponding normal state is <b>0.001</b> — effectively off — while the tumour measures <b>0.206</b>. A window that size is invisible to any comparison that averages over developmental stages, because some normal B-cell states do express the gene.</p>
-  <p data-src="sec:2.1 file:results/121_window.json" lang="zh-Hant">這一步的價值在單一基因上最為清楚。配對後，<span class="gene">SLC7A11</span> 在對應正常狀態的期望表現量為 <b>0.001</b>（等同於不表現），腫瘤實測為 <b>0.206</b>。如此大的窗口在任何將分化階段平均化的比較中都無法顯現，因為部分正常 B 細胞狀態確實表現此基因。</p>
+  <p data-src="sec:2.1 file:results/121_window.json file:results/347c_slc7a11_by_patient.json row:246" lang="en">The value of the step shows in one gene. After matching, the expected expression of <span class="gene">SLC7A11</span> in the corresponding normal state is <b>0.001</b> — effectively off — while the tumour measures <b>0.206</b>, almost all of it from one of the two patients. A window that size is invisible to any comparison that averages over developmental stages, because some normal B-cell states do express the gene.</p>
+  <p data-src="sec:2.1 file:results/121_window.json file:results/347c_slc7a11_by_patient.json row:246" lang="zh-Hant">這一步的價值在單一基因上最為清楚。配對後，<span class="gene">SLC7A11</span> 在對應正常狀態的期望表現量為 <b>0.001</b>（等同於不表現），腫瘤實測為 <b>0.206</b>，幾乎全來自兩位病人中的一位。如此大的窗口在任何將分化階段平均化的比較中都無法顯現，因為部分正常 B 細胞狀態確實表現此基因。</p>
 
   <h3 lang="en">2.2 A seven-letter site, opening genome-wide</h3>
   <h3 lang="zh-Hant">2.2 一個七字母位點的全基因組開啟</h3>
