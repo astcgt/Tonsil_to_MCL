@@ -253,6 +253,7 @@ Massoni-Badosa *et al.* claim by claim, three pages on the extension above, one 
 | `REPORT_assignment.zh.html` | The same report in Chinese. |
 | `REPORT_v3.md` | The long version, with all 242 entries of the test record (Chinese). |
 | `docs/FOR_STUDENTS.md` | The same study written for a middle-school reader (Chinese), including the mistakes we caught in ourselves. |
+| `docs/MAIN_LINE.md` | The positive results that still stand, with the number and the source file for each (Chinese). |
 
 Both HTML files are built from one bilingual source, `docs/report_template.html`, by
 `scripts/112_build_report.py`; `scripts/113_estimate_pages.py` checks that each language still
@@ -475,6 +476,7 @@ GC 含量與 peak 寬度。每一次都得到表面乾淨而實際錯誤的結�
 | `REPORT_assignment.zh.html` | 同一份報告的中文版。 |
 | `REPORT_v3.md` | 加長版，含全部 242 項檢定紀錄（中文）。 |
 | `docs/FOR_STUDENTS.md` | 同一份研究的國中生版（中文），含我們自己抓到的錯誤。 |
+| `docs/MAIN_LINE.md` | 主線彙總：只收目前站得住的正向結果，每條附數字與出處檔（中文）。 |
 
 兩份 HTML 均由同一份雙語來源 `docs/report_template.html` 透過 `scripts/112_build_report.py`
 產生；`scripts/113_estimate_pages.py` 則負責檢查兩種語言各自仍為恰好五頁 A4。

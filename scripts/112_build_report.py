@@ -66,6 +66,11 @@ QUOTED = [
     # 所以反而最不能脫節。
     ("docs/FOR_STUDENTS.md", r"逐列記下 (\d+) 項檢定", "total"),
     ("docs/FOR_STUDENTS.md", r"其中 \*\*(\d+) 項是我們自己", "撤回"),
+    # 主線彙總也引用了計數（新增 2026-12-03）。它是「只收站得住的結果」的那一份，
+    # 所以它與第六節脫節的後果最直接。
+    ("docs/MAIN_LINE.md", r"第六節（(\d+) 列逐列判定）", "total"),
+    ("docs/MAIN_LINE.md", r"誠實清單逐列記 \*\*(\d+)\*\* 項檢定", "total"),
+    ("docs/MAIN_LINE.md", r"其中 \*\*(\d+)\*\* 項是我們自己", "撤回"),
 ]
 
 ONES = ("zero one two three four five six seven eight nine ten eleven twelve "
@@ -268,7 +273,8 @@ def spell(n):
 # 所以改成建置閘門，讓它不可能再被提交。
 TRACE_FILES = ["REPORT_v3.md", "README.md", "docs/hf_model_card.md",
                "docs/CONTROL_IS_THE_EXPERIMENT.md",
-               "docs/PLAIN_LANGUAGE.md", "docs/FOR_STUDENTS.md"]
+               "docs/PLAIN_LANGUAGE.md", "docs/FOR_STUDENTS.md",
+               "docs/MAIN_LINE.md"]
 TRACE_PATTERNS = [
     r"CLAUDE\.md",
     r"[Cc]o-[Aa]uthored-[Bb]y",
