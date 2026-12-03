@@ -289,7 +289,7 @@ def main():
     Hall = pd.read_csv(f"{RES}/79_peak_motif_hits.csv.gz", index_col=0)[motifs]
     Hall.index = Hall.index.astype(int)
     hp = Hall.index.values
-    ap1_pk = Hall.iloc[:, cols].any(1).values
+    ap1_pk = Hall.iloc[:, cols].any(axis=1).values
     gc_pk = M345.ensure_gc(set(hp), atlas).reindex(hp).values
     ratio = gc_matched_ratio(gc_pk, ap1_pk, strat[hp] == "UP", strat[hp] == "NOTUP")
     Rn = pd.read_csv(f"{EXT}/GSE118165_RNA_gene_abundance.txt.gz", sep="\t", index_col=0)
