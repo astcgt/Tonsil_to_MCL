@@ -168,8 +168,12 @@ Evolutionary constraint (a protein language model) and the crystal interface con
 > first place**: 0 of 4 Jun-family pairings, 0 of 3 Fos-family and 0 of 4 large Maf, against 3 of 3
 > within the small Mafs, 4 of 4 to BACH and 8 of 8 to the NFE2-like partners (`Reinke et al.`,
 > *Science* 2013, Kd < 5000 nM), and the best enumerated designs reject the Jun and Fos families
-> by +14.1 and +6.65 in measured coupling energy. **That specification was free, and this project
-> spent three rounds of redesign on it** (§2.62).
+> by +14.1 and +6.65 in measured coupling energy. **That specification was free on the axis that
+> was measured, and this project spent three rounds of redesign on it** (§2.62).
+> It is free on the coupling axis only: three attempts to put a number on what the buried
+> asparagines cost in folding stability all failed, because that axis has no measured truth to
+> calibrate against (§2.65–§2.68). The best design carries five core asparagines and no measured
+> human bZIP chain carries more than three, so it sits outside the range of the data we have.
 >
 > The cost that cannot be designed away is mechanistic, not an off-target. Occupying the small Maf
 > zipper face necessarily breaks the small Mafs' pairings with the NFE2-like proteins (8/8), BACH
@@ -206,7 +210,7 @@ LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEA
 
 ### The test record
 
-240 tests are recorded one per row, each carrying its verdict, of which 47 are conclusions of our own
+241 tests are recorded one per row, each carrying its verdict, of which 48 are conclusions of our own
 that we published and then withdrew or corrected. The rest are hypotheses we rejected, method
 artefacts we fixed, claims that were challenged and held, and tests that could not decide; the
 breakdown and the full table are in the report and the showcase page.
@@ -247,7 +251,7 @@ Massoni-Badosa *et al.* claim by claim, three pages on the extension above, one 
 |---|---|
 | `REPORT_assignment.html` | The report, English. Open it in a browser; print to PDF for a paper copy. |
 | `REPORT_assignment.zh.html` | The same report in Chinese. |
-| `REPORT_v3.md` | The long version, with all 240 entries of the test record (Chinese). |
+| `REPORT_v3.md` | The long version, with all 241 entries of the test record (Chinese). |
 | `docs/FOR_STUDENTS.md` | The same study written for a middle-school reader (Chinese), including the mistakes we caught in ourselves. |
 
 Both HTML files are built from one bilingual source, `docs/report_template.html`, by
@@ -392,7 +396,10 @@ AP-1 與 BACH1 家族成員彼此冗餘，但都需要同一個夥伴：**MafG**
 > 反觀小 MAF 之間 3/3、對 BACH 4/4、對 NFE2 類夥伴 8/8
 > （`Reinke et al.`, *Science* 2013，Kd < 5000 nM 算會結合）。
 > 而窮舉出來的最佳設計對 Jun 家族 **+14.1**、對 Fos 家族 **+6.65**（正值 = 不利於結合）。
-> **所以那條規格不花成本，而本專案為它改了三輪分子**（2.62 節）。
+> **所以那條規格在「被量過的那個軸」上不花成本，而本專案為它改了三輪分子**（2.62 節）。
+> 只在耦合能這個軸上不花成本：要把埋藏 Asn 在**摺疊穩定度**上的代價量出來，
+> 三次嘗試全部失敗，因為那個軸沒有可校準的實測真值（2.65–2.68 節）。
+> 而最佳設計帶五個核心 Asn，36 條實測鏈最多三個 —— 它落在手上這份資料的範圍之外。
 >
 > **真正避不開的代價是機制性的，不是脫靶。** 佔住小 MAF 的拉鍊面，
 > 就同時拆掉小 MAF 與 NFE2 類（8/8）、BACH（4/4）以及小 MAF 彼此（3/3）的配對。
@@ -427,7 +434,7 @@ LAAGGSVDTEKLAELQKKLEEMELELAKMQQELAELQKELEKLQKELAEAEAEMKAAGIPAKLSEEERARLLHWAALVEA
 
 ### 檢定紀錄
 
-報告逐列記錄 240 項檢定並標明判定，其中 47 項是我們自己發表後又撤回或更正的結論。
+報告逐列記錄 241 項檢定並標明判定，其中 48 項是我們自己發表後又撤回或更正的結論。
 其餘為我們提出後被否決的假設、發現並修正的方法陷阱、受質疑後維持的結論，以及檢定力不足者；
 逐類數目與完整表格見報告與展示頁。
 
@@ -466,7 +473,7 @@ GC 含量與 peak 寬度。每一次都得到表面乾淨而實際錯誤的結�
 |---|---|
 | `REPORT_assignment.html` | 報告英文版。以瀏覽器開啟；需紙本時列印為 PDF。 |
 | `REPORT_assignment.zh.html` | 同一份報告的中文版。 |
-| `REPORT_v3.md` | 加長版，含全部 240 項檢定紀錄（中文）。 |
+| `REPORT_v3.md` | 加長版，含全部 241 項檢定紀錄（中文）。 |
 | `docs/FOR_STUDENTS.md` | 同一份研究的國中生版（中文），含我們自己抓到的錯誤。 |
 
 兩份 HTML 均由同一份雙語來源 `docs/report_template.html` 透過 `scripts/112_build_report.py`
