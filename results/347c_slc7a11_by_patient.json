@@ -1,0 +1,49 @@
+{
+ "step": "347c",
+ "preregistered": false,
+ "estimator": "pseudobulk CPM = 總計數 ÷ 總文庫 × 1e6（原始計數）",
+ "note": "未預先註冊的描述；只能限定既有主張",
+ "mcl": {
+  "M102_tumour": {
+   "n_cells": 10001,
+   "pseudobulk_cpm": 117.3028564453125,
+   "frac_cells_pos": 0.286971302869713
+  },
+  "M102_nontumour_B": {
+   "n_cells": 29,
+   "pseudobulk_cpm": 19.50515365600586,
+   "frac_cells_pos": 0.06896551724137931
+  },
+  "M413_tumour": {
+   "n_cells": 9974,
+   "pseudobulk_cpm": 0.8093509674072266,
+   "frac_cells_pos": 0.0026067776218167233
+  },
+  "M413_nontumour_B": {
+   "n_cells": 790,
+   "pseudobulk_cpm": 3.460786819458008,
+   "frac_cells_pos": 0.015189873417721518
+  }
+ },
+ "tonsil": {
+  "NBC": {
+   "n_cells": 9294,
+   "pseudobulk_cpm": 0.2807590365409851
+  },
+  "NBC early activation": {
+   "n_cells": 5496,
+   "pseudobulk_cpm": 0.050638746470212936
+  },
+  "ncsMBC": {
+   "n_cells": 6788,
+   "pseudobulk_cpm": 0.1074063703417778
+  },
+  "csMBC": {
+   "n_cells": 5836,
+   "pseudobulk_cpm": 0.251267671585083
+  }
+ },
+ "M102_over_M413_tumour": 144.93447363273654,
+ "M413_tumour_over_tonsil_ncsMBC": 7.5354093507842315,
+ "M102_tumour_over_tonsil_ncsMBC": 1092.1405878631135
+}
