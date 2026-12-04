@@ -1,0 +1,66 @@
+{
+ "step": "353-supplement",
+ "status": "事後補充，不改 353 的判定",
+ "verdict_of_353": "DEPTH_CONFOUND_NOT_EXCLUDED",
+ "prereg": "results/353_PREREGISTRATION.md（事後補充段）",
+ "arm": "n50",
+ "n_fake": 2000,
+ "n_lofo": 500,
+ "S2_synthetic_check": {
+  "calibrated_median": 50.25,
+  "calibrated_tail_lt1": 0.015,
+  "miscalibrated_median": 49.0,
+  "miscalibrated_tail_lt1": 0.0125,
+  "can_detect": false,
+  "note": "中位數在兩種情形都該接近 50（恆等式），尾端才有資訊"
+ },
+ "S2_lofo_tail": {
+  "reported": false,
+  "reason": "合成的刻意失準集合（假對比離散度是虛無的 3 倍）在尾端比例上與校準正確的情形分不開（0.0125 對 0.0150），依預先註冊不報。",
+  "implication": "z 的排名對「逐集合的尺度差異」在構造上不敏感——這正是重新標準化的目的，但也表示**這個設計裡沒有自我驗證 z 校準的辦法**。353 的 z 讀數因此依賴「重新標準化是正確的修法」這個未被驗證的前提。"
+ },
+ "S1_depth_balance": {
+  "A": {
+   "N_mean_log2_lib": 11.637336896066074,
+   "N_sd_log2_lib": 0.616271632976382,
+   "P_mean_log2_lib_median_over_draws": 11.643928714671206,
+   "P_mean_log2_lib_range": [
+    11.3403645254496,
+    12.105882757545773
+   ],
+   "SMD_P_vs_N_median": 0.010907035722896748,
+   "SMD_P_vs_N_range": [
+    -0.5584748821349318,
+    0.6028515990108487
+   ],
+   "SMD_all_tumour_vs_N_unmatched": 0.6289506132547751,
+   "N_cells_in_bins_with_no_tumour": 0,
+   "n_N": 29,
+   "balanced": true,
+   "criterion": "|SMD| < 0.1 且共同支撐無缺口（Cohen 的常用門檻）"
+  },
+  "B": {
+   "N_mean_log2_lib": 12.225730675829091,
+   "N_sd_log2_lib": 0.9812641728198463,
+   "P_mean_log2_lib_median_over_draws": 12.19436565072326,
+   "P_mean_log2_lib_range": [
+    12.079392694856377,
+    12.292418714362237
+   ],
+   "SMD_P_vs_N_median": -0.03215203528311871,
+   "SMD_P_vs_N_range": [
+    -0.15161856760317297,
+    0.06769817841494451
+   ],
+   "SMD_all_tumour_vs_N_unmatched": -0.33073351609870644,
+   "N_cells_in_bins_with_no_tumour": 0,
+   "n_N": 790,
+   "balanced": true,
+   "criterion": "|SMD| < 0.1 且共同支撐無缺口（Cohen 的常用門檻）"
+  }
+ },
+ "reading": {
+  "S1": "深度平衡成立 → T5 的「z ≈ 深度配對的腫瘤 − 自己的非腫瘤」這句話站得住；不成立 → 353 的 z 讀數要連帶降級",
+  "S2": "尾端比例遠高於名目 → 即使逐集合標準化過，z 的排名在沒有真效應時也偏；接近名目 → z 的排名在這一軸上沒有被抓到偏誤"
+ }
+}

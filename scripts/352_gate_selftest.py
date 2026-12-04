@@ -151,17 +151,25 @@ def c7():
 
 
 # ---------------------------------------------------------------- 6. 重現關卡
-@case("G1a 的重現關卡：細胞數或深度中位數被改掉就判否", "352 的 G1a")
+@case("G1a 的重現關卡：細胞數或深度中位數被改掉就判否（呼叫真正的關卡函式）",
+      "352 的 G1a")
 def c8():
-    ref_n, ref_m = _p.REF_N, _p.REF_MED
-    good = all(ref_n[k] == ref_n[k] for k in ref_n) and \
-        all(abs(ref_m[k] - ref_m[k]) <= 1.0 for k in ref_m)
-    bad_n = dict(ref_n); bad_n["A_N"] = 30
-    bad_m = dict(ref_m); bad_m["B_T"] = 4000.0
-    f1 = all(bad_n[k] == ref_n[k] for k in ref_n)
-    f2 = all(abs(bad_m[k] - ref_m[k]) <= 1.0 for k in ref_m)
-    return (good and not f1 and not f2), {"good": good, "wrong_cell_count_passes": f1,
-                                          "wrong_median_passes": f2}
+    # **第一版寫錯**：拿參考值跟自己比，等於什麼都沒測。
+    # 現在呼叫 352 真正在用的 g1a_pass()，餵正確值、錯誤值與邊界值。
+    ok_good = _q.g1a_pass(dict(_p.REF_N), dict(_p.REF_MED))
+    n_bad = dict(_p.REF_N); n_bad["A_N"] = 30
+    m_bad = dict(_p.REF_MED); m_bad["B_T"] = 4000.0
+    m_edge = dict(_p.REF_MED); m_edge["A_T"] = _p.REF_MED["A_T"] + 0.9    # 容差內
+    m_over = dict(_p.REF_MED); m_over["A_T"] = _p.REF_MED["A_T"] + 1.6    # 容差外
+    r = {"correct_passes": ok_good,
+         "wrong_cell_count_passes": _q.g1a_pass(n_bad, dict(_p.REF_MED)),
+         "wrong_median_passes": _q.g1a_pass(dict(_p.REF_N), m_bad),
+         "within_tolerance_passes": _q.g1a_pass(dict(_p.REF_N), m_edge),
+         "outside_tolerance_passes": _q.g1a_pass(dict(_p.REF_N), m_over)}
+    ok = (r["correct_passes"] and r["within_tolerance_passes"]
+          and not r["wrong_cell_count_passes"] and not r["wrong_median_passes"]
+          and not r["outside_tolerance_passes"])
+    return ok, r
 
 
 def main():

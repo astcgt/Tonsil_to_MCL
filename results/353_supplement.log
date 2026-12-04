@@ -1,0 +1,8 @@
+[353s] S2 合成檢查: {'calibrated_median': 50.25, 'calibrated_tail_lt1': 0.015, 'miscalibrated_median': 49.0, 'miscalibrated_tail_lt1': 0.0125, 'can_detect': False, 'note': '中位數在兩種情形都該接近 50（恆等式），尾端才有資訊'}
+[353s] 讀 mcl_with_residual.h5ad
+[353s] 跑 ULM（observed, n50）
+[353s] 跑 ULM（expected, n50）
+[353s] 分數矩陣: (20794, 1001)
+[353s] S1 A: {'N_mean_log2_lib': 11.637336896066074, 'N_sd_log2_lib': 0.616271632976382, 'P_mean_log2_lib_median_over_draws': 11.643928714671206, 'P_mean_log2_lib_range': [11.3403645254496, 12.105882757545773], 'SMD_P_vs_N_median': 0.010907035722896748, 'SMD_P_vs_N_range': [-0.5584748821349318, 0.6028515990108487], 'SMD_all_tumour_vs_N_unmatched': 0.6289506132547751, 'N_cells_in_bins_with_no_tumour': 0, 'n_N': 29, 'balanced': True, 'criterion': '|SMD| < 0.1 且共同支撐無缺口（Cohen 的常用門檻）'}
+[353s] S1 B: {'N_mean_log2_lib': 12.225730675829091, 'N_sd_log2_lib': 0.9812641728198463, 'P_mean_log2_lib_median_over_draws': 12.19436565072326, 'P_mean_log2_lib_range': [12.079392694856377, 12.292418714362237], 'SMD_P_vs_N_median': -0.03215203528311871, 'SMD_P_vs_N_range': [-0.15161856760317297, 0.06769817841494451], 'SMD_all_tumour_vs_N_unmatched': -0.33073351609870644, 'N_cells_in_bins_with_no_tumour': 0, 'n_N': 790, 'balanced': True, 'criterion': '|SMD| < 0.1 且共同支撐無缺口（Cohen 的常用門檻）'}
+[353s] DONE（不改 353 的判定）

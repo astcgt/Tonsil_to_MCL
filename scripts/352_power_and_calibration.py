@@ -68,6 +68,15 @@ def detect_rate(base, dl, thresh):
     return float((pct < thresh).mean()), pct
 
 
+def g1a_pass(n_cells, medians):
+    """G1a 的重現關卡：細胞數要完全相等、深度中位數要在 ±1 個計數內。
+
+    352_gate_selftest.py 用錯誤的輸入餵它，確認它真的判否。
+    """
+    return bool(all(n_cells[k] == REF_N[k] for k in REF_N)
+                and all(abs(medians[k] - REF_MED[k]) <= 1.0 for k in REF_MED))
+
+
 def calibration_pass(percentiles, band=CAL_BAND, thresh=5.0):
     """假對比校準：百分位 < thresh 的比例要落在 band 裡。"""
     v = np.asarray(percentiles, float)
@@ -125,9 +134,7 @@ def main():
     # G1a 重現
     g1a = {"n_cells": {k: int(v.sum()) for k, v in GRP.items()},
            "median_full_universe": {k: float(np.median(full_rowsum[v])) for k, v in GRP.items()}}
-    g1a["pass"] = bool(all(g1a["n_cells"][k] == REF_N[k] for k in REF_N)
-                       and all(abs(g1a["median_full_universe"][k] - REF_MED[k]) <= 1.0
-                               for k in REF_MED))
+    g1a["pass"] = g1a_pass(g1a["n_cells"], g1a["median_full_universe"])
     out["G1a_reproduce_depth"] = g1a
     log("G1a:", g1a["pass"])
     if not g1a["pass"]:

@@ -1,0 +1,92 @@
+{
+ "note": "353 的 ULM 臂虛無分布形狀（稽核 A5 引用）。由 352_ulm_null_stats.csv 的 delta 算。",
+ "source": "results/352_ulm_null_stats.csv",
+ "n50|A": {
+  "n": 1000.0,
+  "sd": 0.5212255646825327,
+  "max_gap": 0.3348417504220329,
+  "gap_over_sd": 0.6424123702105399,
+  "gap_over_main_sd": 0.6467918661254181,
+  "gap_crit_95": 1.021043103693931,
+  "main_n": 999.0,
+  "main_sd": 0.517696291432806,
+  "power_note": "相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時本檢定沒有檢定力",
+  "shape_verdict": "否",
+  "shape_verdict_why": "間隔／主群 sd = 0.6468，臨界值 1.0210",
+  "degenerate_all_identical": false,
+  "spike_main_cluster": false,
+  "suspected_multimodal": false,
+  "real": -2.688849298485154,
+  "percentile": 0.0
+ },
+ "n50|B": {
+  "n": 1000.0,
+  "sd": 0.4634626978206431,
+  "max_gap": 0.4622259276867211,
+  "gap_over_sd": 0.9973314570088646,
+  "gap_over_main_sd": 1.0050043438201648,
+  "gap_crit_95": 1.021043103693931,
+  "main_n": 999.0,
+  "main_sd": 0.4599243083166531,
+  "power_note": "相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時本檢定沒有檢定力",
+  "shape_verdict": "否",
+  "shape_verdict_why": "間隔／主群 sd = 1.0050，臨界值 1.0210",
+  "degenerate_all_identical": false,
+  "spike_main_cluster": false,
+  "suspected_multimodal": false,
+  "real": -2.3248568893396664,
+  "percentile": 0.0
+ },
+ "quintile|A": {
+  "n": 1000.0,
+  "sd": 0.3965140403254309,
+  "max_gap": 0.3728633159253456,
+  "gap_over_sd": 0.9403533746732538,
+  "gap_over_main_sd": 0.9497683219431804,
+  "gap_crit_95": 1.021043103693931,
+  "main_n": 999.0,
+  "main_sd": 0.3925834409411394,
+  "power_note": "相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時本檢定沒有檢定力",
+  "shape_verdict": "否",
+  "shape_verdict_why": "間隔／主群 sd = 0.9498，臨界值 1.0210",
+  "degenerate_all_identical": false,
+  "spike_main_cluster": false,
+  "suspected_multimodal": false,
+  "real": -2.688849298485154,
+  "percentile": 0.0
+ },
+ "quintile|B": {
+  "n": 1000.0,
+  "sd": 0.3132665320807277,
+  "max_gap": 0.28087101048285346,
+  "gap_over_sd": 0.8965879904798575,
+  "gap_over_main_sd": 0.9029816753078421,
+  "gap_crit_95": 1.021043103693931,
+  "main_n": 999.0,
+  "main_sd": 0.3110484057022527,
+  "power_note": "相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時本檢定沒有檢定力",
+  "shape_verdict": "否",
+  "shape_verdict_why": "間隔／主群 sd = 0.9030，臨界值 1.0210",
+  "degenerate_all_identical": false,
+  "spike_main_cluster": false,
+  "suspected_multimodal": false,
+  "real": -2.3248568893396664,
+  "percentile": 0.0
+ },
+ "depth_gaps": {
+  "A": {
+   "nontumor_deep_mean": 4636.466666666666,
+   "nontumor_shallow_mean": 2356.4285714285716,
+   "nontumor_deep_over_shallow_log2": 0.9764238321351779,
+   "tumor_over_nontumor_log2": 0.5335217441447706,
+   "ratio_of_gaps": 0.5464038531076215
+  },
+  "B": {
+   "nontumor_deep_mean": 9554.225316455697,
+   "nontumor_shallow_mean": 2881.6683544303796,
+   "nontumor_deep_over_shallow_log2": 1.7292345920422887,
+   "tumor_over_nontumor_log2": -0.3275197121727841,
+   "ratio_of_gaps": -0.18940155007307102
+  }
+ }
+}

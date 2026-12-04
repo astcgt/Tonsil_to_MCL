@@ -93,13 +93,15 @@
    }
   },
   {
-   "name": "G1a 的重現關卡：細胞數或深度中位數被改掉就判否",
+   "name": "G1a 的重現關卡：細胞數或深度中位數被改掉就判否（呼叫真正的關卡函式）",
    "guards": "352 的 G1a",
    "pass": true,
    "detail": {
-    "good": true,
+    "correct_passes": true,
     "wrong_cell_count_passes": false,
-    "wrong_median_passes": false
+    "wrong_median_passes": false,
+    "within_tolerance_passes": true,
+    "outside_tolerance_passes": false
    }
   }
  ]
