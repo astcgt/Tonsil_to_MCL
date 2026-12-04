@@ -1,0 +1,30 @@
+{
+ "step": 348,
+ "prereg": "results/348_PREREGISTRATION.md",
+ "tau": 0.04867,
+ "f_min": 0.05,
+ "g2_gap": 0.1,
+ "n_cells": {
+  "A_tumour": 10001,
+  "B_tumour": 9974,
+  "B_nontumour": 790,
+  "pooled_tumour": 19975
+ },
+ "G1_reproduction": {
+  "requirement": "合併腫瘤 SLC7A11 mean_residual 落在 0.2053 +/- 0.001，n = 19975 (A 10001, B 9974)",
+  "value": 0.20527265965938568,
+  "n_ok": true,
+  "pass": true
+ },
+ "selftest": {
+  "R1_with_B_noise": 523,
+  "R1_noise_near_zero": false,
+  "G2_when_TN_equals_TT": {
+   "rho_TT": 0.4135268611989881,
+   "rho_TN": 1.0,
+   "would_pass": false
+  },
+  "pass": false
+ },
+ "verdict": "VOID_gate_cannot_fail"
+}
