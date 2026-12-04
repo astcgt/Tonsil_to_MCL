@@ -1,0 +1,46 @@
+{
+ "note": "步驟 349 稽核引用的數值（由 349_matched_null.json 四捨五入，供 A10 對帳）",
+ "A": {
+  "real_delta": -2.6888,
+  "null_median": 0.3189,
+  "null_sd": 0.3965,
+  "null_min": -1.1214,
+  "percentile": 0.0,
+  "sd_below_null_median": -7.585,
+  "boot_delta_lo": -3.7836,
+  "boot_delta_hi": -1.5821,
+  "boot_pct_hi": 0.0,
+  "planted_delta": -9.2046,
+  "n_tum": 10001,
+  "n_non": 29
+ },
+ "B": {
+  "real_delta": -2.3249,
+  "null_median": 0.0163,
+  "null_sd": 0.3133,
+  "null_min": -1.1922,
+  "percentile": 0.0,
+  "sd_below_null_median": -7.473,
+  "boot_delta_lo": -2.5738,
+  "boot_delta_hi": -2.093,
+  "boot_pct_hi": 0.0,
+  "planted_delta": -8.617,
+  "n_tum": 9974,
+  "n_non": 790
+ },
+ "n_null": 1000,
+ "n_boot": 2000,
+ "set_size": 43,
+ "g2_loo": {
+  "A": 0.1,
+  "B": 0.1
+ },
+ "classII_z": {
+  "A": -1.57,
+  "B": -1.644
+ },
+ "classI_z": {
+  "A": -2.151,
+  "B": -2.2
+ }
+}

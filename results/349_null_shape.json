@@ -1,0 +1,39 @@
+{
+ "note": "步驟 349 的 1000 組表現量配對虛無 delta 的形狀檢定（A5 用）",
+ "per_patient": {
+  "A": {
+   "n": 1000.0,
+   "sd": 0.3965,
+   "max_gap": 0.3729,
+   "main_sd": 0.3926,
+   "gap_over_main_sd": 0.9498,
+   "gap_crit_95": 1.021,
+   "shape_verdict": "否",
+   "main_n": 999.0
+  },
+  "B": {
+   "n": 1000.0,
+   "sd": 0.3133,
+   "max_gap": 0.2809,
+   "main_sd": 0.311,
+   "gap_over_main_sd": 0.903,
+   "gap_crit_95": 1.021,
+   "shape_verdict": "否",
+   "main_n": 999.0
+  }
+ },
+ "scale": {
+  "A": {
+   "real_delta": -2.6888,
+   "planted_delta": -9.2046,
+   "known_detectable_effect": 6.5157,
+   "ratio": 0.4127
+  },
+  "B": {
+   "real_delta": -2.3249,
+   "planted_delta": -8.617,
+   "known_detectable_effect": 6.2921,
+   "ratio": 0.3695
+  }
+ }
+}

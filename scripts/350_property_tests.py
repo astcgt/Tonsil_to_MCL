@@ -133,26 +133,62 @@ def p_shape_fpr(rng, cases):
     return tested, bad
 
 
-@prop("shape_monotone_in_separation", ["隱含不變量（本次新找出）"],
-      "分離越大不該從「是」退回「否」。單調性是這個統計量該有的性質")
-def p_shape_monotone(rng, cases):
+@prop("shape_power_is_monotone_in_separation", ["隱含不變量（本次新找出，第一版寫錯）"],
+      "單次判定不可能單調 —— 每個分離度都有約 5% 偽陽性，所以一條軌跡出現"
+      "「是 → 否」是偽陽性接著正確的無檢定力負判。正確的屬性是**機率上單調**："
+      "P(判是) 必須隨分離度不下降（容蒙地卡羅誤差）")
+def p_shape_power_monotone(rng, cases):
     bad = []
-    for _ in range(cases):
-        n = int(rng.integers(10, 40))
-        base = rng.standard_normal(n)
-        seps = np.sort(rng.uniform(0, 20, 4))
-        seen_yes = False
-        seq = []
-        for s in seps:
-            v = base.copy(); v[: n // 2] += s
-            vd = gv.shape(v)["shape_verdict"]
-            seq.append((round(float(s), 3), vd))
-            if vd == "是":
-                seen_yes = True
-            elif seen_yes and vd == "否":
-                bad.append({"n": n, "seq": seq})
-                break
-    return cases, bad
+    n = 24
+    m = max(120, cases)
+    seps = [0.0, 2.0, 4.0, 6.0, 9.0, 14.0]
+    rates = []
+    for sep in seps:
+        hits = 0
+        for _ in range(m):
+            v = rng.standard_normal(n)
+            v[: n // 2] += sep
+            if gv.shape(v)["shape_verdict"] == "是":
+                hits += 1
+        rates.append(hits / m)
+    se = math.sqrt(0.25 / m)
+    for i in range(len(rates) - 1):
+        if rates[i + 1] < rates[i] - 3 * se:
+            bad.append({"sep_from": seps[i], "sep_to": seps[i + 1],
+                        "rate_from": rates[i], "rate_to": rates[i + 1],
+                        "tol_3se": round(3 * se, 4)})
+    return len(seps), bad + ([] if rates[-1] > 0.8 else
+                             [{"note": "分離 14 個單位時檢定力只有 %.2f" % rates[-1]}])
+
+
+@prop("shape_false_positive_is_tail_driven", ["隱含不變量（本次新找出）"],
+      "判「是」時要能分辨『間隔切開資料』與『間隔只削掉一個尾端點』。"
+      "單峰輸入的偽陽性應該多半是尾端驅動（n − main_n ≤ 1），"
+      "真雙峰則不該是。沒有這個區分，一個離群值就會被報成多峰")
+def p_shape_tail_driven(rng, cases):
+    bad = []
+    m = max(300, cases)
+    fp_tail, fp_tot = 0, 0
+    tp_tail, tp_tot = 0, 0
+    for _ in range(m):
+        n = 24
+        v = rng.standard_normal(n)
+        r = gv.shape(v)
+        if r["shape_verdict"] == "是":
+            fp_tot += 1
+            fp_tail += int((r["n"] - r["main_n"]) <= 1)
+        v2 = rng.standard_normal(n); v2[: n // 2] += 12.0
+        r2 = gv.shape(v2)
+        if r2["shape_verdict"] == "是":
+            tp_tot += 1
+            tp_tail += int((r2["n"] - r2["main_n"]) <= 1)
+    fr = fp_tail / fp_tot if fp_tot else float("nan")
+    tr = tp_tail / tp_tot if tp_tot else float("nan")
+    if not (fp_tot >= 5 and fr > 0.5):
+        bad.append({"note": "單峰偽陽性裡尾端驅動的比例", "n_fp": fp_tot, "frac": fr})
+    if not (tp_tot >= 50 and tr < 0.2):
+        bad.append({"note": "真雙峰裡尾端驅動的比例", "n_tp": tp_tot, "frac": tr})
+    return m, bad
 
 
 # ===================================================================
@@ -182,8 +218,8 @@ def p_gate_v2(rng, cases):
         r = gv.validate_gate("t", null, quantum=0.01, threshold_in_sd=2.0,
                              same_physical_quantity=True)
         c = r["checks"].get("V2_null_not_degenerate", {})
-        if c.get("pass") is not False:
-            bad.append({"n": n, "check": {k: c.get(k) for k in ("pass",)}})
+        if bool(c.get("pass", True)):
+            bad.append({"n": n, "pass": repr(c.get("pass"))})
     return cases, bad
 
 
@@ -198,8 +234,47 @@ def p_gate_quantum(rng, cases):
         r = gv.validate_gate("t", null, quantum=q, threshold_in_sd=2.0,
                              same_physical_quantity=True)
         c = r["checks"].get("V2_null_not_degenerate", {})
-        if c.get("pass") is not False:
-            bad.append({"n": n, "quantum": q, "null_sd": float(np.std(null, ddof=1))})
+        if bool(c.get("pass", True)):
+            bad.append({"n": n, "quantum": q, "null_sd": float(np.std(null, ddof=1)),
+                        "pass": repr(c.get("pass"))})
+    return cases, bad
+
+
+@prop("gate_pass_fields_are_python_bool",
+      ["本次找到的真缺陷：306 的 V2 回 np.bool_，污染了已提交的輸出檔"],
+      "輸出裡每個 pass 必須是 Python bool 或 None。np.bool_ 的 `is False` 為假，"
+      "而 203／210／211／212／213／214／216 用 `v.get(\"pass\") is False` 數不過關的項目 —— "
+      "型別一錯，不過關就被兩邊都不算，靜靜漏掉。np.bool_ 也不能 JSON 序列化，"
+      "搭配 default=float 會把 false 寫成 0.0")
+def p_pass_is_bool(rng, cases):
+    bad = []
+    for _ in range(cases):
+        n = int(rng.integers(6, 40))
+        mode = int(rng.integers(0, 4))
+        if mode == 0:
+            null = np.full(n, float(rng.uniform(-5, 5)))          # 退化
+        elif mode == 1:
+            q = 0.01
+            null = np.round(rng.standard_normal(n) * q * 0.05, 10)  # 量化階以下
+        elif mode == 2:
+            null = rng.standard_normal(n)
+            null[: n // 2] += 10                                   # 多峰
+        else:
+            null = rng.standard_normal(n)
+        r = gv.validate_gate(
+            "t", null, quantum=0.01, threshold_in_sd=float(rng.uniform(0.5, 4)),
+            positive=null + 5, known_detectable_effect=2.0, expected_effect=1.0,
+            components={"a": rng.standard_normal(n), "b": rng.standard_normal(n)},
+            same_physical_quantity=True, comparable_constructs=True)
+        for k, v in r["checks"].items():
+            pv = v.get("pass")
+            if pv is not None and not isinstance(pv, bool):
+                bad.append({"mode": mode, "check": k, "type": type(pv).__name__,
+                            "repr": repr(pv)})
+        try:
+            json.dumps(r)
+        except TypeError as e:
+            bad.append({"mode": mode, "json_error": str(e)})
     return cases, bad
 
 
@@ -370,10 +445,15 @@ def p_gate_can_fail(rng, cases):
     m = max(100, cases)
     for _ in range(m):
         null = rng.standard_normal(int(rng.integers(8, 40)))
-        r = gv.validate_gate("t", null, quantum=0.01,
-                             threshold_in_sd=float(rng.uniform(0.1, 8)),
-                             same_physical_quantity=bool(rng.random() < 0.5),
-                             comparable_constructs=bool(rng.random() < 0.5))
+        thr = float(rng.uniform(0.1, 8))
+        # 參數給齊，否則 V4／V7 永遠擋 —— 那樣測到的是「沒宣告就擋」，不是守門的鑑別力
+        r = gv.validate_gate(
+            "t", null, quantum=0.01, threshold_in_sd=thr,
+            positive=null + float(rng.uniform(0, 12)),
+            known_detectable_effect=float(rng.uniform(0.5, 5)),
+            expected_effect=float(rng.uniform(0.01, 5)),
+            same_physical_quantity=bool(rng.random() < 0.5),
+            comparable_constructs=bool(rng.random() < 0.5))
         if not r["blocking"]:
             passes += 1
     if passes == m:
@@ -462,8 +542,18 @@ def main():
     out["n_properties"] = len(REG)
     out["n_failing"] = n_fail
     out["verdict"] = "ALL_PASS" if n_fail == 0 else "COUNTEREXAMPLES_FOUND"
+    def _j(o):
+        if isinstance(o, (np.bool_,)):
+            return bool(o)
+        if isinstance(o, (np.integer,)):
+            return int(o)
+        if isinstance(o, (np.floating,)):
+            return float(o)
+        if isinstance(o, np.ndarray):
+            return o.tolist()
+        return str(o)
     json.dump(out, open(f"{RES}/350_property_tests.json", "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
+              ensure_ascii=False, indent=1, default=_j)
     print("[350] %d 個屬性，%d 個不過 → %s" % (len(REG), n_fail, out["verdict"]), flush=True)
     return 0 if n_fail == 0 else 1
 

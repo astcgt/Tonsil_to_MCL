@@ -1,0 +1,224 @@
+{
+ "step": 350,
+ "cases_per_property": 200,
+ "seed": 0,
+ "properties": [
+  {
+   "name": "shape_n_lt_6_is_inapplicable",
+   "guards": [
+    "V3 的 n < 6 規則"
+   ],
+   "why": "n < 6 時臨界值未定義，必須回「不適用」，不可回「否」而讓人誤以為單峰",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "shape_all_identical_is_inapplicable",
+   "guards": [
+    "D-024：完美雙峰被判非多峰",
+    "記憶：AF3 contact_probs 逐位元相同"
+   ],
+   "why": "全部值相同是退化，必須回「不適用」，交給 A5 的 sd=0 擋",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "shape_spike_plus_gap_is_multimodal",
+   "guards": [
+    "D-024"
+   ],
+   "why": "主群是單一尖峰（sd=0）而且有正間隔 → 分離無限大，必須判「是」。舊版讓 ratio 變 nan 然後回 False，shape([1,1,1,1,5,5,5,5]) 被判非多峰",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "shape_is_affine_invariant",
+   "guards": [
+    "隱含不變量（本次新找出）"
+   ],
+   "why": "判定只該取決於形狀。v → a*v + b（a>0）必須給同一個判定；否則換單位（例如 log2 改 ln、CPM 改 TPM）就會改變科學判定",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "shape_false_positive_rate_at_nominal",
+   "guards": [
+    "記憶：舊規則 n=20 誤判 25%／n=10 誤判 43%"
+   ],
+   "why": "單峰常態下誤判率必須接近名目 5%，不可因 n 而失控",
+   "cases_tested": 7,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "shape_power_is_monotone_in_separation",
+   "guards": [
+    "隱含不變量（本次新找出，第一版寫錯）"
+   ],
+   "why": "單次判定不可能單調 —— 每個分離度都有約 5% 偽陽性，所以一條軌跡出現「是 → 否」是偽陽性接著正確的無檢定力負判。正確的屬性是**機率上單調**：P(判是) 必須隨分離度不下降（容蒙地卡羅誤差）",
+   "cases_tested": 6,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "shape_false_positive_is_tail_driven",
+   "guards": [
+    "隱含不變量（本次新找出）"
+   ],
+   "why": "判「是」時要能分辨『間隔切開資料』與『間隔只削掉一個尾端點』。單峰輸入的偽陽性應該多半是尾端驅動（n − main_n ≤ 1），真雙峰則不該是。沒有這個區分，一個離群值就會被報成多峰",
+   "cases_tested": 300,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "gate_blocks_when_dimension_undeclared",
+   "guards": [
+    "第 151 列：拿熱力學的量考幾何分數"
+   ],
+   "why": "V1 沒宣告就必須擋。沈默不可以等於通過",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "gate_blocks_degenerate_null",
+   "guards": [
+    "記憶：分母退化還照樣印百分比",
+    "D-033：2 UMI / 29 顆"
+   ],
+   "why": "虛無 sd = 0 時「幾個 sd」沒有意義，必須擋",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "gate_blocks_threshold_below_quantisation",
+   "guards": [
+    "記憶：iptm 只存兩位小數"
+   ],
+   "why": "虛無 sd 被量化階撐出來時，以它為尺的門檻是假的，必須擋",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "gate_pass_fields_are_python_bool",
+   "guards": [
+    "本次找到的真缺陷：306 的 V2 回 np.bool_，污染了已提交的輸出檔"
+   ],
+   "why": "輸出裡每個 pass 必須是 Python bool 或 None。np.bool_ 的 `is False` 為假，而 203／210／211／212／213／214／216 用 `v.get(\"pass\") is False` 數不過關的項目 —— 型別一錯，不過關就被兩邊都不算，靜靜漏掉。np.bool_ 也不能 JSON 序列化，搭配 default=float 會把 false 寫成 0.0",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "calibration_gate_threshold_is_not_self_voiding",
+   "guards": [
+    "本次 349：『20 組至多 2 組落在 5-95 之外』誤判率 32%"
+   ],
+   "why": "任何『m 次至多 k 次』的校準門檻，在校準正確時的誤判率必須 ≤ 0.05。這是二項分布的算術，可以在看資料之前就驗證",
+   "cases_tested": 5,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "percentile_in_null_is_uniform",
+   "guards": [
+    "本次 349 的 R1 估計量"
+   ],
+   "why": "虛無之中任取一點，它在其餘虛無裡的百分位必須近似均勻；不均勻就表示這個估計量本身有偏，百分位不可解讀",
+   "cases_tested": 3,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "bootstrap_ci_widens_as_n_shrinks",
+   "guards": [
+    "D-033：29 顆被當成精確",
+    "第 59 列"
+   ],
+   "why": "區間寬度必須隨 n 單調變寬。沒有這個性質，小 n 就會被當成和大 n 一樣可信",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "ratio_with_degenerate_support_is_flagged",
+   "guards": [
+    "D-033：19.5 CPM 建立在 2 個 UMI"
+   ],
+   "why": "分子的支撐（非零觀測數）太少時，比值必須被標記為無檢定力，不可以照樣印出一個看起來精確的數字",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "overlapping_sets_collapse_to_one",
+   "guards": [
+    "記憶：BACH1 與 FOS::JUNB 同一組 285 個 peak",
+    "本次：RFXAP vs RFXANK Jaccard 0.810"
+   ],
+   "why": "高度重疊的集合不是獨立的發現。計數器必須把它們併成一個，否則「四個因子同向」會被當成四次獨立驗證",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "gate_rejects_some_random_input",
+   "guards": [
+    "記憶：篩選永遠放行",
+    "275 的假閘門"
+   ],
+   "why": "任何守門餵隨機輸入必須至少擋下一部分。永遠放行的守門等於沒有守門",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "template_filler_text_must_not_satisfy_check",
+   "guards": [
+    "記憶：範本的示範文字自己滿足檢查"
+   ],
+   "why": "把範本每一段都填「不適用」，檢查器必須判否。能被自己的示範文字滿足的檢查抓不到任何東西",
+   "cases_tested": 4,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "dropping_an_upstream_filter_changes_the_result",
+   "guards": [
+    "記憶：344 漏掉 n_scorable_a > 0，AUC 0.8074 → 0.7958"
+   ],
+   "why": "若下游結果在拿掉上游篩選後完全不變，那個篩選不是沒作用，就是下游其實沒在用那份資料。兩種都要知道",
+   "cases_tested": 200,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  }
+ ],
+ "n_properties": 19,
+ "n_failing": 0,
+ "verdict": "ALL_PASS"
+}

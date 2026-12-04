@@ -196,7 +196,15 @@ def validate_gate(name, null, quantum=None, threshold_in_sd=None,
     q = None
     if quantum:
         q = float(quantum) / np.sqrt(12.0)
-        ok2 = ok2 and s["sd"] > MIN_SD_OVER_QUANTUM * q
+        # **必須包 bool()**：`s["sd"] > MIN_SD_OVER_QUANTUM * q` 回 np.bool_，
+        # 而 np.False_ `is False` 為假 —— 用 `v.get("pass") is False` 數不過關的
+        # 消費端（203／210／211／212／213／214／216）會把它**兩邊都不算**，
+        # 不過關的項目就被靜靜漏掉。而且 np.bool_ 不能 JSON 序列化，
+        # 搭配 `default=float` 會把 false 寫成 0.0。
+        # 2026-12-04 由 scripts/350_property_tests.py 的
+        # `gate_pass_fields_are_python_bool` 找到，當時已污染
+        # results/306_gate_validator_selftest.json 的兩處 V2。
+        ok2 = bool(ok2 and s["sd"] > MIN_SD_OVER_QUANTUM * q)
     out["checks"]["V2_null_not_degenerate"] = {
         "null_sd": s["sd"], "quantisation_sd": q,
         "min_required": (MIN_SD_OVER_QUANTUM * q) if q else 0.0, "pass": ok2,
@@ -437,8 +445,20 @@ def selftest():
         if v["verdict"] == "GATE_NOT_VALIDATED":
             caught += 1
     print("\n%d/%d 個歷史錯誤被擋下。" % (caught, len(rows)))
-    json.dump(rows, open(f"{RES}/306_gate_validator_selftest.json", "w"),
-              indent=2, ensure_ascii=False, default=float)
+    def _json_default(o):
+        """bool 必須寫成 bool。舊版用 `default=float` 會把 np.False_ 寫成 0.0。"""
+        if isinstance(o, np.bool_):
+            return bool(o)
+        if isinstance(o, np.integer):
+            return int(o)
+        if isinstance(o, np.floating):
+            return float(o)
+        if isinstance(o, np.ndarray):
+            return o.tolist()
+        return float(o)
+
+    json.dump(rows, open(f"{RES}/306_gate_validator_selftest.json", "w", encoding="utf-8"),
+              indent=2, ensure_ascii=False, default=_json_default)
     print("寫出 results/306_gate_validator_selftest.json")
     return 0 if caught == len(rows) else 1
 

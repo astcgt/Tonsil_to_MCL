@@ -1,0 +1,34 @@
+{
+ "note": "步驟 348 作廢之後為稽核補算的分布統計（不改判定），慣例同步驟 347",
+ "quantity": "各病人腫瘤細胞的逐基因平均殘差（lognorm）",
+ "tau": 0.04867,
+ "per_patient": {
+  "A": {
+   "n_genes": 36591,
+   "sd": 0.1194,
+   "max_gap": 0.3128,
+   "main_sd": 0.117,
+   "gap_over_main_sd": 2.6742,
+   "gap_crit_95": 0.814,
+   "shape_verdict": "是",
+   "frac_above_tau": 0.0632,
+   "n_above_tau": 2312,
+   "frac_below_neg_tau": 0.0974,
+   "gaussian_frac_above_tau_same_sd": 0.3418
+  },
+  "B": {
+   "n_genes": 36591,
+   "sd": 0.077,
+   "max_gap": 0.9225,
+   "main_sd": 0.0752,
+   "gap_over_main_sd": 12.273,
+   "gap_crit_95": 0.814,
+   "shape_verdict": "是",
+   "frac_above_tau": 0.0467,
+   "n_above_tau": 1710,
+   "frac_below_neg_tau": 0.055,
+   "gaussian_frac_above_tau_same_sd": 0.2636
+  }
+ },
+ "why_void": "自我檢定用與實際 sd 相同的高斯雜訊，但實際分布尖峰且多峰，高斯在 tau 以上的質量遠高於實際，所以 523 偏大；標籤置換虛無的期望約 108。作廢是保守的。"
+}
