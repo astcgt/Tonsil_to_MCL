@@ -126,7 +126,7 @@ so a reader can recompute ipSAE, ipTM, pDockQ, pDockQ2 and LIS from them directl
   tumour-specific window at the target level — tumour specificity has to come from delivery. In
   mice, losing all three is embryonic lethal (PMID 22158967); the `Mafg`/`Mafk` compound knockout
   has multiple defects including thrombocytopenia (PMID 36092713).
-- The study's own report carries a test record of 246 entries, each with its verdict, including the
+- The study's own report carries a test record of 250 entries, each with its verdict, including the
   authors' own conclusions that were withdrawn. Read that section before building on any single
   number here.
 
@@ -251,7 +251,7 @@ ipSAE、ipTM、pDockQ、pDockQ2 與 LIS。
   所以**標的層面沒有腫瘤專一的窗口**，腫瘤專一性只能靠遞送取得。
   小鼠層級：三個全部剔除為胚胎致死（PMID 22158967）、
   `Mafg`／`Mafk` 複合剔除有多重缺陷含血小板低下（PMID 36092713）。
-- 本研究的報告載有 246 項檢定紀錄，每一項都標明判定，其中包含作者自己撤回的結論。
+- 本研究的報告載有 250 項檢定紀錄，每一項都標明判定，其中包含作者自己撤回的結論。
   在引用本倉庫任何單一數字之前，建議先閱讀該節。
 
 ### 原始資料來源
