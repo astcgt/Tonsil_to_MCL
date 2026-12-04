@@ -253,7 +253,7 @@ def main():
         log("    第二個指向反面的獨立世代，而且亞型是對的 ——")
         log("    依預先註冊的 R5，不得再用「亞型不同」解釋掉。")
     elif verdict == "replicates":
-        log("    19 位獨立病人、正確亞型上複製成立。")
+        log("    11 位病人的 19 個可用樣本、正確亞型上複製成立。")
         if out["R4_module_vs_single_gene"]["downgrade_required"]:
             log("    但 R4 要求把「模組」降級為「單一轉運蛋白上調」。")
 

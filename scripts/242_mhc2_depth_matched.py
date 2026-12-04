@@ -330,7 +330,7 @@ def main():
     out["verdict"] = v
     log("\n*** 判定：%s ***" % v)
     if v == "regulatory_silencing_confirmed":
-        log("    主控因子在 19 位獨立病人中下降、結構基因的上升是深度假象 ——")
+        log("    主控因子在 19 個可用樣本中下降、結構基因的上升是深度假象 ——")
         log("    這是**可逆沉默**的特徵（丟掉調控、留下結構），不是結構性刪除。")
         log("    步驟 41 的「抗原呈現無一致趨勢」據此更正。")
     elif v == "ciita_decrease_does_not_survive_correction":

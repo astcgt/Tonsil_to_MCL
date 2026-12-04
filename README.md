@@ -308,13 +308,30 @@ Detail that did not fit on five pages, kept here instead:
   a simulated critical value of 1.4712 at *n* = 49, so the enriched set is one block, not two.
   The older rule (largest gap > overall s.d.) is not used: it is uncalibrated for *n* and has
   almost no power against genuine bimodality.
+- **Why the 11-patient external cohort is not in the "1 of 7" denominator.** Fig. 1c lists
+  `GSE303064` as a layer of evidence with *n* = 11 patients, and the report says the `SLC7A11`
+  window is visible in 1 of 7 patients examined; the two are not in conflict. That cohort's
+  pre-registered detectability gate failed, so for this gene it returns *no power* rather than a
+  negative: `SLC7A11` is detected in a median of 0.43% of malignant cells and only 2 of its 19
+  usable samples reach 5%. The 7 are the two tumour multiomes plus the five BLUEPRINT bulk
+  patients, where the gene is measurable. Related correction, 2026-12-05: row 63 of the test
+  record described those 19 samples as "19 independent patients". GEO's own series description
+  (NCBI E-utilities, `esummary db=gds` uid 200303064) states 20 primary and/or relapse samples
+  from **11 MCL patients**, so the samples are not independent — the same patient contributes
+  both timepoints. The verdict (`no power`) does not depend on how *n* is counted, and the
+  pre-registration, which carries the same mis-description, is left unedited as a historical
+  record.
 - **Page counts are checked twice**, by the estimator `scripts/113_estimate_pages.py` and by
   real Chromium rendering `scripts/114_render_check.py REPORT_mainline.html
   REPORT_mainline.zh.html`. Both report five A4 pages per language. The machine that renders
-  them has no CJK font installed, so the Chinese page count is measured with fallback glyphs;
-  the estimator, which models Chinese character widths itself, puts the fullest Chinese page at
-  94% of a page, and the two agree. On a machine with a CJK font the Chinese layout should be
-  re-checked before printing.
+  them has no font from the templates' own stacks — not Charter, Georgia or Helvetica, and no
+  CJK font at all — so both languages are measured with substitutes. Two things make the five
+  pages hold anyway: the estimator, which models Chinese character widths itself, puts the
+  fullest Chinese page at 94% of a page, and a tolerance test that widens every character
+  (`letter-spacing` on `body, p, li, td, th`) to stand in for a reader's wider font keeps both
+  languages at five pages up to **+2%**, where the fullest English page reaches 267.7 mm of the
+  273 mm a sheet holds. On a machine with a CJK font the Chinese layout should be re-checked
+  before printing.
 
 ---
 
@@ -575,10 +592,23 @@ GC 含量與 peak 寬度。每一次都得到表面乾淨而實際錯誤的結�
 - **圖 3c 的多峰判定**是「最大間隔 ÷ 主群標準差 = 0.6684」對上 *n* = 49 模擬出的臨界值 1.4712，
   因此富集的這一組是一個區塊，不是兩個。舊規則（最大間隔 > 整體標準差）不採用：它沒有按 *n* 校正，
   而且對真正的雙峰幾乎沒有檢定力。
+- **11 位病人的外部世代為什麼不在「7 位病人」的分母裡。** 圖 1c 把 `GSE303064` 列為一層證據、
+  *n* = 11 位病人，而報告寫 `SLC7A11` 窗口在檢視過的 7 位病人中只有 1 位看得到；兩者不衝突。
+  那個世代事先註冊的可偵測性門檻**沒過**，所以它對這個基因給的是「無檢定力」而不是陰性：
+  `SLC7A11` 在惡性細胞的偵測率中位數只有 0.43%，19 個可用樣本只有 2 個達到 5%。
+  那 7 位是兩例腫瘤 multiome 加上 BLUEPRINT 的五位 bulk 病人，也就是這個基因量得到的那些。
+  **連帶更正（2026-12-05）**：測試記錄第 63 列把這 19 個樣本寫成「19 位獨立病人」。
+  GEO 的系列描述（NCBI E-utilities，`esummary db=gds` uid 200303064）寫明 `GSE303064` 是
+  **11 位 MCL 病人**的 20 個初診和／或復發樣本，所以樣本彼此並不獨立——同一位病人同時貢獻兩個時間點。
+  該列的判定（`no_power`）與 *n* 怎麼算無關；帶有同一個誤述的預先註冊是歷史文件，不回頭改。
 - **頁數檢查做兩次**：估算器 `scripts/113_estimate_pages.py`，以及真實 Chromium 渲染
   `scripts/114_render_check.py REPORT_mainline.html REPORT_mainline.zh.html`。兩者都回報每語言五頁 A4。
-  渲染用的機器沒有安裝中日韓字型，所以中文版的頁數是以替代字形量到的；而自行計算中文字寬的估算器
-  把中文最滿的一頁算成 94%，兩者一致。要印出中文紙本之前，仍建議在有中文字型的機器上再看一次版面。
+  渲染用的機器**連樣板指定的字型都沒有**（Charter／Georgia／Helvetica 全缺，中日韓字型更是一套都沒有），
+  所以兩個語言都是用替代字型量的。讓「五頁」仍然站得住的是兩件事：自行計算中文字寬的估算器
+  把中文最滿的一頁算成 94%；以及一項容忍度測試——對 `body, p, li, td, th` 加 `letter-spacing`
+  把每個字加寬，代表讀者那台機器的字型比較寬——在 **+2%** 以內兩個語言都還是五頁，
+  此時英文最滿的一頁是 267.7 mm，而一頁放得下約 273 mm。要印出中文紙本之前，
+  仍建議在有中文字型的機器上再看一次版面。
 
 ---
 
