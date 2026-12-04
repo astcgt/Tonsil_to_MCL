@@ -1,0 +1,69 @@
+{
+ "step": "354-feasibility",
+ "kind": "合成資料前置檢查，不產生科學結論",
+ "shape_source": "results/353_ulm_calibration.json（A：n_T 10001、n_N 29）",
+ "F1_permutation": {
+  "F1a_scale_miscalibration": {
+   "observed_percentile": 38.0,
+   "permutation_tail_lt5": 0.0575,
+   "nominal_tail_lt5": 0.05,
+   "can_detect": false,
+   "note": "真集離散度是虛無的 3 倍而完全沒有真效應；重排下仍接近名目 → 重排校準對逐集合尺度失準無感（z 已把尺度除掉）"
+  },
+  "F1b_depth_only_effect": {
+   "observed_percentile_of_depth_artefact": 0.0,
+   "permutation_median_percentile": 0.0,
+   "frac_permutations_at_least_as_extreme": 0.59,
+   "frac_permutations_at_percentile_floor": 0.59,
+   "observed_distinguishable_from_permutations": false,
+   "note": "真集的分數**只**由深度驅動、沒有腫瘤效應。觀測與分層重排兩者都被壓在百分位下限，所以重排參考在這個問題上沒有解析度（不是偽陽性，是分不開）"
+  }
+ },
+ "F2_regulon_reference": {
+  "F2d_target_specific_depth_sensitivity": {
+   "target_depth_coef": -1.2,
+   "median_rank": 32.441471571906355,
+   "frac_lt1": 0.0,
+   "uniform": true,
+   "P_drawn_with": "depth_weights()（與 353 相同的深度配對抽法）",
+   "note": "只有目標帶深度係數、完全沒有腫瘤效應。均勻 → 深度配對的抽法吸收掉**對 log 深度線性**的那一種敏感度",
+   "what_this_does_NOT_test": "步驟 243 的**隨表現量傾斜**不是逐集合的線性深度係數（那是「錨點校正後中等表現基因被過度校正」，是 e_g 的函數），本合成模型沒有它，所以 F2d 過**不代表** 354 能排除深度"
+  },
+  "F2a_null_uniform": {
+   "median_rank": 36.2876254180602,
+   "frac_lt1": 0.0,
+   "pass": true
+  },
+  "F2b_power_in_across_regulon_units": {
+   "across_regulon_z_sd": 1.2447839216858376,
+   "median_mad_of_fake_contrasts": 0.1345412098831716,
+   "detect_rate_lt1_by_multiple": {
+    "1_x_across_regulon_z_sd": 0.0,
+    "2_x_across_regulon_z_sd": 0.5,
+    "3_x_across_regulon_z_sd": 0.75,
+    "4_x_across_regulon_z_sd": 0.95,
+    "6_x_across_regulon_z_sd": 1.0
+   },
+   "min_multiple_for_0.8": 4.0,
+   "pass": true,
+   "note": "單位是「跨 regulon 的 z 離散度」，所以這條曲線可以直接拿去問真實的 −6.671（A）／−18.487（B）夠不夠大"
+  },
+  "F2c_global_depth_artefact_immune": {
+   "median_rank": 39.46488294314382,
+   "frac_lt1": 0.0,
+   "pass": true,
+   "note": "每個 regulon 都帶深度係數（平均 −1.0）、沒有任何真效應；目標仍應均勻"
+  },
+  "feasible_as_specificity": true,
+  "absorbs_linear_depth_sensitivity": true,
+  "can_exclude_depth": false,
+  "can_exclude_depth_reason": "只測過線性深度敏感度；243 的隨表現量傾斜未測，且 353 的規則 7 依事先寫定仍然成立"
+ },
+ "decision": {
+  "permutation_test": "放棄",
+  "permutation_reason": "F1a 抓不到逐集合尺度失準；F1b 在純深度假影上與重排分不開",
+  "regulon_reference_test": "可做（只能當專一性）",
+  "regulon_reference_can_exclude_depth": false,
+  "regulon_reference_absorbs_linear_depth": true
+ }
+}
