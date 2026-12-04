@@ -320,18 +320,34 @@ Detail that did not fit on five pages, kept here instead:
   from **11 MCL patients**, so the samples are not independent — the same patient contributes
   both timepoints. The verdict (`no power`) does not depend on how *n* is counted, and the
   pre-registration, which carries the same mis-description, is left unedited as a historical
-  record.
+  record. **The consequence reaches past that one row.** Rows 64 and 78 of the test record, and
+  the depth-confound paragraph above, quote *p*-values computed over the 19 samples as
+  independent units (each *p* = 3.8 × 10⁻⁶ for the five ubiquitous genes, *p*<sub>adj</sub> =
+  1.1 × 10⁻⁴ for the held-out trio, Spearman *p* = 0.00074 for the depth correlation). With at
+  most 11 patients those *p*-values are **overstated, and the effective sample size is
+  `Unknown`**: there is no sample-to-patient map on disk, and recomputing would be a new
+  analysis this project has not run. Direction and magnitude are unaffected — 19 of 19 in one
+  direction holds on any subset, so it holds per patient too — and no verdict changes; what
+  changes is how significant the record is entitled to call them. Neither hand-in report quotes
+  any of those *p*-values.
 - **Page counts are checked twice**, by the estimator `scripts/113_estimate_pages.py` and by
   real Chromium rendering `scripts/114_render_check.py REPORT_mainline.html
   REPORT_mainline.zh.html`. Both report five A4 pages per language. The machine that renders
   them has no font from the templates' own stacks — not Charter, Georgia or Helvetica, and no
-  CJK font at all — so both languages are measured with substitutes. Two things make the five
-  pages hold anyway: the estimator, which models Chinese character widths itself, puts the
-  fullest Chinese page at 94% of a page, and a tolerance test that widens every character
-  (`letter-spacing` on `body, p, li, td, th`) to stand in for a reader's wider font keeps both
-  languages at five pages up to **+2%**, where the fullest English page reaches 267.7 mm of the
-  273 mm a sheet holds. On a machine with a CJK font the Chinese layout should be re-checked
-  before printing.
+  CJK font at all — so both languages are measured with substitutes. What makes five pages hold
+  anyway is a tolerance test rather than a single measurement: `scripts/114_render_check.py
+  --tolerance` widens every character with `letter-spacing` to stand in for a reader's wider
+  font, and the step that matters differs by language, because the two risks are not the same
+  size. For Latin the risk is a few per cent, and the English report is still five pages at
+  **+2%** (fullest page 267.7 mm of the 273 mm a sheet holds). For Chinese the gap is not a few
+  per cent: the fallback glyphs advance **0.60 em** per character where a real CJK font is
+  full-width at 1.0 em, so the honest step is **+0.40 em**, which pads every character back to
+  full width. The Chinese report is five pages there too (fullest page 259.9 mm), and still five
+  at +0.45 em. Line heights in the template are unitless multiples of the font size, so they do
+  not move with the font either; advance width is the only quantity a different font changes.
+  That is what makes the Chinese page count a bound rather than two signals agreeing — though a
+  real CJK font also brings its own line-breaking rules, so a Chinese printout is still worth
+  one look on a machine that has one.
 
 ---
 
@@ -601,14 +617,24 @@ GC 含量與 peak 寬度。每一次都得到表面乾淨而實際錯誤的結�
   GEO 的系列描述（NCBI E-utilities，`esummary db=gds` uid 200303064）寫明 `GSE303064` 是
   **11 位 MCL 病人**的 20 個初診和／或復發樣本，所以樣本彼此並不獨立——同一位病人同時貢獻兩個時間點。
   該列的判定（`no_power`）與 *n* 怎麼算無關；帶有同一個誤述的預先註冊是歷史文件，不回頭改。
+  **這件事的影響不只那一列。** 測試記錄第 64、78 列與上面那段深度混淆的敘述，都把 19 個樣本
+  當成獨立單位算 p 值（五個泛表現基因各 *p* = 3.8×10⁻⁶、保留三基因 *p*<sub>adj</sub> = 1.1×10⁻⁴、
+  深度相關 Spearman *p* = 0.00074）。病人數上限只有 11，所以**那些 p 值被高估了，有效樣本數列為
+  `Unknown`**：本機沒有樣本對病人的對應表，重算會是一支新的分析，本專案沒有做。
+  方向與幅度不受影響——19/19 同向在任何子集上都成立，所以按病人算也成立——判定也都不改；
+  受影響的只有「記錄有資格說它多顯著」。兩份交件報告都沒有引用這些 p 值。
 - **頁數檢查做兩次**：估算器 `scripts/113_estimate_pages.py`，以及真實 Chromium 渲染
   `scripts/114_render_check.py REPORT_mainline.html REPORT_mainline.zh.html`。兩者都回報每語言五頁 A4。
   渲染用的機器**連樣板指定的字型都沒有**（Charter／Georgia／Helvetica 全缺，中日韓字型更是一套都沒有），
-  所以兩個語言都是用替代字型量的。讓「五頁」仍然站得住的是兩件事：自行計算中文字寬的估算器
-  把中文最滿的一頁算成 94%；以及一項容忍度測試——對 `body, p, li, td, th` 加 `letter-spacing`
-  把每個字加寬，代表讀者那台機器的字型比較寬——在 **+2%** 以內兩個語言都還是五頁，
-  此時英文最滿的一頁是 267.7 mm，而一頁放得下約 273 mm。要印出中文紙本之前，
-  仍建議在有中文字型的機器上再看一次版面。
+  所以兩個語言都是用替代字型量的。讓「五頁」站得住的不是量一次，而是量**容忍度**：
+  `scripts/114_render_check.py --tolerance` 對文字加 `letter-spacing` 把每個字加寬，
+  代表讀者那台機器的字型比較寬；而該加多少**依語言不同**，因為兩邊的風險差了一個量級。
+  拉丁的風險是幾個百分點，英文版在 **+2%** 下仍是五頁（最滿頁 267.7 mm，一頁放得下約 273 mm）。
+  中文的差距不是幾個百分點：替代字形的中文字寬只有 **0.60 em**，而真正的中文字型是全角 1.0 em，
+  所以該測的是 **+0.40 em**——正好把每個字補回全角。中文版在那裡也是五頁（最滿頁 259.9 mm），
+  +0.45 em 仍是五頁。樣板的行高全是無單位倍數、由字級算出，也不隨字型變；
+  換字型唯一會變的量就是字寬。這才讓中文的五頁成為一個**上界**，而不只是兩個訊號剛好一致——
+  不過真正的中文字型另有自己的斷行規則，中文紙本仍值得在有中文字型的機器上看一次。
 
 ---
 
