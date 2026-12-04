@@ -1,0 +1,30 @@
+[353] 讀 mcl_with_residual.h5ad
+[353] 矩陣: (20794, 36591)
+[353] 跑 ULM（observed, quintile）
+[353] 跑 ULM（expected, quintile）
+[353] quintile: 分數矩陣 (20794, 1001)
+[353] 跑 ULM（observed, n50）
+[353] 跑 ULM（expected, n50）
+[353] n50: 分數矩陣 (20794, 1001)
+[353] G1: {'A': {'ours': -2.688849298485146, 'ref349': -2.688849298485154, 'absdiff': 7.993605777301127e-15}, 'B': {'ours': -2.3248568893396966, 'ref349': -2.3248568893396664, 'absdiff': 3.019806626980426e-14}, 'pass': True}
+[353] 抽樣診斷 A: {'k': 29, 'n_tumour': 10001, 'pool_distinct_cells_used': 8151, 'distinct_cells_per_draw_min': 29, 'distinct_cells_per_draw_required': 29, 'mean_pairwise_overlap': 0.165, 'mean_pairwise_overlap_frac': 0.005689655172413793, 'n_weight_nonzero': 8776}
+[353] 校準 A n50: {'median_percentile': 14.799999999999999, 'ci_used': [12.399750000000001, 17.8], 'ci_bootstrap': [12.399750000000001, 17.8], 'ci_block': [np.float64(13.059358733170594), np.float64(16.540641266829404)], 'frac_lt_5': 0.337, 'frac_lt_1': 0.1785, 'frac_gt_95': 0.029, 'ks_vs_uniform': 0.35425, 'true_percentile': 0.0, 'true_stat': -2.688849298485154, 'pass_G_cal': False}
+[353] z A n50: {'z_real': -6.6708122346959495, 'z_null_median': -0.1630752746361063, 'z_null_min': -6.098086813863791, 'n_null_finite': 1000, 'rank_percentile': 0.0, 'note': '只用排名；分母是對照組抽樣的 MAD，不是虛無 sd', 'd_minus_dfake_interpretation': '≈ 深度配對的腫瘤細胞 − 病人自己的非腫瘤細胞；k/(n_T-k) = 0.0029'}
+[353] 檢定力 A n50: {'obs_in_sd': -6.882, 'min_dz_80': 2.0}
+[353] 校準 A quintile: {'median_percentile': 33.150000000000006, 'ci_used': [29.149749999999997, 37.1], 'ci_bootstrap': [29.149749999999997, 37.1], 'ci_block': [np.float64(29.57013551753114), np.float64(36.72986448246888)], 'frac_lt_5': 0.2325, 'frac_lt_1': 0.121, 'frac_gt_95': 0.0975, 'ks_vs_uniform': 0.21125000000000002, 'true_percentile': 0.0, 'true_stat': -2.688849298485154, 'pass_G_cal': False}
+[353] z A quintile: {'z_real': -6.6708122346959495, 'z_null_median': 0.20351267224536534, 'z_null_min': -5.267442835543438, 'n_null_finite': 1000, 'rank_percentile': 0.0, 'note': '只用排名；分母是對照組抽樣的 MAD，不是虛無 sd', 'd_minus_dfake_interpretation': '≈ 深度配對的腫瘤細胞 − 病人自己的非腫瘤細胞；k/(n_T-k) = 0.0029'}
+[353] 檢定力 A quintile: {'obs_in_sd': -6.882, 'min_dz_80': 3.0}
+[353] 非腫瘤深度切分 A: {'n50': {'n_deep': 15, 'n_shallow': 14, 'stat': 1.7522247572329137, 'percentile': 89.0, 'true_contrast_stat': -2.688849298485154, 'ratio_to_true': -0.6516634302339233}, 'quintile': {'n_deep': 15, 'n_shallow': 14, 'stat': 1.7522247572329137, 'percentile': 99.2, 'true_contrast_stat': -2.688849298485154, 'ratio_to_true': -0.6516634302339233}, 'gated': False}
+[353] 抽樣診斷 B: {'k': 790, 'n_tumour': 9974, 'pool_distinct_cells_used': 9891, 'distinct_cells_per_draw_min': 790, 'distinct_cells_per_draw_required': 790, 'mean_pairwise_overlap': 75.385, 'mean_pairwise_overlap_frac': 0.0954240506329114, 'n_weight_nonzero': 9891}
+[353] 校準 B n50: {'median_percentile': 91.10000000000001, 'ci_used': [88.69975000000001, 93.0], 'ci_bootstrap': [88.69975000000001, 93.0], 'ci_block': [np.float64(89.12238570565974), np.float64(93.07761429434028)], 'frac_lt_5': 0.038, 'frac_lt_1': 0.012, 'frac_gt_95': 0.4275, 'ks_vs_uniform': 0.42424999999999996, 'true_percentile': 0.0, 'true_stat': -2.3248568893396664, 'pass_G_cal': False}
+[353] z B n50: {'z_real': -18.487350937845598, 'z_null_median': 0.7697144090502184, 'z_null_min': -18.871527205199076, 'n_null_finite': 1000, 'rank_percentile': 0.1, 'note': '只用排名；分母是對照組抽樣的 MAD，不是虛無 sd', 'd_minus_dfake_interpretation': '≈ 深度配對的腫瘤細胞 − 病人自己的非腫瘤細胞；k/(n_T-k) = 0.0860'}
+[353] 檢定力 B n50: {'obs_in_sd': -18.743, 'min_dz_80': 3.0}
+[353] 校準 B quintile: {'median_percentile': 20.75, 'ci_used': [17.120071488017253, 24.379928511982747], 'ci_bootstrap': [18.099749999999997, 25.050249999999995], 'ci_block': [np.float64(17.120071488017253), np.float64(24.379928511982747)], 'frac_lt_5': 0.3145, 'frac_lt_1': 0.18, 'frac_gt_95': 0.0925, 'ks_vs_uniform': 0.30475, 'true_percentile': 0.0, 'true_stat': -2.3248568893396664, 'pass_G_cal': False}
+[353] z B quintile: {'z_real': -18.487350937845598, 'z_null_median': 4.322500454971345, 'z_null_min': -19.41522706881131, 'n_null_finite': 1000, 'rank_percentile': 0.1, 'note': '只用排名；分母是對照組抽樣的 MAD，不是虛無 sd', 'd_minus_dfake_interpretation': '≈ 深度配對的腫瘤細胞 − 病人自己的非腫瘤細胞；k/(n_T-k) = 0.0860'}
+[353] 檢定力 B quintile: {'obs_in_sd': -18.743, 'min_dz_80': 2.0}
+[353] 非腫瘤深度切分 B: {'n50': {'n_deep': 395, 'n_shallow': 395, 'stat': 1.4129904313033514, 'percentile': 21.5, 'true_contrast_stat': -2.3248568893396664, 'ratio_to_true': -0.6077752302872655}, 'quintile': {'n_deep': 395, 'n_shallow': 395, 'stat': 1.4129904313033514, 'percentile': 99.0, 'true_contrast_stat': -2.3248568893396664, 'ratio_to_true': -0.6077752302872655}, 'gated': True}
+[353] 已寫出 JSON（main）
+[353] z 合理性檢查: {'synthetic_calibrated_rank_percentile': 21.0, 'synthetic_miscalibrated_rank_percentile': 0.0, 'can_detect': True, 'status': '合理性檢查，不是關卡（預先註冊已寫明）'}
+[353] V3: {"A|n50": {"n": 1000, "sd": 0.5212255646825327, "main_sd": 0.517696291432806, "main_n": 999, "suspected_multimodal": false}, "A|quintile": {"n": 1000, "sd": 0.3965140403254309, "main_sd": 0.3925834409411394, "main_n": 999, "suspected_multimodal": false}, "B|n50": {"n": 1000, "sd": 0.4634626978206431, "main_sd": 0.4599243083166531, "main_n": 999, "suspected_multimodal": false}, "B|quintile": {"n": 1000, "sd": 0.31326653208072774, "main_sd": 0.31104840570225273, "main_n": 999, "suspected_multimodal": false}}
+[353] 已寫出 JSON（final）
+[353] DONE 判定: DEPTH_CONFOUND_NOT_EXCLUDED | inputs: {"arm": "n50", "G_cal": {"A": false, "B": false}, "true_percentile": {"A": 0.0, "B": 0.0}, "z_rank_percentile": {"A": 0.0, "B": 0.1}, "null_multimodal": {"A": false, "B": false}, "B_nontumor_split_ratio_to_true": -0.6077752302872655, "depth_confound_triggered": true}
