@@ -13,8 +13,10 @@
   ml_stats      統計：49 個獨立 motif 群的形狀、換對照的六條手臂、多峰判定
   ml_target     標的選擇：讀取者收斂到一個插座、標的檔案四道篩、以及擋下的那一道
 
-硬規則：**所有數字從檔案讀，不在這支腳本裡寫死。** 缺鍵就當場失敗
-（沈默不等於成功）。寫死的只有版面座標與文案。
+硬規則：**量測值一律從檔案讀**，缺鍵就當場失敗（沈默不等於成功）。
+唯一的例外是 `COHORT_N` 那四個「資料集有幾個個體」的數字 —— 它們不是某次分析的輸出，
+而是資料集本身的規模，寫在報告方法段裡；每一個都在那裡註明出處，改動時兩邊要一起改。
+其餘寫死的只有版面座標與文案。
 
 Run:  env/protdes/bin/python -I scripts/116_fig_mainline.py
 Writes results/figs/ml_*.{light,dark}.svg
@@ -56,6 +58,18 @@ BAND = "var(--band, #f4f3f0)"
 SURF = "var(--surface-2, #ffffff)"
 SANS = "Helvetica,Arial,'Helvetica Neue',sans-serif"
 MONO = "ui-monospace,Menlo,Consolas,monospace"
+
+
+# 資料集規模：不是分析輸出，所以沒有結果檔可讀；出處是報告方法段點名的那份資料。
+# 這四個數字同時出現在交件版與主線版的方法段，改這裡就要一起改那裡。
+# 說明字串要是英文：它會變成 SVG 的 <title>，而那張 SVG 會被嵌進英文版
+# （112 的建置閘門會擋下英文檔裡的中日韓字元 —— 2026-12-05 實際被它擋下一次）。
+COHORT_N = {
+    "Patient multiome (this axis)": (2, "M102 and M413, Zenodo 8373756"),
+    "Patient tumours, external scRNA": (11, "GEO GSE303064, 11 patients"),
+    "MCL whole genomes": (22, "22 whole genomes, Zenodo 16098829"),
+    "Normal tonsil donors": (6, "donors of the Human Tonsil Atlas used here"),
+}
 
 
 def must(obj, path, _seen=None):
@@ -296,14 +310,14 @@ def fig_concept():
     # ---- c 各層證據的樣本數 ---------------------------------------------
     o.append(panel(560, 142, "c"))
     o.append(txt(576, 142, "Sample size, per layer of evidence", size=11, weight="700"))
-    layers = [
-        ("Patient multiome (this axis)", 2, BAD),
-        ("Patient tumours, external scRNA", 11, C2),
-        ("MCL whole genomes", 22, C2),
-        ("Normal tonsil donors", 6, C3),
-        ("DepMap cell lines", must(load("results/234_mafg_dossier.json"),
-                                   "/S2_common_essential/values/MAFG/n"), C3),
-    ]
+    layers = [(k, COHORT_N[k][0], col) for k, col in
+              [("Patient multiome (this axis)", BAD),
+               ("Patient tumours, external scRNA", C2),
+               ("MCL whole genomes", C2),
+               ("Normal tonsil donors", C3)]]
+    layers.append(("DepMap cell lines",
+                   must(load("results/234_mafg_dossier.json"),
+                        "/S2_common_essential/values/MAFG/n"), C3))
     lx, ly, lw = 800, 154, 230
     hi2 = 1400.0
     def xp2(v):
@@ -319,7 +333,8 @@ def fig_concept():
         o.append(group([line(lx, yy + 3.5, xp2(v), yy + 3.5, col, 2.2, cap="round"),
                         circle(xp2(v), yy + 3.5, 3.6, fill=col),
                         txt(xp2(v) + 7, yy + 7, thousands(v), size=8.8, color=TX2)],
-                       "%s: n = %s" % (lab, thousands(v))))
+                       "%s: n = %s" % (lab, thousands(v)),
+                       COHORT_N.get(lab, (None, "DepMap CRISPR gene effect"))[1]))
     o.append(txt(lx + lw / 2, ly + 5 * 17 + 19,
                  "n (log scale) — the pipeline is not the limiting factor; the patients are",
                  size=8.6, color=TX2, anchor="middle", style="italic"))
