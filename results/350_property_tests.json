@@ -295,9 +295,99 @@
    "n_counterexamples": 0,
    "counterexamples": [],
    "pass": true
+  },
+  {
+   "name": "lofo_median_rank_of_z_is_an_identity",
+   "guards": [
+    "本次 353 的事後補充 S2",
+    "記憶：恆等式當關卡（第 247 列那一類）"
+   ],
+   "why": "留一假對比的 z 排名**中位數**對任何輸入都接近 50，因為每個集合都以自己的假對比中位數為中心。我差一步就把它當成新關卡 —— 中位數不帶資訊，只有尾端比例可能帶",
+   "cases_tested": 12,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "z_rank_is_blind_to_per_set_scale",
+   "guards": [
+    "本次 353 的 S2 合成前置檢查"
+   ],
+   "why": "z 把每個集合自己的假對比尺度除掉，所以「某個集合的尺度被誇大」這種失準在構造上被吸收，留一檢查驗證不了它。這是為什麼 353 的 z 校準無法自我驗證",
+   "cases_tested": 12,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "binomial_band_is_invalid_for_dependent_resamples",
+   "guards": [
+    "本次 352 的二項帶寬",
+    "記憶：A 的候選池只有 580 顆不同細胞"
+   ],
+   "why": "把重抽樣當獨立試驗算出的二項區間，在抽樣彼此重疊時太窄：實際的過／不過會落在同一個帶寬裡而分不開。候選池越小，越嚴重",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "signed_weights_are_not_the_unweighted_mean",
+   "guards": [
+    "本次 351 修訂 6：349_per_target.csv 有 5 個負權重"
+   ],
+   "why": "集合裡只要有一個負權重，等權重平均就不是原本的統計量。沿用別步的統計量時要連權重一起沿用，不只沿用基因名單",
+   "cases_tested": 40,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "label_permutation_cannot_detect_per_set_scale_miscalibration",
+   "guards": [
+    "本次 354 的 F1a"
+   ],
+   "why": "標籤重排的尾端比例對「某集合尺度被誇大」無感（z 已把尺度除掉），所以重排不能當 z 的校準關卡。這是 354 放棄一整條路線的依據",
+   "cases_tested": 8,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "depth_stratified_permutation_has_no_resolution_at_the_floor",
+   "guards": [
+    "本次 354 的 F1b"
+   ],
+   "why": "純深度驅動的集合在分層重排下，觀測與重排都被壓在百分位下限，所以兩者分不開。不是偽陽性，是沒有解析度 —— 我第一版把這兩件事寫混了",
+   "cases_tested": 8,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "more_extreme_means_smaller_percentile",
+   "guards": [
+    "本次 354 的 F1b 第一版把比較方向寫反"
+   ],
+   "why": "百分位越小越極端，所以「比觀測更極端」是 <=，不是 >。寫反的話，一個被壓在下限的分布會被讀成「不極端」",
+   "cases_tested": 100,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "power_claim_needs_scale_free_units",
+   "guards": [
+    "本次 354 的 F2b 第一版植入 −0.25（合成尺度上的任意值）"
+   ],
+   "why": "在合成資料上植入一個任意大小的效應，過不過都不帶資訊：同一個絕對位移在不同的虛無離散度下會給出完全不同的偵測率。檢定力的宣稱必須用該資料自己的離散度當單位",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
   }
  ],
- "n_properties": 26,
+ "n_properties": 34,
  "n_failing": 0,
  "verdict": "ALL_PASS"
 }

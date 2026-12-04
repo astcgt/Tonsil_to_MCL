@@ -748,6 +748,254 @@ def p_threshold_reachable(rng, cases):
     return tested, bad
 
 
+# ===================================================================
+# 第六組：353／354 這一輪犯過的錯（2026-12-04 新增八項）
+# ===================================================================
+
+@prop("lofo_median_rank_of_z_is_an_identity",
+      ["本次 353 的事後補充 S2", "記憶：恆等式當關卡（第 247 列那一類）"],
+      "留一假對比的 z 排名**中位數**對任何輸入都接近 50，因為每個集合都以"
+      "自己的假對比中位數為中心。我差一步就把它當成新關卡 —— 中位數不帶資訊，"
+      "只有尾端比例可能帶")
+def p_lofo_median_identity(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 20, 12)):
+        F = int(rng.integers(60, 200))
+        S = int(rng.integers(30, 120))
+        scale = rng.uniform(0.05, 5.0)
+        kind = int(rng.integers(0, 3))
+        if kind == 0:
+            M = rng.standard_normal((F, S)) * scale
+        elif kind == 1:
+            M = rng.exponential(scale, (F, S))
+        else:                                     # 刻意讓第 0 欄尺度差很多
+            M = rng.standard_normal((F, S)) * scale
+            M[:, 0] *= rng.uniform(3.0, 10.0)
+        med_rank = []
+        for g in range(min(F, 60)):
+            rest = np.delete(M, g, axis=0)
+            m = np.median(rest, axis=0)
+            mad = 1.4826 * np.median(np.abs(rest - m[None, :]), axis=0)
+            z = (M[g] - m) / np.where(mad > 0, mad, np.nan)
+            zn = z[1:][np.isfinite(z[1:])]
+            if np.isfinite(z[0]) and len(zn):
+                med_rank.append(100.0 * float((zn < z[0]).mean()))
+        tested += 1
+        if med_rank and abs(float(np.median(med_rank)) - 50.0) > 15.0:
+            bad.append({"F": F, "S": S, "kind": kind,
+                        "median_rank": float(np.median(med_rank))})
+    return tested, bad
+
+
+@prop("z_rank_is_blind_to_per_set_scale",
+      ["本次 353 的 S2 合成前置檢查"],
+      "z 把每個集合自己的假對比尺度除掉，所以「某個集合的尺度被誇大」這種失準"
+      "在構造上被吸收，留一檢查驗證不了它。這是為什麼 353 的 z 校準無法自我驗證")
+def p_z_blind_to_scale(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 20, 12)):
+        F, S = 300, 60
+        base = rng.standard_normal((F, S)) * rng.uniform(0.1, 1.0)
+        bad_m = base.copy()
+        bad_m[:, 0] *= rng.uniform(3.0, 8.0)
+
+        def tail_lt1(M):
+            out = []
+            for g in range(min(F, 80)):
+                rest = np.delete(M, g, axis=0)
+                m = np.median(rest, axis=0)
+                mad = 1.4826 * np.median(np.abs(rest - m[None, :]), axis=0)
+                z = (M[g] - m) / np.where(mad > 0, mad, np.nan)
+                zn = z[1:][np.isfinite(z[1:])]
+                if np.isfinite(z[0]) and len(zn):
+                    out.append(100.0 * float((zn < z[0]).mean()))
+            return float(np.mean(np.array(out) < 1)) if out else np.nan
+        t_ok, t_bad = tail_lt1(base), tail_lt1(bad_m)
+        tested += 1
+        # 屬性：失準版的尾端比例**不會**明顯大於校準版（> 3 倍才算抓到）
+        if np.isfinite(t_ok) and np.isfinite(t_bad) and t_bad > 3 * max(t_ok, 0.005):
+            bad.append({"calibrated_tail": t_ok, "miscalibrated_tail": t_bad,
+                        "note": "若這裡真的抓到了，S2 的結論要改"})
+    return tested, bad
+
+
+@prop("binomial_band_is_invalid_for_dependent_resamples",
+      ["本次 352 的二項帶寬", "記憶：A 的候選池只有 580 顆不同細胞"],
+      "把重抽樣當獨立試驗算出的二項區間，在抽樣彼此重疊時太窄："
+      "實際的過／不過會落在同一個帶寬裡而分不開。候選池越小，越嚴重")
+def p_binomial_band_dependent(rng, cases):
+    # **第一版寫錯**：門檻取自同一份樣本的 5% 分位，於是 frac 恆等於 0.05、
+    # 再 bootstrap 出一個接近 0 的 sd —— 測的不是相依性。
+    # 改成「固定的外部門檻 ＋ 每次重做一個小池」，這才是 352 那個情形。
+    bad, tested = [], 0
+    for _ in range(max(cases // 10, 20)):
+        n_draw = 200
+        pool = int(rng.integers(40, 160))          # 很小的候選池 → 強相依
+        k = int(rng.integers(5, min(20, pool)))
+        ref = np.array([rng.standard_normal(k).mean() for _ in range(3000)])
+        thr = float(np.quantile(ref, 0.05))        # 獨立樣本定的固定門檻
+        fracs = []
+        for _r in range(50):
+            latent = rng.standard_normal(pool)     # 每次重做一個小池
+            stats = np.array([latent[rng.choice(pool, k, replace=False)].mean()
+                              for _ in range(n_draw)])
+            fracs.append(float((stats < thr).mean()))
+        emp_sd = float(np.std(fracs, ddof=1))
+        p = float(np.mean(fracs))
+        binom_sd = math.sqrt(max(p * (1.0 - p), 1e-12) / n_draw)
+        tested += 1
+        # 屬性：相依抽樣的實際離散度 > 二項公式給的
+        if emp_sd <= binom_sd:
+            bad.append({"pool": pool, "k": k, "mean_frac": p,
+                        "empirical_sd": emp_sd, "binomial_sd": binom_sd,
+                        "inflation": emp_sd / binom_sd if binom_sd else None})
+    return tested, bad
+
+
+@prop("signed_weights_are_not_the_unweighted_mean",
+      ["本次 351 修訂 6：349_per_target.csv 有 5 個負權重"],
+      "集合裡只要有一個負權重，等權重平均就不是原本的統計量。"
+      "沿用別步的統計量時要連權重一起沿用，不只沿用基因名單")
+def p_signed_weights(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 5, 40)):
+        n = int(rng.integers(20, 80))
+        n_neg = int(rng.integers(1, max(2, n // 4)))
+        w = np.ones(n)
+        w[rng.choice(n, n_neg, replace=False)] = -1.0
+        v = rng.standard_normal(n) * rng.uniform(0.1, 3.0) + rng.uniform(-2, 2)
+        tested += 1
+        if abs(float((v * w).mean()) - float(v.mean())) < 1e-12:
+            bad.append({"n": n, "n_neg": n_neg,
+                        "weighted": float((v * w).mean()), "plain": float(v.mean())})
+    return tested, bad
+
+
+@prop("label_permutation_cannot_detect_per_set_scale_miscalibration",
+      ["本次 354 的 F1a"],
+      "標籤重排的尾端比例對「某集合尺度被誇大」無感（z 已把尺度除掉），"
+      "所以重排不能當 z 的校準關卡。這是 354 放棄一整條路線的依據")
+def p_perm_blind(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 40, 8)):
+        nT, nN, S = 400, int(rng.integers(10, 40)), 60
+        D = rng.standard_normal((nT + nN, S))
+        D[:, 0] *= rng.uniform(3.0, 6.0)
+
+        def one(pm):
+            iT, iN = pm[:nT], pm[nT:]
+            d = D[iT].mean(axis=0) - D[iN].mean(axis=0)
+            sT = D[iT].sum(axis=0)
+            df = np.empty((40, S))
+            for f in range(40):
+                p = rng.choice(nT, nN, replace=False)
+                sc = D[iT[p]].sum(axis=0)
+                df[f] = (sT - sc) / (nT - nN) - sc / nN
+            m = np.median(df, axis=0)
+            mad = 1.4826 * np.median(np.abs(df - m[None, :]), axis=0)
+            z = (d - m) / np.where(mad > 0, mad, np.nan)
+            zn = z[1:][np.isfinite(z[1:])]
+            return 100.0 * float((zn < z[0]).mean()) if np.isfinite(z[0]) else np.nan
+        pct = np.array([one(rng.permutation(nT + nN)) for _ in range(60)], float)
+        tail = float(np.nanmean(pct < 5))
+        tested += 1
+        # 屬性：尾端比例接近名目 0.05（抓不到）。若遠大於，則重排其實有用
+        if tail > 0.20:
+            bad.append({"nN": nN, "permutation_tail_lt5": tail,
+                        "note": "若這裡抓到了，354 放棄重排的理由要重寫"})
+    return tested, bad
+
+
+@prop("depth_stratified_permutation_has_no_resolution_at_the_floor",
+      ["本次 354 的 F1b"],
+      "純深度驅動的集合在分層重排下，觀測與重排都被壓在百分位下限，"
+      "所以兩者分不開。不是偽陽性，是沒有解析度 —— 我第一版把這兩件事寫混了")
+def p_perm_floor(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 40, 8)):
+        nT, nN, S = 400, 40, 50
+        depth = np.r_[rng.normal(0.5, 1.0, nT), rng.normal(0.0, 1.0, nN)]
+        D = rng.standard_normal((nT + nN, S)) * 0.3
+        D[:, 0] += -1.2 * depth
+
+        def one(iT, iN):
+            d = D[iT].mean(axis=0) - D[iN].mean(axis=0)
+            sT = D[iT].sum(axis=0)
+            df = np.empty((40, S))
+            for f in range(40):
+                p = rng.choice(len(iT), len(iN), replace=False)
+                sc = D[iT[p]].sum(axis=0)
+                df[f] = (sT - sc) / (len(iT) - len(iN)) - sc / len(iN)
+            m = np.median(df, axis=0)
+            mad = 1.4826 * np.median(np.abs(df - m[None, :]), axis=0)
+            z = (d - m) / np.where(mad > 0, mad, np.nan)
+            zn = z[1:][np.isfinite(z[1:])]
+            return 100.0 * float((zn < z[0]).mean()) if np.isfinite(z[0]) else np.nan
+        obs = one(np.arange(nT), np.arange(nT, nT + nN))
+        ed = np.quantile(depth, np.linspace(0, 1, 6))
+        sb = np.clip(np.digitize(depth, ed[1:-1]), 0, 4)
+        qN = np.bincount(sb[nT:], minlength=5)
+        pp = []
+        for _r in range(40):
+            picks = []
+            for s in range(5):
+                pool = np.where(sb == s)[0]
+                if qN[s] and len(pool) > qN[s]:
+                    picks.append(rng.choice(pool, qN[s], replace=False))
+            pn = np.concatenate(picks) if picks else np.arange(nT, nT + nN)
+            pt = np.setdiff1d(np.arange(nT + nN), pn)
+            pp.append(one(pt, pn))
+        pp = np.array(pp, float)
+        tested += 1
+        # 屬性：觀測與重排分不開（>= 5% 的重排至少一樣極端）
+        if float(np.nanmean(pp <= obs)) < 0.05:
+            bad.append({"observed": obs, "frac_at_least_as_extreme":
+                        float(np.nanmean(pp <= obs)),
+                        "note": "若這裡分得開，F1b 的理由要重寫"})
+    return tested, bad
+
+
+@prop("more_extreme_means_smaller_percentile",
+      ["本次 354 的 F1b 第一版把比較方向寫反"],
+      "百分位越小越極端，所以「比觀測更極端」是 <=，不是 >。"
+      "寫反的話，一個被壓在下限的分布會被讀成「不極端」")
+def p_percentile_direction(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 2, 100)):
+        v = rng.uniform(0, 100, int(rng.integers(20, 200)))
+        obs = float(rng.choice(v))
+        lower = float((v <= obs).mean())
+        wrong = float((v > obs).mean())
+        tested += 1
+        # 屬性：兩者不互換（除了退化的全同值）
+        if abs(lower - wrong) < 1e-12 and len(set(v.tolist())) > 1:
+            bad.append({"obs": obs, "lower": lower, "wrong": wrong})
+    return tested, bad
+
+
+@prop("power_claim_needs_scale_free_units",
+      ["本次 354 的 F2b 第一版植入 −0.25（合成尺度上的任意值）"],
+      "在合成資料上植入一個任意大小的效應，過不過都不帶資訊："
+      "同一個絕對位移在不同的虛無離散度下會給出完全不同的偵測率。"
+      "檢定力的宣稱必須用該資料自己的離散度當單位")
+def p_power_units(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 10, 20)):
+        n = 400
+        shift = -float(rng.uniform(0.1, 0.5))
+        rates = []
+        for sd in (0.05, 0.5, 5.0):
+            base = rng.standard_normal(n) * sd
+            rates.append(float(np.mean([
+                (100.0 * float((np.delete(base, i) < base[i] + shift).mean())) < 1.0
+                for i in range(n)])))
+        tested += 1
+        # 屬性：同一個絕對位移，在不同 sd 下偵測率差很多（所以絕對單位沒有意義）
+        if max(rates) - min(rates) < 0.3:
+            bad.append({"shift": shift, "rates_by_sd": rates})
+    return tested, bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", type=int, default=200)

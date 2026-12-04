@@ -1,0 +1,153 @@
+{
+ "step": "354-regulon-reference",
+ "prereg": "results/354_PREREGISTRATION.md",
+ "feasibility": "results/354_feasibility.json",
+ "scope": "專一性讀數；不能翻掉 353 的判定，不能宣稱排除深度或通用性",
+ "not_blind": "238 已把這四個 regulon 排在第 1–4 名，所以這是「排名是否存活」",
+ "reference_construction": {
+  "n_regulons_total": 1189,
+  "dropped_four": [
+   "RFX5",
+   "RFXAP",
+   "RFXANK",
+   "CIITA"
+  ],
+  "n_dropped_overlap_ge_20pct": 26,
+  "dropped_overlap_examples": [
+   "ALX1",
+   "ARID1B",
+   "BCL6B",
+   "CARF",
+   "CITED2",
+   "DOT1L",
+   "FOXD4",
+   "FOXS1",
+   "HIVEP2",
+   "HMBOX1",
+   "MRTFA",
+   "MTA2"
+  ],
+  "n_regulons_kept_before_tmin": 1159,
+  "overlap_rule": "與真集 43 個標的重疊 >= 20% 即扣除",
+  "n_negative_weight_in_real": 5
+ },
+ "n_reference_after_tmin": 722,
+ "real_set_profile": {
+  "mean_expr_rank": 30975.95348837209,
+  "n_targets": 43
+ },
+ "patients": {
+  "B": {
+   "n_tumour": 9974,
+   "n_nontumour": 790,
+   "z_target": -19.21665981423548,
+   "rank_percentile_among_reference": 2.7700831024930745,
+   "reference_z_sd": 9.806315717527404,
+   "reference_z_median": 0.0047202238468458755,
+   "n_reference_finite": 722,
+   "G1_power": {
+    "required": 39.22526287010962,
+    "observed_abs": 19.21665981423548,
+    "pass": false
+   },
+   "G2_reference_not_degenerate": {
+    "shape": {
+     "n": 722,
+     "sd": 9.806315717527404,
+     "max_gap": 3.57430520938577,
+     "gap_over_sd": 0.3644901217077076,
+     "gap_over_main_sd": 0.3674607939524845,
+     "gap_crit_95": 1.0373363403443625,
+     "main_n": 721,
+     "main_sd": 9.72703828057356,
+     "power_note": "相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時本檢定沒有檢定力",
+     "shape_verdict": "否",
+     "shape_verdict_why": "間隔／主群 sd = 0.3675，臨界值 1.0373",
+     "degenerate_all_identical": false,
+     "spike_main_cluster": false,
+     "suspected_multimodal": false
+    },
+    "n_ref": 722,
+    "pass": true
+   },
+   "is_decisive": true,
+   "G5_expression_matched_subset": {
+    "n_matched": 4,
+    "rank_percentile": 0.0,
+    "best_possible_percentile": 20.0,
+    "resolution_adequate": false,
+    "note": "配得上的參考太少，最佳可能百分位 = 1/(n+1)，依預先註冊 G5 只報數字不下判定"
+   }
+  },
+  "A": {
+   "n_tumour": 10001,
+   "n_nontumour": 29,
+   "z_target": -6.6708122346959495,
+   "rank_percentile_among_reference": 0.0,
+   "reference_z_sd": 1.806908565377674,
+   "reference_z_median": -0.205815357580371,
+   "n_reference_finite": 722,
+   "G1_power": {
+    "required": 7.227634261510696,
+    "observed_abs": 6.6708122346959495,
+    "pass": false
+   },
+   "G2_reference_not_degenerate": {
+    "shape": {
+     "n": 722,
+     "sd": 1.806908565377674,
+     "max_gap": 1.8298498971115356,
+     "gap_over_sd": 1.0126964541390984,
+     "gap_over_main_sd": 1.022821428204737,
+     "gap_crit_95": 1.0373363403443625,
+     "main_n": 721,
+     "main_sd": 1.7890218631059582,
+     "power_note": "相距 < 約 4 個主群 sd 的兩群，在 n ≤ 20 時本檢定沒有檢定力",
+     "shape_verdict": "否",
+     "shape_verdict_why": "間隔／主群 sd = 1.0228，臨界值 1.0373",
+     "degenerate_all_identical": false,
+     "spike_main_cluster": false,
+     "suspected_multimodal": false
+    },
+    "n_ref": 722,
+    "pass": true
+   },
+   "is_decisive": false,
+   "G5_expression_matched_subset": {
+    "n_matched": 4,
+    "rank_percentile": 0.0,
+    "best_possible_percentile": 20.0,
+    "resolution_adequate": false,
+    "note": "配得上的參考太少，最佳可能百分位 = 1/(n+1)，依預先註冊 G5 只報數字不下判定"
+   }
+  }
+ },
+ "G4_depth_split_negative_control": {
+  "patient": "B",
+  "n_deep": 394,
+  "n_shallow": 396,
+  "computable_as_preregistered": false,
+  "reason": "假對比需要 n_T > k 才抽得出 P 與其補集；中位數切分給出 n_T = k = 394，n_T − k = 0。",
+  "not_substituted": "沒有改成不等比例切分 —— 看到失敗才選切分比例會讓這個對照失去事先約束的意義",
+  "effect_on_verdict": "無（G1 已判否，判定為無檢定力）"
+ },
+ "power_on_real_D_post_hoc": {
+  "declared": "事後（characterisation only），不改判定",
+  "why": "F2b 的 4 倍門檻定在無真效應的合成參考上，真實參考含真效應，所以該門檻偏嚴；這裡用真實參考分布直接量",
+  "detect_rate_lt1pct_by_delta_raw_units": {
+   "0.02": 0.012465373961218837,
+   "0.05": 0.018005540166204988,
+   "0.10": 0.0332409972299169,
+   "0.20": 0.05817174515235457,
+   "0.50": 0.2548476454293629,
+   "1.00": 0.7091412742382271,
+   "2.00": 0.9861495844875346
+  },
+  "min_delta_for_0.8": 2.0,
+  "target_effect_raw_units": -2.079925811363879,
+  "target_effect_over_min_delta": 1.0399629056819395,
+  "note": "δ 與 target_effect 同單位（ULM 分數差，d − median_f）"
+ },
+ "verdict": "無檢定力",
+ "verdict_basis": "只用 B 病人（A 的非腫瘤只有 29 顆，依預先註冊只當描述）"
+}

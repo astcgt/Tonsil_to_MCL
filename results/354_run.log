@@ -1,0 +1,12 @@
+[354] 參考 regulon: {'n_regulons_total': 1189, 'dropped_four': ['RFX5', 'RFXAP', 'RFXANK', 'CIITA'], 'n_dropped_overlap_ge_20pct': 26, 'dropped_overlap_examples': ['ALX1', 'ARID1B', 'BCL6B', 'CARF', 'CITED2', 'DOT1L', 'FOXD4', 'FOXS1', 'HIVEP2', 'HMBOX1', 'MRTFA', 'MTA2'], 'n_regulons_kept_before_tmin': 1159, 'overlap_rule': '與真集 43 個標的重疊 >= 20% 即扣除'}
+[354] 讀 mcl_with_residual.h5ad
+[354] 跑 ULM（observed）
+[354] 跑 ULM（expected）
+[354] 分數矩陣: (20794, 723) 參考數: 722
+[354] B {'z_target': -19.21665981423548, 'rank_percentile_among_reference': 2.7700831024930745, 'reference_z_sd': 9.806315717527404, 'n_nontumour': 790}
+[354] B G1 False G2 True G5 n 4
+[354] G4: {'patient': 'B', 'n_deep': 394, 'n_shallow': 396, 'computable_as_preregistered': False, 'reason': '假對比需要 n_T > k 才抽得出 P 與其補集；中位數切分給出 n_T = k = 394，n_T − k = 0。', 'not_substituted': '沒有改成不等比例切分 —— 看到失敗才選切分比例會讓這個對照失去事先約束的意義', 'effect_on_verdict': '無（G1 已判否，判定為無檢定力）'}
+[354] 事後檢定力: {'declared': '事後（characterisation only），不改判定', 'why': 'F2b 的 4 倍門檻定在無真效應的合成參考上，真實參考含真效應，所以該門檻偏嚴；這裡用真實參考分布直接量', 'detect_rate_lt1pct_by_delta_raw_units': {'0.02': 0.012465373961218837, '0.05': 0.018005540166204988, '0.10': 0.0332409972299169, '0.20': 0.05817174515235457, '0.50': 0.2548476454293629, '1.00': 0.7091412742382271, '2.00': 0.9861495844875346}, 'min_delta_for_0.8': 2.0, 'target_effect_raw_units': -2.079925811363879, 'target_effect_over_min_delta': 1.0399629056819395, 'note': 'δ 與 target_effect 同單位（ULM 分數差，d − median_f）'}
+[354] A {'z_target': -6.6708122346959495, 'rank_percentile_among_reference': 0.0, 'reference_z_sd': 1.806908565377674, 'n_nontumour': 29}
+[354] A G1 False G2 True G5 n 4
+[354] DONE 判定: 無檢定力
