@@ -40,9 +40,9 @@ CLASS_TOKEN = {"撤回": "N_RETRACTED", "否決": "N_REFUTED", "陷阱": "N_PITF
 # with it instead of quietly stopping.
 QUOTED = [
     ("README.md", r"\n(\d+) tests are recorded one per row", "total"),
-    ("README.md", r"of which (\d+) are conclusions of our own", "撤回"),
+    ("README.md", r"of which (\d+) are conclusions of my own", "撤回"),
     ("README.md", r"逐列記錄 (\d+) 項檢定", "total"),
-    ("README.md", r"其中 (\d+) 項是我們自己發表後", "撤回"),
+    ("README.md", r"其中 (\d+) 項是我自己發表後", "撤回"),
     ("README.md", r"with all (\d+) entries of the test record \(Chinese\)", "total"),
     ("README.md", r"含全部 (\d+) 項檢定紀錄（中文）", "total"),
     ("docs/hf_model_card.md", r"test record of (\d+) entries", "total"),

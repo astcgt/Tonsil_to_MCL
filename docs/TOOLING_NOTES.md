@@ -739,7 +739,7 @@ LD_LIBRARY_PATH=.../env/render/lib env/render/bin/python -I scripts/114_render_c
   樣板宣告 `Charter`／`Georgia`／`Helvetica Neue`，這台機器一個都沒有，`fc-match` 全部落到 DejaVu。
   所以英文版的「五頁」也是替代字型量的，只是 Latin 的替代字型度量相近，風險小得多。
   已改成量**容忍度**而不是只量一次，而且**做成 `114` 的旗標入庫**：
-  `scripts/114_render_check.py --tolerance REPORT_mainline.html REPORT_mainline.zh.html`。
+  `scripts/114_render_check.py --tolerance FINAL_REPORT.html FINAL_REPORT.zh.html`。
 
 **步階必須分語言**，這是第一版寫錯的地方：對拉丁字母加 0.40 em 會變成十頁，毫無意義。
 

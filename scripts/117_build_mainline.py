@@ -9,7 +9,7 @@
 
     樣板   docs/report_mainline_template.html   （112 用 docs/report_template.html）
     圖     六張（多了 ml_concept／ml_stats／ml_target）
-    輸出   REPORT_mainline.html / REPORT_mainline.zh.html
+    輸出   FINAL_REPORT.html / FINAL_REPORT.zh.html（繳交用；英文那份是交出去的）
 
 所以兩份交件產物共用同一套閘門：任何一個數字指不到未被推翻的出處，兩邊都建不出來。
 112 的既有行為完全不變（本支不寫回它的檔案，只在記憶體裡換掉三個模組變數）。
@@ -40,9 +40,9 @@ FIG = {
 }
 
 BUILDS = {
-    "en": ("REPORT_mainline.html", "en", "en",
+    "en": ("FINAL_REPORT.html", "en", "en",
            "A differentiation-matched pipeline for mantle cell lymphoma"),
-    "zh-Hant": ("REPORT_mainline.zh.html", "zh", "zh-Hant",
+    "zh-Hant": ("FINAL_REPORT.zh.html", "zh", "zh-Hant",
                 "套細胞淋巴瘤的分化配對分析管線"),
 }
 
