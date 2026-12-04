@@ -15,14 +15,15 @@
 > **Submission / 繳交** — the report is **[`FINAL_REPORT.html`](FINAL_REPORT.html)** (English, five A4
 > pages; open it in a browser, or print to PDF). The Chinese version is
 > [`FINAL_REPORT.zh.html`](FINAL_REPORT.zh.html). Each is a single self-contained file: no external
-> images, fonts or scripts, so it renders offline. This repository is the other half of the
+> images, fonts or scripts, so it renders offline. **GitHub displays `.html` as source rather than
+> rendering it, so download the file and open it locally.** This repository is the other half of the
 > submission — every number in the report resolves to a result file here, and the build refuses to
 > run if one does not.
 >
 > 繳交的報告是 **[`FINAL_REPORT.html`](FINAL_REPORT.html)**（英文，五頁 A4，用瀏覽器開，或列印成 PDF），
 > 中文版是 [`FINAL_REPORT.zh.html`](FINAL_REPORT.zh.html)。兩份都是單一自足檔案，不依賴任何外部圖檔、
-> 字型或腳本，離線也能看。倉庫是繳交的另一半：報告裡每一個數字都指得到這裡的結果檔，
-> 指不到就建不出報告。
+> 字型或腳本，離線也能看。**GitHub 上點開 `.html` 只會看到原始碼、不會渲染，請下載後用瀏覽器開。**
+> 倉庫是繳交的另一半：報告裡每一個數字都指得到這裡的結果檔，指不到就建不出報告。
 
 <p align="center">
   <img src="results/figs/mafg_rotation.gif" width="240"
