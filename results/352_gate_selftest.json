@@ -1,0 +1,106 @@
+{
+ "step": "352-gate-selftest",
+ "n_cases": 8,
+ "n_fail": 0,
+ "verdict": "ALL_PASS",
+ "cases": [
+  {
+   "name": "舊的 leave-one-out 校準對任何輸入都回 0.1（恆等式，不可能失敗）",
+   "guards": "351 修訂 2／349 的 G2",
+   "pass": true,
+   "detail": {
+    "values": [
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "name": "新的假對比校準：均勻輸入過，失準輸入判否",
+   "guards": "352 的 G2'",
+   "pass": true,
+   "detail": {
+    "uniform": [
+     true,
+     0.05333333333333334
+    ],
+    "miscalibrated_30pct": [
+     false,
+     0.3
+    ],
+    "degenerate_all_50": [
+     false,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "偵測率：零位移 → 幾乎 0；強位移 → 1；而且隨位移單調",
+   "guards": "352 的檢定力量法",
+   "pass": true,
+   "detail": {
+    "zero_shift": 0.01,
+    "strong_shift": 1.0,
+    "curve": [
+     0.01,
+     0.113,
+     0.444,
+     0.812,
+     0.974,
+     0.996
+    ],
+    "monotone": true
+   }
+  },
+  {
+   "name": "單一集合當探針量不出檢定力：起點在高百分位時，足夠的位移也判不到",
+   "guards": "351 的 G3 為什麼作廢",
+   "pass": true,
+   "detail": {
+    "start_high_percentile_result": 58.75875875875876,
+    "start_median_result": 2.2022022022022023,
+    "shift": -0.4
+   }
+  },
+  {
+   "name": "尺寸因子不變性：各集合 mean(w) 相同時百分位精確不變",
+   "guards": "352 的 R3 定理",
+   "pass": true,
+   "detail": {
+    "percentile_with_library": 18.0,
+    "percentile_with_other_factors": 18.0
+   }
+  },
+  {
+   "name": "不變性的前提是必要的：各集合 mean(w) 不同時，百分位會變",
+   "guards": "352 的 R3 定理的前提",
+   "pass": true,
+   "detail": {
+    "percentile_A": 65.0,
+    "percentile_B": 100.0,
+    "note": "不相等才算通過：證明前提不是裝飾"
+   }
+  },
+  {
+   "name": "κ 加在計數上 → 不變性精確；p 加在已除文庫的值上 → 不變性破掉",
+   "guards": "351 修訂 5",
+   "pass": true,
+   "detail": {
+    "kappa_on_counts_invariant": true,
+    "p_on_fractions_breaks": true
+   }
+  },
+  {
+   "name": "G1a 的重現關卡：細胞數或深度中位數被改掉就判否",
+   "guards": "352 的 G1a",
+   "pass": true,
+   "detail": {
+    "good": true,
+    "wrong_cell_count_passes": false,
+    "wrong_median_passes": false
+   }
+  }
+ ]
+}

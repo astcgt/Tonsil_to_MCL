@@ -515,6 +515,239 @@ def p_upstream_filter(rng, cases):
     return cases, bad
 
 
+# ===================================================================
+# 第五組：352／351 這一輪新找出來的錯誤類別
+# （校準關卡是恆等式、單一探針量不出檢定力、尺寸因子不變性、
+#   偽計數的位置、植入會外溢到共用基因的集合、門檻可達性的量化版）
+# ===================================================================
+
+_spec351 = _iu.spec_from_file_location("p351", f"{HERE}/351_pseudobulk_glm.py")
+m351 = _iu.module_from_spec(_spec351)
+_spec351.loader.exec_module(m351)
+
+
+@prop("loo_calibration_fraction_is_a_rank_identity",
+      ["本次 349 的 G2：『LOO 百分位落在 5–95 之外的比例』"],
+      "那個量只跟 n 有關，對任何資料分布都給同一個值，所以它不可能失敗、"
+      "也不含任何關於校準的資訊。任何以它當關卡的設計都要退掉")
+def p_loo_identity(rng, cases):
+    def frac(v):
+        v = np.asarray(v, float)
+        n = len(v)
+        c = 0
+        for i in range(n):
+            pc = 100.0 * (np.delete(v, i) < v[i]).mean()
+            c += (pc < 5) or (pc > 95)
+        return c / n
+    bad, tested = [], 0
+    for n in (50, 100, 200, 1000):
+        gens = {
+            "normal": lambda: rng.standard_normal(n),
+            "exponential": lambda: rng.exponential(size=n),
+            "bimodal": lambda: np.r_[rng.normal(-10, .1, n // 2),
+                                     rng.normal(10, .1, n - n // 2)],
+            "arith": lambda: np.arange(float(n)),
+            "heavy_tail": lambda: rng.standard_cauchy(n),
+        }
+        vals = {k: frac(g()) for k, g in gens.items()}
+        tested += len(vals)
+        # 屬性：同一個 n 之下，五種天差地遠的分布必須給出完全相同的值
+        if max(vals.values()) - min(vals.values()) > 1e-12:
+            bad.append({"n": n, "values": vals,
+                        "note": "本屬性自己失效：它應該是恆等式"})
+    return tested, bad
+
+
+@prop("single_set_probe_cannot_measure_power",
+      ["本次 351 的 G3：NULL0000 起點在第 98.9 百分位，量不出檢定力"],
+      "固定大小的植入，偵測到或沒偵測到取決於探針集合的**起點百分位**。"
+      "所以檢定力必須在許多集合上量，單一集合的結果不可當成檢定力")
+def p_single_probe(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 10, 20)):
+        n = 1000
+        base = rng.standard_normal(n) * rng.uniform(0.05, 0.5)
+        sd = base.std(ddof=1)
+        shift = -rng.uniform(1.8, 2.4) * sd          # 接近但不足以從中位數打到 1%
+        srt = np.argsort(base)
+        i_hi, i_md = int(srt[-11]), int(srt[n // 2])
+        p_hi = 100.0 * (np.delete(base, i_hi) < base[i_hi] + shift).mean()
+        p_md = 100.0 * (np.delete(base, i_md) < base[i_md] + shift).mean()
+        tested += 1
+        # 屬性：高起點與中位起點的結論必須不同（否則起點無關，單一探針就夠用）
+        if not (p_hi > p_md + 5):
+            bad.append({"p_high_start": float(p_hi), "p_median_start": float(p_md),
+                        "shift_in_sd": float(shift / sd)})
+    return tested, bad
+
+
+@prop("set_mean_percentile_is_invariant_to_size_factors",
+      ["本次 351 修訂 11（定理）"],
+      "lfc 用『κ 加在計數上 ＋ 每樣本一個尺寸因子』時，換掉尺寸因子只讓每個基因的 lfc "
+      "同加一個常數；若各集合的 mean(w) 相同，所有集合同加同一個數，百分位**精確**不變。"
+      "推論：這個檢定對乘法型深度混淆在構造上免疫")
+def p_invariance(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 10, 20)):
+        ng, m, ns = 1500, 43, 201
+        cT = rng.poisson(rng.uniform(1, 80), ng).astype(float)
+        cN = rng.poisson(rng.uniform(1, 80), ng).astype(float)
+        w = np.where(rng.random(m) < 0.12, -1.0, 1.0)
+        idx = np.vstack([rng.choice(ng, m, replace=False) for _ in range(ns)])
+        e1 = m351.stat_E1(m351.lfc_vec(cT, cN, cT.sum(), cN.sum()), idx, w)
+        f1, f2 = rng.uniform(0.01, 1000), rng.uniform(0.01, 1000)
+        e2 = m351.stat_E1(m351.lfc_vec(cT, cN, f1, f2), idx, w)
+        p1 = m351.pct_in_null(e1[0], e1[1:])
+        p2 = m351.pct_in_null(e2[0], e2[1:])
+        tested += 1
+        if p1 != p2:
+            bad.append({"percentile_1": p1, "percentile_2": p2,
+                        "size_factors": [float(f1), float(f2)]})
+    return tested, bad
+
+
+@prop("invariance_precondition_is_necessary",
+      ["本次 351 修訂 11 的前提"],
+      "若各集合的 mean(w) 不同，上一條的不變性就不成立。"
+      "這條存在是為了證明那個前提不是裝飾——不可以把它從設計裡拿掉")
+def p_invariance_precond(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 10, 20)):
+        ng, m, ns = 1500, 43, 201
+        cT = rng.poisson(40, ng).astype(float)
+        cN = rng.poisson(40, ng).astype(float)
+        idx = np.vstack([rng.choice(ng, m, replace=False) for _ in range(ns)])
+        W = np.ones((ns, m))
+        W[1:, :m // 2] = -1.0                      # 虛無的 mean(w) 與真集不同
+        lf1 = m351.lfc_vec(cT, cN, cT.sum(), cN.sum())
+        lf2 = m351.lfc_vec(cT, cN, 1.0, rng.uniform(2, 50))
+        s1 = (lf1[idx] * W).mean(axis=1)
+        s2 = (lf2[idx] * W).mean(axis=1)
+        tested += 1
+        if m351.pct_in_null(s1[0], s1[1:]) == m351.pct_in_null(s2[0], s2[1:]):
+            bad.append({"note": "mean(w) 不同時百分位竟然沒變，前提的必要性沒被證明"})
+    return tested, bad
+
+
+@prop("pseudocount_on_fractions_breaks_invariance",
+      ["本次 351 修訂 5：p=1e-6 只有 A 的量子的十分之一"],
+      "偽計數加在**已除文庫**的值上（舊式 c/L + p），尺寸因子不變性會破掉；"
+      "加在**計數**上（c + κ）才精確。這決定了偽計數該放哪裡")
+def p_pseudocount(rng, cases):
+    bad, tested = [], 0
+    for _ in range(max(cases // 10, 20)):
+        ng, m, ns = 1500, 43, 201
+        cT = rng.poisson(rng.uniform(0.5, 5), ng).astype(float)
+        cN = rng.poisson(rng.uniform(0.5, 5), ng).astype(float)
+        w = np.ones(m)
+        idx = np.vstack([rng.choice(ng, m, replace=False) for _ in range(ns)])
+        f = rng.uniform(2, 100)
+        a1 = m351.stat_E1(m351.lfc_vec(cT, cN, cT.sum(), cN.sum()), idx, w)
+        a2 = m351.stat_E1(m351.lfc_vec(cT, cN, 1.0, f), idx, w)
+        exact = m351.pct_in_null(a1[0], a1[1:]) == m351.pct_in_null(a2[0], a2[1:])
+
+        def old(cT, cN, LT, LN):
+            return np.log2((cT / LT + 1e-6) / (cN / LN + 1e-6))
+        b1 = m351.stat_E1(old(cT, cN, cT.sum(), cN.sum()), idx, w)
+        b2 = m351.stat_E1(old(cT, cN, 1.0, f), idx, w)
+        broke = m351.pct_in_null(b1[0], b1[1:]) != m351.pct_in_null(b2[0], b2[1:])
+        tested += 1
+        if not (exact and broke):
+            bad.append({"kappa_on_counts_exact": bool(exact),
+                        "p_on_fractions_broke": bool(broke), "factor": float(f)})
+    return tested, bad
+
+
+@prop("planting_spills_into_sets_that_share_genes",
+      ["本次 352：檢定力的加速路徑與暴力法差 0.6 個百分位點",
+       "本屬性第一版自己寫錯（第四次）：把『統計量會變』寫成『百分位會變』"],
+      "把一個集合的基因打下去，其他**含有同一基因**的集合的統計量也會跟著動，"
+      "所以『只改這個集合 ＋ 一個全域常數』的捷徑在數學上就是錯的。"
+      "**但百分位是排名比較**，小擾動可能不翻任何排名，所以斷言要下在統計量層，"
+      "不是百分位層；沒有共用基因時，連百分位都必須精確相等")
+def p_plant_spill(rng, cases):
+    bad, tested = [], 0
+    K = m351.K
+    for overlap in (True, False):
+        for _ in range(max(cases // 20, 10)):
+            m, ns = 20, 51
+            # 不共用基因的那一支需要 m*ns 個互不相同的基因，宇宙要夠大
+            ng = 400 if overlap else m * ns + 50
+            cT = rng.poisson(50, ng).astype(float) + 1
+            cN = rng.poisson(50, ng).astype(float) + 1
+            w = np.ones(m)
+            if overlap:
+                idx = np.vstack([rng.choice(ng, m, replace=False) for _ in range(ns)])
+            else:
+                perm = rng.permutation(ng)[:m * ns]
+                idx = perm.reshape(ns, m)
+            d = 0.7
+            cTp = cT.copy()
+            cTp[idx[1]] *= d
+            e = m351.stat_E1(m351.lfc_vec(cTp, cN, cTp.sum(), cN.sum()), idx, w)
+            base_all = m351.stat_E1(m351.lfc_vec(cT, cN, cT.sum(), cN.sum()), idx, w)
+            # 捷徑預測：除了被植入的那一組，其他集合只該同加一個全域常數
+            c = -(np.log2(cTp.sum() / cN.sum()) - np.log2(cT.sum() / cN.sum()))
+            pred_others = base_all[2:] + c * w.mean()
+            max_dev = float(np.max(np.abs(e[2:] - pred_others)))
+            bf = 100.0 * (np.delete(e[1:], 0) < e[1]).mean()
+            pl = np.log2((d * cT + K) / (cT + K))
+            fast = 100.0 * (np.delete(base_all[1:], 0)
+                            < base_all[1] + (pl[idx[1]] * w).mean()).mean()
+            tested += 1
+            shared = len(set(idx[1].tolist()) & set(np.concatenate(idx[2:]).tolist()))
+            # (a) 有共用基因 → 其他集合的**統計量**必須偏離捷徑的預測
+            if overlap and shared > 0 and max_dev <= 1e-12:
+                bad.append({"case": "有共用基因但其他集合的統計量沒偏離捷徑預測",
+                            "shared": int(shared), "max_dev": max_dev})
+            # (b) 沒有共用基因 → 連百分位都必須精確相等
+            if (not overlap):
+                if shared != 0:
+                    bad.append({"case": "本屬性自己失效：不共用的那一支竟然有共用基因",
+                                "shared": int(shared)})
+                elif abs(bf - fast) > 1e-9:
+                    bad.append({"case": "沒有共用基因但捷徑不等",
+                                "diff": float(abs(bf - fast))})
+    return tested, bad
+
+
+@prop("detection_threshold_must_be_reachable_from_median_start",
+      ["本次 351 的 G3 門檻", "記憶：門檻不可達（七類規格錯誤第一類）"],
+      "要求『植入後落到第 q 百分位』時，必須先確認位移大小 ÷ 虛無 sd 夠大："
+      "從中位數起點出發，位移若小於 |z_q|，該門檻對半數探針不可達。"
+      "這是在看資料之前就能算的")
+def p_threshold_reachable(rng, cases):
+    bad, tested = [], 0
+    def z_of(q):
+        # 標準常態的 q 百分位（二分法，不依賴 scipy）
+        lo, hi = -10.0, 10.0
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if 0.5 * (1 + math.erf(mid / math.sqrt(2))) < q / 100.0:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2
+    for _ in range(max(cases // 5, 40)):
+        n = 1000
+        base = rng.standard_normal(n) * rng.uniform(0.05, 0.5)
+        sd = base.std(ddof=1)
+        q = float(rng.choice([1.0, 5.0]))
+        shift_sd = float(rng.uniform(0.5, 4.0))
+        shift = -shift_sd * sd
+        med = float(np.median(base))
+        pct_from_median = 100.0 * (base < med + shift).mean()
+        predicted_reachable = shift_sd >= abs(z_of(q))
+        actual_reachable = pct_from_median < q
+        tested += 1
+        # 容許邊界 ±0.35 sd 的誤差（樣本虛無不是完美常態）
+        if predicted_reachable != actual_reachable and abs(shift_sd - abs(z_of(q))) > 0.35:
+            bad.append({"q": q, "shift_in_sd": shift_sd, "z_q": abs(z_of(q)),
+                        "predicted": predicted_reachable, "actual": actual_reachable,
+                        "pct_from_median": pct_from_median})
+    return tested, bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", type=int, default=200)

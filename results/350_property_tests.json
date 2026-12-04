@@ -216,9 +216,88 @@
    "n_counterexamples": 0,
    "counterexamples": [],
    "pass": true
+  },
+  {
+   "name": "loo_calibration_fraction_is_a_rank_identity",
+   "guards": [
+    "本次 349 的 G2：『LOO 百分位落在 5–95 之外的比例』"
+   ],
+   "why": "那個量只跟 n 有關，對任何資料分布都給同一個值，所以它不可能失敗、也不含任何關於校準的資訊。任何以它當關卡的設計都要退掉",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "single_set_probe_cannot_measure_power",
+   "guards": [
+    "本次 351 的 G3：NULL0000 起點在第 98.9 百分位，量不出檢定力"
+   ],
+   "why": "固定大小的植入，偵測到或沒偵測到取決於探針集合的**起點百分位**。所以檢定力必須在許多集合上量，單一集合的結果不可當成檢定力",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "set_mean_percentile_is_invariant_to_size_factors",
+   "guards": [
+    "本次 351 修訂 11（定理）"
+   ],
+   "why": "lfc 用『κ 加在計數上 ＋ 每樣本一個尺寸因子』時，換掉尺寸因子只讓每個基因的 lfc 同加一個常數；若各集合的 mean(w) 相同，所有集合同加同一個數，百分位**精確**不變。推論：這個檢定對乘法型深度混淆在構造上免疫",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "invariance_precondition_is_necessary",
+   "guards": [
+    "本次 351 修訂 11 的前提"
+   ],
+   "why": "若各集合的 mean(w) 不同，上一條的不變性就不成立。這條存在是為了證明那個前提不是裝飾——不可以把它從設計裡拿掉",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "pseudocount_on_fractions_breaks_invariance",
+   "guards": [
+    "本次 351 修訂 5：p=1e-6 只有 A 的量子的十分之一"
+   ],
+   "why": "偽計數加在**已除文庫**的值上（舊式 c/L + p），尺寸因子不變性會破掉；加在**計數**上（c + κ）才精確。這決定了偽計數該放哪裡",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "planting_spills_into_sets_that_share_genes",
+   "guards": [
+    "本次 352：檢定力的加速路徑與暴力法差 0.6 個百分位點",
+    "本屬性第一版自己寫錯（第四次）：把『統計量會變』寫成『百分位會變』"
+   ],
+   "why": "把一個集合的基因打下去，其他**含有同一基因**的集合的統計量也會跟著動，所以『只改這個集合 ＋ 一個全域常數』的捷徑在數學上就是錯的。**但百分位是排名比較**，小擾動可能不翻任何排名，所以斷言要下在統計量層，不是百分位層；沒有共用基因時，連百分位都必須精確相等",
+   "cases_tested": 20,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
+  },
+  {
+   "name": "detection_threshold_must_be_reachable_from_median_start",
+   "guards": [
+    "本次 351 的 G3 門檻",
+    "記憶：門檻不可達（七類規格錯誤第一類）"
+   ],
+   "why": "要求『植入後落到第 q 百分位』時，必須先確認位移大小 ÷ 虛無 sd 夠大：從中位數起點出發，位移若小於 |z_q|，該門檻對半數探針不可達。這是在看資料之前就能算的",
+   "cases_tested": 40,
+   "n_counterexamples": 0,
+   "counterexamples": [],
+   "pass": true
   }
  ],
- "n_properties": 19,
+ "n_properties": 26,
  "n_failing": 0,
  "verdict": "ALL_PASS"
 }

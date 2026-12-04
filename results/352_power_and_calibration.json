@@ -1,0 +1,277 @@
+{
+ "step": 352,
+ "arm": "count_level",
+ "prereg": "results/352_PREREGISTRATION.md",
+ "prereg_commit": "ad45edd",
+ "kappa": 0.5,
+ "n_null": 1000,
+ "deltas": [
+  0.9,
+  0.8,
+  0.7,
+  0.6,
+  0.5,
+  0.4,
+  0.3
+ ],
+ "delta_main": 0.7,
+ "power_min": 0.8,
+ "calibration_band": [
+  0.0123,
+  0.0877
+ ],
+ "n_fake": 300,
+ "n_boot": 2000,
+ "G1a_reproduce_depth": {
+  "n_cells": {
+   "A_T": 10001,
+   "A_N": 29,
+   "B_T": 9974,
+   "B_N": 790
+  },
+  "median_full_universe": {
+   "A_T": 3819.0,
+   "A_N": 2888.0,
+   "B_T": 3573.5,
+   "B_N": 4297.0
+  },
+  "pass": true
+ },
+ "pseudobulk": {
+  "L": {
+   "A_T": 51180515.0,
+   "A_N": 102533.0,
+   "B_T": 49419586.0,
+   "B_N": 4911939.0
+  },
+  "quantum_cpm": {
+   "A_T": 0.019538685767425356,
+   "A_N": 9.752957584387465,
+   "B_T": 0.02023489229553643,
+   "B_N": 0.20358559013049632
+  }
+ },
+ "G1b_real_set": {
+  "n_real": 43,
+  "n_negative_weight": 5,
+  "pass": true
+ },
+ "G1c_null_set_identity": {
+  "verdict": "SAME_NULL_SETS",
+  "max_diff": 8.326672684688674e-17,
+  "pass": true
+ },
+ "n50_sets": {
+  "file": "results/352_null_sets_n50.csv",
+  "sha_note": "由 351_expr_rank.csv ＋ 種子 0 決定，與 351 同一程序"
+ },
+ "R1_seen_in_351": {
+  "A": {
+   "quintile": {
+    "E1_real": -0.5222974087172293,
+    "E1_null_sd": 0.18643370727735367,
+    "E1_percentile": 0.8,
+    "E2_percentile": 2.3
+   },
+   "n50": {
+    "E1_real": -0.5222974087172293,
+    "E1_null_sd": 0.15051891759492575,
+    "E1_percentile": 0.0,
+    "E2_percentile": 2.9000000000000004
+   }
+  },
+  "B": {
+   "quintile": {
+    "E1_real": -0.00256239698892566,
+    "E1_null_sd": 0.13920908830360834,
+    "E1_percentile": 18.7,
+    "E2_percentile": 12.8
+   },
+   "n50": {
+    "E1_real": -0.00256239698892566,
+    "E1_null_sd": 0.13232798782787322,
+    "E1_percentile": 6.2,
+    "E2_percentile": 8.6
+   }
+  }
+ },
+ "power": {
+  "requirement": "δ=0.7、門檻 <1 的偵測率 ≥ 0.80",
+  "method": "逐一植入全部 1000 組虛無（暴力法：整個世界重算），算它在其餘 999 組裡的百分位；其餘各組沒有被植入，但會透過共用基因受到影響，這是物理上正確的模擬",
+  "gene_sharing": {
+   "mean_other_sets_sharing_a_gene": 150.564,
+   "median": 151.0,
+   "note": "共用基因的其他集合數（滿分 999）；這就是加速路徑失準的原因"
+  },
+  "A": {
+   "delta_0.9": {
+    "delta": 0.9,
+    "shift_median": -0.11360357411661169,
+    "shift_in_null_sd": -0.6093510437337705,
+    "detect_rate_lt1": 0.039,
+    "detect_rate_lt5": 0.154
+   },
+   "delta_0.8": {
+    "delta": 0.8,
+    "shift_median": -0.24070647580462873,
+    "shift_in_null_sd": -1.2911102789289843,
+    "detect_rate_lt1": 0.148,
+    "detect_rate_lt5": 0.389
+   },
+   "delta_0.7": {
+    "delta": 0.7,
+    "shift_median": -0.38493823632887475,
+    "shift_in_null_sd": -2.0647459193428466,
+    "detect_rate_lt1": 0.41,
+    "detect_rate_lt5": 0.682
+   },
+   "main": {
+    "delta": 0.7,
+    "shift_median": -0.38493823632887475,
+    "shift_in_null_sd": -2.0647459193428466,
+    "detect_rate_lt1": 0.41,
+    "detect_rate_lt5": 0.682
+   },
+   "delta_0.6": {
+    "delta": 0.6,
+    "shift_median": -0.5516103346007102,
+    "shift_in_null_sd": -2.958747871596474,
+    "detect_rate_lt1": 0.751,
+    "detect_rate_lt5": 0.909
+   },
+   "delta_0.5": {
+    "delta": 0.5,
+    "shift_median": -0.7490181872253006,
+    "shift_in_null_sd": -4.017611397444354,
+    "detect_rate_lt1": 0.957,
+    "detect_rate_lt5": 0.992
+   },
+   "delta_0.4": {
+    "delta": 0.4,
+    "shift_median": -0.9908763633113657,
+    "shift_in_null_sd": -5.314899208849926,
+    "detect_rate_lt1": 1.0,
+    "detect_rate_lt5": 1.0
+   },
+   "delta_0.3": {
+    "delta": 0.3,
+    "shift_median": -1.3033792860586826,
+    "shift_in_null_sd": -6.991113919757394,
+    "detect_rate_lt1": 1.0,
+    "detect_rate_lt5": 1.0
+   },
+   "min_delta_for_power80_lt1": 0.5,
+   "adequate_at_main": false
+  },
+  "B": {
+   "delta_0.9": {
+    "delta": 0.9,
+    "shift_median": -0.11328142665701339,
+    "shift_in_null_sd": -0.8137502230454382,
+    "detect_rate_lt1": 0.048,
+    "detect_rate_lt5": 0.212
+   },
+   "delta_0.8": {
+    "delta": 0.8,
+    "shift_median": -0.24000861512143307,
+    "shift_in_null_sd": -1.7240872564152263,
+    "detect_rate_lt1": 0.236,
+    "detect_rate_lt5": 0.527
+   },
+   "delta_0.7": {
+    "delta": 0.7,
+    "shift_median": -0.38381276038464807,
+    "shift_in_null_sd": -2.757095567981674,
+    "detect_rate_lt1": 0.639,
+    "detect_rate_lt5": 0.873
+   },
+   "main": {
+    "delta": 0.7,
+    "shift_median": -0.38381276038464807,
+    "shift_in_null_sd": -2.757095567981674,
+    "detect_rate_lt1": 0.639,
+    "detect_rate_lt5": 0.873
+   },
+   "delta_0.6": {
+    "delta": 0.6,
+    "shift_median": -0.5500196642988064,
+    "shift_in_null_sd": -3.9510327307024666,
+    "detect_rate_lt1": 0.938,
+    "detect_rate_lt5": 0.993
+   },
+   "delta_0.5": {
+    "delta": 0.5,
+    "shift_median": -0.7468134971154177,
+    "shift_in_null_sd": -5.364689232693294,
+    "detect_rate_lt1": 0.999,
+    "detect_rate_lt5": 1.0
+   },
+   "delta_0.4": {
+    "delta": 0.4,
+    "shift_median": -0.9879851058188541,
+    "shift_in_null_sd": -7.097130782611736,
+    "detect_rate_lt1": 1.0,
+    "detect_rate_lt5": 1.0
+   },
+   "delta_0.3": {
+    "delta": 0.3,
+    "shift_median": -1.2993898711759386,
+    "shift_in_null_sd": -9.334087932118567,
+    "detect_rate_lt1": 1.0,
+    "detect_rate_lt5": 1.0
+   },
+   "min_delta_for_power80_lt1": 0.6,
+   "adequate_at_main": false
+  },
+  "fast_path_bias": {
+   "n_checked": 40,
+   "max_abs_diff_percentile": 0.6006006006006004,
+   "mean_abs_diff_percentile": 0.08758758758758763,
+   "why": "虛無集之間共用基因，所以植入會動到其他集合；主結果用暴力法，這一欄只是把偏差記下來"
+  }
+ },
+ "G2p_fake_contrast": {
+  "requirement": "真集百分位 < 5 的比例落在 [0.0123, 0.0877]",
+  "scope": "深度不對稱與集合自身相關結構造成的校準偏差；不測細胞狀態差異",
+  "A": {
+   "quintile": {
+    "frac_lt_5": 0.17,
+    "frac_lt_1": 0.016666666666666666,
+    "frac_gt_95": 0.0,
+    "ks_vs_uniform": 0.4646666666666668,
+    "median_percentile": 17.299999999999997,
+    "pass": false
+   },
+   "n50": {
+    "frac_lt_5": 0.7,
+    "frac_lt_1": 0.33666666666666667,
+    "frac_gt_95": 0.0,
+    "ks_vs_uniform": 0.7546666666666666,
+    "median_percentile": 2.15,
+    "pass": false
+   }
+  },
+  "B": {
+   "quintile": {
+    "frac_lt_5": 0.0033333333333333335,
+    "frac_lt_1": 0.0,
+    "frac_gt_95": 0.22666666666666666,
+    "ks_vs_uniform": 0.4666666666666666,
+    "median_percentile": 86.19999999999999,
+    "pass": false
+   },
+   "n50": {
+    "frac_lt_5": 0.016666666666666666,
+    "frac_lt_1": 0.0033333333333333335,
+    "frac_gt_95": 0.08666666666666667,
+    "ks_vs_uniform": 0.25466666666666665,
+    "median_percentile": 69.44999999999999,
+    "pass": true
+   }
+  },
+  "pass_n50": false,
+  "pass_quintile": false,
+  "pass": false
+ },
+ "verdict": "VOID_null_is_not_null"
+}

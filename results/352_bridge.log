@@ -1,0 +1,27 @@
+[352b] nets: {'quintile': [43043, 3], 'n50': [43043, 3], 'n_sources': {'quintile': 1001, 'n50': 1001}}
+[352b] 讀 mcl_with_residual.h5ad
+[352b] 矩陣: (20794, 36591)
+[352b] 跑 ULM（observed, quintile）
+[352b] 跑 ULM（expected, quintile）
+[352b] 跑 ULM（observed, n50）
+[352b] 跑 ULM（expected, n50）
+[352b] G1: {'A': {'ours': -2.688849298485154, 'ref349': -2.688849298485154, 'absdiff': 0.0, 'percentile': 0.0}, 'B': {'ours': -2.3248568893396664, 'ref349': -2.3248568893396664, 'absdiff': 0.0, 'percentile': 0.0}, 'pass': True}
+[352b] quintile|delta|A {'real': -2.6888, 'null_median': 0.3189, 'null_sd': 0.3965, 'null_min': -1.1214, 'n_null': 1000, 'percentile': 0.0, 'z': -7.5957}
+[352b] quintile|delta|B {'real': -2.3249, 'null_median': 0.0163, 'null_sd': 0.3133, 'null_min': -1.1922, 'n_null': 1000, 'percentile': 0.0, 'z': -7.4973}
+[352b] quintile|observed|A {'real': -1.6318, 'null_median': 0.4394, 'null_sd': 0.4145, 'null_min': -0.9531, 'n_null': 1000, 'percentile': 0.0, 'z': -5.0365}
+[352b] quintile|observed|B {'real': -1.2518, 'null_median': 0.0342, 'null_sd': 0.3631, 'null_min': -1.4056, 'n_null': 1000, 'percentile': 0.2, 'z': -3.5881}
+[352b] quintile|expected|A {'real': 1.057, 'null_median': 0.1314, 'null_sd': 0.2105, 'null_min': -0.6038, 'n_null': 1000, 'percentile': 100.0, 'z': 4.3891}
+[352b] quintile|expected|B {'real': 1.0731, 'null_median': 0.0239, 'null_sd': 0.3371, 'null_min': -1.1682, 'n_null': 1000, 'percentile': 99.5, 'z': 3.1021}
+[352b] n50|delta|A {'real': -2.6888, 'null_median': 0.4278, 'null_sd': 0.5212, 'null_min': -1.5566, 'n_null': 1000, 'percentile': 0.0, 'z': -5.9742}
+[352b] n50|delta|B {'real': -2.3249, 'null_median': -0.2777, 'null_sd': 0.4635, 'null_min': -1.5365, 'n_null': 1000, 'percentile': 0.0, 'z': -4.483}
+[352b] n50|observed|A {'real': -1.6318, 'null_median': 0.8494, 'null_sd': 0.5448, 'null_min': -0.9388, 'n_null': 1000, 'percentile': 0.0, 'z': -4.5764}
+[352b] n50|observed|B {'real': -1.2518, 'null_median': 0.1902, 'null_sd': 0.5309, 'null_min': -1.3292, 'n_null': 1000, 'percentile': 0.3, 'z': -2.7514}
+[352b] n50|expected|A {'real': 1.057, 'null_median': 0.4515, 'null_sd': 0.2646, 'null_min': -0.4882, 'n_null': 1000, 'percentile': 99.1, 'z': 2.3459}
+[352b] n50|expected|B {'real': 1.0731, 'null_median': 0.4513, 'null_sd': 0.4343, 'null_min': -1.0048, 'n_null': 1000, 'percentile': 92.1, 'z': 1.4204}
+[352b] B1: {'question': '只把配對解析度換成近鄰 50，B 還在嗎？', 'A': {'quintile_percentile': 0.0, 'n50_percentile': 0.0, 'quintile_z': -7.5957301085978095, 'n50_z': -5.974198024632097}, 'B': {'quintile_percentile': 0.0, 'n50_percentile': 0.0, 'quintile_z': -7.49728919095991, 'n50_z': -4.483016588910459}, 'B_survives_fine_match': True, 'conclusion': '配對解析度不是 B 塌掉的原因'}
+[352b] B2: {'question': '349 的訊號主要來自 observed 項還是 expected 項？', 'A': {'observed_real': -1.6318356928043967, 'expected_real': 1.0570136056807495, 'delta_real': -2.688849298485154, 'observed_z': -5.036480391924312, 'expected_z': 4.38910691503426, 'delta_z': -7.5957301085978095, 'observed_pct': 0.0, 'expected_pct': 100.0, 'share_from_expected_term': 0.3931100215531803}, 'B': {'observed_real': -1.2517967415313809, 'expected_real': 1.0730601478083468, 'delta_real': -2.3248568893396664, 'observed_z': -3.5880722508797347, 'expected_z': 3.102056384252248, 'delta_z': -7.49728919095991, 'observed_pct': 0.2, 'expected_pct': 99.5, 'share_from_expected_term': 0.46155965673788285}, 'dominant': {'A': 'observed', 'B': 'observed'}, 'conclusion': '訊號主要在 observed 項 → 圖譜扣除不是必要條件'}
+[352b] B3: {'question': 'ULM 尺度、但不做圖譜扣除（只用 observed），B 還在嗎？', 'A': {'quintile_percentile': 0.0, 'n50_percentile': 0.0}, 'B': {'quintile_percentile': 0.2, 'n50_percentile': 0.3}, 'B_survives_without_atlas': True}
+[352b] V3 多峰的臂: ['quintile|observed|A', 'quintile|observed|B']
+[352b] 歸因: {"349_quintile_delta": {"A": 0.0, "B": 0.0}, "change_match_only": {"A": 0.0, "B": 0.0}, "change_atlas_only": {"A": 0.0, "B": 0.2}, "change_both": {"A": 0.0, "B": 0.3}, "count_level_351": {"A": {"quintile": 0.8, "n50": 0.0}, "B": {"quintile": 18.7, "n50": 6.2}}, "note": "計數層那一列是 351 已申報的讀數，列在這裡供歸因對照"}
+[352b] 已寫出 JSON（final）
+[352b] DONE 判定: MATCH_RESOLUTION_NOT_THE_CAUSE

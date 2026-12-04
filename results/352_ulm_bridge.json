@@ -1,0 +1,332 @@
+{
+ "step": 352,
+ "arm": "ulm_bridge",
+ "prereg": "results/352_PREREGISTRATION.md",
+ "prereg_commit": "ad45edd",
+ "n_null": 1000,
+ "nets": {
+  "quintile": [
+   43043,
+   3
+  ],
+  "n50": [
+   43043,
+   3
+  ],
+  "n_sources": {
+   "quintile": 1001,
+   "n50": 1001
+  }
+ },
+ "n_sources_scored": {
+  "quintile": 1001,
+  "n50": 1001
+ },
+ "G1_reproduce_349": {
+  "A": {
+   "ours": -2.688849298485154,
+   "ref349": -2.688849298485154,
+   "absdiff": 0.0,
+   "percentile": 0.0
+  },
+  "B": {
+   "ours": -2.3248568893396664,
+   "ref349": -2.3248568893396664,
+   "absdiff": 0.0,
+   "percentile": 0.0
+  },
+  "pass": true
+ },
+ "arms": {
+  "quintile|delta|A": {
+   "real": -2.688849298485154,
+   "null_median": 0.3188749469764788,
+   "null_sd": 0.3965140403254309,
+   "null_min": -1.121442669617731,
+   "n_null": 1000,
+   "percentile": 0.0,
+   "z": -7.5957301085978095
+  },
+  "quintile|delta|B": {
+   "real": -2.3248568893396664,
+   "null_median": 0.016322879408237068,
+   "null_sd": 0.31326653208072774,
+   "null_min": -1.1922233697907707,
+   "n_null": 1000,
+   "percentile": 0.0,
+   "z": -7.49728919095991
+  },
+  "quintile|observed|A": {
+   "real": -1.6318356928043967,
+   "null_median": 0.43935336304137373,
+   "null_sd": 0.4145223598255832,
+   "null_min": -0.9530620866000108,
+   "n_null": 1000,
+   "percentile": 0.0,
+   "z": -5.036480391924312
+  },
+  "quintile|observed|B": {
+   "real": -1.2517967415313809,
+   "null_median": 0.03422201072579645,
+   "null_sd": 0.36313501149878485,
+   "null_min": -1.4056479554760295,
+   "n_null": 1000,
+   "percentile": 0.2,
+   "z": -3.5880722508797347
+  },
+  "quintile|expected|A": {
+   "real": 1.0570136056807495,
+   "null_median": 0.13136737271378762,
+   "null_sd": 0.21053939108673458,
+   "null_min": -0.6038250847224811,
+   "n_null": 1000,
+   "percentile": 100.0,
+   "z": 4.38910691503426
+  },
+  "quintile|expected|B": {
+   "real": 1.0730601478083468,
+   "null_median": 0.02394046304260189,
+   "null_sd": 0.33709739516188086,
+   "null_min": -1.168159906269051,
+   "n_null": 1000,
+   "percentile": 99.5,
+   "z": 3.102056384252248
+  },
+  "n50|delta|A": {
+   "real": -2.688849298485154,
+   "null_median": 0.4278295692925451,
+   "null_sd": 0.5212255646825327,
+   "null_min": -1.5566233792756217,
+   "n_null": 1000,
+   "percentile": 0.0,
+   "z": -5.974198024632097
+  },
+  "n50|delta|B": {
+   "real": -2.3248568893396664,
+   "null_median": -0.2777375945254219,
+   "null_sd": 0.4634626978206431,
+   "null_min": -1.5364739042566402,
+   "n_null": 1000,
+   "percentile": 0.0,
+   "z": -4.483016588910459
+  },
+  "n50|observed|A": {
+   "real": -1.6318356928043967,
+   "null_median": 0.8494134577916128,
+   "null_sd": 0.544779681541016,
+   "null_min": -0.9387504222903758,
+   "n_null": 1000,
+   "percentile": 0.0,
+   "z": -4.576427940193047
+  },
+  "n50|observed|B": {
+   "real": -1.2517967415313809,
+   "null_median": 0.19022686382725507,
+   "null_sd": 0.5309399069466864,
+   "null_min": -1.3291935878505257,
+   "n_null": 1000,
+   "percentile": 0.3,
+   "z": -2.7513780258282625
+  },
+  "n50|expected|A": {
+   "real": 1.0570136056807495,
+   "null_median": 0.4514535643495856,
+   "null_sd": 0.2646196199595993,
+   "null_min": -0.48824897446786686,
+   "n_null": 1000,
+   "percentile": 99.1,
+   "z": 2.3458569820148933
+  },
+  "n50|expected|B": {
+   "real": 1.0730601478083468,
+   "null_median": 0.45130258904613463,
+   "null_sd": 0.43431060906702534,
+   "null_min": -1.0047664458120984,
+   "n_null": 1000,
+   "percentile": 92.10000000000001,
+   "z": 1.420399494702607
+  }
+ },
+ "B1_match_resolution": {
+  "question": "只把配對解析度換成近鄰 50，B 還在嗎？",
+  "A": {
+   "quintile_percentile": 0.0,
+   "n50_percentile": 0.0,
+   "quintile_z": -7.5957301085978095,
+   "n50_z": -5.974198024632097
+  },
+  "B": {
+   "quintile_percentile": 0.0,
+   "n50_percentile": 0.0,
+   "quintile_z": -7.49728919095991,
+   "n50_z": -4.483016588910459
+  },
+  "B_survives_fine_match": true,
+  "conclusion": "配對解析度不是 B 塌掉的原因"
+ },
+ "B2_decomposition": {
+  "question": "349 的訊號主要來自 observed 項還是 expected 項？",
+  "A": {
+   "observed_real": -1.6318356928043967,
+   "expected_real": 1.0570136056807495,
+   "delta_real": -2.688849298485154,
+   "observed_z": -5.036480391924312,
+   "expected_z": 4.38910691503426,
+   "delta_z": -7.5957301085978095,
+   "observed_pct": 0.0,
+   "expected_pct": 100.0,
+   "share_from_expected_term": 0.3931100215531803
+  },
+  "B": {
+   "observed_real": -1.2517967415313809,
+   "expected_real": 1.0730601478083468,
+   "delta_real": -2.3248568893396664,
+   "observed_z": -3.5880722508797347,
+   "expected_z": 3.102056384252248,
+   "delta_z": -7.49728919095991,
+   "observed_pct": 0.2,
+   "expected_pct": 99.5,
+   "share_from_expected_term": 0.46155965673788285
+  },
+  "dominant": {
+   "A": "observed",
+   "B": "observed"
+  },
+  "conclusion": "訊號主要在 observed 項 → 圖譜扣除不是必要條件"
+ },
+ "B3_no_atlas": {
+  "question": "ULM 尺度、但不做圖譜扣除（只用 observed），B 還在嗎？",
+  "A": {
+   "quintile_percentile": 0.0,
+   "n50_percentile": 0.0
+  },
+  "B": {
+   "quintile_percentile": 0.2,
+   "n50_percentile": 0.3
+  },
+  "B_survives_without_atlas": true
+ },
+ "V3_null_shape": {
+  "quintile|delta|A": {
+   "n": 1000,
+   "sd": 0.3965140403254309,
+   "main_sd": 0.3925834409411394,
+   "main_n": 999,
+   "suspected_multimodal": false
+  },
+  "quintile|delta|B": {
+   "n": 1000,
+   "sd": 0.31326653208072774,
+   "main_sd": 0.31104840570225273,
+   "main_n": 999,
+   "suspected_multimodal": false
+  },
+  "quintile|observed|A": {
+   "n": 1000,
+   "sd": 0.4145223598255832,
+   "main_sd": 0.4070305332291628,
+   "main_n": 999,
+   "suspected_multimodal": true
+  },
+  "quintile|observed|B": {
+   "n": 1000,
+   "sd": 0.36313501149878485,
+   "main_sd": 0.3588683943148183,
+   "main_n": 999,
+   "suspected_multimodal": true
+  },
+  "quintile|expected|A": {
+   "n": 1000,
+   "sd": 0.21053939108673458,
+   "main_sd": 0.20818063872295495,
+   "main_n": 998,
+   "suspected_multimodal": false
+  },
+  "quintile|expected|B": {
+   "n": 1000,
+   "sd": 0.33709739516188086,
+   "main_sd": 0.3351342096619086,
+   "main_n": 999,
+   "suspected_multimodal": false
+  },
+  "n50|delta|A": {
+   "n": 1000,
+   "sd": 0.5212255646825327,
+   "main_sd": 0.517696291432806,
+   "main_n": 999,
+   "suspected_multimodal": false
+  },
+  "n50|delta|B": {
+   "n": 1000,
+   "sd": 0.4634626978206431,
+   "main_sd": 0.4599243083166531,
+   "main_n": 999,
+   "suspected_multimodal": false
+  },
+  "n50|observed|A": {
+   "n": 1000,
+   "sd": 0.544779681541016,
+   "main_sd": 0.5372515519670905,
+   "main_n": 997,
+   "suspected_multimodal": false
+  },
+  "n50|observed|B": {
+   "n": 1000,
+   "sd": 0.5309399069466864,
+   "main_sd": 0.5281958712014204,
+   "main_n": 999,
+   "suspected_multimodal": false
+  },
+  "n50|expected|A": {
+   "n": 1000,
+   "sd": 0.2646196199595994,
+   "main_sd": 0.26312816573810144,
+   "main_n": 999,
+   "suspected_multimodal": false
+  },
+  "n50|expected|B": {
+   "n": 1000,
+   "sd": 0.43431060906702534,
+   "main_sd": 0.4320578300906548,
+   "main_n": 999,
+   "suspected_multimodal": false
+  }
+ },
+ "V3_multimodal_arms": [
+  "quintile|observed|A",
+  "quintile|observed|B"
+ ],
+ "attribution": {
+  "349_quintile_delta": {
+   "A": 0.0,
+   "B": 0.0
+  },
+  "change_match_only": {
+   "A": 0.0,
+   "B": 0.0
+  },
+  "change_atlas_only": {
+   "A": 0.0,
+   "B": 0.2
+  },
+  "change_both": {
+   "A": 0.0,
+   "B": 0.3
+  },
+  "count_level_351": {
+   "A": {
+    "quintile": 0.8,
+    "n50": 0.0
+   },
+   "B": {
+    "quintile": 18.7,
+    "n50": 6.2
+   }
+  },
+  "note": "計數層那一列是 351 已申報的讀數，列在這裡供歸因對照"
+ },
+ "verdict": "MATCH_RESOLUTION_NOT_THE_CAUSE",
+ "selftest": {
+  "G1_reproduce_349": true
+ }
+}
