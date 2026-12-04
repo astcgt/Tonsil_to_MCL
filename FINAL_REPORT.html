@@ -116,7 +116,7 @@ figcaption b{font-weight:700;color:var(--ink)}
 .methods{font-size:7.2pt;line-height:1.42;color:var(--ink2)}
 .methods p{margin:0 0 3pt}
 /* --------------------------------------------------------------- refs --- */
-.refs{font-size:6.4pt;line-height:1.32;column-count:2;column-gap:6mm;margin-top:2pt}
+.refs{font-size:6.4pt;line-height:1.32;column-count:3;column-gap:5mm;margin-top:2pt}
 .refs li{margin-bottom:2pt;break-inside:avoid}
 .foot{border-top:.6pt solid var(--rule);margin-top:4pt;padding-top:2.5pt;
   font-family:var(--sans);font-size:6.5pt;color:var(--ink3);line-height:1.4}
@@ -200,7 +200,6 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
     <p style="margin:0" lang="en">Markers on a dot plot say which programmes are <i>detectable</i>; soft-matching says which normal state a cell is <i>closest to</i>, and how closely. Both readings are self-consistent — the activation markers are present and carry 30% of the weight — but the modal counterpart is a resting memory B cell, and 90% of cells agree. That concentration is what licenses the instrument built in Section 2: were the cells spread along a maturation axis, no single normal state would be the right thing to subtract.</p>
     
   </div>
-
   <div class="foot" style="margin-top:4pt"><span lang="en"><b>Two corrections, since both propagate.</b> The paper's DOI is <span class="mono">10.1016/j.immuni.2024.01.006</span>; earlier drafts of my repository cited <span class="mono">2024.11.006</span>, which does not resolve. The reference has <b>48</b> annotated B-cell states, of which <b>46</b> carry ≥10 cells per donor and enter the pseudobulk — the "47" in my earlier write-ups is wrong.</span></div>
 
   <div class="pageno">1</div>
@@ -208,7 +207,57 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
 
 <!-- ======================================================== PAGE 2 ====== -->
 <section class="sheet">
-  <h2><span class="n">2</span><span lang="en">Results</span></h2>
+
+  <h3 lang="en">1.1 Where the two readings part, measured on held-out donors</h3>
+  
+
+  <p lang="en">Both readings use the same atlas, so the fourth claim is a disagreement about method rather than about data. The paper annotates per-patient clusters with atlas markers; the reading here matches every cell softly against the pseudobulk profile of each normal state. Normal donors held out of the reference, whose state is already known, separate the two methods. The marker method puts <b>37.8%</b> of held-out cells in the exact right state and <b>94.2%</b> in the right coarse compartment; soft matching puts <b>69.5%</b> and <b>93.7%</b>. At the coarse level they agree, and the published claim is not a coarse claim: it names an interval of seven states, which is the level where the marker method is weakest. Neither method is clean in both directions — the marker method reads naive cells as memory in <b>6.3%</b> of held-out cells and memory as naive in <b>4.4%</b>, soft matching <b>4.5%</b> and <b>9.6%</b> — and both are inside the ceiling of <b>25%</b> fixed before the comparison.</p>
+  
+
+  <p lang="en">Their Fig. 7H can also be read by a fixed rule instead of by eye, and that was the check this section had to pass before claiming anything about their reading. Under the rule the germinal-centre group sits on top in nearly every cluster, and only <b>0.1%</b> of M102's tumour cells fall in a cluster whose majority sits on the naive side. The pre-registered test for "the published reading is recoverable from their own panel" therefore fails.</p>
+  
+
+  <p lang="en">The two claims that did reproduce deserve a number rather than a tick. Against <b>5,298</b> tonsil normal B cells the inferCNV score separates tumour from normal with an AUC of <b>0.9998</b> in M102 and <b>0.8169</b> in M413, and <b>70.8%</b> of M413's tumour cells exceed the reference 99th percentile against <b>0%</b> of the normal B cells in the same sample. The separation lives in the ranking and not in the size of the shift: the medians differ by only <b>1.066×</b> and <b>1.051×</b>. A percentile rule is the right test here and a fold-change rule would be the wrong one.</p>
+  
+
+  <p lang="en">The metallothionein claim reproduces in one patient and not in the other, which is a different statement from "reproduced". In M102 <b>1</b> of <b>8</b> clusters is elevated after Bonferroni correction (<b>2,629</b> cells, score <b>0.601</b>, rank-biserial <b>0.542</b>); in M413 no cluster is. Between the two patients the cluster medians are <b>+0.092</b> and <b>−0.215</b>. The programme belongs to the sample they chose to show.</p>
+  
+
+  <h3 lang="en">1.2 What the reproduction licenses</h3>
+  
+
+  <p lang="en">The reference all of this is measured against is the atlas's own B-cell compartment: of <b>48</b> annotated B-cell states, <b>46</b> carry at least ten cells per donor and enter the pseudobulk. Three claims of four reproduce, which is not the point of this section. The point is the fourth: a tumour concentrated on one normal state can be subtracted from cell by cell, and a tumour spread along a maturation axis cannot. Section 2 is that subtraction, and it exists only because this section's answer came out the way it did.</p>
+  
+
+  <p lang="en">Two methods and two molecular layers agree that the tumour sits on non-class-switch memory B cells (Section 1). Chromatin in the same nuclei places both samples on the same side (ATAC position <b>0.965</b> and <b>0.892</b>, where 0 is naive-like and 1 is ncsMBC-like). Pinning is an observation, not a precondition of the subtraction itself: the matching uses soft weights, and when the paper's own interval is used as the corresponding state instead, residual rankings still agree (Spearman <b>0.879</b>) and the <span class="gene">SLC7A11</span> window survives.</p>
+  
+
+  <ul>
+    <li lang="en"><b>An earlier argument for pinning is withdrawn.</b> I had used the per-cell effective number of states (2.89 against 3.32). That measures how sharply each cell matches, not how widely the population spreads, so it is not evidence of pinning; the population-level evidence in Table 1 is.</li>
+    
+    <li lang="en"><b>The absolute position is batch-sensitive.</b> MCL cells sit memory-ward of the atlas as a batch (exploratory, not pre-registered). Estimated from 462 memory-side cells the shift is about 0.09 and both layers stay memory-side; estimated from the naive side, where only 29 cells exist, it is 0.27 (chromatin) and 0.42 (RNA) and both move to the middle. "Both layers agree" holds in every scenario; "the absolute position is memory" does not.</li>
+    
+    <li lang="en"><b>A different measurement disagrees.</b> DNA methylation places conventional MCL as naive-like (Queirós 2016); that is a different quantity, and I do not claim to overturn it.</li>
+    
+  </ul>
+
+  <h2 style="border:none"><span lang="en">Methods, data and code</span></h2>
+  <div class="methods" style="margin-top:4pt">
+    <p lang="en"><b>Data, and the n this report counts.</b> The atlas is the authors' own Zenodo deposit, record 8373756, fetched one archive at a time by 00_download.sh; that record, and not a Bioconductor release, is the annotation version used here. Its donor table lists 17 donors — 10 discovery, 7 validation — behind the &gt;<b>556,000</b> cells the paper reports. This report loads the B-cell compartment only, 46 of 48 annotated states, and on the tumour side the two MCL multiome samples, <b>19,975</b> tumour cells. The donor count is read off the downloaded file with its checksum by 118_atlas_provenance.py rather than taken from the paper's text, and the reproduction above is 110_revisit_fig7.py. Sample is not patient: the external cohort used in 2.3 is 20 samples from 11 patients, so its effective n is recorded as unknown rather than recomputed.</p>
+    
+  </div>
+
+  <div class="methods">
+  <p lang="en">All primary data are public; nothing was generated at the bench. Beyond the atlas and the two MCL multiome samples recorded in Section 1: MCL somatic mutations, 22 whole genomes (Zenodo 16098829); MCL subclones with inferCNV labels (18200523); an 11-patient MCL scRNA cohort (GEO GSE303064); GRCh38 with GENCODE v44; JASPAR2024; PDB 7X5E and 8YOQ; DepMap; gnomAD; PubMed. Models: AlphaGenome 2, ESM-2 650M, Boltz-2, RFdiffusion3, ProteinMPNN, AlphaFold 3, and a reimplementation of IPSAE from the published code, not reconciled against the official tool. The repository holds the download script, the analysis scripts numbered in execution order, a notebook that compiles the results and figures, and the long-form report with the full test record: differentiation matching is 15_residual_core.py, the swapped-control arms 345_paper_method.py, external validation 91_alphagenome.py, the figures 116_fig_mainline.py. The motif counts in 2.2 come from 81_eregulon_gc_adjusted.csv, a GC-matched table carried over from the project's first week whose generating script is not in the repository; 336_motif_group_audit.py recovers its counts from the primary files. Both language versions are built from one bilingual source by 117_build_mainline.py, which refuses to build unless every number resolves to a result file that has not since been overturned. Implementation detail and the numbers that did not fit are in the README; per-cell tables with barcodes, per-patient variant calls and raw sequencing data are deliberately excluded.</p>
+  
+  </div>
+
+  <div class="pageno">2</div>
+</section>
+
+<!-- ======================================================== PAGE 3 ====== -->
+<section class="sheet">
+  <h2><span class="n">2</span><span lang="en">Extending the analysis</span></h2>
 
   <h3 lang="en">2.1 A differentiation-matched control</h3>
   
@@ -224,18 +273,6 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <p lang="en">What the step buys shows in one gene. After matching, the expected expression of <span class="gene">SLC7A11</span> in the corresponding normal state is <b>0.001</b>, effectively off, while the tumour measures <b>0.206</b>. A window that size is invisible to any comparison that averages over developmental stages, because some normal B-cell states do express the gene. It is also, as Section 2.3 shows, almost entirely one patient's window.</p>
   
 
-  <p lang="en">Two methods and two molecular layers agree that the tumour sits on non-class-switch memory B cells (Section 1). Chromatin in the same nuclei places both samples on the same side (ATAC position <b>0.965</b> and <b>0.892</b>, where 0 is naive-like and 1 is ncsMBC-like). Pinning is an observation, not a precondition of the subtraction itself: the matching uses soft weights, and when the paper's own interval is used as the corresponding state instead, residual rankings still agree (Spearman <b>0.879</b>) and the <span class="gene">SLC7A11</span> window survives.</p>
-  
-
-  <ul>
-    <li lang="en"><b>An earlier argument for pinning is withdrawn.</b> I had used the per-cell effective number of states (2.89 against 3.32). That measures how sharply each cell matches, not how widely the population spreads, so it is not evidence of pinning; the population-level evidence in Table 1 is.</li>
-    
-    <li lang="en"><b>The absolute position is batch-sensitive.</b> MCL cells sit memory-ward of the atlas as a batch (exploratory, not pre-registered). Estimated from 462 memory-side cells the shift is about 0.09 and both layers stay memory-side; estimated from the naive side, where only 29 cells exist, it is 0.27 (chromatin) and 0.42 (RNA) and both move to the middle. "Both layers agree" holds in every scenario; "the absolute position is memory" does not.</li>
-    
-    <li lang="en"><b>A different measurement disagrees.</b> DNA methylation places conventional MCL as naive-like (Queirós 2016); that is a different quantity, and I do not claim to overturn it.</li>
-    
-  </ul>
-
   <h3 lang="en">2.2 What survives the subtraction: one seven-letter site</h3>
   
 
@@ -245,7 +282,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <p lang="en">Of 577 motifs, 54 are enriched among gained links after correction; motifs sharing a binding profile give identical rows, so the 54 are 49 independent groups. The largest block is <b>TGACTCA</b>, the AP-1/small-Maf landing pad: 11 of the 49 groups, mean <b>1.33×</b>, against 1.15× for the GC-box block (41% of the set). <b>The table does not single out AP-1</b>: the two strongest groups are interferon-driven (<span class="gene">STAT1::STAT2</span> 1.56×), and the enriched set is one block, not two (Fig. 3c). What singles it out is the evidence in 2.3–2.6. B-cell identity factors lose ground: <span class="gene">POU2F3</span> 0.70×, <span class="gene">POU5F1</span> 0.83×.</p>
   
 
-  <p lang="en">The choice of normal control is the one modelling decision this report rests on, so I repeated the rewiring with it swapped (Fig. 3b). AP-1/MARE enrichment holds in every arm: <b>1.25×</b> with the nine normal states used throughout, <b>1.14×</b> with the interval the paper names, <b>1.17×</b> with germinal-centre states chosen to be wrong on purpose. So it is not an artefact of one control. But swapping controls cannot tell whether AP-1 here is ordinary B-cell activation. The test that could — splitting sites by an external BCR-stimulation dataset — returned <b>no power</b>: the peak sets overlap only 38%, and the "activation-independent" layer holds 177 AP-1 entries against a pre-registered floor of 300.</p>
+  <p lang="en">The choice of normal control is the one modelling decision this report rests on, so I repeated the rewiring with it swapped (Fig. 3b). AP-1/MARE enrichment holds in every arm: <b>1.25×</b> with the nine normal states used throughout, <b>1.14×</b> with the interval the paper names, <b>1.17×</b> with germinal-centre states chosen to be wrong on purpose. But swapping controls cannot tell whether AP-1 here is ordinary B-cell activation. The test that could — splitting sites by an external BCR-stimulation dataset — returned <b>no power</b>: the peak sets overlap only 38%, and the "activation-independent" layer holds 177 AP-1 entries against a pre-registered floor of 300.</p>
   
 
   <h3 lang="en">2.3 The ferroptosis-defence axis</h3>
@@ -257,51 +294,27 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
 
   <div class="key warn">
     <span class="h" lang="en">The reach of this result, stated exactly</span>
-    <p style="margin:0" lang="en">Split by patient, the window is one patient's. M102's tumour reads <b>117.3</b> CPM; M413's reads <b>0.81</b> CPM, lower than the normal B cells in M413's own sample (<b>3.46</b> CPM). With five external patients adding 0 of 5, the window is visible in 1 of 7 patients examined. It is therefore a patient-specific, tumour-specific handle, not a general property of MCL. The <i>pathway-level</i> evidence (the DepMap dependencies of Table 2, the lineage restriction, the absence of mutations) does not depend on that split. The 11-patient cohort in Fig. 1c cannot join that denominator: its pre-registered detectability gate failed (<b>0.43%</b> median detection, <b>2</b> of <b>19</b> samples above 5%), so for this gene it returns no power, not a negative.</p>
+    <p style="margin:0" lang="en">Split by patient, the window is one patient's. M102's tumour reads <b>117.3</b> CPM; M413's reads <b>0.81</b> CPM, lower than the normal B cells in M413's own sample (<b>3.46</b> CPM). With five external patients adding 0 of 5, the window is visible in 1 of 7 patients examined. It is therefore a patient-specific, tumour-specific handle, not a general property of MCL. The <i>pathway-level</i> evidence (the DepMap dependencies in 2.4, the lineage restriction, the absence of mutations) does not depend on that split. The 11-patient cohort in Fig. 1c cannot join that denominator: its pre-registered detectability gate failed (<b>0.43%</b> median detection, <b>2</b> of <b>19</b> samples above 5%), so for this gene it returns no power, not a negative.</p>
     
   </div>
-
-  <div class="pageno">2</div>
-</section>
-
-<!-- ======================================================== PAGE 3 ====== -->
-<section class="sheet">
-  <table class="tight">
-    <caption><b lang="en">Table 2 | The axis, in DepMap and in the literature.</b>
-      <span lang="en">DepMap <i>z</i> compares MCL lines (JVM-2, MAVER-1, Z-138) with all other lineages; the selectivity is B-lymphoid, not MCL-specific. PubMed counts are gene + "mantle cell lymphoma".</span>
-      </caption>
-    <thead><tr>
-      <th><span lang="en">Gene</span></th>
-      <th><span lang="en">Role in the line</span></th>
-      <th class="n"><span lang="en">MCL</span></th>
-      <th class="n"><span lang="en">Others</span></th>
-      <th class="n"><span lang="en">Selectivity <i>z</i></span></th>
-      <th class="n"><span lang="en">PubMed</span></th>
-    </tr></thead>
-    <tbody>
-      <tr><td><span class="gene">SLC7A11</span></td><td><span lang="en">cystine importer</span></td><td class="n">−0.441</td><td class="n">0.073</td><td class="n"><b>−2.89</b></td><td class="n">1</td></tr>
-      <tr><td><span class="gene">GCLM</span></td><td><span lang="en">glutathione synthesis</span></td><td class="n">−0.443</td><td class="n">−0.040</td><td class="n"><b>−2.74</b></td><td class="n">0</td></tr>
-      <tr><td><span class="gene">AIFM2</span> / FSP1</td><td><span lang="en">ferroptosis brake</span></td><td class="n">−0.316</td><td class="n">0.006</td><td class="n"><b>−2.60</b></td><td class="n">0</td></tr>
-      <tr><td><span class="gene">SLC3A2</span></td><td><span lang="en">partner subunit</span></td><td class="n">−1.108</td><td class="n">−0.495</td><td class="n"><b>−2.18</b></td><td class="n">0</td></tr>
-      <tr><td><span class="gene">GCLC</span></td><td><span lang="en">glutathione synthesis</span></td><td class="n">−0.384</td><td class="n">−0.066</td><td class="n"><b>−1.65</b></td><td class="n">0</td></tr>
-    </tbody>
-  </table>
-
-
-  <h3 lang="en">2.4 No mutational basis</h3>
+  <h3 lang="en">2.4 A B-lymphoid dependency, and no mutational basis</h3>
   
 
-  <p lang="en">A rewired axis could be mutation-driven. It is not. In 22 whole-genome-sequenced MCL patients, mutation density in the gained-link peaks is 72.1/Mb against a 65.3/Mb background — <b>1.10×</b>, no enrichment. Across the 21 axis genes there are <b>zero</b> non-synonymous coding mutations. The same pipeline on the same data finds <b>50</b> coding mutations in known drivers (<span class="gene">ATM</span> 13, <span class="gene">SMARCA4</span> 9) at 100% reference-base agreement, so the negative is a property of the axis, not of the detector. Therapeutically this is the better of the two possible answers: a purely epigenetic dependency carries no pre-existing stock of resistance mutations.</p>
+  <p lang="en">In DepMap the three MCL lines (JVM-2, MAVER-1, Z-138) are selectively dependent on five consecutive steps of that pathway, with a selectivity <i>z</i> against all other lineages running from <b>−2.89</b> for <span class="gene">SLC7A11</span> to <b>−1.65</b> for <span class="gene">GCLC</span>. That selectivity is B-lymphoid rather than MCL-specific, and four of the five genes have no MCL literature at all (per-gene values in the README). A rewired axis could also be mutation-driven, and it is not. In 22 whole-genome-sequenced MCL patients, mutation density in the gained-link peaks is 72.1/Mb against a 65.3/Mb background — <b>1.10×</b>, no enrichment — and across the 21 axis genes there are <b>zero</b> non-synonymous coding mutations. The same pipeline on the same data finds <b>50</b> coding mutations in known drivers (<span class="gene">ATM</span> 13, <span class="gene">SMARCA4</span> 9) at 100% reference-base agreement, so the negative is a property of the axis rather than of the detector. Therapeutically that is the better of the two answers: a purely epigenetic dependency carries no pre-existing stock of resistance mutations.</p>
   
-
   <h3 lang="en">2.5 Three tests with an outside model</h3>
   
 
-  <p lang="en">Everything above comes from two patients, and no third patient-derived MCL multiome exists in public data. The appropriate substitute for a replication cohort is a model that has never seen these samples. AlphaGenome 2 is trained on normal tissue only. I ran three tests and report all three.</p>
+  <p lang="en">Everything above comes from two patients, and no third patient-derived MCL multiome exists in public data. The substitute for a replication cohort is a model that has never seen these samples: AlphaGenome 2, trained on normal tissue only. All three tests I ran are reported.</p>
   
 
+  <div class="pageno">3</div>
+</section>
+
+<!-- ======================================================== PAGE 4 ====== -->
+<section class="sheet">
   <table class="tight">
-    <caption><b lang="en">Table 3 | Three external tests with AlphaGenome 2, all reported.</b></caption>
+    <caption><b lang="en">Table 2 | Three external tests with AlphaGenome 2, all reported.</b></caption>
     <thead><tr>
       <th style="width:25%"><span lang="en">Test</span></th>
       <th style="width:75%"><span lang="en">Result</span></th>
@@ -309,15 +322,15 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
     <tbody>
       <tr>
         <td><span lang="en">Baseline accessibility of the new elements</span></td>
-        <td><span class="no">✗</span> <span lang="en"><b>Failed and retracted</b> after publication in my repository. The new elements scored 26–30× their controls, but predicted signal tracks peak width (<i>r</i> = +0.74) and they are 3.5× wider. Width-matched, the effect <b>reverses</b>: 0.55×, <i>p</i> = 0.57.</span></td>
+        <td><span class="no">✗</span> <span lang="en"><b>Failed, and retracted after publication.</b> Predicted signal tracks peak width (<i>r</i> = +0.74) and the new elements are 3.5× wider; width-matched, their 26–30× effect <b>reverses</b> to 0.55× (<i>p</i> = 0.57).</span></td>
       </tr>
       <tr>
         <td><span lang="en">Saturation mutagenesis of the MARE site</span></td>
-        <td><span class="yes">✓</span> <span lang="en"><b>The hub is confirmed.</b> Breaking the MARE in the <span class="gene">MAFG</span> promoter (−769 bp) shifts predicted <span class="gene">MAFG</span> expression <b>3.1–3.2×</b> more than neighbouring bases (Bonferroni <i>p</i> = 1.3 and 3.1 × 10<sup>−4</sup>). The <span class="gene">HMOX1</span> control works (2.18×) and is selective: 1 of its 3 TGACTCA copies scores.</span></td>
+        <td><span class="yes">✓</span> <span lang="en"><b>The hub is confirmed.</b> Breaking the MARE in the <span class="gene">MAFG</span> promoter shifts predicted <span class="gene">MAFG</span> expression <b>3.1–3.2×</b> more than neighbouring bases (Bonferroni <i>p</i> ≤ 3.1 × 10<sup>−4</sup>); the <span class="gene">HMOX1</span> control works and is selective, 1 of its 3 TGACTCA copies.</span></td>
       </tr>
       <tr>
         <td><span lang="en">Cell-state conditioning, same DNA</span></td>
-        <td><span class="yes">✓</span> <span lang="en"><b>Confirmed in both patients.</b> Sequence fixed, cell state changed: the five <span class="gene">SLC7A11</span> elements open <b>1.97×</b> and <b>2.14×</b> under the tumour-like state, against 1.27× and 1.19× for non-rewired peaks in the same window (<i>p</i> = 1.9 × 10<sup>−5</sup>, 7.9 × 10<sup>−4</sup>). Identical DNA, so width and composition cancel exactly. The same test on the <span class="gene">MAFG</span> elements is null.</span></td>
+        <td><span class="yes">✓</span> <span lang="en"><b>Confirmed in both patients.</b> Identical DNA, different cell state, so width and composition cancel exactly: the five <span class="gene">SLC7A11</span> elements open <b>1.97×</b> and <b>2.14×</b> under the tumour-like state against 1.27× and 1.19× for non-rewired peaks nearby (<i>p</i> = 1.9 × 10<sup>−5</sup>, 7.9 × 10<sup>−4</sup>). The same test on the <span class="gene">MAFG</span> elements is null.</span></td>
       </tr>
     </tbody>
   </table>
@@ -326,54 +339,29 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="en">2.6 From a DNA site to a protein target</h3>
   
 
-  <p lang="en">A seven-letter site is not a drug target; the proteins that read it are. AP-1 and BACH1 family members are mutually redundant, but share one requirement: at a MARE, the small Maf protein <b>MafG</b> is the obligate partner (Fig. 5a). Two independent sources pick out the same residues. A structure-blind language model (ESM-2; 7 proteins, &gt;60,000 variants) measures evolutionary constraint from sequence alone; the co-crystal 7X5E measures the interface from coordinates. The model put 14 of the 15 DNA-binding residues computed from the crystal in its top 20 (<i>p</i> = 8.3 × 10<sup>−11</sup>). For MafG the median constraint percentile of the 34 interface residues is <b>17.3</b> against <b>59.6</b> elsewhere; for FSP1, 26.5 against 56.3 (<i>p</i> = 2.1 × 10<sup>−11</sup>). Those positions are also poor ground for resistance: the MafG interface tolerates <b>10.5%</b> of substitutions against 42.4% across the protein. The two sources agree on <i>which</i> positions matter and disagree on <i>how damaging</i> a given substitution is (Spearman −0.10), so I use them only for the first question.</p>
+  <p lang="en">A seven-letter site is not a drug target; the proteins that read it are. AP-1 and BACH1 family members are mutually redundant but share one requirement: at a MARE, the small Maf protein <b>MafG</b> is the obligate partner (Fig. 5a). Two independent sources pick out the same residues on it. A structure-blind language model (ESM-2; 7 proteins, &gt;60,000 variants) reads constraint from sequence alone and the co-crystal 7X5E reads the interface from coordinates, and for MafG the median constraint percentile of the 34 interface residues is <b>17.3</b> against <b>59.6</b> elsewhere (<i>p</i> = 2.1 × 10<sup>−11</sup>). The two agree on <i>which</i> positions matter and disagree on <i>how damaging</i> a substitution is (Spearman −0.10), so I use them only for the first question.</p>
   
 
-  <p lang="en">Before designing anything I ran a four-screen target dossier, with the rules written first (Fig. 5b). <span class="gene">MAFG</span> is not highly constrained in people (LOEUF <b>0.636</b>, against 0.183 for <span class="gene">BTK</span> and 0.328 for <span class="gene">IKZF1</span>, both approved targets in this disease) and is not broadly essential (dependent in <b>2.5%</b> of 1,178 lines). Two screens flag it. It is ubiquitously expressed, so the window is against differentiation-matched normal B cells and not against the body; and the family is partly redundant — across 1,103 lines, cells expressing more <span class="gene">MAFF</span> and <span class="gene">MAFK</span> are <i>less</i> dependent on <span class="gene">MAFG</span> (Spearman +0.0776, empirical <i>p</i> = 0.019), one-way and quantitatively small. That blocks the original rationale of a single necessary partner: the route needs <span class="gene">MAFK</span> suppressed alongside.</p>
+  <p lang="en">Before designing anything I ran a four-screen target dossier, with the rules written first (Fig. 5b). <span class="gene">MAFG</span> is not highly constrained in people (LOEUF <b>0.636</b>, against 0.183 for <span class="gene">BTK</span> and 0.328 for <span class="gene">IKZF1</span>, both approved targets here) and is not broadly essential (dependent in <b>2.5%</b> of 1,178 lines). Two screens flag it. It is ubiquitously expressed, so the window is against differentiation-matched normal B cells and not against the body; and the family is partly redundant — across 1,103 lines, cells expressing more <span class="gene">MAFF</span> and <span class="gene">MAFK</span> are <i>less</i> dependent on <span class="gene">MAFG</span> (Spearman +0.0776, empirical <i>p</i> = 0.019). That blocks the original rationale of a single necessary partner: the route needs <span class="gene">MAFK</span> suppressed alongside.</p>
   
 
   <h3 lang="en">2.7 A binder that lacks selectivity</h3>
   
 
-  <p lang="en">I designed a 90-residue binder against the MafG face (RFdiffusion3 backbones, ProteinMPNN sequences, co-folding scores against thresholds calibrated on 3,766 binders tested at the bench). Two structure models agree that it grips the small-Maf family hard, harder than the natural partner, and scrambling the sequence drops the score to near zero, so what is measured is shape rather than a scoring artefact. Mechanistically it does what it should: it lowers MafG's contact with DNA relative to the scrambled control while itself barely touching DNA, so no new DNA-binding dimer is created. <b>But it cannot discriminate.</b> Re-scored on AlphaFold 3 under a rule registered before the re-analysis, the design clears one of six AP-1 selectivity margins and binds five off-target factors better than their own natural partners (by 0.043 to 0.154). The design is a scaffold that binds the family hard and cannot yet tell its members apart — a starting point for a redesign, not a candidate drug.</p>
+  <p lang="en">I designed a 90-residue binder against the MafG face (RFdiffusion3 backbones, ProteinMPNN sequences, co-folding scores against thresholds calibrated on 3,766 binders tested at the bench). Two structure models agree that it grips the family harder than the natural partner does, and a scrambled sequence scores near zero, so what is measured is shape; it also lowers MafG's contact with DNA while itself barely touching DNA, so no new DNA-binding dimer is created. <b>But it cannot discriminate.</b> Re-scored on AlphaFold 3 under a rule registered before the re-analysis, the design clears one of six AP-1 selectivity margins and binds five off-target factors better than their own natural partners (by 0.043 to 0.154). It is a scaffold that binds the family hard and cannot yet tell its members apart — a starting point for a redesign, not a candidate drug.</p>
   
 
-  <div class="pageno">3</div>
-</section>
+  <h2><span class="n">3</span><span lang="en">Discussion, and what I do not claim</span></h2>
 
-<!-- ======================================================== PAGE 4 ====== -->
-<section class="sheet">
-  <h2><span class="n">3</span><span lang="en">Discussion</span></h2>
-
-  <p lang="en">Quantifying "MCL cells resemble normal B cells" changes what the atlas is for: a tumour that sits on one state can be subtracted from, and the subtraction turns a labelling device into a measuring instrument. Read as biology, what is left after development is removed is not a known cancer gene but seven letters of DNA, and behind them a programme with the shape a drug target should have: linear, so no bypass; unmutated, so no stock of resistance; redundant among the factors that read the site, but convergent on one obligate partner.</p>
+  <p lang="en">Quantifying "MCL cells resemble normal B cells" turns the atlas from a labelling device into a measuring instrument: a tumour that sits on one state can be subtracted from. What is left after development is removed is not a known cancer gene but seven letters of DNA, and behind them a programme with the shape a drug target should have: linear, so no bypass; unmutated, so no stock of resistance; redundant among the factors that read the site, but convergent on one obligate partner. Five parts of this are disease-agnostic and reusable as a unit: a differentiation-matched control; a stated test of whether the tumour is concentrated enough for that control to be defined; swapped-control arms, which separate a modelling choice from the data; pre-registered thresholds with powered negative controls, so a null is reported as no power rather than as absence; and an outside model standing in for a replication cohort that does not exist. What the pipeline cannot supply is patients. As matched tumour–normal multiome cohorts appear, the same code answers what is underpowered now: how many patients carry the window, whether the AP-1 signal is activation or disease, and whether the dependency survives in primary cells.</p>
   
-
-  <div class="key">
-    <span class="h" lang="en">What transfers to other diseases</span>
-    <p lang="en">The stronger reading is the methodological one. Five components here are disease-agnostic and reusable as a unit: <b>(i)</b> a differentiation-matched control, removing the confounder that dominates bulk tumour-versus-normal comparisons; <b>(ii)</b> a stated test of whether the tumour is concentrated enough for that control to be defined; <b>(iii)</b> swapped-control arms, separating "this depends on my modelling choice" from "this is in the data"; <b>(iv)</b> pre-registered thresholds and powered negative controls, so a null is reported as no power rather than absence; <b>(v)</b> an outside model standing in for a replication cohort that does not exist.</p>
-    
-    <p lang="en">What the pipeline cannot supply is patients. Two tumour multiomes exist in public data and I used both; the cell-level claims cannot be stronger than <i>n</i> = 2, and the clearest single number here, the <span class="gene">SLC7A11</span> window, is visible in 1 of 7 patients examined (2.3; the per-patient split is Fig. 1b). Read the biology as a hypothesis generated at high resolution on two people and supported, at pathway level, by orthogonal data with much larger <i>n</i>. As matched tumour–normal multiome cohorts appear, the same code answers what is currently underpowered: what fraction of patients carry the window, whether the AP-1 signal is activation or disease once an activation-matched control with enough sites exists, and whether the dependency survives in primary cells. None of that needs a new method; it needs the samples.</p>
-    
-  </div>
-
-  <h2><span class="n">4</span><span lang="en">Limitations, and what I do not claim</span></h2>
 
   <ul>
-    <li lang="en"><b>No wet-lab experiment, two patients, and a one-patient window.</b> Every result is computed from public data and the designed protein has never been made; switching off the programme is an inference. The dependency is B-lymphoid rather than MCL-specific, so B-cell depletion is the side effect to expect.</li>
+    <li lang="en"><b>What I do not claim.</b> No wet-lab experiment, two patients, and a one-patient window; every result is computed from public data and the designed protein has never been made. The dependency is B-lymphoid rather than MCL-specific, so B-cell depletion is the side effect to expect.</li>
     
     <li lang="en"><b>Reported failures are part of the result.</b> Two hundred and fifty-one tests are recorded one per row in the repository: 51 conclusions of my own withdrawn or corrected, 68 hypotheses rejected, 69 artefacts fixed, 50 claims upheld under challenge, 13 undecided for want of power.</li>
     
   </ul>
-
-  <h2><span class="n">5</span><span lang="en">Methods, data and code</span></h2>
-  <div class="methods">
-
-  <p lang="en">All primary data are public; nothing was generated at the bench. Human Tonsil Atlas and the MCL multiome samples M102/M413 (Zenodo 8373756); MCL somatic mutations, 22 whole genomes (16098829); MCL subclones with inferCNV labels (18200523); an 11-patient MCL scRNA cohort (GEO GSE303064); GRCh38 with GENCODE v44; JASPAR2024 CORE vertebrates; PDB 7X5E and 8YOQ; DepMap CRISPR gene effect; gnomAD constraint; PubMed E-utilities. Models: AlphaGenome 2, ESM-2 650M, Boltz-2, RFdiffusion3, ProteinMPNN, AlphaFold 3, and a reimplementation of IPSAE taken from the published code and <b>not</b> reconciled against the official tool.</p>
-  
-
-  <p lang="en">The repository holds the analysis scripts numbered in execution order, the aggregate results each number here is read from, and the long-form report with the full test record. Section 1 is <span class="mono">110_revisit_fig7.py</span>, differentiation matching <span class="mono">15_residual_core.py</span>, the swapped-control arms <span class="mono">345_paper_method.py</span>, external validation <span class="mono">91_alphagenome.py</span>, the figures <span class="mono">103_figures.py</span> and <span class="mono">116_fig_mainline.py</span>. The motif counts in 2.2 come from <span class="mono">81_eregulon_gc_adjusted.csv</span>, a GC-matched table carried over from the project's first week whose generating script is not in the repository; <span class="mono">336_motif_group_audit.py</span> recovers its counts from the primary files. Both language versions are built from one bilingual source by <span class="mono">117_build_mainline.py</span>, which refuses to build unless every number resolves to a result file that has not since been overturned. Implementation detail, the statistics behind each figure and the numbers that did not fit are in the repository README; per-cell tables with barcodes, per-patient variant calls and raw sequencing data are deliberately excluded.</p>
-  
-  </div>
 
   <h2 style="border:none;margin-bottom:2pt"><span lang="en">References</span></h2>
   <ol class="refs">
@@ -388,10 +376,8 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   </ol>
 
   <div class="foot">
-    <span lang="en"><b>Author contributions.</b> Analysis, figures, code and text by the author; every number is recomputed from primary data and gated against its source file at build time. <b>Competing interests:</b> none. <b>Licence:</b> CC BY 4.0.</span>
-    
+    <span lang="en"><b>Author contributions.</b> Analysis, figures, code and text by the author; every number is recomputed from primary data and gated against its source file at build time. Competing interests: none. Licence: CC BY 4.0.</span>
   </div>
-
   <div class="pageno">4</div>
 </section>
 
@@ -465,7 +451,6 @@ DepMap CRISPR gene effect</title><line x1="800.0" y1="225.5" x2="1024.5" y2="225
     </div>
 
   </div>
-
   <div class="pageno">5</div>
 </section>
 

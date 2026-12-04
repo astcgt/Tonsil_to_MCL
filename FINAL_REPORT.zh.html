@@ -116,7 +116,7 @@ figcaption b{font-weight:700;color:var(--ink)}
 .methods{font-size:7.2pt;line-height:1.42;color:var(--ink2)}
 .methods p{margin:0 0 3pt}
 /* --------------------------------------------------------------- refs --- */
-.refs{font-size:6.4pt;line-height:1.32;column-count:2;column-gap:6mm;margin-top:2pt}
+.refs{font-size:6.4pt;line-height:1.32;column-count:3;column-gap:5mm;margin-top:2pt}
 .refs li{margin-bottom:2pt;break-inside:avoid}
 .foot{border-top:.6pt solid var(--rule);margin-top:4pt;padding-top:2.5pt;
   font-family:var(--sans);font-size:6.5pt;color:var(--ink3);line-height:1.4}
@@ -200,7 +200,6 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
     
     <p style="margin:0" lang="zh-Hant">dot plot 上的標記所反映的是哪些程式<i>可被偵測</i>；軟性對位所反映的則是細胞<i>最接近</i>哪個正常狀態、以及接近的程度。兩種讀法彼此自洽：活化標記確實存在，並占 30% 的權重，但最主要的對應狀態是靜止記憶 B 細胞，且 90% 的細胞一致指向它。正是這種集中性，使第 2 節所建立的量測工具得以成立；若細胞沿成熟軸線散開，便沒有任何單一正常狀態適合作為相減的對象。</p>
   </div>
-
   <div class="foot" style="margin-top:4pt"><span lang="zh-Hant"><b>兩項更正，因為兩者都會向下傳遞。</b>該論文 DOI 為 <span class="mono">10.1016/j.immuni.2024.01.006</span>；倉庫早期版本引用的 <span class="mono">2024.11.006</span> 並不存在。參考含 <b>48</b> 個註釋 B 細胞狀態，其中 <b>46</b> 個在每位捐贈者皆有 ≥10 個細胞而進入 pseudobulk；先前文件所寫的「47」是錯的。</span></div>
 
   <div class="pageno">1</div>
@@ -208,7 +207,57 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
 
 <!-- ======================================================== PAGE 2 ====== -->
 <section class="sheet">
-  <h2><span class="n">2</span><span lang="zh-Hant">結果</span></h2>
+
+  
+  <h3 lang="zh-Hant">1.1 兩種讀法在哪裡分開：用保留的捐贈者來量</h3>
+
+  
+  <p lang="zh-Hant">兩種讀法用的是同一份圖譜，所以第四項主張的分歧在方法，不在資料。論文的做法是把每位病人的分群以圖譜標記加以註釋；這裡的做法是把每顆細胞對每個正常狀態的 pseudobulk 輪廓做軟性對位。把保留在參考之外、狀態已知的正常捐贈者拿來量，兩種方法就分開了：標記法把 <b>37.8%</b> 的保留細胞放進完全正確的狀態、<b>94.2%</b> 放進正確的粗分區；軟性對位是 <b>69.5%</b> 與 <b>93.7%</b>。在粗分層級兩者一致，而已發表的那項主張不是粗分主張——它點名的是七個狀態構成的區間，正好落在標記法最弱的層級。兩種方法都不是兩個方向都乾淨：標記法把初始細胞讀成記憶的比例是 <b>6.3%</b>、把記憶讀成初始是 <b>4.4%</b>，軟性對位則是 <b>4.5%</b> 與 <b>9.6%</b>，兩者都在比較之前就定好的 <b>25%</b> 上限之內。</p>
+
+  
+  <p lang="zh-Hant">他們的圖 7H 也可以用固定規則讀，而不是用眼睛讀；這正是本節在對他們的讀法下任何結論之前必須先過的檢查。依該規則，生發中心那一群在幾乎每一個分群裡都排在最上面，而 M102 的腫瘤細胞只有 <b>0.1%</b> 落在「多數位於初始側」的分群裡。因此「已發表的讀法可以從他們自己的圖板還原」這項事先註冊的檢定不通過。</p>
+
+  
+  <p lang="zh-Hant">兩項確實重現的主張，值得給一個數字而不只是一個勾。對照 <b>5,298</b> 個扁桃體正常 B 細胞，inferCNV 分數區分腫瘤與正常的 AUC 在 M102 是 <b>0.9998</b>、在 M413 是 <b>0.8169</b>；M413 有 <b>70.8%</b> 的腫瘤細胞超過參考的第 99 百分位，而同一檢體裡的正常 B 細胞是 <b>0%</b>。這個區分力在於排序，不在位移的大小：中位數只差 <b>1.066×</b> 與 <b>1.051×</b>。所以這裡該用百分位規則，而倍率規則會是錯的。</p>
+
+  
+  <p lang="zh-Hant">金屬硫蛋白那一項在一位病人身上重現、另一位沒有，而這和「重現了」是兩種不同的陳述。M102 在 Bonferroni 校正後有 <b>8</b> 個分群中的 <b>1</b> 個升高（<b>2,629</b> 顆細胞、分數 <b>0.601</b>、rank-biserial <b>0.542</b>）；M413 沒有任何一群升高。兩位病人的分群中位數是 <b>+0.092</b> 與 <b>−0.215</b>。所以這套程式屬於他們選來展示的那個檢體。</p>
+
+  
+  <h3 lang="zh-Hant">1.2 這次重現給了什麼許可</h3>
+
+  
+  <p lang="zh-Hant">以上一切所對照的參考，就是圖譜自己的 B 細胞區塊：<b>48</b> 個已註釋的 B 細胞狀態中，有 <b>46</b> 個每位捐贈者至少十顆細胞，才進入 pseudobulk。四項主張裡有三項重現，但那不是本節的重點。重點是第四項：集中在單一正常狀態的腫瘤才可以逐顆細胞相減，沿成熟軸攤開的腫瘤不行。第 2 節就是那個相減，而它之所以存在，只因為本節的答案是這個答案。</p>
+
+  
+  <p lang="zh-Hant">兩種方法、兩個分子層都指出腫瘤落在非類別轉換記憶 B 細胞（第 1 節）。同一細胞核的染色質把兩個檢體放在同一側（ATAC 位置 <b>0.965</b> 與 <b>0.892</b>；0 代表像初始 B、1 代表像 ncsMBC）。「被釘住」是一項觀察，而不是相減本身的前提：對位使用軟性權重，改以論文自己的區間作為對應狀態重做時，殘差排名仍然一致（Spearman <b>0.879</b>），<span class="gene">SLC7A11</span> 的窗口也仍在。</p>
+
+  <ul>
+    
+    <li lang="zh-Hant"><b>先前支持「被釘住」的一項論證已撤回。</b>我曾使用每細胞的有效狀態數（2.89 對 3.32）。那量的是每個細胞對位得多明確，而不是群體散得多廣，因此不能作為「被釘住」的證據；表 1 的群體層級證據才是。</li>
+    
+    <li lang="zh-Hant"><b>絕對位置對批次敏感。</b>MCL 細胞整批比圖譜偏記憶側（探索性觀察，未預先註冊）。以 462 個記憶側細胞估計位移約 0.09，兩層仍在記憶側；以僅 29 個細胞的初始側估計則為 0.27（染色質）與 0.42（RNA），兩層都移到中間。「兩層一致」每個情境都成立，「絕對位置在記憶側」則不一定。</li>
+    
+    <li lang="zh-Hant"><b>另一種量測不同意。</b>DNA 甲基化判定傳統型 MCL 為初始樣（Queirós 2016）；那是另一種量，本研究不宣稱推翻它。</li>
+  </ul>
+
+  <h2 style="border:none"><span lang="zh-Hant">方法、資料與程式</span></h2>
+  <div class="methods" style="margin-top:4pt">
+    
+    <p lang="zh-Hant"><b>資料，以及本報告數的 n。</b>圖譜取自作者自己的 Zenodo 存放處（record 8373756），由 00_download.sh 逐一下載；本研究的註解版本就是這個 record，而不是 Bioconductor 的發行版。其捐贈者表列有 17 位捐贈者（discovery 10 位、validation 7 位），對應論文所報告的超過 <b>556,000</b> 個細胞。本報告只載入 B 細胞區塊，即 48 個註釋狀態中的 46 個；腫瘤端則是兩例 MCL multiome 檢體，共 <b>19,975</b> 個腫瘤細胞。捐贈者數目由 118_atlas_provenance.py 自下載檔連同雜湊值數出，不是自論文正文抄來；上述重現由 110_revisit_fig7.py 執行。「樣本」不等於「病人」：2.3 節使用的外部世代是 11 位病人的 20 個樣本，因此其有效 n 記為未知，而不是重算一個。</p>
+  </div>
+
+  <div class="methods">
+  
+  <p lang="zh-Hant">所有原始資料皆為公開，本研究未自行產生任何實驗資料。除第 1 節已記錄的圖譜與兩例 MCL multiome 檢體之外：MCL 體細胞突變，22 份全基因組（Zenodo 16098829）；帶 inferCNV 標籤的 MCL 次株（18200523）；11 位病人的 MCL scRNA 世代（GEO GSE303064）；GRCh38 搭配 GENCODE v44；JASPAR2024；PDB 7X5E 與 8YOQ；DepMap；gnomAD；PubMed。模型：AlphaGenome 2、ESM-2 650M、Boltz-2、RFdiffusion3、ProteinMPNN、AlphaFold 3，以及取自已發表程式、未與官方工具對帳的 IPSAE 重寫版。倉庫包含下載腳本、依執行順序編號的分析腳本、一份彙整結果與圖表的 notebook，以及含完整檢定紀錄的長版報告：分化配對為 15_residual_core.py、換對照的平行臂為 345_paper_method.py、外部驗證為 91_alphagenome.py、圖表為 116_fig_mainline.py。2.2 的 motif 計數來自 81_eregulon_gc_adjusted.csv——一份本專案第一週留下的 GC 配對表格，其產生腳本不在倉庫內；336_motif_group_audit.py 會從原始檔重算其計數。兩個語言版本由同一份雙語來源經 117_build_mainline.py 建置，而任何數字若無法對應到未被推翻的結果檔，它就拒絕建置。實作細節與放不下的數字在倉庫 README；含細胞條碼的逐細胞表格、逐病人變異判讀與原始定序資料則刻意排除。</p>
+  </div>
+
+  <div class="pageno">2</div>
+</section>
+
+<!-- ======================================================== PAGE 3 ====== -->
+<section class="sheet">
+  <h2><span class="n">2</span><span lang="zh-Hant">延伸分析</span></h2>
 
   
   <h3 lang="zh-Hant">2.1 分化配對的對照</h3>
@@ -225,18 +274,6 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <p lang="zh-Hant">這一步買到什麼，在單一基因上最清楚。配對後，<span class="gene">SLC7A11</span> 在對應正常狀態的期望表現量為 <b>0.001</b>（等同不表現），腫瘤實測為 <b>0.206</b>。如此大的窗口在任何把分化階段平均掉的比較中都無法顯現，因為部分正常 B 細胞狀態確實表現此基因。而如 2.3 節所示，這個窗口幾乎完全來自其中一位病人。</p>
 
   
-  <p lang="zh-Hant">兩種方法、兩個分子層都指出腫瘤落在非類別轉換記憶 B 細胞（第 1 節）。同一細胞核的染色質把兩個檢體放在同一側（ATAC 位置 <b>0.965</b> 與 <b>0.892</b>；0 代表像初始 B、1 代表像 ncsMBC）。「被釘住」是一項觀察，而不是相減本身的前提：對位使用軟性權重，改以論文自己的區間作為對應狀態重做時，殘差排名仍然一致（Spearman <b>0.879</b>），<span class="gene">SLC7A11</span> 的窗口也仍在。</p>
-
-  <ul>
-    
-    <li lang="zh-Hant"><b>先前支持「被釘住」的一項論證已撤回。</b>我曾使用每細胞的有效狀態數（2.89 對 3.32）。那量的是每個細胞對位得多明確，而不是群體散得多廣，因此不能作為「被釘住」的證據；表 1 的群體層級證據才是。</li>
-    
-    <li lang="zh-Hant"><b>絕對位置對批次敏感。</b>MCL 細胞整批比圖譜偏記憶側（探索性觀察，未預先註冊）。以 462 個記憶側細胞估計位移約 0.09，兩層仍在記憶側；以僅 29 個細胞的初始側估計則為 0.27（染色質）與 0.42（RNA），兩層都移到中間。「兩層一致」每個情境都成立，「絕對位置在記憶側」則不一定。</li>
-    
-    <li lang="zh-Hant"><b>另一種量測不同意。</b>DNA 甲基化判定傳統型 MCL 為初始樣（Queirós 2016）；那是另一種量，本研究不宣稱推翻它。</li>
-  </ul>
-
-  
   <h3 lang="zh-Hant">2.2 相減後殘餘的：一個七字母位點</h3>
 
   
@@ -246,7 +283,7 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <p lang="zh-Hant">所檢定的 577 個 motif 中，校正後有 54 個在新生連結富集；結合輪廓相同的 motif 會給出完全相同的列，因此這 54 個實為 49 個獨立群。最大的一致區塊是 <b>TGACTCA</b>，即 AP-1 與 small Maf 家族的落點：49 群中的 11 群，平均富集 <b>1.33×</b>，高於占全集 41% 的 GC-box 區塊的 1.15×。<b>這張表本身並不單獨指認 AP-1</b>：最強的兩群是干擾素驅動的（<span class="gene">STAT1::STAT2</span> 1.56×），而且這組富集是一個區塊，不是兩個（圖 3c）。指認它的是 2.3–2.6 節的證據。B 細胞身分因子退讓：<span class="gene">POU2F3</span> 0.70×、<span class="gene">POU5F1</span> 0.83×。</p>
 
   
-  <p lang="zh-Hant">「正常對照怎麼選」是本報告唯一據以成立的建模決定，所以我把對照換掉重跑重接線分析（圖 3b）。AP-1／MARE 的富集在每一條手臂上都在：沿用的九個正常狀態為 <b>1.25×</b>、論文所指區間為 <b>1.14×</b>、刻意選錯的生發中心狀態為 <b>1.17×</b>。所以它不是某一個對照造成的假象。但換對照無法分辨此處的 AP-1 是不是一般的 B 細胞活化。能分辨的那項檢定——用外部 BCR 刺激資料把位點分層——結果是<b>沒有檢定力</b>：兩套 peak 只對得上 38%，而「與活化無關」那一層只有 177 個 AP-1 條目，低於事先註冊的下限 300。</p>
+  <p lang="zh-Hant">「正常對照怎麼選」是本報告唯一據以成立的建模決定，所以我把對照換掉重跑重接線分析（圖 3b）。AP-1／MARE 的富集在每一條手臂上都在：沿用的九個正常狀態為 <b>1.25×</b>、論文所指區間為 <b>1.14×</b>、刻意選錯的生發中心狀態為 <b>1.17×</b>。但換對照無法分辨此處的 AP-1 是不是一般的 B 細胞活化。能分辨的那項檢定——用外部 BCR 刺激資料把位點分層——結果是<b>沒有檢定力</b>：兩套 peak 只對得上 38%，而「與活化無關」那一層只有 177 個 AP-1 條目，低於事先註冊的下限 300。</p>
 
   
   <h3 lang="zh-Hant">2.3 抗鐵死亡的軸線</h3>
@@ -258,50 +295,26 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <div class="key warn">
     <span class="h" lang="zh-Hant">這項結果的適用範圍，照實寫</span>
     
-    <p style="margin:0" lang="zh-Hant">按病人拆開後，這個窗口屬於其中一位。M102 的腫瘤為 <b>117.3</b> CPM；M413 的腫瘤只有 <b>0.81</b> CPM，比 M413 自己檢體裡的正常 B 細胞（<b>3.46</b> CPM）還低。加上外部五位病人 0／5，目前檢視過的 7 位病人中只有 1 位看得到。因此它是一位病人身上的腫瘤特異把手，不是 MCL 的普遍性質。表 2 的 DepMap 依賴、譜系限定與「不帶突變」等<i>路徑層級</i>的證據，則不受這個拆分影響。圖 1c 那個 11 位病人的世代無法進入這個分母：事先註冊的可偵測性門檻沒過（偵測率中位數 <b>0.43%</b>、<b>19</b> 個樣本只有 <b>2</b> 個超過 5%），所以它對這個基因給的是「無檢定力」，不是陰性。</p>
+    <p style="margin:0" lang="zh-Hant">按病人拆開後，這個窗口屬於其中一位。M102 的腫瘤為 <b>117.3</b> CPM；M413 的腫瘤只有 <b>0.81</b> CPM，比 M413 自己檢體裡的正常 B 細胞（<b>3.46</b> CPM）還低。加上外部五位病人 0／5，目前檢視過的 7 位病人中只有 1 位看得到。因此它是一位病人身上的腫瘤特異把手，不是 MCL 的普遍性質。2.4 節的 DepMap 依賴、譜系限定與「不帶突變」等<i>路徑層級</i>的證據，則不受這個拆分影響。圖 1c 那個 11 位病人的世代無法進入這個分母：事先註冊的可偵測性門檻沒過（偵測率中位數 <b>0.43%</b>、<b>19</b> 個樣本只有 <b>2</b> 個超過 5%），所以它對這個基因給的是「無檢定力」，不是陰性。</p>
   </div>
-
-  <div class="pageno">2</div>
-</section>
-
-<!-- ======================================================== PAGE 3 ====== -->
-<section class="sheet">
-  <table class="tight">
-    <caption><b lang="zh-Hant">表 2 ｜ 這條軸線在 DepMap 與文獻中的狀況。</b>
-      
-      <span lang="zh-Hant">DepMap <i>z</i> 為 MCL 細胞株（JVM-2、MAVER-1、Z-138）相對於其他所有譜系；該選擇性屬 B 淋巴系，而非 MCL 專屬。PubMed 計數為該基因 + "mantle cell lymphoma"。</span></caption>
-    <thead><tr>
-      <th><span lang="zh-Hant">基因</span></th>
-      <th><span lang="zh-Hant">在路徑中的角色</span></th>
-      <th class="n"><span lang="zh-Hant">MCL</span></th>
-      <th class="n"><span lang="zh-Hant">其他</span></th>
-      <th class="n"><span lang="zh-Hant">選擇性 <i>z</i></span></th>
-      <th class="n"><span lang="zh-Hant">文獻</span></th>
-    </tr></thead>
-    <tbody>
-      <tr><td><span class="gene">SLC7A11</span></td><td><span lang="zh-Hant">胱胺酸輸入</span></td><td class="n">−0.441</td><td class="n">0.073</td><td class="n"><b>−2.89</b></td><td class="n">1</td></tr>
-      <tr><td><span class="gene">GCLM</span></td><td><span lang="zh-Hant">穀胱甘肽合成</span></td><td class="n">−0.443</td><td class="n">−0.040</td><td class="n"><b>−2.74</b></td><td class="n">0</td></tr>
-      <tr><td><span class="gene">AIFM2</span> / FSP1</td><td><span lang="zh-Hant">鐵死亡煞車</span></td><td class="n">−0.316</td><td class="n">0.006</td><td class="n"><b>−2.60</b></td><td class="n">0</td></tr>
-      <tr><td><span class="gene">SLC3A2</span></td><td><span lang="zh-Hant">伴侶次單元</span></td><td class="n">−1.108</td><td class="n">−0.495</td><td class="n"><b>−2.18</b></td><td class="n">0</td></tr>
-      <tr><td><span class="gene">GCLC</span></td><td><span lang="zh-Hant">穀胱甘肽合成</span></td><td class="n">−0.384</td><td class="n">−0.066</td><td class="n"><b>−1.65</b></td><td class="n">0</td></tr>
-    </tbody>
-  </table>
-
+  
+  <h3 lang="zh-Hant">2.4 屬 B 淋巴系的依賴，且不是突變驅動</h3>
 
   
-  <h3 lang="zh-Hant">2.4 不是突變驅動的</h3>
-
-  
-  <p lang="zh-Hant">被重接線的軸線有可能是突變驅動的，但事實並非如此。在 22 位全基因組定序的 MCL 病人中，新生連結 peak 的體細胞突變密度為 72.1/Mb，背景為 65.3/Mb，即 <b>1.10×</b>，沒有富集。軸線 21 個基因上的非同義編碼突變為 <b>零</b>。同一流程在同一份資料上於已知 driver 檢出 <b>50</b> 個編碼突變（<span class="gene">ATM</span> 13、<span class="gene">SMARCA4</span> 9），參考鹼基 100% 相符，可見這個陰性結果是軸線本身的性質，而非偵測方法的問題。就治療而言這是兩種可能答案中較有利的一個：純表觀的依賴不會事先累積一批抗藥性突變。</p>
-
+  <p lang="zh-Hant">在 DepMap 中，三個 MCL 細胞株（JVM-2、MAVER-1、Z-138）對這條路徑上連續五個環節具選擇性依賴，相對於其他所有譜系的選擇性 <i>z</i> 從 <span class="gene">SLC7A11</span> 的 <b>−2.89</b> 到 <span class="gene">GCLC</span> 的 <b>−1.65</b>。該選擇性屬 B 淋巴系，而非 MCL 專屬，而且五個基因裡有四個完全沒有 MCL 文獻（逐基因數值見 README）。被重接線的軸線也有可能是突變驅動的，但事實並非如此：在 22 位全基因組定序的 MCL 病人中，新生連結 peak 的體細胞突變密度為 72.1/Mb，背景為 65.3/Mb，即 <b>1.10×</b>，沒有富集；軸線 21 個基因上的非同義編碼突變為 <b>零</b>。同一流程在同一份資料上於已知 driver 檢出 <b>50</b> 個編碼突變（<span class="gene">ATM</span> 13、<span class="gene">SMARCA4</span> 9），參考鹼基 100% 相符，可見這個陰性結果是軸線本身的性質，而非偵測方法的問題。就治療而言這是較有利的一個答案：純表觀的依賴不會事先累積一批抗藥性突變。</p>
   
   <h3 lang="zh-Hant">2.5 以外部模型做的三項檢定</h3>
 
   
-  <p lang="zh-Hant">以上所有結果都出自兩位病人，而公開資料中不存在第三例病人來源的 MCL multiome。在沒有複製世代的情況下，適當的替代是詢問一個從未見過本研究檢體的模型。AlphaGenome 2 僅在正常組織上訓練。我進行三項檢定，三項全部報告。</p>
+  <p lang="zh-Hant">以上結果都出自兩位病人，而公開資料中不存在第三例病人來源的 MCL multiome。替代做法是詢問一個從未見過本研究檢體的模型：僅在正常組織上訓練的 AlphaGenome 2。三項檢定全部報告。</p>
 
+  <div class="pageno">3</div>
+</section>
+
+<!-- ======================================================== PAGE 4 ====== -->
+<section class="sheet">
   <table class="tight">
-    <caption><b lang="zh-Hant">表 3 ｜ AlphaGenome 2 的三項外部檢定，全部報告。</b></caption>
+    <caption><b lang="zh-Hant">表 2 ｜ AlphaGenome 2 的三項外部檢定，全部報告。</b></caption>
     <thead><tr>
       <th style="width:25%"><span lang="zh-Hant">檢定</span></th>
       <th style="width:75%"><span lang="zh-Hant">結果</span></th>
@@ -309,15 +322,15 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
     <tbody>
       <tr>
         <td><span lang="zh-Hant">新生元件的基線可及性</span></td>
-        <td><span class="no">✗</span> <span lang="zh-Hant"><b>失敗並撤回</b>，且是在已公開於倉庫之後才撤回。元件得分為對照的 26–30 倍，但預測訊號與 peak 寬度相關（<i>r</i> = +0.74），而新元件寬出 3.5 倍。以寬度配對後，效應<b>反轉</b>：0.55×、<i>p</i> = 0.57。</span></td>
+        <td><span class="no">✗</span> <span lang="zh-Hant"><b>失敗，且是公開之後才撤回。</b>預測訊號與 peak 寬度相關（<i>r</i> = +0.74），而新元件寬出 3.5 倍；以寬度配對後，原本 26–30 倍的效應<b>反轉</b>為 0.55×（<i>p</i> = 0.57）。</span></td>
       </tr>
       <tr>
         <td><span lang="zh-Hant">MARE 位點的飽和突變</span></td>
-        <td><span class="yes">✓</span> <span lang="zh-Hant"><b>樞紐獲得確認。</b>破壞 <span class="gene">MAFG</span> 啟動子（−769 bp）的 MARE 後，預測表現的改變量達鄰近鹼基的 <b>3.1–3.2 倍</b>（Bonferroni <i>p</i> = 1.3 與 3.1 × 10<sup>−4</sup>）。<span class="gene">HMOX1</span> 對照有效（2.18×）且具選擇性：三個 TGACTCA 位點中僅一個顯著。</span></td>
+        <td><span class="yes">✓</span> <span lang="zh-Hant"><b>樞紐獲得確認。</b>破壞 <span class="gene">MAFG</span> 啟動子的 MARE 後，預測表現的改變量達鄰近鹼基的 <b>3.1–3.2 倍</b>（Bonferroni <i>p</i> ≤ 3.1 × 10<sup>−4</sup>）；<span class="gene">HMOX1</span> 對照有效且具選擇性，三個 TGACTCA 位點中僅一個顯著。</span></td>
       </tr>
       <tr>
         <td><span lang="zh-Hant">細胞狀態條件化，同一段 DNA</span></td>
-        <td><span class="yes">✓</span> <span lang="zh-Hant"><b>兩位病人皆獲確認。</b>序列固定、僅改變細胞狀態，五個 <span class="gene">SLC7A11</span> 元件在類腫瘤狀態下的開放程度為 <b>1.97×</b> 與 <b>2.14×</b>，同窗格內未重接線的 peak 僅 1.27× 與 1.19×（<i>p</i> = 1.9 × 10<sup>−5</sup>、7.9 × 10<sup>−4</sup>）。DNA 完全相同，寬度與鹼基組成精確抵銷。同一檢定在 <span class="gene">MAFG</span> 元件上為陰性。</span></td>
+        <td><span class="yes">✓</span> <span lang="zh-Hant"><b>兩位病人皆獲確認。</b>DNA 完全相同、只改變細胞狀態，因此寬度與組成精確抵銷：五個 <span class="gene">SLC7A11</span> 元件在類腫瘤狀態下開放 <b>1.97×</b> 與 <b>2.14×</b>，鄰近未重接線的 peak 僅 1.27× 與 1.19×（<i>p</i> = 1.9 × 10<sup>−5</sup>、7.9 × 10<sup>−4</sup>）。同一檢定在 <span class="gene">MAFG</span> 元件上為陰性。</span></td>
       </tr>
     </tbody>
   </table>
@@ -327,53 +340,28 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   <h3 lang="zh-Hant">2.6 從 DNA 位點到蛋白質標的</h3>
 
   
-  <p lang="zh-Hant">七個字母的位點不是藥物標的，讀取它的蛋白質才是。AP-1 與 BACH1 家族成員彼此冗餘，但共有一項要求：在 MARE 上，small Maf 蛋白 <b>MafG</b> 是必要夥伴（圖 5a）。有兩個互不相干的來源挑出同一組殘基。一個看不到結構的語言模型（ESM-2；7 個蛋白質、超過 60,000 個變異）僅自序列量測演化約束；共結晶 7X5E 僅自座標量測介面。該模型把晶體算出的 15 個 DNA 結合殘基中的 14 個排進前 20 名（<i>p</i> = 8.3 × 10<sup>−11</sup>）。MafG 的 34 個介面殘基約束度中位百分位為 <b>17.3</b>，其餘位置為 <b>59.6</b>；FSP1 則是 26.5 對 56.3（<i>p</i> = 2.1 × 10<sup>−11</sup>）。這些位置也不利於抗藥：MafG 介面只容許 <b>10.5%</b> 的取代，全蛋白質為 42.4%。兩個來源對「哪些位置重要」一致，對「某個取代有多傷」不一致（Spearman −0.10），所以我只用它們回答第一個問題。</p>
+  <p lang="zh-Hant">七個字母的位點不是藥物標的，讀取它的蛋白質才是。AP-1 與 BACH1 家族成員彼此冗餘，但共有一項要求：在 MARE 上，small Maf 蛋白 <b>MafG</b> 是必要夥伴（圖 5a）。有兩個互不相干的來源在它身上挑出同一組殘基：一個看不到結構的語言模型（ESM-2；7 個蛋白質、超過 60,000 個變異）僅自序列量測約束，共結晶 7X5E 僅自座標量測介面，而 MafG 的 34 個介面殘基約束度中位百分位為 <b>17.3</b>，其餘位置為 <b>59.6</b>（<i>p</i> = 2.1 × 10<sup>−11</sup>）。兩者對「哪些位置重要」一致，對「某個取代有多傷」不一致（Spearman −0.10），所以我只用它們回答第一個問題。</p>
 
   
-  <p lang="zh-Hant">在設計任何東西之前，我先跑了一份四道篩的標的檔案，規則事先寫定（圖 5b）。<span class="gene">MAFG</span> 在人群中並非高度受限（LOEUF <b>0.636</b>，相對於 <span class="gene">BTK</span> 的 0.183 與 <span class="gene">IKZF1</span> 的 0.328，後兩者都是本疾病的已核准標的），也不是廣泛必需（1,178 個細胞株中 <b>2.5%</b> 依賴）。另外兩道則亮燈。它普遍表現，所以窗口是相對於分化配對的正常 B 細胞，而不是相對於全身；而且家族部分冗餘——在 1,103 個細胞株中，<span class="gene">MAFF</span> 與 <span class="gene">MAFK</span> 表現越高者對 <span class="gene">MAFG</span> 的依賴<i>越低</i>（Spearman +0.0776、經驗 <i>p</i> = 0.019），且只有單向、量值很小。這擋下了「唯一必要夥伴」這個原始論證：這條路線必須連 <span class="gene">MAFK</span> 一起壓下去。</p>
+  <p lang="zh-Hant">在設計任何東西之前，我先跑了一份四道篩的標的檔案，規則事先寫定（圖 5b）。<span class="gene">MAFG</span> 在人群中並非高度受限（LOEUF <b>0.636</b>，相對於本疾病已核准標的 <span class="gene">BTK</span> 的 0.183 與 <span class="gene">IKZF1</span> 的 0.328），也不是廣泛必需（1,178 個細胞株中 <b>2.5%</b> 依賴）。另外兩道則亮燈。它普遍表現，所以窗口是相對於分化配對的正常 B 細胞，而不是相對於全身；而且家族部分冗餘——在 1,103 個細胞株中，<span class="gene">MAFF</span> 與 <span class="gene">MAFK</span> 表現越高者對 <span class="gene">MAFG</span> 的依賴<i>越低</i>（Spearman +0.0776、經驗 <i>p</i> = 0.019）。這擋下了「唯一必要夥伴」這個原始論證：這條路線必須連 <span class="gene">MAFK</span> 一起壓下去。</p>
 
   
   <h3 lang="zh-Hant">2.7 一條缺乏選擇性的黏合劑</h3>
 
   
-  <p lang="zh-Hant">我針對 MafG 介面設計了一條 90 殘基的小蛋白質（RFdiffusion3 生成骨架、ProteinMPNN 設計序列，共摺疊分數對照以 3,766 個實測結合劑校準的門檻）。兩個結構模型一致認為它牢牢抓住 small Maf 家族，而且比天然夥伴更牢；把序列字母打亂後分數掉到接近零，所以量到的是形狀，不是評分假象。機制上它也做對了事：相對於打亂對照，它降低 MafG 與 DNA 的接觸，而它自己幾乎不碰 DNA，因此沒有造出新的 DNA 結合二聚體。<b>但它分不清對象。</b>依重新分析之前就註冊的規則在 AlphaFold 3 上重新計分，六個 AP-1 選擇性邊際只過一個，而且它比五個脫靶因子自己的天然夥伴更會結合它們（差 0.043 至 0.154）。這個設計是一條會牢牢結合這個家族、但目前分不清家族成員的骨架——它是下一輪重設計的起點，不是候選藥物。</p>
+  <p lang="zh-Hant">我針對 MafG 介面設計了一條 90 殘基的小蛋白質（RFdiffusion3 生成骨架、ProteinMPNN 設計序列，共摺疊分數對照以 3,766 個實測結合劑校準的門檻）。兩個結構模型一致認為它抓住 small Maf 家族的力道勝過天然夥伴，打亂序列後分數掉到接近零，所以量到的是形狀；它也降低 MafG 與 DNA 的接觸，自己幾乎不碰 DNA，因此沒有造出新的 DNA 結合二聚體。<b>但它分不清對象。</b>依重新分析之前就註冊的規則在 AlphaFold 3 上重新計分，六個 AP-1 選擇性邊際只過一個，而且它比五個脫靶因子自己的天然夥伴更會結合它們（差 0.043 至 0.154）。它是一條會牢牢結合這個家族、但目前分不清家族成員的骨架——是下一輪重設計的起點，不是候選藥物。</p>
 
-  <div class="pageno">3</div>
-</section>
-
-<!-- ======================================================== PAGE 4 ====== -->
-<section class="sheet">
-  <h2><span class="n">3</span><span lang="zh-Hant">討論</span></h2>
+  <h2><span class="n">3</span><span lang="zh-Hant">討論，以及不宣稱的事</span></h2>
 
   
-  <p lang="zh-Hant">把「MCL 細胞類似正常 B 細胞」定量之後，圖譜的用途就變了：落在單一狀態上的腫瘤可以被相減，而這個相減把標註工具變成量測儀器。當成生物學來讀，扣掉分化後剩下的不是已知癌症基因，而是七個字母的 DNA，以及其背後一套具備藥物標的應有形態的程式：線性，因此沒有旁路；不帶突變，因此沒有既存抗藥性；讀取位點的因子彼此冗餘，卻收斂於唯一一個必要夥伴。</p>
-
-  <div class="key">
-    <span class="h" lang="zh-Hant">可以轉移到其他疾病的部分</span>
-    
-    <p lang="zh-Hant">比較強的讀法是方法學上的。這裡有五個與疾病無關、可整組移植的元件：<b>(i)</b> 分化配對的對照，去掉主宰「整體腫瘤對正常」比較的混淆因子；<b>(ii)</b> 一項明確的檢定，先問腫瘤是否集中到足以讓該對照得以定義；<b>(iii)</b> 換對照的平行臂，區分「結果取決於我的建模選擇」與「結果在資料裡」；<b>(iv)</b> 事先註冊的門檻與有檢定力的陰性對照，讓虛無結果被報成「沒有檢定力」而非「沒有效應」；<b>(v)</b> 一個外部模型，代替並不存在的複製世代。</p>
-    
-    <p lang="zh-Hant">這套管線無法提供的是病人。公開資料只有兩例腫瘤 multiome，兩例都用了；細胞層級主張不可能強過 <i>n</i> = 2，而最清楚的單一數字——<span class="gene">SLC7A11</span> 窗口——在檢視過的 7 位病人中只有 1 位看得到（2.3 節；按病人拆開的圖是 1b）。正確的讀法是：這是在兩個人身上以高解析度產生、並在路徑層級由樣本數大得多的正交資料支持的假說。當配對的腫瘤—正常 multiome 世代出現時，同一份程式就能回答目前檢定力不足的問題：多少比例的病人帶有這個窗口、在有足夠位點的活化配對對照出現後 AP-1 究竟是活化還是疾病、以及這個依賴在原代細胞是否成立。這些都不需要新方法，只需要檢體。</p>
-  </div>
-
-  <h2><span class="n">4</span><span lang="zh-Hant">限制與不宣稱的事</span></h2>
+  <p lang="zh-Hant">把「MCL 細胞類似正常 B 細胞」定量之後，圖譜就從標註工具變成量測儀器：落在單一狀態的腫瘤可以被減。把分化移除後剩下的不是已知的癌症基因，而是七個字母的 DNA，以及它後面一套具有藥物標的應有形狀的程式：線性，所以沒有旁路；不帶突變，所以沒有現成的抗藥庫；讀取該位點的因子彼此冗餘，卻收斂到同一個必要夥伴。其中五個部分與疾病無關、可整組移植：分化配對的對照；一項明確的檢定，用來判斷腫瘤是否集中到足以定義該對照；換對照的平行臂，把建模選擇與資料本身分開；事先註冊的門檻搭配有檢定力的陰性對照，使虛無結果被報成「沒有檢定力」而不是「不存在」；以及一個外部模型，代替並不存在的複製世代。這套管線無法提供的是病人。當配對的腫瘤—正常 multiome 世代出現時，同一份程式就能回答目前檢定力不足的問題：多少比例的病人帶有這個窗口、AP-1 究竟是活化還是疾病，以及這個依賴在原代細胞是否成立。</p>
 
   <ul>
     
-    <li lang="zh-Hant"><b>沒有濕實驗、只有兩位病人，而窗口來自其中一位。</b>所有結果都從公開資料算出，設計的蛋白質從未被製造；「關掉這套程式就能治病」是推論。該依賴屬 B 淋巴系而非 MCL 專屬，因此 B 細胞耗竭是要預期的副作用。</li>
+    <li lang="zh-Hant"><b>不宣稱的事。</b>沒有濕實驗、只有兩位病人，而窗口來自其中一位。所有結果都從公開資料算出，設計的蛋白質從未被製造。這個依賴屬 B 淋巴系而非 MCL 專屬，因此可預期的副作用是 B 細胞被清除。</li>
     
-    <li lang="zh-Hant"><b>失敗的部分也是結果的一部分。</b>倉庫內逐列記錄 251 項檢定並標明判定：51 項是我發表後又撤回或更正的自家結論、68 項是被否決的假設、69 項是修正的方法陷阱、50 項在受質疑後維持、13 項因檢定力不足而未定。</li>
+    <li lang="zh-Hant"><b>失敗的部分也是結果的一部分。</b>倉庫內逐列記錄 251 項檢定並標明判定：51 項是我發表後又撤回或更正的自家結論、68 項是被否決的假設、69 項是修掉的方法陷阱、50 項是受質疑後維持的結論、13 項因檢定力不足而未決。</li>
   </ul>
-
-  <h2><span class="n">5</span><span lang="zh-Hant">方法、資料與程式</span></h2>
-  <div class="methods">
-
-  
-  <p lang="zh-Hant">所有原始資料皆為公開，本研究未自行產生任何實驗資料。人類扁桃體圖譜與 MCL multiome 檢體 M102/M413（Zenodo 8373756）；22 例全基因組 MCL 體細胞突變（16098829）；含 inferCNV 標籤的 MCL 亞克隆（18200523）；11 位病人的 MCL scRNA 隊列（GEO GSE303064）；GRCh38 搭配 GENCODE v44；JASPAR2024 CORE vertebrates；PDB 7X5E 與 8YOQ；DepMap CRISPR 基因效應；gnomAD 約束值；PubMed E-utilities。模型：AlphaGenome 2、ESM-2 650M、Boltz-2、RFdiffusion3、ProteinMPNN、AlphaFold 3，以及依公開程式碼自行重寫的 IPSAE（<b>未</b>與官方工具對跑）。</p>
-
-  
-  <p lang="zh-Hant">倉庫包含依執行順序編號的分析腳本、本報告每個數字所讀取的彙總結果，以及含完整檢定紀錄的長版報告。第 1 節為 <span class="mono">110_revisit_fig7.py</span>、分化配對 <span class="mono">15_residual_core.py</span>、換對照平行臂 <span class="mono">345_paper_method.py</span>、外部驗證 <span class="mono">91_alphagenome.py</span>、圖為 <span class="mono">103_figures.py</span> 與 <span class="mono">116_fig_mainline.py</span>。2.2 節的 motif 計數出自 <span class="mono">81_eregulon_gc_adjusted.csv</span>——一張沿用自專案第一週的 GC 配對表，產生它的腳本不在倉庫；<span class="mono">336_motif_group_audit.py</span> 已從原始檔復原其計數。兩個語言版本由同一份雙語來源經 <span class="mono">117_build_mainline.py</span> 建置，而任一數字若無法對應到「未被推翻的結果檔」，該腳本就拒絕建置。實作細節、各圖背後的統計與放不下的數字都在倉庫 README；含細胞條碼的逐細胞表格、各病人變異位點與原始定序資料均刻意排除。</p>
-  </div>
 
   <h2 style="border:none;margin-bottom:2pt"><span lang="zh-Hant">參考文獻</span></h2>
   <ol class="refs">
@@ -388,10 +376,8 @@ body[data-lang="zh"] .lead::first-letter{font-size:inherit;float:none;padding:0;
   </ol>
 
   <div class="foot">
-    
     <span lang="zh-Hant"><b>作者貢獻。</b>分析、圖表、程式與文字由作者完成；每個數字都自原始資料重新計算，並於建置時對來源檔做閘門檢查。<b>利益衝突：</b>無。<b>授權：</b>CC BY 4.0。</span>
   </div>
-
   <div class="pageno">4</div>
 </section>
 
@@ -465,7 +451,6 @@ DepMap CRISPR gene effect</title><line x1="800.0" y1="225.5" x2="1024.5" y2="225
     </div>
 
   </div>
-
   <div class="pageno">5</div>
 </section>
 

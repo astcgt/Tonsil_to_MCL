@@ -1,0 +1,37 @@
+{
+ "_what": "圖譜與 MCL 資料的來源記錄；捐贈者數目自下載檔數出，不自論文抄",
+ "donor_metadata": {
+  "path": "data/raw_zenodo/tonsil_atlas_donor_metadata.csv",
+  "sha256": "9da3623b290c7e7e07ab2678199cd681ebdcd73c4066b0775366f6b4a2db5842",
+  "n_bytes": 1306,
+  "n_rows": 17,
+  "n_donors_unique": 17,
+  "cohort_type_counts": {
+   "discovery": 10,
+   "validation": 7
+  },
+  "sex_counts": {
+   "male": 11,
+   "female": 6
+  },
+  "columns": [
+   "donor_id",
+   "hospital",
+   "sex",
+   "age",
+   "age_group",
+   "cause_for_tonsillectomy",
+   "cohort_type",
+   "comments"
+  ]
+ },
+ "zenodo_records": {
+  "tonsil_atlas": "8373756",
+  "mcl_subclones": "18200523",
+  "mcl_somatic_mutations": "16098829",
+  "mcl_multiome_zip": "10373041"
+ },
+ "download_script": "scripts/00_download.sh",
+ "note_version": "作者自建的 Zenodo 存放處（record 8373756）即本研究所用的註解版本；未走 Bioconductor HCATonsilData 路徑，故無該套件的 annotation version 字串。",
+ "note_not_counted_here": "圖譜總細胞數（>556,000）未在此重算，沿用論文所述並以外部引用標註；本專案只載入 B 細胞區塊，沒有把全圖譜讀進來過。"
+}

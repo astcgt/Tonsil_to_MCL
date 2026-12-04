@@ -1,9 +1,21 @@
 #!/usr/bin/env python3
 """Estimate the printed height of each page of the report, per language.
 
-There is no HTML renderer in this environment, so page overflow cannot be
-checked by printing. This walks the template's block elements, applies the
-CSS values actually used, and estimates height from text metrics:
+**此腳本是參考值，不是關卡。** 它寫在 `114_render_check.py` 之前，當時這個環境
+沒有 HTML 渲染器；現在有了（`env/render` 的 headless Chromium），頁數由 114 認定。
+
+為什麼不再讓它守門：它的誤差比它要守的那個量還大。2026-12-05 對同一份交件版，
+把本估算器與 Chromium 實際排版逐頁相比（英文版，單位 mm）：
+
+    頁1 估 166.5／實 247.8（低估 81）    頁2 估 256.0／實 261.4（低估 5）
+    頁3 估 255.7／實 266.2（低估 10）    頁4 估 303.0／實 264.6（**高估 38**）
+    頁5 估 153.7／實 263.7（**低估 110**）
+
+兩個方向都錯：圖頁低估 110 mm，代表它可能在實際已經溢出時回報通過——這比誤報更糟。
+因此本腳本一律以退出碼 0 結束，`337_full_check.py` 只把它當參考，真正的關卡是
+`114_render_check.py`（實測：人為灌入溢出內容時退出碼為 1）。
+
+估算方式：走過樣板的區塊元素，套用實際使用的 CSS 值，再由文字度量估高度：
 
   * average character advance 0.50 em for the serif body, 0.52 em for the
     sans used in tables and captions, 1.0 em for CJK
@@ -12,8 +24,8 @@ CSS values actually used, and estimates height from text metrics:
   * a table row = max over its cells of the wrapped cell height + cell padding
   * an inline SVG = width * viewBox_height / viewBox_width
 
-It is an estimate, not a renderer: treat anything within ~5% of the limit as
-needing a human look. Run after editing docs/report_template.html.
+It is an estimate, not a renderer. Run after editing the template, then
+confirm the page count with 114.
 
 Run:  env/tonsilmcl/bin/python -I scripts/113_estimate_pages.py
 """
@@ -311,4 +323,6 @@ for lang in ("en", "zh"):
         print("  page %d: %6.1f mm  (%3.0f%% of page)  %s" % (i, h, 100 * h / AVAIL_MM, flag))
     print()
 print("worst page fill: %.0f%%" % (100 * worst))
-sys.exit(1 if worst > 1.0 else 0)
+print("（估算值，不決定通過與否；頁數以 scripts/114_render_check.py 的實際排版為準。"
+      "本估算器對圖頁低估約 110 mm、對文字頁可高估約 38 mm——見檔頭。）")
+sys.exit(0)
