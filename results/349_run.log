@@ -1,0 +1,18 @@
+[349] 讀 mcl_with_residual.h5ad
+[349] 細胞數: {'A_tum': 10001, 'A_non': 29, 'B_tum': 9974, 'B_non': 790}
+[349] G1：用 CollecTRI 原 net 重現 RFX5
+[349] G1: True {'RFX5': 0.0, 'RFXAP': 0.0, 'RFXANK': 0.0, 'CIITA': 0.0}
+[349] net: (43903, 3) | sources: 1021
+[349] 跑 ULM（observed）
+[349] 跑 ULM（expected）
+[349] ΔULM: (20794, 1021)
+[349] R1: {"A": {"real_delta": -2.688849298485154, "null_median": 0.3188749469764788, "null_sd": 0.3965140403254309, "null_min": -1.121442669617731, "null_max": 2.1255717697418297, "percentile": 0.0}, "B": {"real_delta": -2.3248568893396664, "null_median": 0.016322879408237068, "null_sd": 0.31326653208072774, "null_min": -1.1922233697907707, "null_max": 1.005581182824002, "percentile": 0.0}}
+[349] G2: {'A': (0.1, True), 'B': (0.1, True)} True
+[349] V3: {'A': {'max_gap': 0.3728633159253456, 'sd': 0.3965140403254309, 'max_gap_over_sd': 0.9403533746732538}, 'B': {'max_gap': 0.28087101048285357, 'sd': 0.31326653208072774, 'max_gap_over_sd': 0.8965879904798577}}
+[349] R2：bootstrap
+[349] R2: {"A": {"n_nontumour": 29, "delta_ci95": [-3.7835888545358585, -1.5820802390786628], "percentile_ci95": [0.0, 0.0]}, "B": {"n_nontumour": 790, "delta_ci95": [-2.5738123713783345, -2.092978450918714], "percentile_ci95": [0.0, 0.0]}}
+[349] G3：植入 -0.5 的位移
+[349] G3: {"requirement": "植入 -0.5 後兩位病人的百分位都 < 1", "per_patient": {"A": {"real_delta": -9.204565336265382, "percentile": 0.0}, "B": {"real_delta": -8.61696728502833, "percentile": 0.0}}, "pass": true}
+[349] R3: {"atlas_referenced_residual": {"A": false, "B": false}, "within_patient": {"A": false, "B": false}}
+[349] R4: {"n": 43, "file": "results/349_per_target.csv", "class_II_median_z": {"A": -1.57, "B": -1.644}, "class_I_median_z": {"A": -2.151, "B": -2.2}}
+[349] DONE 判定: SURVIVES_matched_null

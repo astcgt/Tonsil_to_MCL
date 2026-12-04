@@ -1,0 +1,299 @@
+{
+ "step": 349,
+ "prereg": "results/349_PREREGISTRATION.md",
+ "n_null": 1000,
+ "n_boot": 2000,
+ "plant_shift": -0.5,
+ "n_cells": {
+  "A_tum": 10001,
+  "A_non": 29,
+  "B_tum": 9974,
+  "B_non": 790
+ },
+ "G1_reproduce_19": {
+  "requirement": "與 19_tf_ranking_paired.csv 相差 < 0.01",
+  "per_tf": {
+   "RFX5": {
+    "ours_A": -3.2632696491650366,
+    "ref_A": -3.263269649165176,
+    "ours_B": -2.6510709119403026,
+    "ref_B": -2.6510709119402662,
+    "maxdiff": 1.3944401189291966e-13
+   },
+   "RFXAP": {
+    "ours_A": -3.400334907634332,
+    "ref_A": -3.4003349076344627,
+    "ours_B": -2.63804502009177,
+    "ref_B": -2.6380450200917918,
+    "maxdiff": 1.305622276959184e-13
+   },
+   "RFXANK": {
+    "ours_A": -3.2624015057499296,
+    "ref_A": -3.262401505750037,
+    "ours_B": -2.6062935289957503,
+    "ref_B": -2.60629352899576,
+    "maxdiff": 1.0746958878371515e-13
+   },
+   "CIITA": {
+    "ours_A": -2.3850325512442954,
+    "ref_A": -2.385032551244337,
+    "ours_B": -2.009133320861333,
+    "ref_B": -2.009133320861334,
+    "maxdiff": 4.1744385725905886e-14
+   }
+  },
+  "pass": true
+ },
+ "expr_note": "平均 lognorm 表現量，只用 MCL 的 20794 顆 B 細胞",
+ "real_set": {
+  "n": 43,
+  "n_negative_weight": 5
+ },
+ "R1_matched_null": {
+  "A": {
+   "real_delta": -2.688849298485154,
+   "null_median": 0.3188749469764788,
+   "null_sd": 0.3965140403254309,
+   "null_min": -1.121442669617731,
+   "null_max": 2.1255717697418297,
+   "percentile": 0.0
+  },
+  "B": {
+   "real_delta": -2.3248568893396664,
+   "null_median": 0.016322879408237068,
+   "null_sd": 0.31326653208072774,
+   "null_min": -1.1922233697907707,
+   "null_max": 1.005581182824002,
+   "percentile": 0.0
+  }
+ },
+ "G2_null_is_null": {
+  "requirement": "全部虛無的 leave-one-out 落在 5-95 之外的比例須在 [0.0715, 0.1285]",
+  "per_patient": {
+   "A": {
+    "loo_frac_outside_5_95": 0.1,
+    "in_band": true,
+    "spot20_n_outside": 3,
+    "spot20_percentiles": [
+     3.8,
+     83.2,
+     70.8,
+     95.5,
+     26.2,
+     12.8,
+     40.5,
+     57.2,
+     99.2,
+     29.5,
+     24.3,
+     52.3,
+     92.7,
+     16.7,
+     12.8,
+     47.2,
+     11.8,
+     78.8,
+     41.8,
+     7.5
+    ]
+   },
+   "B": {
+    "loo_frac_outside_5_95": 0.1,
+    "in_band": true,
+    "spot20_n_outside": 1,
+    "spot20_percentiles": [
+     18.6,
+     72.6,
+     6.8,
+     52.8,
+     30.8,
+     32.1,
+     94.7,
+     85.3,
+     65.8,
+     20.2,
+     56.5,
+     25.9,
+     38.9,
+     24.4,
+     9.5,
+     66.6,
+     57.4,
+     98.7,
+     90.0,
+     52.2
+    ]
+   }
+  },
+  "pass": true
+ },
+ "V3_null_shape": {
+  "A": {
+   "max_gap": 0.3728633159253456,
+   "sd": 0.3965140403254309,
+   "max_gap_over_sd": 0.9403533746732538
+  },
+  "B": {
+   "max_gap": 0.28087101048285357,
+   "sd": 0.31326653208072774,
+   "max_gap_over_sd": 0.8965879904798577
+  }
+ },
+ "R2_bootstrap": {
+  "A": {
+   "n_nontumour": 29,
+   "delta_ci95": [
+    -3.7835888545358585,
+    -1.5820802390786628
+   ],
+   "percentile_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "B": {
+   "n_nontumour": 790,
+   "delta_ci95": [
+    -2.5738123713783345,
+    -2.092978450918714
+   ],
+   "percentile_ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "G3_power": {
+  "requirement": "植入 -0.5 後兩位病人的百分位都 < 1",
+  "per_patient": {
+   "A": {
+    "real_delta": -9.204565336265382,
+    "percentile": 0.0
+   },
+   "B": {
+    "real_delta": -8.61696728502833,
+    "percentile": 0.0
+   }
+  },
+  "pass": true
+ },
+ "R3_heldout_gate_on_our_own_contrast": {
+  "rule": "保留五基因 |median delta| < 0.10 且不得全部同向（沿用 243）",
+  "per_contrast": {
+   "atlas_referenced_residual": {
+    "A": {
+     "values": {
+      "RPL13A": -0.3211,
+      "RPS6": -0.5389,
+      "ACTB": 0.0029,
+      "GAPDH": -0.0994,
+      "TMSB4X": -0.4307,
+      "EEF1A1": -0.0656,
+      "RPLP0": -0.2444,
+      "PPIA": 0.1552,
+      "HPRT1": -0.0272,
+      "YWHAZ": 0.9759
+     },
+     "heldout_all_same_direction": false,
+     "heldout_max_abs": 0.9759,
+     "pass": false
+    },
+    "B": {
+     "values": {
+      "RPL13A": -0.4571,
+      "RPS6": -0.6233,
+      "ACTB": -0.7324,
+      "GAPDH": -0.4793,
+      "TMSB4X": -0.4608,
+      "EEF1A1": -0.4262,
+      "RPLP0": -0.1706,
+      "PPIA": -0.3021,
+      "HPRT1": -0.0239,
+      "YWHAZ": -0.1619
+     },
+     "heldout_all_same_direction": true,
+     "heldout_max_abs": 0.4262,
+     "pass": false
+    }
+   },
+   "within_patient": {
+    "A": {
+     "values": {
+      "RPL13A": -0.4283,
+      "RPS6": -0.4962,
+      "ACTB": -0.1639,
+      "GAPDH": 0.0146,
+      "TMSB4X": -0.3197,
+      "EEF1A1": 0.0741,
+      "RPLP0": -0.4023,
+      "PPIA": 0.2373,
+      "HPRT1": -0.0767,
+      "YWHAZ": 0.1327
+     },
+     "heldout_all_same_direction": false,
+     "heldout_max_abs": 0.4023,
+     "pass": false
+    },
+    "B": {
+     "values": {
+      "RPL13A": -0.4294,
+      "RPS6": -0.5067,
+      "ACTB": -0.2884,
+      "GAPDH": -0.1166,
+      "TMSB4X": -0.2898,
+      "EEF1A1": -0.2043,
+      "RPLP0": -0.0538,
+      "PPIA": -0.1119,
+      "HPRT1": -0.0014,
+      "YWHAZ": -0.0818
+     },
+     "heldout_all_same_direction": true,
+     "heldout_max_abs": 0.2043,
+     "pass": false
+    }
+   }
+  }
+ },
+ "R4_per_target": {
+  "n": 43,
+  "file": "results/349_per_target.csv",
+  "class_II_median_z": {
+   "A": -1.57,
+   "B": -1.644
+  },
+  "class_I_median_z": {
+   "A": -2.151,
+   "B": -2.2
+  }
+ },
+ "verdict": "SURVIVES_matched_null",
+ "predictions": {
+  "P1_survives_both": {
+   "prediction": "兩位病人百分位都 < 1（信心 0.6）",
+   "pass": true
+  },
+  "P2_R3_fails": {
+   "prediction": "我們自己的對比也不過保留關卡（信心 0.85）",
+   "observed": {
+    "atlas_referenced_residual": {
+     "A": false,
+     "B": false
+    },
+    "within_patient": {
+     "A": false,
+     "B": false
+    }
+   }
+  },
+  "P3_classII_more_negative": {
+   "prediction": "class II 的 z 比 class I 更負（信心 0.7）",
+   "pass": false
+  }
+ },
+ "cannot_claim": [
+  "不能說「所有 MCL 病人」：只有兩位",
+  "R1 只配對集合大小與表現量分層，不是全部混淆（見預註冊 V5）",
+  "不能用「兩位同號」當證據（家務基因已否證）",
+  "G3 的植入檢定力不是真效應的證據"
+ ]
+}
