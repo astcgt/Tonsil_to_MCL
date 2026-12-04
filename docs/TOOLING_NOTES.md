@@ -742,3 +742,22 @@ LD_LIBRARY_PATH=.../env/render/lib env/render/bin/python -I scripts/114_render_c
 - **要印中文紙本之前**，在有中文字型的機器上再看一次版面。
 - 想修掉這個限制：裝一套 CJK 字型（例如 conda-forge 的 `fonts-conda-ecosystem`
   或 Noto CJK）到 `env/render`，**但這是裝第三方套件，要先問負責人**。
+
+## 調五頁版面時不要信 113 的圖頁估算（2026-12-05 實測）
+
+主線版報告排版時，`113_estimate_pages.py` 與真實渲染對不上，而且方向不一致：
+
+- 圖那一頁 113 估 **153.7 mm**，真實渲染 **258 mm** —— 低估 100 mm（它不知道 SVG 的長寬比）。
+- 文字頁相反，113 會高估（某一頁估 108%，真實 95%）。
+
+所以調頁面分配時要直接量，別用 113 當回饋迴圈：
+
+```python
+pg.emulate_media(media="print")
+pg.evaluate("""() => [...document.querySelectorAll('.sheet')].map(
+    s => s.getBoundingClientRect().height*25.4/96)""")   # mm
+```
+
+一頁能放的高度約 **273 mm**（A4 297 − 上下邊界 11/10，再扣掉邊界收合的誤差）；
+量到 274 mm 就會溢成第六頁。113 仍有用（它自己算中文字寬，是中文版唯一的獨立訊號），
+但「幾頁」只以 `114_render_check.py` 為準。
