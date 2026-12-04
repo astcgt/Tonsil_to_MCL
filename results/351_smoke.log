@@ -1,0 +1,18 @@
+[351] 讀 obs 與基因宇宙
+[351] 讀原始計數 mcl_gex_raw.h5ad
+[351] 計數矩陣: (20794, 36591) nnz=4.06e+07
+[351] G1a: True {'A_T': 10001, 'A_N': 29, 'B_T': 9974, 'B_N': 790} {'A_T': 3819.0, 'A_N': 2888.0, 'B_T': 3573.5, 'B_N': 4297.0}
+[351] pseudobulk L: {'A_T': '5.118e+07', 'A_N': '1.025e+05', 'B_T': '4.942e+07', 'B_N': '4.912e+06'}
+[351] 量子（CPM）: {'A_N': 9.75, 'B_N': 0.2, 'A_T': 0.02, 'B_T': 0.02}
+[351] G1b: {'n_real': 43, 'set_matches_SET_RFX': True, 'n_negative_weight': 5, 'weights_match_349_per_target': True, 'mean_weight': 0.7674418604651163, 'pass': True}
+[351] G1c: {'from': 'results/351_verify.json', 'verdict': 'SAME_NULL_SETS', 'max_diff': 8.326672684688674e-17, 'n_compared': 20, 'pass': True}
+[351] 集合索引: {'quintile': (1001, 43), 'n50': (1001, 43)} {'knn': 50, 'min_pool': 50, 'max_pool': 50}
+[351] R1 A: {"quintile": {"E1_real": -0.5223, "E1_null_median": -0.0483, "E1_null_sd": 0.1864, "E1_null_min": -0.6907, "E1_percentile": 0.8, "E1_z": -2.5427, "E2_real": -0.5713, "E2_null_median": 0.0841, "E2_percentile": 2.3, "E2_z": -1.2971}, "n50": {"E1_real": -0.5223, "E1_null_median": 0.0675, "E1_null_sd": 0.1505, "E1_null_min": -0.3881, "E1_percentile": 0.0, "E1_z": -3.8892, "E2_real": -0.5713, "E2_null_median": 0.1326, "E2_percentile": 2.9, "E2_z": -1.1104}}
+[351] R1 B: {"quintile": {"E1_real": -0.0026, "E1_null_median": 0.1304, "E1_null_sd": 0.1392, "E1_null_min": -0.4532, "E1_percentile": 18.7, "E1_z": -0.911, "E2_real": -0.1128, "E2_null_median": 0.189, "E2_percentile": 12.8, "E2_z": -0.4931}, "n50": {"E1_real": -0.0026, "E1_null_median": 0.1986, "E1_null_sd": 0.1323, "E1_null_min": -0.3248, "E1_percentile": 6.2, "E1_z": -1.5271, "E2_real": -0.1128, "E2_null_median": 0.1776, "E2_percentile": 8.6, "E2_z": -1.1507}}
+[351] 已寫出 JSON（R1）
+[351] R3 A: True 0.8 0.8 0.8
+[351] R3 B: True 18.7 18.7 18.7
+[351] G3 A: {'unplanted_stat': 0.39407677917061007, 'unplanted_percentile': 98.8988988988989, 'planted_stat': -0.0016204584685459143, 'planted_percentile': 60.36036036036037, 'delta_stat': -0.395697237639156, 'pass': False}
+[351] G3 B: {'unplanted_stat': 0.07167415074311481, 'unplanted_percentile': 34.53453453453454, 'planted_stat': -0.3142762731745808, 'planted_percentile': 0.20020020020020018, 'delta_stat': -0.38595042391769563, 'pass': True}
+[351] 已寫出 JSON（VOID_no_power）
+VOID_no_power → 作廢：植入的真效應沒被抓到，或 NULL0000 本來就極端

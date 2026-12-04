@@ -1,0 +1,8 @@
+[351v] net: {'file': 'results/349_null_sets.csv', 'n_rows_total': 43903, 'n_sources_total': 1021, 'n_rows_checked': 903}
+[351v] 讀 mcl_with_residual.h5ad
+[351v] expr_rank 已寫出 (36591, 4)
+[351v] 跑 ULM（observed）
+[351v] 跑 ULM（expected）
+[351v] G1c: True | 最大差 8.326672684688674e-17
+[351v] REAL delta（用 dump 的 net）: {'A': -2.688849298485154, 'B': -2.3248568893396664}
+[351v] DONE 判定: SAME_NULL_SETS

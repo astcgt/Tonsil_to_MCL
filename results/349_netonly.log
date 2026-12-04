@@ -1,0 +1,6 @@
+[349] 讀 mcl_with_residual.h5ad
+[349] 細胞數: {'A_tum': 10001, 'A_non': 29, 'B_tum': 9974, 'B_non': 790}
+[349] G1：用 CollecTRI 原 net 重現 RFX5
+[349] net-only：跳過 G1 的 ULM
+[349] net: (43903, 3) | sources: 1021
+[349] net-only：已寫出 results/349_null_sets.csv (43903, 3) | strata 來源 expr n= 36591

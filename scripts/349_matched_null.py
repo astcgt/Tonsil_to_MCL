@@ -58,6 +58,9 @@ def per_patient_delta(score, don, tum, nt_rows=None):
 
 def main():
     ap = argparse.ArgumentParser()
+    # --net-only：純附加的旗標（步驟 351 修訂 10）。只建虛無集然後結束，
+    # 不動預設路徑的任何行為。給 351 驗證「兩步用的是同一組虛無」。
+    ap.add_argument("--net-only", default="")
     ap.add_argument("--n-null", type=int, default=1000)
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--tag", default="")
@@ -83,32 +86,39 @@ def main():
     # ---------- G1：用原 net 重現 19 的 d_RFX5 ----------
     log("G1：用 CollecTRI 原 net 重現 RFX5")
     net0 = dc.op.collectri(organism="human")
-    Ao = ad.AnnData(X=dense(A.X), obs=pd.DataFrame(index=A.obs_names), var=A.var.copy())
-    Ae = ad.AnnData(X=dense(A.layers["expected"]), obs=pd.DataFrame(index=A.obs_names),
-                    var=A.var.copy())
-    dc.mt.ulm(Ao, net=net0, tmin=5, verbose=False)
-    dc.mt.ulm(Ae, net=net0, tmin=5, verbose=False)
-    c0 = Ao.obsm["score_ulm"].columns.intersection(Ae.obsm["score_ulm"].columns)
-    D0 = Ao.obsm["score_ulm"][c0].values - Ae.obsm["score_ulm"][c0].values
-    s0 = pd.DataFrame({k: pd.Series(v, index=c0)
-                       for k, v in per_patient_delta(D0, don, tum).items()}, index=c0)
-    ref = pd.read_csv(f"{RES}/19_tf_ranking_paired.csv", index_col=0)
-    g1 = {}
-    for tf in ("RFX5", "RFXAP", "RFXANK", "CIITA"):
-        g1[tf] = {"ours_A": float(s0.loc[tf, "A"]), "ref_A": float(ref.loc[tf, "d_M102"]),
-                  "ours_B": float(s0.loc[tf, "B"]), "ref_B": float(ref.loc[tf, "d_M413"])}
-        g1[tf]["maxdiff"] = max(abs(g1[tf]["ours_A"] - g1[tf]["ref_A"]),
-                                abs(g1[tf]["ours_B"] - g1[tf]["ref_B"]))
-    out["G1_reproduce_19"] = {"requirement": "與 19_tf_ranking_paired.csv 相差 < 0.01",
-                              "per_tf": g1,
-                              "pass": all(v["maxdiff"] < 0.01 for v in g1.values())}
-    log("G1:", out["G1_reproduce_19"]["pass"], {k: round(v["maxdiff"], 5) for k, v in g1.items()})
-    if not out["G1_reproduce_19"]["pass"]:
-        out["verdict"] = "VOID_cannot_reproduce_19"
-        json.dump(out, open(f"{RES}/349_matched_null.json", "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=1)
-        raise SystemExit("G1 不過 → 作廢")
-    del Ao, Ae
+    if args.net_only:
+        # 跳過 G1 的兩次 ULM（純讀取、無隨機性、不改 A、不用 numpy 全域亂數），
+        # 直接往下建虛無集。「dump 出來的虛無集與 349 實際用的同一組」不靠這個論證，
+        # 而由 351 比對 NULL0000–0019 的 delta 與 349_null_deltas.csv 實證。
+        log("net-only：跳過 G1 的 ULM")
+    else:
+        Ao = ad.AnnData(X=dense(A.X), obs=pd.DataFrame(index=A.obs_names), var=A.var.copy())
+        Ae = ad.AnnData(X=dense(A.layers["expected"]), obs=pd.DataFrame(index=A.obs_names),
+                        var=A.var.copy())
+        dc.mt.ulm(Ao, net=net0, tmin=5, verbose=False)
+        dc.mt.ulm(Ae, net=net0, tmin=5, verbose=False)
+        c0 = Ao.obsm["score_ulm"].columns.intersection(Ae.obsm["score_ulm"].columns)
+        D0 = Ao.obsm["score_ulm"][c0].values - Ae.obsm["score_ulm"][c0].values
+        s0 = pd.DataFrame({k: pd.Series(v, index=c0)
+                           for k, v in per_patient_delta(D0, don, tum).items()}, index=c0)
+        ref = pd.read_csv(f"{RES}/19_tf_ranking_paired.csv", index_col=0)
+        g1 = {}
+        for tf in ("RFX5", "RFXAP", "RFXANK", "CIITA"):
+            g1[tf] = {"ours_A": float(s0.loc[tf, "A"]), "ref_A": float(ref.loc[tf, "d_M102"]),
+                      "ours_B": float(s0.loc[tf, "B"]), "ref_B": float(ref.loc[tf, "d_M413"])}
+            g1[tf]["maxdiff"] = max(abs(g1[tf]["ours_A"] - g1[tf]["ref_A"]),
+                                    abs(g1[tf]["ours_B"] - g1[tf]["ref_B"]))
+        out["G1_reproduce_19"] = {"requirement": "與 19_tf_ranking_paired.csv 相差 < 0.01",
+                                  "per_tf": g1,
+                                  "pass": all(v["maxdiff"] < 0.01 for v in g1.values())}
+        log("G1:", out["G1_reproduce_19"]["pass"],
+            {k: round(v["maxdiff"], 5) for k, v in g1.items()})
+        if not out["G1_reproduce_19"]["pass"]:
+            out["verdict"] = "VOID_cannot_reproduce_19"
+            json.dump(out, open(f"{RES}/349_matched_null.json", "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=1)
+            raise SystemExit("G1 不過 → 作廢")
+        del Ao, Ae
 
     # ---------- 表現量分層（只用 MCL 的 B 細胞） ----------
     Xo = dense(A.X)
@@ -138,6 +148,12 @@ def main():
             rows.append({"source": "NULL%04d" % i, "target": pick, "weight": w})
     net = pd.DataFrame(rows)
     log("net:", net.shape, "| sources:", net.source.nunique())
+
+    if args.net_only:
+        net.to_csv(args.net_only, index=False)
+        log("net-only：已寫出", args.net_only, net.shape,
+            "| strata 來源 expr n=", len(expr))
+        raise SystemExit(0)
 
     # ---------- 真集與虛無走同一管線 ----------
     log("跑 ULM（observed）")

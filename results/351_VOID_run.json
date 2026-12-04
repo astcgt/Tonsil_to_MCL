@@ -1,0 +1,192 @@
+{
+ "step": 351,
+ "prereg": "results/351_PREREGISTRATION.md",
+ "prereg_commit": "de40ce2 + 修訂 59c3d5a",
+ "kappa": 0.5,
+ "n_null": 1000,
+ "n_fake": 5,
+ "n_boot": 5,
+ "plant": 0.7,
+ "plant_set": "NULL0000",
+ "knn": 50,
+ "floor": 10,
+ "G1a_reproduce_depth": {
+  "n_cells": {
+   "A_T": 10001,
+   "A_N": 29,
+   "B_T": 9974,
+   "B_N": 790
+  },
+  "median_full_universe": {
+   "A_T": 3819.0,
+   "A_N": 2888.0,
+   "B_T": 3573.5,
+   "B_N": 4297.0
+  },
+  "total_test_universe": {
+   "A_T": 51180515.0,
+   "A_N": 102533.0,
+   "B_T": 49419586.0,
+   "B_N": 4911939.0
+  },
+  "total_full_universe": {
+   "A_T": 51183748.0,
+   "A_N": 102537.0,
+   "B_T": 49422318.0,
+   "B_N": 4912178.0
+  },
+  "mean_per_cell": {
+   "A_T": 5117.86301369863,
+   "A_N": 3535.7586206896553,
+   "B_T": 4955.115099258071,
+   "B_N": 6217.946835443038
+  },
+  "requirement": "細胞數 == {'A_T': 10001, 'A_N': 29, 'B_T': 9974, 'B_N': 790} 且全宇宙逐列加總的中位數 == {'A_T': 3819.0, 'A_N': 2888.0, 'B_T': 3573.5, 'B_N': 4297.0}（±1）",
+  "pass": true
+ },
+ "pseudobulk": {
+  "L_test_universe": {
+   "A_T": 51180515.0,
+   "A_N": 102533.0,
+   "B_T": 49419586.0,
+   "B_N": 4911939.0
+  },
+  "size_factor_ratio_T_over_N": {
+   "A": 499.16139194210643,
+   "B": 10.061115579814814
+  },
+  "quantum_cpm": {
+   "A_N": 9.752957584387465,
+   "B_N": 0.20358559013049632,
+   "A_T": 0.019538685767425356,
+   "B_T": 0.02023489229553643
+  },
+  "note": "L 是測試基因宇宙（36591）上的總計數；全宇宙（36601）總計數另列在 G1a"
+ },
+ "G1b_real_set": {
+  "n_real": 43,
+  "set_matches_SET_RFX": true,
+  "n_negative_weight": 5,
+  "weights_match_349_per_target": true,
+  "mean_weight": 0.7674418604651163,
+  "pass": true
+ },
+ "G1c_null_set_identity": {
+  "from": "results/351_verify.json",
+  "verdict": "SAME_NULL_SETS",
+  "max_diff": 8.326672684688674e-17,
+  "n_compared": 20,
+  "pass": true
+ },
+ "S1_candidate_pool": {
+  "knn": 50,
+  "min_pool": 50,
+  "max_pool": 50
+ },
+ "R1": {
+  "A": {
+   "quintile": {
+    "E1_real": -0.5222974087172293,
+    "E1_null_median": -0.04829564872663189,
+    "E1_null_sd": 0.18643370727735367,
+    "E1_null_min": -0.6906633938380988,
+    "E1_percentile": 0.8,
+    "E1_z": -2.5426698828578624,
+    "E2_real": -0.571328716539659,
+    "E2_null_median": 0.08407523528265681,
+    "E2_percentile": 2.3,
+    "E2_z": -1.2970755670953897
+   },
+   "n50": {
+    "E1_real": -0.5222974087172293,
+    "E1_null_median": 0.06747178577870735,
+    "E1_null_sd": 0.15051891759492575,
+    "E1_null_min": -0.38811531710731473,
+    "E1_percentile": 0.0,
+    "E1_z": -3.88917146454361,
+    "E2_real": -0.571328716539659,
+    "E2_null_median": 0.13261150045603465,
+    "E2_percentile": 2.9000000000000004,
+    "E2_z": -1.110378996503333
+   }
+  },
+  "B": {
+   "quintile": {
+    "E1_real": -0.00256239698892566,
+    "E1_null_median": 0.13040991145893624,
+    "E1_null_sd": 0.13920908830360834,
+    "E1_null_min": -0.4531668911721981,
+    "E1_percentile": 18.7,
+    "E1_z": -0.9110271502916035,
+    "E2_real": -0.11284584729866776,
+    "E2_null_median": 0.18901404214571293,
+    "E2_percentile": 12.8,
+    "E2_z": -0.49305885894576346
+   },
+   "n50": {
+    "E1_real": -0.00256239698892566,
+    "E1_null_median": 0.1986163768553204,
+    "E1_null_sd": 0.13232798782787322,
+    "E1_null_min": -0.3248075382839109,
+    "E1_percentile": 6.2,
+    "E1_z": -1.5271268185057847,
+    "E2_real": -0.11284584729866776,
+    "E2_null_median": 0.17764613962706988,
+    "E2_percentile": 8.6,
+    "E2_z": -1.1506899199058676
+   }
+  }
+ },
+ "R3_invariance": {
+  "theorem": "每樣本一個尺寸因子只讓所有基因的 lfc 同加一個常數；各集合的 mean(w) 相同，故百分位精確不變（修訂 11）",
+  "A": {
+   "R1_percentile": 0.8,
+   "no_library_percentile": 0.8,
+   "median_of_ratios_percentile": 0.8,
+   "median_of_ratios_size_factors": {
+    "T": 21.118712081942878,
+    "N": 0.04735137238103788
+   },
+   "raw_stat_no_library": 6.356562216406663,
+   "raw_stat_median_of_ratios": -0.39761677655542965,
+   "n_genes_both_positive": 9355,
+   "pass": true
+  },
+  "B": {
+   "R1_percentile": 18.7,
+   "no_library_percentile": 18.7,
+   "median_of_ratios_percentile": 18.7,
+   "median_of_ratios_size_factors": {
+    "T": 3.3166247903554003,
+    "N": 0.30151134457776363
+   },
+   "raw_stat_no_library": 2.553570309715034,
+   "raw_stat_median_of_ratios": -0.10134232784382195,
+   "n_genes_both_positive": 21551,
+   "pass": true
+  },
+  "pass": true
+ },
+ "G3_power": {
+  "requirement": "植入後 NULL0000 的百分位 < 1，且未植入時 ≥ 1",
+  "plant": 0.7,
+  "A": {
+   "unplanted_stat": 0.39407677917061007,
+   "unplanted_percentile": 98.8988988988989,
+   "planted_stat": -0.0016204584685459143,
+   "planted_percentile": 60.36036036036037,
+   "delta_stat": -0.395697237639156,
+   "pass": false
+  },
+  "B": {
+   "unplanted_stat": 0.07167415074311481,
+   "unplanted_percentile": 34.53453453453454,
+   "planted_stat": -0.3142762731745808,
+   "planted_percentile": 0.20020020020020018,
+   "delta_stat": -0.38595042391769563,
+   "pass": true
+  },
+  "pass": false
+ },
+ "verdict": "VOID_no_power"
+}
