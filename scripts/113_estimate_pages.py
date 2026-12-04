@@ -23,7 +23,10 @@ import re
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TPL = os.path.join(BASE, "docs", "report_template.html")
+# 預設是交件版樣板；主線版（docs/report_mainline_template.html）用環境變數指過來，
+# 所以同一套估算規則兩份樣板共用，不複製一份出去。
+TPL = os.environ.get("REPORT_TEMPLATE") or os.path.join(
+    BASE, "docs", "report_template.html")
 
 MM_PER_PT = 25.4 / 72.0
 PAGE_H_MM = 297.0

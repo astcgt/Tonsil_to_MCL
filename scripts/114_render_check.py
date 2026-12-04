@@ -30,7 +30,7 @@ import tempfile
 
 BASE = pathlib.Path("/raid/jupyter-alz.ee09/Tonsil_to_MCL")
 RENDER_ENV = BASE / "env" / "render"
-TARGETS = ("REPORT_assignment.html", "REPORT_assignment.zh.html")
+DEFAULT_TARGETS = ("REPORT_assignment.html", "REPORT_assignment.zh.html")
 WANT_PAGES = 5
 A4_PT = (595, 842)          # 595.28 × 841.89，容許 1 pt 誤差
 TOL_PT = 2.0
@@ -39,7 +39,9 @@ TOL_PT = 2.0
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--keep", help="把 PDF 留在這個目錄")
+    ap.add_argument("files", nargs="*", help="要檢查的 HTML（預設為交件版兩份）")
     a = ap.parse_args()
+    targets = tuple(a.files) if a.files else DEFAULT_TARGETS
 
     # 這兩個環境變數不設就起不來，所以在程式裡確認而不是靠呼叫者記得
     os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(RENDER_ENV / "browsers"))
@@ -56,7 +58,7 @@ def main():
     with sync_playwright() as pw:
         br = pw.chromium.launch()
         pg = br.new_page()
-        for f in TARGETS:
+        for f in targets:
             src = BASE / f
             if not src.exists():
                 bad.append("%s 不存在" % f)

@@ -71,7 +71,10 @@ import re
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TPL = os.path.join(BASE, "docs", "report_template.html")
+# 預設是交件版樣板；主線版樣板用環境變數 REPORT_TEMPLATE 指過來，
+# 規則一份、兩份樣板共用（複製規則就會開始分歧）。
+TPL = os.environ.get("REPORT_TEMPLATE") or os.path.join(
+    BASE, "docs", "report_template.html")
 REPORT = os.path.join(BASE, "REPORT_v3.md")
 CLASSES = ("撤回", "否決", "陷阱", "維持", "無檢定力")
 
