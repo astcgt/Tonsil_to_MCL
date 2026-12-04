@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIGS = os.path.join(BASE, "results", "figs")
-TPL = os.path.join(BASE, "docs", "report_template.html")
+TPL = os.path.join(BASE, "docs", "report_mainline_template.html")
 REPORT = os.path.join(BASE, "REPORT_v3.md")
 
 # Every row of section 6 carries one of these verdict classes. The counts the
@@ -426,22 +426,20 @@ def check_claim_provenance():
 
 
 def main():
-    tpl = open(TPL).read()
+    """只跑閘門，不建報告（2026-12-05 起）。
+
+    建報告的是 `117_build_mainline.py`，輸出 `FINAL_REPORT.html`／`.zh.html`。
+    這支過去還會建一份舊的 `REPORT_assignment*.html`；作業規格要求的是**一份**
+    五頁報告，兩份並存只會讓讀的人不知道哪份算，所以舊的已經移除。
+    閘門全部留在這裡，由 117 當函式庫呼叫 —— 規則一份，不複製。
+    """
+    open(TPL).read()          # 樣板不在就當場失敗，而不是等到 117 才發現
     check_no_traces()
     check_conclusion_audits()
     check_claim_provenance()
     total, tally = count_verdicts()
     check_quoted(total, tally)
     check_story_count()
-    subs = [("N_ENTRIES_WORD", spell(total)), ("N_ENTRIES", str(total))]
-    subs += [(CLASS_TOKEN[k], str(tally[k])) for k in CLASSES]
-    for token, value in subs:
-        tpl, k = re.subn(r"\{\{%s\}\}" % token, value, tpl)
-        if not k:
-            sys.exit("the template no longer carries {{%s}}; put it back or drop this "
-                     "substitution" % token)
-    for lang in BUILDS:
-        build(tpl, lang)
     print("test record: %d entries in REPORT_v3.md section 6 (%s); README and the "
           "model card agree on the total"
           % (total, "、".join("%s %d" % (k, tally[k]) for k in CLASSES)))

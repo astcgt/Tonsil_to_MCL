@@ -43,7 +43,7 @@ import tempfile
 
 BASE = pathlib.Path("/raid/jupyter-alz.ee09/Tonsil_to_MCL")
 RENDER_ENV = BASE / "env" / "render"
-DEFAULT_TARGETS = ("REPORT_assignment.html", "REPORT_assignment.zh.html")
+DEFAULT_TARGETS = ("FINAL_REPORT.html", "FINAL_REPORT.zh.html")
 WANT_PAGES = 5
 A4_PT = (595, 842)          # 595.28 × 841.89，容許 1 pt 誤差
 TOL_PT = 2.0

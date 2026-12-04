@@ -1,0 +1,36 @@
+# Pinned to the versions this project's own analysis environment runs
+# (env/tonsilmcl for analysis, env/render for the page check), so a Codespace
+# built from .devcontainer/devcontainer.json runs the same code as the results
+# in results/ were produced with.
+#
+# What these packages are enough for:
+#   - rebuilding FINAL_REPORT.html from the result files (needs no package at
+#     all: scripts 112/113/115/116/117/313/336 import only the standard library)
+#   - redrawing every figure in the report (103_figures.py needs numpy)
+#   - the five-page check with a real browser (114_render_check.py: playwright,
+#     pypdf; playwright also needs `playwright install chromium`)
+#   - running notebooks/compile_report.ipynb
+#
+# What they are NOT enough for, stated so nobody is misled: the upstream steps
+# that produced results/ used a GPU, scvi-tools, an AlphaGenome API key, and
+# AlphaFold 3 / Boltz-2 / Chai-1 weights. Those do not run in a Codespace and
+# are not listed here. The report is reproducible from results/; the result
+# files themselves are not reproducible without that hardware.
+
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.15.3
+matplotlib==3.9.1
+seaborn==0.13.2
+statsmodels==0.15.0
+scikit-learn==1.9.1
+
+# the five-page check
+playwright==1.65.2
+pypdf==7.2.0
+
+# the notebook. Left unpinned on purpose: this project's analysis environment
+# has no Jupyter installed, so there is no version here that was actually used,
+# and a pin invented out of nothing would be a false claim of reproducibility.
+ipykernel
+jupyterlab

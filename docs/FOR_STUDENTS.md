@@ -3,7 +3,7 @@
 這份研究在做什麼、發現了什麼、哪些地方我們自己推翻過。
 不需要生物或統計背景，遇到的新名詞都會在出現的地方解釋一次。
 
-長版在 `REPORT_v3.md`，五頁的正式版在 `REPORT_assignment.html`（中英雙語）。
+長版在 `REPORT_v3.md`，五頁的正式版在 `FINAL_REPORT.html`（英文）與 `FINAL_REPORT.zh.html`（中文）。
 這一份只負責把事情講清楚，所有數字都跟那兩份一致。
 
 ---

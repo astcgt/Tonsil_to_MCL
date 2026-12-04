@@ -66,8 +66,10 @@ CHECKS = [
      None, "R1–R6 的合成案例與兩次事故重演"),
     ("115 交件版出處對帳", [PY, "-I", "scripts/115_claim_provenance.py", "--check"],
      None, "交件版每個帶數字的主張都指得出未被推翻的出處"),
-    ("112 建置與計數閘門", [PY, "-I", "scripts/112_build_report.py"],
+    ("112 計數與引用閘門", [PY, "-I", "scripts/112_build_report.py"],
      None, "判定計數、各文件引用、無 AI 痕跡、呼叫 313 與 115"),
+    ("117 建置繳交報告", [PY, "-I", "scripts/117_build_mainline.py"],
+     None, "FINAL_REPORT.html／.zh.html 建得出來，六張圖與 GIF 都在"),
     ("113 頁數估算", [PY, "-I", "scripts/113_estimate_pages.py"],
      None, "每語言五頁 A4（估算器）"),
     ("114 真實渲染頁數", [RENDER_PY, "-I", "scripts/114_render_check.py"],
@@ -90,17 +92,17 @@ CHECKS = [
      "rc × 完成檢查的四種組合，含「看起來像判定、其實是崩潰」那一種"),
 ]
 
-SLOW = {"114 真實渲染頁數", "112 建置與計數閘門", "336 motif 群稽核重跑"}
+SLOW = {"114 真實渲染頁數", "112 計數與引用閘門", "117 建置繳交報告", "336 motif 群稽核重跑"}
 
 
 def rebuild_is_deterministic():
     """同樣的輸入重建兩次，輸出要逐位元相同。"""
-    outs = ["REPORT_assignment.html", "REPORT_assignment.zh.html"]
+    outs = ["FINAL_REPORT.html", "FINAL_REPORT.zh.html"]
     before = {}
     for f in outs:
         with open(os.path.join(BASE, f), "rb") as fh:
             before[f] = fh.read()
-    rc, out, _ = run([PY, "-I", "scripts/112_build_report.py"])
+    rc, out, _ = run([PY, "-I", "scripts/117_build_mainline.py"])
     if rc:
         return False, "重建失敗：%s" % last(out)
     diff = []
@@ -128,7 +130,7 @@ def main():
     if not quick:
         ok, msg = rebuild_is_deterministic()
         fails += 0 if ok else 1
-        rows.append(("過" if ok else "不通過", "112 重建可重現性", msg,
+        rows.append(("過" if ok else "不通過", "117 重建可重現性", msg,
                      "同輸入重建兩次，輸出逐位元相同"))
     w = max(len(r[1]) for r in rows)
     print("=" * 100)
