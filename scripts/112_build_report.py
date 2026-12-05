@@ -72,8 +72,10 @@ QUOTED = [
     ("docs/CONTROL_IS_THE_EXPERIMENT.md",
      r"traps, \d+ upheld, (\d+) without power", "無檢定力"),
     # 白話版也引用了計數，一樣閘住（新增 2026-11-29）
-    ("docs/PLAIN_LANGUAGE.md", r"目前 (\d+) 條", "total"),
-    ("docs/PLAIN_LANGUAGE.md", r"其中 (\d+) 條是自己撤回", "撤回"),
+    ("docs/PLAIN_LANGUAGE.zh.md", r"目前 (\d+) 條", "total"),
+    ("docs/PLAIN_LANGUAGE.zh.md", r"其中 (\d+) 條是自己撤回", "撤回"),
+    ("docs/PLAIN_LANGUAGE.md", r"row-by-row record \((\d+) rows today", "total"),
+    ("docs/PLAIN_LANGUAGE.md", r"rows today, of which (\d+) are conclusions retracted", "撤回"),
     # 國中生版也引用了計數（新增 2026-12-02）。它是最可能被單獨讀到的一份，
     # 所以反而最不能脫節。
     ("docs/FOR_STUDENTS.zh.md", r"逐列記下 (\d+) 項檢定", "total"),
@@ -355,30 +357,47 @@ CN_NUM = {"十": 10, "十一": 11, "十二": 12, "十三": 13, "十四": 14, "�
           "二十一": 21, "二十二": 22, "二十三": 23, "二十四": 24, "二十五": 25}
 
 
+EN_NUM = {"ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+          "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+          "nineteen": 19, "twenty": 20, "twenty-one": 21, "twenty-two": 22,
+          "twenty-three": 23, "twenty-four": 24, "twenty-five": 25}
+
+# 2026-12-05：白話版拆成兩份（原名＝英文、.zh.md＝中文），所以兩份都要對帳。
+STORY_DOCS = [
+    ("docs/PLAIN_LANGUAGE.zh.md", r"^## 故事", CN_NUM,
+     [(r"^# 白話版：(\S+?)個故事", "標題"),
+      (r"它由\*\*(\S+?)個互相獨立的故事\*\*組成", "導言"),
+      (r"## 第二部這(\S+?)個故事的共同點", "收尾")]),
+    ("docs/PLAIN_LANGUAGE.md", r"^## Story ", EN_NUM,
+     [(r"^# In plain language: ([a-z-]+) stories", "標題"),
+      (r"It consists of \*\*([a-z-]+) independent stories\*\*", "導言"),
+      (r"## What the ([a-z-]+) stories of part two have in common", "收尾")]),
+]
+
+
 def check_story_count():
-    """白話版宣稱的故事數，必須等於實際的 `## 故事` 標題數。"""
-    rel = "docs/PLAIN_LANGUAGE.md"
-    path = os.path.join(BASE, rel)
-    if not os.path.exists(path):
-        return
-    with open(path, encoding="utf-8") as fh:
-        txt = fh.read()
-    n = len(re.findall(r"^## 故事", txt, re.M))
+    """白話版宣稱的故事數，必須等於實際的故事標題數（兩種語言各自對帳）。"""
     bad = []
-    for pat, what in [(r"^# 白話版：(\S+?)個故事", "標題"),
-                      (r"它由\*\*(\S+?)個互相獨立的故事\*\*組成", "導言"),
-                      (r"## 第二部這(\S+?)個故事的共同點", "收尾")]:
-        m = re.search(pat, txt, re.M)
-        if not m:
-            bad.append("%s：%s 那句被改寫了，閘門失效，請同時更新 112 的樣式" % (rel, what))
+    for rel, story_pat, numtab, claims in STORY_DOCS:
+        path = os.path.join(BASE, rel)
+        if not os.path.exists(path):
             continue
-        said = CN_NUM.get(m.group(1))
-        if said is None:
-            bad.append("%s：%s 寫的 %r 不在中文數字表裡" % (rel, what, m.group(1)))
-            continue
-        want = n if what != "收尾" else n - 4      # 第二部不含第一部那四條研究線
-        if said != want:
-            bad.append("%s：%s 說 %d 個，實際 %d 個" % (rel, what, said, want))
+        with open(path, encoding="utf-8") as fh:
+            txt = fh.read()
+        n = len(re.findall(story_pat, txt, re.M))
+        for pat, what in claims:
+            m = re.search(pat, txt, re.M)
+            if not m:
+                bad.append("%s：%s 那句被改寫了，閘門失效，請同時更新 112 的樣式"
+                           % (rel, what))
+                continue
+            said = numtab.get(m.group(1))
+            if said is None:
+                bad.append("%s：%s 寫的 %r 不在數字表裡" % (rel, what, m.group(1)))
+                continue
+            want = n if what != "收尾" else n - 4   # 第二部不含第一部那四條研究線
+            if said != want:
+                bad.append("%s：%s 說 %d 個，實際 %d 個" % (rel, what, said, want))
     if bad:
         sys.exit("白話版的故事數不同步：\n  %s" % "\n  ".join(bad))
 

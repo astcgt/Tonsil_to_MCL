@@ -1,2422 +1,2764 @@
-# 白話版：二十四個故事
+> **繁體中文版：[PLAIN_LANGUAGE.zh.md](PLAIN_LANGUAGE.zh.md)**
 
-> **這份文件是給沒有生物或統計背景的讀者寫的（國中程度）。**
+# In plain language: twenty-four stories
+
+> **This document is written for a reader with no background in biology or statistics
+> (about the level of a 14-year-old).**
 >
-> 它由**二十四個互相獨立的故事**組成，每一個都可以單獨讀，不需要先看前面的。
+> It consists of **twenty-four independent stories**. Each can be read on its own; none
+> requires the ones before it.
 >
-> - **第一部（故事一～四）**是四條研究線，每一條有自己的開頭、困難、做法、結果和結局。
-> - **第二部（故事五～二十三）**是我們撞牆和犯錯的故事。這些故事是這個專案真正的主要產出。
+> - **Part one (stories 1–4)** is the four research lines, each with its own beginning,
+>   difficulty, method, result and ending.
+> - **Part two (stories 5–23)** is the story of hitting walls and making mistakes. Those
+>   stories are this project's real main output.
 >
-> 所有數字都來自 `REPORT_v3.md` 第六節那張逐列紀錄表，沒有一個是估的。
-> 技術細節在 `REPORT_v3.md`，方法學的完整論證在 `docs/CONTROL_IS_THE_EXPERIMENT.md`。
+> Every number comes from the row-by-row record in section 6 of `REPORT_v3.md`; not one is
+> an estimate.
+> The technical detail is in `REPORT_v3.md`, and the full methodological argument is in
+> `docs/CONTROL_IS_THE_EXPERIMENT.md`.
 
 ---
 
-## 共同的起點（一頁，讀哪個故事都用得上）
+## The common starting point (one page, useful for any of the stories)
 
-這個專案研究的是**被套細胞淋巴瘤（MCL）**，一種血液癌症。
+This project studies **mantle cell lymphoma (MCL)**, a cancer of the blood.
 
-癌症研究有一個常見問題：你拿腫瘤細胞和正常細胞比，會發現**幾千個**基因不一樣。
-但其中大部分差異不是癌症造成的，而是因為**兩邊本來就處在不同的成長階段**。
+Cancer research has a familiar problem: compare tumour cells with normal cells and you find
+**thousands** of genes that differ. But most of those differences are not caused by the
+cancer; they are there because **the two sides were at different stages of growth to begin
+with**.
 
-這就像拿一個國中生和一個嬰兒比，你會發現幾千個差異 ——
-但那些差異大多是「年齡」，不是「疾病」。
+It is like comparing a teenager with a baby. You will find thousands of differences, and
+most of them are age, not disease.
 
-所以這個專案的出發點是：
-**不要和「正常細胞」比，要和「處在同一個成長階段的正常細胞」比。**
-把發育造成的部分扣掉，剩下的才是癌症真正動到的東西。
+So this project starts from a different place:
+**do not compare against "normal cells", compare against normal cells at the same stage of
+growth.** Subtract the part that development explains, and what remains is what the cancer
+actually changed.
 
-這個想法沒有錯。**問題出在「扣掉」這個動作本身，以及那個被拿來比的對照組。**
+The idea is not wrong. **The problem is in the act of subtracting, and in the control group
+being subtracted.**
 
-接下來的十四個故事，大半都是從這一點長出來的。
+Most of the stories that follow grew out of that one point.
 
 ---
 
-# 第一部：四條研究線
+# Part one: the four research lines
 
-## 故事一：標準化步驟會製造假的差異
+## Story 1: the normalisation step manufactures differences that are not there
 
-> **一句話**：幾乎每篇單細胞論文都會做的一個標準化步驟，會製造出假的差異 ——
-> 而它製造出來的東西，剛好長得像「腫瘤在加強製造蛋白質」。
+> **In one sentence**: a normalisation step that almost every single-cell paper performs
+> manufactures differences — and what it manufactures happens to look exactly like
+> "the tumour is making more protein".
 
-### 這條線怎麼開始的
+### How this line started
 
-這條線不是計畫出來的。
+This line was not planned.
 
-我們原本只想確認一件小事：腫瘤和正常細胞比完之後，
-那些**理論上不該變**的「家務基因」（細胞的基本零件，兩群之間不該有系統性差異）
-有沒有保持不變。
+We only wanted to confirm something small: after tumour and normal cells had been compared,
+had the **housekeeping genes** — the basic parts of a cell, which should show no systematic
+difference between the two groups — stayed put?
 
-十個全部偏高，**方向完全一致**。
+All ten were shifted upwards, **every one in the same direction**.
 
-追查那個偏移，花掉了這個專案後半段大部分的時間，也長出了四條線裡最長的一條。
+Chasing that offset consumed most of the second half of this project and grew into the
+longest of the four lines.
 
-#### 研究背景
+#### Background
 
-**先講這個領域在做什麼。**
+**First, what this field does.**
 
-十幾年前，要研究一塊組織裡的基因活性，只能把整塊組織打成糊、一次量平均值。
-那就像想知道一間教室裡每個人的身高，卻只能量到全班平均 ——
-你永遠看不出班上有兩群人。
+A dozen years ago, studying gene activity in a piece of tissue meant grinding the whole
+piece up and measuring one average. That is like wanting to know everybody's height in a
+classroom and only being able to measure the class average — you can never see that the
+class contains two groups.
 
-現在的技術叫**單細胞定序**。做法大致是：
+Today's technique is **single-cell sequencing**. Roughly:
 
-1. 把組織打散成單獨的細胞
-2. 讓每顆細胞各自掉進一顆油包水的小液滴裡，液滴裡有一組**專屬的條碼**
-3. 把那顆細胞的 RNA 抓出來、貼上條碼、一起拿去定序
-4. 最後靠條碼把資料分回每顆細胞
+1. break the tissue into individual cells
+2. let each cell fall into its own droplet of water in oil, each droplet carrying its own
+   **barcode**
+3. pull the RNA out of that cell, attach the barcode, and sequence everything together
+4. use the barcodes to sort the data back into individual cells
 
-得到的結果是一張**巨大的表格**：每一列是一顆細胞，每一欄是一個基因，
-格子裡的數字是「這顆細胞裡抓到幾個這個基因的 RNA 分子」。
-一次實驗可以有幾萬顆細胞、兩萬個基因。
+The result is a **very large table**: one row per cell, one column per gene, and the number
+in a cell of the table is how many RNA molecules of that gene were caught in that cell. One
+experiment can hold tens of thousands of cells and twenty thousand genes.
 
-**關鍵問題來了**：每顆細胞被抓到的總量差非常多。
-有的細胞抓到一萬多個分子，有的只抓到兩千個。
-原因很物理 —— 液滴的抓取效率有波動、細胞大小不同、定序量分配不均。
+**And here is the key problem**: the total caught per cell varies enormously. Some cells
+yield more than ten thousand molecules, others only two thousand. The reasons are physical —
+droplet capture efficiency fluctuates, cells differ in size, sequencing depth is spread
+unevenly.
 
-所以你**不能直接比**。如果 A 細胞總共抓到 10,000 個分子、裡面某個基因有 50 個；
-B 細胞總共抓到 2,000 個、同一個基因有 10 個 —— 看起來 A 比較高，
-但兩者的**比例完全一樣**（0.5%）。
+So you **cannot compare directly**. If cell A yields 10,000 molecules of which 50 are some
+gene, and cell B yields 2,000 of which 10 are the same gene, A looks higher — but **the
+proportions are identical** (0.5%).
 
-於是幾乎所有人都做同一件事，叫**標準化**：
+So almost everybody does the same thing, called **normalisation**:
 
-- 先把每顆細胞縮放成同一個總量（通常是一萬）
-- 再取對數（因為基因活性的差距可以到幾千倍，取對數之後才看得出中間的變化）
+- first scale every cell to the same total (usually ten thousand)
+- then take the logarithm (gene activity can differ by thousands of times, and only after a
+  log can the changes in between be seen)
 
-這兩步寫在教科書裡，也寫在最常用的兩套分析軟體的預設流程裡。
-之後的每一個分析都建立在這張標準化過的表上。
+Both steps are in the textbooks, and in the default pipeline of the two most-used analysis
+packages. Every later analysis is built on that normalised table.
 
-**標準化之後大家做什麼**：把兩群細胞（例如腫瘤 vs 正常）的平均相減，
-差最大的前 200 個基因列成一份「標記基因清單」，
-然後根據那份清單講故事 ——「這群細胞在加強做某件事」。
-這份清單是這個領域**最常被引用的產出**。
+**What everybody does after normalising**: subtract the mean of one group of cells from
+another (tumour against normal, say), take the 200 genes that differ most as a **marker gene
+list**, and tell a story from that list — "this group of cells is doing more of X". That
+list is **the most quoted output in the field**.
 
-#### 困難
+#### The difficulty
 
-**困難的核心是：標準化沒有把問題解決乾淨，而它留下的殘餘長得很像生物學。**
+**The core of the difficulty is that normalisation does not clean the problem up, and the
+residue it leaves looks like biology.**
 
-把每顆細胞除以它自己的總量，確實把「抓到多少分子」這件事抹平了。
-但它**沒有**抹平另一件事：**每顆細胞被抓到幾種「不同」的基因**。
+Dividing each cell by its own total really does flatten out "how many molecules were
+caught". But it does **not** flatten another thing: **how many *different* genes were
+detected in that cell**.
 
-這兩件事不一樣。想像兩個購物袋都剛好 1 公斤：
-一個裝了 20 種東西，另一個裝了 60 種。重量一樣，內容的「鋪開程度」不一樣。
+Those are not the same. Picture two shopping bags that both weigh exactly one kilogram: one
+holds 20 kinds of thing, the other holds 60. The weight is the same; how far the contents
+are spread out is not.
 
-而被比較的兩群細胞，通常在這件事上就是不一樣的。
-在我們的資料裡，腫瘤細胞抓到的分子數是正常細胞的 **1.456 倍**
-（19 個樣本全部同方向，範圍 1.09 到 2.56 倍）。
+And the two groups of cells being compared usually differ in exactly that. In our data the
+tumour cells yield **1.456×** as many molecules as the normal cells (all 19 samples in the
+same direction, ranging from 1.09 to 2.56×).
 
-**這個差異在哪個層級？不是機器、不是批次、不是組織 —— 是細胞本身。**
+**At what level does that difference sit? Not the machine, not the batch, not the tissue —
+the cell itself.**
 
-這一點很重要，所以要講清楚：我們比較的兩群細胞來自**同一個病人、同一次實驗、
-同一管試劑、同一次定序**。它們只差在「這顆細胞是腫瘤還是正常」。
+This matters, so it needs saying plainly: the two groups of cells we compare come from **the
+same patient, the same experiment, the same tube of reagent, the same sequencing run**. They
+differ only in whether the cell is tumour or normal.
 
-所以這個差異**不能用批次效應解釋** —— 根本沒有不同的批次。
+So the difference **cannot be explained as a batch effect** — there are no different
+batches.
 
-**而且最直覺的那個解釋已經被排除了**：如果問題只是「腫瘤細胞被讀到比較多」，
-那把每顆細胞的讀取量**降抽樣到完全一樣**就該解決。
-我們做了，**偏移幾乎沒動**（剩下 86%–111%）。
+**And the most intuitive explanation has already been ruled out**: if the problem were only
+"tumour cells are read more deeply", then **downsampling every cell to exactly the same
+read count** should fix it. We did that, and **the offset barely moved** (86%–111% of it
+remained).
 
-所以真正造成偏移的，是**在讀取量相同的條件下仍然不同的那個東西** ——
-也就是「這顆細胞被偵測到幾種**不同**的基因」。
-（至於那個量背後是生物還是技術，見故事十 —— 我猜錯三次，現在的誠實狀態是不知道。）
+So what really causes the offset is **the thing that still differs when the read count is
+equal** — that is, how many *different* genes are detected in the cell.
+(Whether that quantity is biology or technology, see story 10 — I guessed wrong three times,
+and the honest position now is that I do not know.)
 
-**公開資料那 40 個資料集的層級不一樣，要分開講**：
-那裡的「疾病 vs 正常」通常來自**不同的人**，所以可能混進捐贈者和批次的差異。
-但它們仍然在**同一個研究、同一套流程**裡 ——
-不是不同實驗室、不同平台的比較。
+**The 40 public datasets sit at a different level and have to be described separately**:
+there "disease against normal" usually comes from **different people**, so donor and batch
+differences can mix in. But they are still inside **one study with one pipeline** — not a
+comparison across laboratories or platforms.
 
-**於是標準化之後，殘餘的偏移會跟著基因本身的活性高低而變。**
-我們把 10,466 個基因按活性高低分成十組：
+**So after normalisation the residual offset varies with how active the gene itself is.**
+We split 10,466 genes into ten groups by activity:
 
-| 基因活性分組 | 偏移量 |
+| Gene activity group | Offset |
 |---|---|
-| 最低的一組 | +0.0058 |
-| ↓（十組一路遞增，沒有例外） | ↓ |
-| 最高的一組 | **+0.0851** |
+| Lowest group | +0.0058 |
+| ↓ (rising through all ten groups, no exception) | ↓ |
+| Highest group | **+0.0851** |
 
-從頭到尾 **14.7 倍的梯度**。而「把同一群細胞隨機切兩半」的對照，
-在同一張表上是**平的**（+0.0002 到 +0.0015）。
+A **14.7× gradient** from end to end. And the control of "split the same group of cells in
+half at random" is **flat** on the same table (+0.0002 to +0.0015).
 
-**為什麼這個困難特別難處理**，有三個理由：
+**Why this difficulty is particularly hard**, for three reasons:
 
-1. **修不掉。** 常見的修法都是「乘一個數字」或「減一個數字」。
-   但這個偏移不是一個固定倍數，它是一個**梯度**。
-   乘一個數字只會讓整條斜線上下平移，斜度不變。
-2. **它的方向剛好和合理的生物學一致。** 腫瘤細胞確實比較活躍、確實在拚命製造蛋白質。
-   所以當你看到「製造蛋白質的機器零件變多了」，那**聽起來就是答案**。
-3. **每個基因的偏移都很小**（對數單位 0.01 到 0.5），
-   單看任何一個基因都不會覺得奇怪。要看到它，必須同時看一萬個基因的**樣式**。
+1. **It cannot be patched out.** The usual repairs multiply by a number or subtract a
+   number. But this offset is not a fixed multiple; it is a **gradient**. Multiplying by a
+   number only shifts the whole sloped line up or down; the slope stays.
+2. **Its direction agrees with plausible biology.** Tumour cells really are more active and
+   really are making protein hard. So when you see "more of the machinery that makes
+   protein", **it sounds like the answer**.
+3. **The offset per gene is tiny** (0.01 to 0.5 log units), so no single gene looks odd. To
+   see it you have to look at the **pattern** across ten thousand genes at once.
 
-我自己試了三種修法，**三次全部失敗**：
+I tried three repairs myself, and **all three failed**:
 
-| 修法 | 想法 | 結果 |
+| Repair | The idea | Result |
 |---|---|---|
-| 把每顆細胞的讀取量**降到完全一樣** | 既然是讀取深度造成的，那就讓深度一致 | 偏移幾乎沒動（剩下 86%–111%）|
-| 「腫瘤細胞的活性比較集中在少數基因上」 | 用組成性來解釋 | **方向相反**，19 個樣本只有 4 個符合 |
-| 用高活性基因當基準去校正 | 拿一組基因當尺，其他基因對它校正 | 在保留的驗證資料上**正負號裂開**，一半變正一半變負 |
+| Downsample every cell to **exactly the same** read count | If depth causes it, make the depth equal | The offset barely moved (86%–111% remained) |
+| "Tumour activity is concentrated in fewer genes" | Explain it compositionally | **The direction is opposite**; only 4 of 19 samples fit |
+| Calibrate against highly active genes | Use a set of genes as a ruler and correct the rest against it | On held-out validation data **the sign splits**, half positive and half negative |
 
-#### 方法
+#### Method
 
-**重點完全不在算得更複雜，在於設計對照。** 這條線用了四樣東西：
+**The point is not to compute something more complicated; it is to design the controls.**
+This line used four things:
 
-**（一）先寫下規則，再看數字。**
-每一步都先寫一份文件，講明要檢定什麼、門檻是多少、我**事先猜**結果會是什麼，
-然後把那份文件存進版本紀錄（commit），之後改不了。
-數字出來之後，判定只能照那份文件走。這個專案累積了十幾份這種文件。
+**(1) Write the rules down before looking at the numbers.**
+Every step begins with a document that states what is to be tested, what the threshold is,
+and what I **predict** the result will be, and that document goes into version control
+(a commit) where it cannot be changed. Once the numbers arrive, the verdict can only follow
+that document. This project accumulated more than a dozen of them.
 
-這件事的作用不是形式。它讓「我本來就覺得會這樣」變成一個**可以計分的預測**，
-而我的計分結果很難看 —— 那也是這份文件第三章的內容。
+This is not a formality. It turns "I thought so all along" into **a prediction that can be
+scored**, and my score is bad — which is what part three of this document is about.
 
-**（二）造一個「本來就沒有差異」的對照。**
-把同一群細胞隨機切成兩半，跑完全一樣的流程。
-這兩半在構造上沒有任何真實差異，所以**任何在這裡出現的訊號都是流程造的**。
+**(2) Build a control that has no difference in it by construction.**
+Split one group of cells in half at random and run exactly the same pipeline. The two halves
+have no real difference between them, so **any signal that appears there was made by the
+pipeline**.
 
-這個對照救了這條線好幾次，也作廢了好幾支分析。
+That control saved this line several times, and voided several analyses.
 
-**（三）宣告集／保留集分開。**
-用 20 個公開資料集訂門檻，再到**另外 20 個**（疾病完全不重疊）上檢定。
-最後那一題（「這會不會改變別人實際在用的產出」）又換到**再新的 26 個**，
-其中 12 個連疾病名稱都沒出現過。
+**(3) Separate a declaration set from a held-out set.**
+Set thresholds on 20 public datasets, then test on **another 20** with no overlapping
+disease. The final question ("does this change an output people actually use") moved to
+**another 26**, 12 of which had not even had their disease name used before.
 
-資料集逐個下載、用完即刪（最後那輪總共 22 GB），所以磁碟不會爆。
+Datasets were downloaded one at a time and deleted after use (22 GB in total on the last
+round), so the disk never filled up.
 
-**（四）統計量本身被迫改過一次。**
-我第一次用的指標是「那條趨勢線是不是一路遞增」。
-真實資料 20 個裡 13 個遞增 —— 看起來很強。
-**但對照組 20 個裡也有 12 個遞增。** 這個指標幾乎沒有區辨力。
+**(4) The statistic itself had to be changed once.**
+The first measure I used was "does that trend line rise all the way". In real data 13 of 20
+rose, which looks strong. **But in the control, 12 of 20 rose too.** The measure has almost
+no discriminating power.
 
-修法是**把對照放進統計量的定義裡**：
-改成「真實的偏移幅度 ÷ 對照的偏移幅度」。
-這樣一來，如果偏移是流程造的，分子分母會一起變大，比值自然接近 1。
+The repair was **to put the control inside the definition of the statistic**: use "the real
+offset amplitude ÷ the control's offset amplitude". Then, if the offset is made by the
+pipeline, numerator and denominator grow together and the ratio sits near 1.
 
-#### 結果
+#### Results
 
-**（一）這個偏移是普遍的。**
-在 20 個完全沒看過的資料集上，**17 個**的比值大於 5，中位數是 **17.9 倍**。
-最高的是牙周病的 248.9 倍，最低的主動脈瘤和克隆氏症只有 0.6 倍 ——
-**多數，但不是全部。**
+**(1) The offset is general.**
+On 20 datasets never seen before, **17** have a ratio above 5, with a median of **17.9×**.
+The highest is periodontal disease at 248.9×; the lowest, aortic aneurysm and Crohn's
+disease, are 0.6× — **most, but not all.**
 
-**（二）它的典型大小幾乎不需要生物學就能解釋。**
-用一條**完全沒有生物差異**的曲線（只靠「每顆細胞被抓到幾種基因」這個純技術的量）
-去預測偏移，能解釋典型幅度的 **96.7%**，而剩下的殘差沒有系統性偏向
-（正負各半，符號檢定 p = 0.824）。
+**(2) Its typical size needs almost no biology to explain.**
+A curve with **no biological difference in it at all** (built only from the purely technical
+quantity "how many kinds of gene were detected per cell") predicts **96.7%** of the typical
+amplitude, and the residual has no systematic direction (half positive, half negative; sign
+test p = 0.824).
 
-**但這條曲線預測不了「某一個特定資料集」的偏移有多大**
-（跨資料集的相關只有 0.474，沒達到我事先訂的 0.5）。
-所以結論得分兩層：**典型大小由技術決定，個別資料集的大小還有別的因素**，
-而那個因素是生物、雜訊、還是其他技術變數，這個設計分不出來。
+**But that curve cannot predict how large the offset is in any particular dataset**
+(the across-dataset correlation is only 0.474, below the 0.5 I set in advance).
+So the conclusion has two layers: **the typical size is set by technology, and the size in a
+particular dataset has something else in it** — and whether that something is biology, noise
+or another technical variable, this design cannot say.
 
-**（三）最重要的一項：它會改變那份最常被引用的清單。**
+**(3) The most important one: it changes that most-quoted list.**
 
-在 26 個全新資料集裡，有 8 個的清單是「核糖體基因含量高」的（超過 10%）。
-核糖體是細胞製造蛋白質的機器 —— 那是每顆細胞都在忙的事，不是兩群細胞的差別。
+Among 26 brand-new datasets, 8 have a list that is rich in ribosomal genes (above 10%).
+Ribosomes are the cell's protein-making machinery — something every cell is busy with, not a
+difference between two groups.
 
-| | 核糖體基因在前 200 名裡的比例 |
+| | Share of ribosomal genes in the top 200 |
 |---|---|
-| 未校正（大家現在看到的清單） | **中位數 21%** |
-| 正確校正之後 | **0.5%** |
-| 「本來就沒有差異」的對照清單 | **3%** |
+| Uncorrected (the list people see today) | **median 21%** |
+| After the correct adjustment | **0.5%** |
+| The "no difference by construction" control list | **3%** |
 
-最後那一列是關鍵：對照清單只有 3%，所以這個現象**來自真實的比較，不是統計方法自己造的**。
+The last row is the key one: the control list is only 3%, so this phenomenon **comes from
+the real comparison, not from the statistical method itself**.
 
-幾個最乾淨的例子：慢性阻塞性肺病 **35% → 1%**、第 1 型糖尿病 **22% → 0%**、
-大腸癌 **22% → 0%**、急性移植物抗宿主病 **20% → 0.5%**。
+A few of the cleanest examples: chronic obstructive pulmonary disease **35% → 1%**, type 1
+diabetes **22% → 0%**, colorectal cancer **22% → 0%**, acute graft-versus-host disease
+**20% → 0.5%**.
 
-**（四）兩個例外照實記。**
-`blastoma`（一種胚胎性腫瘤）是唯一校正失效的：29% → 24.5%，幾乎沒降。
-`colon adenocarcinoma`（大腸腺癌）方向完全相反：真實清單 **0%**，
-而它的**對照**清單是 **25.5%**。這兩個我們沒有解釋。
+**(4) Two exceptions, recorded as measured.**
+`blastoma`, an embryonal tumour, is the only one where the correction fails: 29% → 24.5%,
+barely moved.
+`colon adenocarcinoma` runs the opposite way: the real list is **0%** while its **control**
+list is **25.5%**. We have no explanation for either.
 
-**（五）一個我寫出去又撤回的結論。**
-我一度宣稱「正確校正會讓清單裡 **97%** 的基因換人」。
-在沒看過的資料上一測 —— **對照清單也被換掉差不多的比例**（0.223 對 0.176）。
-所以那個數字大部分是統計方法在重排雜訊，不是校正在修正偏移。已撤回。
+**(5) A conclusion I published and then retracted.**
+I once claimed that correcting properly **replaces 97%** of the genes in the list.
+Tested on data I had not seen — **the control list is replaced to about the same degree**
+(0.223 against 0.176).
+So most of that number is the statistical method reshuffling noise, not a correction fixing
+an offset. Retracted.
 
-#### 對未來可能的影響
+#### What this might mean for the future
 
-**對正在做這種分析的人**：
+**For somebody running this kind of analysis**:
 
-- 做完比較之後，**順手把「同一群細胞隨機切兩半」也跑一遍**。
-  這件事很便宜（就是再跑一次相同流程），但它會告訴你你的清單裡有多少是流程造的。
-- 如果你的清單裡核糖體、轉譯相關的基因佔了一兩成，
-  **先懷疑標準化，再懷疑生物學**。
+- After the comparison, **run "split the same cells in half at random" as well**. It is
+  cheap (the same pipeline, once more), and it tells you how much of your list the pipeline
+  made.
+- If ribosomal and translation genes make up ten or twenty percent of your list, **suspect
+  the normalisation before you suspect the biology**.
 
-**對讀論文的人**：
+**For somebody reading papers**:
 
-一份被「製造蛋白質的機器零件」佔據的標記清單，
-不是「這群細胞在加強蛋白質合成」的證據，而是一個**警訊**。
+A marker list dominated by protein-making machinery is not evidence that this group of cells
+is making more protein; it is **a warning sign**.
 
-**對開發方法的人**：
+**For somebody developing methods**:
 
-任何「乘一個係數」的校正修不掉梯度。
-有效的做法是**在相同活性層內**和同層的基因比（取標準化殘差），
-而且這個做法必須用對照驗證過才算有效 —— 我第一版沒做到，就被自己的對照打掉了。
+No correction of the form "multiply by a coefficient" removes a gradient.
+What works is comparing **within a band of equal activity** against the genes in the same
+band (a standardised residual), and that approach has to be validated against a control
+before it counts — my first version was not, and my own control knocked it down.
 
-#### 一件必須先講的事：這個現象不是我們發現的
+#### Something that has to be said first: we did not discover this phenomenon
 
-**（2026-11-29 補，負責人指示查文獻才查的。）**
+**(Added 2026-11-29, after the owner told me to check the literature.)**
 
-標準化造成「與表現量相關的偏差」**早就有文獻記載**：
+That normalisation creates **an expression-dependent bias** is **already in the
+literature**:
 
-- 有研究用 **ERCC spike-in**（人工加進去、已知濃度的對照 RNA）證明
-  fold-change 的落差**完全來自取對數那一步**
-- 同一份研究報告 CP10K（也就是 Seurat／Scanpy 的預設）
-  比另一種做法多出約 **7 倍**的假陽性
-- **而最關鍵的一句**：那份研究寫「log1p(CP10K) 的主成分負載
-  主要是**高表現的免疫基因**，不是關心的生物程式」——
-  **這和我們「清單被高豐度／核糖體基因佔據」是同一個觀察**
-- **把核糖體基因從標記清單剔除，本來就是常規做法**
+- One study used **ERCC spike-ins** (control RNA added at a known concentration) to show
+  that the discrepancy in fold change **comes entirely from the log step**
+- The same study reports that CP10K, the default in Seurat and Scanpy, produces about
+  **7× more** false positives than an alternative
+- **And the key sentence**: that study writes that the principal-component loadings of
+  log1p(CP10K) are **dominated by highly expressed immune genes** rather than by the
+  biological programme of interest — **the same observation as our "the list is dominated by
+  high-abundance and ribosomal genes"**
+- **Removing ribosomal genes from a marker list is already routine practice**
 
-**而且文獻的解法和我們不一樣，我們也沒有比較過。**
-文獻提的是**換一種正規化**（log1pPF、Pearson residuals、sctransform…），
-我們提的是**事後校正清單**。
-**我們從來沒把這兩種做法放在一起比**，
-所以不能說我們的比較好，甚至不能排除它是多餘的。
+**And the literature's remedy differs from ours, and we have never compared them.**
+The literature proposes **a different normalisation** (log1pPF, Pearson residuals,
+sctransform and so on); we propose **correcting the list afterwards**.
+**We have never put the two side by side**, so we cannot say ours is better, and cannot even
+rule out that it is redundant.
 
-**那這一節還剩什麼？** 兩件：
-①那個**配對虛無對照**（真實 0.210 對虛無 0.030）把現象歸因到真實比較、而不是統計方法；
-②校正之後疾病的定義性基因仍然排第 1 名 —— 這是「校正沒有把真訊號一起洗掉」的檢查。
+**So what is left of this section?** Two things:
+(1) the **matched null control** (0.210 real against 0.030 null) attributes the phenomenon to
+the real comparison rather than to the statistical method; and
+(2) after correction the disease's defining gene still ranks first — the check that the
+correction does not wash the real signal away with the rest.
 
-這兩件是方法上的細節，不是發現。
+Both are methodological details, not discoveries.
 
-**這條線還缺什麼（也是它唯一還能升級的方向）**：
+**What this line still lacks (and the only direction in which it can be upgraded)**:
 
-我們**沒有**證明任何一篇已發表論文的結論因此改變。
-要做到那一步，需要拿某篇論文的**原始資料矩陣**和**它報告的基因清單**，
-用正確的校正重算一次，看結論還在不在。
+We have **not** shown that the conclusion of any published paper changes because of this.
+To do that one needs a paper's **raw data matrix** and **the gene list it reports**, and has
+to recompute with the correct adjustment and see whether the conclusion survives.
 
-這兩樣東西通常都是公開的。所以**困難在工作量，不在資料** ——
-這是這條線從「方法學結果」變成「對文獻的直接更正」唯一要跨的那一步。
+Both of those are usually public. So **the difficulty is the workload, not the data** — and
+that is the single step between "a methodological result" and "a direct correction to the
+literature".
 
-### 這條線的結局
+### How this line ends
 
-這條線走完了四輪（宣告集 20 個資料集 → 保留集 20 個 → 再新的 26 個），
-拿到一個通過全部守門的正向結果，也**撤回了一個我已經寫出去的結論**。
+This line ran four rounds (20 declaration datasets → 20 held out → another 26), produced a
+positive result that passed every gate, and **retracted a conclusion I had already
+published**.
 
-它是四條線裡**唯一還能再升級**的 ——
-而要跨的那一步（重算一篇已發表論文的結論）困難在**工作量**，不在資料。
+It is the only one of the four lines that **can still be upgraded** — and the step to take
+(recomputing the conclusion of a published paper) is hard in **workload**, not in data.
 
 ---
 
-## 故事二：「癌細胞身分變單一」可能是電腦看錯
+## Story 2: "the cancer cell's identity narrows" may be the computer getting it wrong
 
-> **一句話**：我們看到腫瘤的細胞身分比正常細胞窄 2.16 倍，以為抓到了癌症的一個通性。
-> 實際上抓到的是電腦模型在不確定時的壞習慣 ——
-> 而且我們用來推翻它的那個檢定，量的還不完全是同一個東西。
+> **In one sentence**: we saw the tumour's cell identity as 2.16× narrower than normal and
+> thought we had caught a general property of cancer. What we had caught was a bad habit of
+> a computer model when it is uncertain — and the test we used to overturn it does not
+> quite measure the same thing either.
 
-### 這條線怎麼開始的
+### How this line started
 
-這條線從一個看起來很漂亮的數字開始：**2.16 倍**。
+It started from a number that looked beautiful: **2.16×**.
 
-而且它和文獻上「癌細胞去分化」、「譜系可塑性」那類說法**完全吻合**。
+And it agrees **perfectly** with the literature on cancer "dedifferentiation" and "lineage
+plasticity".
 
-**正因為它太吻合**，我們決定先去 16 個其他癌種上確認，而不是直接寫出來。
-那個決定救了我們。
+**Precisely because it agreed so well**, we decided to confirm it on 16 other cancer types
+before writing it up. That decision saved us.
 
-#### 研究背景
+#### Background
 
-**先講 B 細胞是怎麼長大的。**
+**First, how a B cell grows up.**
 
-B 細胞是免疫系統裡負責製造抗體的細胞。它不是一出生就會做事，
-而是要走完一條**成熟路線**：
+A B cell is the immune cell that makes antibodies. It cannot do its job from birth; it has
+to walk a **maturation route**:
 
-1. 在骨髓裡製造出來，叫「初始 B 細胞」—— 還沒遇過任何病原
-2. 遇到病原後進入淋巴結或扁桃腺裡一個叫**生殖中心**的構造
-3. 在生殖中心裡，它會**故意讓自己的抗體基因突變**，然後接受篩選 ——
-   做出更好抗體的活下來，做不好的淘汰。這是免疫系統「學習」的方式
-4. 最後變成**記憶 B 細胞**（下次遇到同一個病原反應更快）
-   或**漿細胞**（專職大量製造抗體）
+1. it is made in the bone marrow as a "naive B cell", having met no pathogen
+2. after meeting one it enters a structure called the **germinal centre** in a lymph node
+   or a tonsil
+3. inside the germinal centre it **deliberately mutates its own antibody genes** and is
+   then selected — the ones that make a better antibody survive, the rest are discarded.
+   This is how the immune system learns
+4. finally it becomes a **memory B cell** (faster next time) or a **plasma cell** (a
+   dedicated antibody factory)
 
-所以 B 細胞有一條清楚的**發育軌跡**，而且每個階段都有可辨識的特徵。
+So a B cell has a clear **developmental trajectory**, and every stage has recognisable
+features.
 
-**這和癌症有什麼關係**：淋巴瘤被認為是從這條路線上「某一個特定階段」的細胞變來的。
-這個問題叫**起源細胞**，而且不是學術遊戲 ——
-在某些淋巴瘤裡，起源階段和預後、和該用哪種治療是相關的。
+**What this has to do with cancer**: a lymphoma is thought to arise from a cell at one
+particular stage of that route. The question is called the **cell of origin**, and it is
+not an academic game — in some lymphomas the stage of origin is related to prognosis and to
+which treatment to use.
 
-**我們要檢驗的那個說法**：癌細胞常被形容成「卡在某個階段」、「身分變得單一」、
-「去分化」、「譜系可塑性」。這類詞在文獻裡很常見。
+**The claim we set out to test**: cancer cells are often described as "stuck at a stage",
+"narrowed in identity", "dedifferentiated", "lineage-plastic". Such words are common in the
+literature.
 
-我們在自己的病人資料裡看到：腫瘤細胞佔據的身分範圍比正常細胞**窄 2.16 倍**。
-看起來正好支持那個說法。於是問：**這是癌症的通性嗎？**
+In our own patient data we saw that the range of identities the tumour cells occupy is
+**2.16× narrower** than for normal cells. That appears to support the claim exactly. So we
+asked: **is this a general property of cancer?**
 
-#### 困難
+#### The difficulty
 
-**困難的核心是：「這顆細胞處在哪個階段」這件事，細胞自己不會講，是電腦猜的。**
+**The core of the difficulty is that "which stage is this cell at" is not something the
+cell says; it is something the computer guesses.**
 
-做法叫**投影**：先準備一份已經標註好階段的正常細胞「地圖」（參考圖譜），
-再把待判定的細胞丟上這張地圖，看它落在哪一區、周圍的鄰居是什麼階段。
+The method is called **projection**: prepare a map of normal cells whose stages are already
+annotated (a reference atlas), drop the cells to be judged onto that map, and see which
+region they land in and which stages their neighbours belong to.
 
-這是一個**有誤差的模型**。而它的誤差有一個特定的樣式：
+That is **a model with error**, and its error has a particular shape:
 
-> **當模型不確定的時候，它會把細胞塞到那幾個「最中間、最常見」的階段上。**
+> **When the model is uncertain, it pushes cells onto the few most central, most common
+> stages.**
 
-而那樣做會讓**身分的多樣性下降** —— 和「變窄」長得一模一樣。
+And doing that **lowers the diversity of identities** — which looks exactly like
+"narrowing".
 
-**第二個困難是跨資料集比較。** 要問「這是不是癌症的通性」，
-就得比較不同癌種，而那意味著比較不同實驗室、不同實驗流程、
-而且**不同的標註精細度**。
+**The second difficulty is comparing across datasets.** To ask whether this is general to
+cancer you have to compare cancer types, which means comparing different laboratories,
+different protocols, and **different granularity of annotation**.
 
-我們用的 16 個資料集裡，正常細胞的標註從 **3 種到 44 種**都有。
-標註越細，模型越容易猜錯 —— 這是機械性的，和生物無關。
+Across the 16 datasets we used, the normal cells carry between **3 and 44** annotated
+types. The finer the annotation, the easier it is for the model to guess wrong — a
+mechanical fact, nothing to do with biology.
 
-**第三個困難是我們自己的指標有天花板。**
-如果一個資料集的正常細胞本來就很多樣，腫瘤就有「更少」的空間；
-本來就不多樣，就沒有空間可降。
+**The third difficulty is that our own measure has a ceiling.**
+If a dataset's normal cells are already very diverse, the tumour has room to be "less";
+if they are not diverse to begin with, there is no room to fall.
 
-#### 一個必須先講的限制：這 16 個癌種量的不是「分化路徑」
+#### A limit that has to be stated first: these 16 cancers do not measure a differentiation path
 
-**B 細胞有一條清楚的成熟路線，而且我們有連續的「發育時間」座標。**
-MCL 那個 2.16 倍就是在這條軸上量的 —— 48 個標註好的 B 細胞狀態，
-而且投影的健全性經過校驗（推算出來的發育時間和真實的相關 0.921）。
+**A B cell has a clear maturation route, and we have a continuous "developmental time"
+coordinate for it.** The 2.16× in MCL was measured on that axis — 48 annotated B-cell
+states, with the soundness of the projection validated (inferred developmental time
+correlates 0.921 with the truth).
 
-**但大部分癌種的資料集沒有這種座標。** 肺、大腸、腎臟的正常細胞有很多種類型，
-卻沒有一條公認的「發育時間軸」可以把它們排成一條線。
+**But most cancer datasets have no such coordinate.** Lung, colon and kidney have many
+types of normal cell and no agreed developmental time axis on which to line them up.
 
-所以這 16 個癌種的檢定**換了統計量**：
-改成量「這些細胞被指派到**幾種不同的正常細胞型別**」。
+So the test across those 16 cancers **changed the statistic**: it measures **how many
+different normal cell types** the cells are assigned to.
 
-這是一個**合理的通用化代理，但不是同一個測量。**
+That is **a reasonable general proxy, but it is not the same measurement.**
 
-| | MCL 的原始觀察 | 16 個癌種的檢定 |
+| | The original MCL observation | The test across 16 cancers |
 |---|---|---|
-| 量什麼 | 在**連續分化軸**上的位置範圍 | 被指派到**幾種細胞型別** |
-| 參照是誰 | 扁桃腺的正常 B 細胞（48 個狀態） | **各自組織**的正常細胞 |
+| What is measured | The range of positions on a **continuous differentiation axis** | **How many cell types** the cells are assigned to |
+| What the reference is | Normal tonsil B cells (48 states) | The normal cells of **each own tissue** |
 
-**誠實的後果**：嚴格說，「沿分化軸收窄」這個**原始形式**，
-在 MCL 以外的 15 個癌種上**並沒有被直接檢定** —— 被檢定的是它的代理。
+**The honest consequence**: strictly, the **original form** of "narrowing along a
+differentiation axis" **was never directly tested** in the 15 cancers other than MCL; what
+was tested is its proxy.
 
-（這個限制原本漏寫了，是負責人讀到這一段時問「這些是對回自己原本的正常細胞
-分化路徑嗎？應該不是用 B cell 的分化路徑吧？」才補上的。
-記在 `REPORT_v3.md` 第六節第 121 列。）
+(This limit was missing at first and was added after the owner read the section and asked
+"are these matched back to their own normal differentiation path? Surely you are not using
+the B-cell path for all of them?" It is recorded in row 121 of section 6 of
+`REPORT_v3.md`.)
 
-#### 方法
+#### Method
 
-**（一）要求腫瘤和正常細胞來自同一個資料集。**
-同一個實驗室、同一批實驗、同一套流程。
-這樣「腫瘤 vs 正常」的差異至少不會混進「A 實驗室 vs B 實驗室」。
+**(1) Require the tumour and the normal cells to come from the same dataset.**
+The same laboratory, the same batch of experiments, the same pipeline. Then at least
+"tumour against normal" does not get mixed with "laboratory A against laboratory B".
 
-**所以每個癌種都是對回它自己組織的正常細胞** —— 肺癌對回那份肺資料裡的正常細胞、
-大腸癌對回大腸的。**不是拿 B 細胞的路徑去套所有癌症**（那樣做毫無意義）。
+**So every cancer type is matched back to the normal cells of its own tissue** — lung
+cancer to the normal cells in that lung dataset, colon cancer to colon.
+**The B-cell path is not applied to every cancer** (that would be meaningless).
 
-具體到實作：每個資料集用**它自己的**細胞型別標註、
-挑基因時**只看正常細胞**（避免用腫瘤的資訊去挑），
-降維也只擬合在**那個資料集的正常細胞**上，最後才把腫瘤細胞投影上去。
+In practice: every dataset uses **its own** cell-type annotation, genes are selected
+**looking only at the normal cells** (so that tumour information is not used in the
+selection), the dimensionality reduction is fitted **on that dataset's normal cells only**,
+and only then are the tumour cells projected on.
 
-**（二）最關鍵的那道對照：把一部分「正常」細胞留出來自己考自己。**
+**(2) The most important control: hold out some of the "normal" cells and let them examine
+themselves.**
 
-做法是：從那份正常細胞裡**留出一小部分**，假裝不知道它們的標註，
-讓它們走完全一樣的投影流程，最後看**有多少比例被正確放回它們本來的階段**。
+Take **a small fraction** of the normal cells, pretend their annotation is unknown, send
+them through exactly the same projection, and see **what fraction is put back at the stage
+it came from**.
 
-這個比例我們叫**還原率**，它量的就是「這個模型在這份資料上有多準」。
+We call that fraction the **recovery rate**, and it measures how accurate the model is on
+that particular dataset.
 
-> 這件事為什麼重要：如果模型連**正常**細胞都放不回原位，
-> 那它對腫瘤細胞的判斷也不可信 —— 而且它的錯法正好會製造出「變窄」。
+> Why this matters: if the model cannot even put **normal** cells back, its judgement about
+> tumour cells cannot be trusted either — and the way it fails is precisely the way that
+> manufactures "narrowing".
 
-**（三）用「有效階段數」而不是「階段數」。**
-如果一群細胞有 10 種身分，但其中一種佔了 90%，那實際上接近只有一種。
-「有效階段數」會把這件事算進去，所以不會被少數幾個主導的身分騙過。
+**(3) Use the effective number of stages, not the number of stages.**
+If a group of cells carries 10 identities but one of them holds 90%, there is effectively
+close to one. The effective number accounts for that and is not fooled by a few dominant
+identities.
 
-**（四）找原因的那一步，規則事先寫死。**
-看到結果之後，我想問「那個跨癌種的巨大差異從哪來」。
-但這個假設是**看過資料才產生的**（我在表上注意到最低的還原率和最大的「變窄」撞在一起），
-所以我做了三件事來壓縮事後挑選的空間：
+**(4) When looking for the cause, the rules were fixed in advance.**
+Having seen the result, I wanted to ask where the large difference between cancer types
+comes from. But that hypothesis **arose after seeing the data** (I noticed on the table that
+the lowest recovery rate and the largest "narrowing" sat together), so I did three things to
+shrink the space for selecting after the fact:
 
-- 候選變數的**完整清單和順序先寫死**（四個），不准後來加第五個
-- 用 Bonferroni 校正（四個候選，所以門檻從 0.05 收緊到 0.0125）
-- **事先寫明判否時要寫什麼**：如果四個都不顯著，就寫「這四個技術量解釋不了」，
-  不准再換變數
+- **the complete list and order of candidate variables was fixed first** (four of them),
+  with no fifth allowed later
+- Bonferroni correction was applied (four candidates, so the threshold tightens from 0.05
+  to 0.0125)
+- **what to write on a rejection was stated in advance**: if none of the four is
+  significant, write "these four technical quantities do not explain it" and do not go
+  looking for other variables
 
-#### 結果
+#### Results
 
-**（一）原本的說法判否。**
+**(1) The original claim is rejected.**
 
-13 個可用的癌種裡只有 **6 個**收窄，中位數 **0.92 倍** —— 等於沒有。
-而 MCL 最近的親戚（B 細胞非何杰金淋巴瘤）只有 **1.08 倍**。
+Of the 13 usable cancer types only **6** narrow, with a median of **0.92×**, which is
+nothing. And MCL's closest relative, B-cell non-Hodgkin lymphoma, is only **1.08×**.
 
-我們自己原本那個 2.16 倍，**已撤回**。
+Our own 2.16× is **retracted**.
 
-**（二）跨癌種的差異非常大，從 0.50 到 2.57 倍。** 這才是真正要解釋的東西。
+**(2) The variation between cancer types is very large, from 0.50 to 2.57×.** That is the
+thing that actually needs explaining.
 
-**（三）四個候選只有一個通過，而且方向乾淨得很難忽略。**
+**(3) Of the four candidates only one passes, and its direction is too clean to ignore.**
 
-| 候選（事先寫死的順序） | 相關 | p 值 | 結果 |
+| Candidate (order fixed in advance) | Correlation | p | Outcome |
 |---|---|---|---|
-| **對照自己的還原率** | **−0.696** | **0.0039** | **顯著** |
-| 標註精細度 | +0.475 | 0.073 | 不顯著 |
-| 兩組細胞數不平衡 | −0.344 | 0.209 | 不顯著 |
-| 天花板效應（**我事先猜的那個**） | +0.229 | 0.413 | 不顯著 |
+| **The control's own recovery rate** | **−0.696** | **0.0039** | **Significant** |
+| Annotation granularity | +0.475 | 0.073 | Not significant |
+| Imbalance in the two cell counts | −0.344 | 0.209 | Not significant |
+| The ceiling effect (**the one I predicted**) | +0.229 | 0.413 | Not significant |
 
-把資料集按還原率排開，樣式一眼可見：
+Lay the datasets out by recovery rate and the pattern is visible at a glance.
 
-**先說「變寬」是什麼意思。** 這個指標是一個比值：
+**First, what "widening" means.** The measure is a ratio:
 
-> 收窄比 = 留出正常細胞的有效型別數 **÷** 腫瘤的有效型別數
+> narrowing ratio = effective number of types for the held-out normal cells **÷** effective
+> number for the tumour
 
-- 比值 **> 1** → 腫瘤被指派到**比較少**的正常型別 → 「變窄」
-- 比值 **< 1** → 腫瘤被指派到**比較多**的正常型別 → 「**變寬**」
+- ratio **> 1** → the tumour is assigned to **fewer** normal types → "narrowing"
+- ratio **< 1** → the tumour is assigned to **more** normal types → "**widening**"
 
-以 `blastoma` 為例：留出的正常細胞被指派到約 **1.9** 種型別，
-而腫瘤細胞被指派到約 **3.9** 種 → 比值 0.50。
-也就是說**腫瘤細胞同時像好幾種不同的正常細胞**。
+Take `blastoma`: the held-out normal cells are assigned to about **1.9** types and the
+tumour cells to about **3.9** → a ratio of 0.50. That is, **the tumour cells resemble
+several different normal cells at once**.
 
-**「變寬」有兩種讀法，而且兩種都說得通**：
+**"Widening" has two readings and both are plausible**:
 
-1. **生物的**：腫瘤細胞異質性高、可塑性強，所以同時像好幾種正常細胞。
-   這正是這個領域的**主流看法**（腫瘤內異質性），
-   而放寬最多的 `blastoma` 和小細胞肺癌都以去分化著稱。
-2. **技術的**：腫瘤細胞**不像任何**一種正常細胞，
-   所以最近鄰投票接近亂猜，結果就散到很多型別上。
+1. **Biological**: the tumour is heterogeneous and plastic, so it resembles several normal
+   cells at once. This is the field's **mainstream view** (intratumour heterogeneity), and
+   the two that widen most, `blastoma` and small-cell lung cancer, are both known for
+   dedifferentiation.
+2. **Technical**: the tumour resembles **no** normal cell, so nearest-neighbour voting is
+   close to guessing and the result scatters across many types.
 
-**關鍵是：「變窄」也有技術解釋**（模型不確定時會把細胞塞到少數幾個型別上）。
-所以兩個方向都可能是假象 —— 這正是為什麼要去查它和還原率的關係。
+**The key point is that "narrowing" has a technical explanation too** (an uncertain model
+pushes cells onto a few types). So either direction could be an artefact — which is exactly
+why its relation to the recovery rate had to be checked.
 
-**而查出來的結果偏向一個不舒服的結論**：
-模型準的時候看到的是「變寬」（和主流看法一致），
-模型不準的時候才看到「變窄」（我們原本的發現）。
+**And what came out points at an uncomfortable conclusion**:
+when the model is accurate we see widening (in line with the mainstream view), and only when
+the model is inaccurate do we see narrowing (our original finding).
 
-- **還原率 97–99% 的資料集，全部看到「變寬」**：
-  `blastoma` 0.50 倍、小細胞肺癌 0.81、大腸癌 0.87、口咽鱗狀細胞癌 0.89、轉移性大腸癌 0.92
-- **三個最大的「變窄」，全部落在還原率中低段**：
-  眼部黑色素瘤（還原率 0.760）→ **2.57 倍**、
-  腎細胞癌（0.831）→ 1.95 倍、
-  濾泡性淋巴瘤（0.897）→ 1.85 倍
+- **Every dataset with a recovery rate of 97–99% shows widening**: `blastoma` 0.50×,
+  small-cell lung cancer 0.81, colorectal cancer 0.87, oropharyngeal squamous cell
+  carcinoma 0.89, metastatic colorectal cancer 0.92
+- **The three largest narrowings all sit in the low-to-middle band of recovery**: uveal
+  melanoma (recovery 0.760) → **2.57×**, renal cell carcinoma (0.831) → 1.95×, follicular
+  lymphoma (0.897) → 1.85×
 
-> **模型準的時候看到「變寬」，模型不準的時候才看到「變窄」。
-> 所以「變窄」是模型失效的產物，不是癌化。**
+> **When the model is accurate we see widening; only when it is inaccurate do we see
+> narrowing. So narrowing is a product of model failure, not of becoming cancer.**
 
-**（四）扣掉還原率之後還有殘留結構，而它也偏技術面**：
-標註精細度和殘差的相關是 +0.617（沒通過 Bonferroni 校正，所以不宣稱）。
+**(4) There is residual structure after the recovery rate is removed, and it also leans
+technical**: annotation granularity correlates +0.617 with the residual (it does not pass
+the Bonferroni correction, so it is not claimed).
 
-**（五）關於我們自己那個 2.16 倍 ——
-只能寫成推論，不能寫成量測。**
+**(5) About our own 2.16× — it can only be written as an inference, not as a
+measurement.**
 
-本專案自己的對照準確度是 **0.755**（在 48 個階段上算的），落在最低區間，
-和那些出現大幅「變窄」的資料集同一段。這**和假象的讀法一致**。
+This project's own control accuracy is **0.755** (computed over 48 stages), which falls in
+the lowest band, the same band as the datasets that show large narrowing. That **agrees
+with the artefact reading**.
 
-但 266 的還原率是在 3 到 44 種細胞類型上算的，
-**標註精細度不同，兩個數字不能直接比** ——
-所以這只是「一致」，不是「已經定位到那條迴歸線上」。
+But the recovery rate of step 266 is computed over 3 to 44 cell types, and **the annotation
+granularity differs, so the two numbers cannot be compared directly** — so this is only
+"consistent with", not "already located on that regression line".
 
-#### 對未來可能的影響
+#### What this might mean for the future
 
-**一個很具體的建議**：
+**One very concrete recommendation**:
 
-> 任何用投影方法宣稱「腫瘤的細胞身分變單一」的研究，
-> 應該同時報出**自己的投影在留出的正常細胞上的還原率**。
-> 沒有那個數字，讀者沒辦法分辨這是生物還是模型看錯。
+> Any study that uses a projection method to claim "the tumour's cell identity has
+> narrowed" should also report **the recovery rate of its own projection on held-out normal
+> cells**. Without that number a reader cannot tell biology from a model getting it wrong.
 
-這件事的成本很低 —— 留出一成正常細胞、跑一次相同流程就有了。
+It is cheap — hold out a tenth of the normal cells and run the same pipeline once.
 
-**對這個領域的詞彙**：
-「去分化」、「譜系可塑性」、「身分變單一」這類說法，
-只要是建立在投影方法上的，就繼承了這個問題。
-不是說那些說法都錯，而是**現在的報告方式分不出對錯**。
+**About this field's vocabulary**:
+"dedifferentiation", "lineage plasticity", "narrowed identity" — any of these built on a
+projection method inherits this problem. Not that all such claims are wrong, but **the way
+they are currently reported cannot tell right from wrong**.
 
-**這條線不能再深入的理由（要說清楚）**：
+**Why this line cannot go deeper (stated plainly)**:
 
-- 這個診斷是**看過資料才想到的**，不是事先猜中的
-- 而符合條件的公開資料（腫瘤與正常在同一資料集內）**已經用完**
-- 所以沒辦法再用沒看過的資料確認
+- the diagnosis **came after seeing the data**; it was not predicted in advance
+- and the public data that qualifies (tumour and normal in the same dataset) **is used up**
+- so there is no unseen data left to confirm it with
 
-要再往下走需要**換儀器**：同一套流程、同一種標註精細度、
-腫瘤與正常配對的資料。公開資料裡不存在。
+Going further needs **a different instrument**: data with one pipeline, one level of
+annotation granularity, and tumour paired with normal. It does not exist in public data.
 
-### 這條線的結局
+### How this line ends
 
-原本的說法判否，我們自己那個 2.16 倍**撤回**。
+The original claim is rejected and our own 2.16× is **retracted**.
 
-**但降級的依據要寫準**（見上面那個限制）：
-①在**代理**層級上不普遍（6/13、中位 0.92 倍）；
-②**最近的親戚**在同一個代理上只有 1.08；
-③跨癌種的變異由**對照自己的還原率**預測。
-三者都成立，但**沒有一個直接檢定了「沿 B 細胞分化軸收窄」本身**。
+**But the basis for the downgrade has to be stated precisely** (see the limit above):
+(1) it is not general at the level of **the proxy** (6/13, median 0.92×);
+(2) **the closest relative** is only 1.08 on the same proxy;
+(3) the variation between cancers is predicted by **the control's own recovery rate**.
+All three hold, but **none of them directly tests "narrowing along the B-cell
+differentiation axis" itself**.
 
-換來的是一個更有用的東西：一個任何人都能加、成本很低的對照 ——
-**留出一部分正常細胞自己考自己**。
+What we get instead is something more useful: a control anybody can add at low cost —
+**hold out some normal cells and let them examine themselves**.
 
-但這條線**不能再深入**。符合條件的公開資料已經用完，
-而這個診斷本身是看過資料才想到的，不是事先猜中的。
+But this line **cannot go deeper**. The qualifying public data is used up, and the
+diagnosis itself came after seeing the data rather than being predicted.
 
 ---
 
-## 故事三：找癌細胞的「備胎缺口」
+## Story 3: looking for the cancer cell's missing spare wheel
 
-> **一句話**：如果腫瘤剛好少了某個「備胎」基因，打它的主力就能選擇性殺死它 ——
-> 這個想法已經有上市的藥。我們想系統性地找更多這種配對，
-> 找到了，但找到的東西和我們預期的**層級**不一樣。
+> **In one sentence**: if a tumour happens to be missing a spare-wheel gene, hitting its
+> main gene kills the tumour selectively — an idea that already has an approved drug. We
+> wanted to find more such pairs systematically, and we did, but what we found sits at a
+> different **level** from the one we expected.
 
-### 這條線怎麼開始的
+### How this line started
 
-這條線是從一個**失敗**開始的。
+It started from a **failure**.
 
-第一版的框架在四個「文獻早就知道答案」的案例上只重現 2/4。
-而我們事先寫死的規則是：**重現不到 3/4 就不報任何新發現。**
+The first version of the framework reproduced only 2 of 4 cases in which the literature
+already knows the answer. And the rule we had fixed in advance was: **reproduce fewer than
+3 of 4 and report no new finding at all.**
 
-所以第一版什麼都沒報。那不是浪費 —— 那次失敗直接指出了代理變數錯在哪。
+So the first version reported nothing. That was not waste — the failure pointed straight at
+what was wrong with the proxy variable.
 
-#### 研究背景
+#### Background
 
-**先講一個演化留下的事實：細胞常常有備胎。**
+**First, a fact that evolution left behind: cells often carry a spare.**
 
-生物演化的過程中，基因會被複製。複製出來的兩份常常功能接近 ——
-壞一份，另一份還能撐住。這種成對的基因叫**旁系同源基因**。
+Genes get duplicated over evolution. The two copies often do similar jobs, so breaking one
+leaves the other to hold things up. Such a pair is called a **paralogue**.
 
-這對生物是好事（抗壞），對治療癌症卻是一個機會。
+Good for the organism (it resists damage), but an opportunity against cancer.
 
-**那個治療想法叫「合成致死」，而且已經有上市的藥。**
+**That treatment idea is called synthetic lethality, and it already has an approved drug.**
 
-邏輯是這樣：
+The logic:
 
-- 假設 A 和 B 做同一件必要的事，壞一個沒事，兩個都壞就死
-- 正常細胞 A、B 都在
-- 某些腫瘤**天生就少了 B**（可能是突變、可能是缺失）
-- 那麼只要用藥把 A 擋掉 —— **腫瘤死，正常細胞活**
+- suppose A and B do the same necessary job; breaking one is survivable, breaking both is
+  fatal
+- normal cells have both A and B
+- some tumours **are missing B from the start** (by mutation or by deletion)
+- then a drug that blocks A alone **kills the tumour and spares the normal cell**
 
-這不是空想。乳癌和卵巢癌裡的 `BRCA` 突變腫瘤就是這樣被治療的：
-`BRCA` 壞掉的腫瘤對一類叫 PARP 抑制劑的藥特別敏感，而正常細胞不受影響。
-那類藥已經核准上市。
+This is not speculation. `BRCA`-mutant tumours in breast and ovarian cancer are treated
+exactly this way: a tumour with a broken `BRCA` is unusually sensitive to a class of drugs
+called PARP inhibitors, while normal cells are not affected. Those drugs are approved.
 
-**我們這條線要問的是**：能不能**系統性地**找出更多這種配對？
+**What this line asks**: can more such pairs be found **systematically**?
 
-**我們看的那條路叫「鐵死亡」**（ferroptosis）。
-細胞膜上的脂質如果被氧化破壞，細胞會死。這個過程需要鐵，所以叫鐵死亡。
-細胞有兩道獨立的防線：
+**The pathway we looked at is ferroptosis.** If the lipids in the cell membrane are
+oxidised and destroyed, the cell dies. The process needs iron, hence the name. A cell has
+two independent lines of defence:
 
-- **主力：`GPX4`** —— 負責清掉被氧化的脂質
-- **備胎：`AIFM2`**（也叫 FSP1）—— 用完全不同的化學方式做類似的保護
+- **the main one, `GPX4`**, which clears oxidised lipids
+- **the spare, `AIFM2`** (also called FSP1), which gives similar protection through
+  completely different chemistry
 
-兩道防線互相獨立，這正是「備胎」的理想結構。
+The two are independent of each other, which is the ideal structure for a spare.
 
-**我們用的資料叫 DepMap**：一個公開資源，
-它把大約**一千一百株**癌症細胞株裡的基因**一個一個關掉**，
-然後量「關掉之後細胞長得多差」。
-關掉會嚴重影響生長的，就是那株細胞「依賴」的基因。
+**The data we used is DepMap**: a public resource that switches off genes **one at a time**
+in about **eleven hundred** cancer cell lines and measures how badly the cells then grow.
+A gene whose removal badly affects growth is one that cell line depends on.
 
-#### 困難
+#### The difficulty
 
-兩個困難，**第二個遠比第一個難**。
+Two difficulties, and **the second is far harder than the first**.
 
-**困難一：「備胎壞掉」要怎麼定義？**
+**Difficulty 1: how do you define "the spare is broken"?**
 
-最直覺的做法是看它的**活性低不低**。但這會漏掉一整類情況：
+The intuitive approach is to look at whether its activity is low. But that misses a whole
+class of cases:
 
-有些基因的壞法是**蛋白質被截斷** —— DNA 上出現一個提前的停止訊號，
-做出來的蛋白質少了一截、不能用，但那段 RNA **還在、還被讀到**。
-所以看活性完全看不出來。
+some genes break by **having their protein truncated** — a premature stop signal appears in
+the DNA, the protein comes out short and useless, but the RNA **is still there and still
+read**. So activity shows nothing at all.
 
-我們第一版就是用活性當代理，結果在四個**文獻早就知道答案**的案例上只重現 2/4。
-而漏掉的那兩個，**正好就是截斷突變型的**。
+Our first version used activity as the proxy and reproduced only 2 of 4 cases where **the
+literature already knows the answer**. And the two it missed **were exactly the truncating
+mutants**.
 
-**困難二：癌細胞之間本來就什麼都不一樣。**
+**Difficulty 2: cancer cells differ from each other in everything anyway.**
 
-這是真正難的地方。一千一百株細胞株來自幾十種不同的癌症、不同的組織。
-所以「某個基因在某一類癌裡比較低」這件事，**稀鬆平常到接近必然**。
+This is the genuinely hard part. Eleven hundred cell lines come from dozens of cancers and
+tissues. So "this gene is lower in that kind of cancer" is **so ordinary as to be almost
+inevitable**.
 
-如果你用常規統計去測，幾乎什麼都會「顯著」。
-在我們的例子裡，常規檢定給出 **p = 4.7×10⁻¹⁵**（小數點後要先寫十四個零）——
-看起來鐵證如山。
+Test it with routine statistics and almost everything comes out "significant".
+In our case the routine test gives **p = 4.7×10⁻¹⁵** (fourteen zeros after the decimal
+point first) — it looks like ironclad proof.
 
-**正確的問法不是「這個差異顯著嗎」，而是「這個差異比隨便挑一個基因特別嗎」。**
+**The right question is not "is this difference significant" but "is this difference
+special compared with a gene picked at random".**
 
-**困難三（治療窗需要三件事同時成立，而且各自可以否證）**：
+**Difficulty 3: a therapeutic window needs three things to hold at once, each of which can
+be falsified**:
 
-1. 備胎真的在那個譜系裡缺
-2. 主力基因**不是**泛必需的 —— 如果每一株細胞都靠它活，打它就是全殺，沒有窗
-3. 備胎在**正常組織**裡保有 —— 否則正常組織一樣會被打死
+1. the spare really is missing in that lineage
+2. the main gene is **not** pan-essential — if every cell line depends on it, hitting it
+   kills everything and there is no window
+3. the spare is retained in **normal tissue** — otherwise normal tissue is killed too
 
-#### 方法
+#### Method
 
-**（一）陽性對照從文獻外部固定，不是我們挑的。**
+**(1) The positive controls are fixed from the literature, not chosen by us.**
 
-選四對**早就被證實**的備胎配對（例如 `PRMT5`／`MTAP`、`SMARCA2`／`SMARCA4`）。
-規則事先寫死：**如果框架連這四個已知答案都重現不出來，就不報任何新發現。**
+Four **already established** spare pairs were chosen (for example `PRMT5`/`MTAP` and
+`SMARCA2`/`SMARCA4`). The rule was fixed in advance: **if the framework cannot even
+reproduce those four known answers, report no new finding.**
 
-第一版 2/4 → **依規則不報任何東西**。
+The first version got 2/4 → **by the rule, nothing was reported.**
 
-**（二）第二版只改代理變數，對照一字不改。**
+**(2) The second version changed the proxy variable only; the controls were untouched.**
 
-把「壞掉」重新定義為「**有功能喪失突變** 或 活性落在最低的五分之一」。
-四個對照完全不動 —— 所以這是一次**公平的再考試**，不是把題目改成自己會的。
+"Broken" was redefined as "**carries a loss-of-function mutation** or sits in the lowest
+fifth of activity". The four controls did not change at all — so this is **a fair
+re-examination**, not changing the questions to ones we can answer.
 
-結果 **4/4 全部重現**。而且診斷得到證實：原本失敗的兩個正是截斷突變型。
+The result was **4/4 reproduced**. And the diagnosis was confirmed: the two that had failed
+were the truncating mutants.
 
-**（三）用 500 個隨機基因建立「隨機長什麼樣」的分布。**
+**(3) Use 500 random genes to build a picture of what random looks like.**
 
-這是對付困難二的工具。做法是：拿 500 個**隨機挑的**基因，
-跑**完全一樣**的算法，看它們的結果分布在哪裡。
-然後問：我們關心的那個基因，有沒有落在這個分布的極端？
+This is the tool against difficulty 2. Take 500 **randomly chosen** genes, run **exactly
+the same** algorithm, and see where their results fall. Then ask: does the gene we care
+about fall at an extreme of that distribution?
 
-**（四）宣告集／保留集分開，而且保留集很大。**
+**(4) Separate a declaration set from a held-out set, and make the held-out set large.**
 
-- 宣告集：75 株 B 細胞淋巴瘤細胞株（用來定方向和門檻）
-- **保留集 A：961 株非造血系細胞株** —— 本專案任何分析都沒用過
-- 保留集 B：55 株造血但非 B 系的細胞株
+- Declaration set: 75 B-cell lymphoma cell lines (to fix the direction and the thresholds)
+- **Held-out set A: 961 non-haematopoietic cell lines** — used by no analysis in this
+  project
+- Held-out set B: 55 haematopoietic but non-B cell lines
 
-**（五）把機制翻成統計量時，方向要寫一句白話在旁邊。**
+**(5) When a mechanism is turned into a statistic, write the direction out in plain words
+beside it.**
 
-這一條是因為我犯過錯才加的：我寫的機制是「備胎越低越依賴主力」，
-但把它翻成統計量時**符號寫反了**。
-（依賴程度的數字是**越負代表越依賴**，所以「備胎低 → 更依賴」對應的是**正**相關。）
+This item exists because I got it wrong: the mechanism I wrote was "the lower the spare,
+the more it depends on the main gene", but when I turned it into a statistic **I wrote the
+sign backwards**.
+(The dependency number is **more negative for more dependent**, so "low spare → more
+dependent" corresponds to a **positive** correlation.)
 
-**（六）正常組織用「組織內百分位」而不是絕對值。**
-因為全血的整體量會被血紅素基因壓低，直接比絕對值會誤判。
+**(6) For normal tissue use a within-tissue percentile, not an absolute value.**
+The overall level in whole blood is pushed down by the haemoglobin genes, so comparing
+absolute values misjudges it.
 
-#### 結果
+#### Results
 
-**（一）框架可用：4/4 重現已知案例，而且陰性對照的誤判率只有 5.0%。**
+**(1) The framework works: 4/4 known cases reproduced, and the negative control has a false
+positive rate of only 5.0%.**
 
-**（二）框架自己找到一個比我們原本更精確的配對，改進了我們自己的結論。**
+**(2) The framework found a more precise pair than the one we started with, improving our
+own conclusion.**
 
-我們原本關注的是 `SLC7A11`／`AIFM2`。框架掃過 33 對候選之後指出：
+We had focused on `SLC7A11`/`AIFM2`. After sweeping 33 candidate pairs the framework said:
 
-| 配對 | 緩衝強度 |
+| Pair | Buffering strength |
 |---|---|
-| **`GPX4`／`AIFM2`** | **−0.2708** |
-| `SLC7A11`／`AIFM2` | −0.0353 |
+| **`GPX4`/`AIFM2`** | **−0.2708** |
+| `SLC7A11`/`AIFM2` | −0.0353 |
 
-**強 7.7 倍。** 而且機制上完全說得通：
-`AIFM2` 直接備援的是 `GPX4`（兩者都在脂質防線上），
-而 `SLC7A11` 在更上游（它負責運進原料）。
-所以**缺口主要在 `GPX4` 這一層，`SLC7A11` 的依賴是間接繼承來的**。
+**7.7× stronger.** And it makes complete mechanistic sense: `AIFM2` directly backs up
+`GPX4` (both sit on the lipid defence line) while `SLC7A11` is further upstream (it brings
+the raw material in).
+So **the gap is mainly at the `GPX4` layer, and the dependency on `SLC7A11` is inherited
+indirectly**.
 
-順帶一提，候選榜首是教科書級的 `MCL1`／`BCL2L1`（−0.4901）——
-框架抓到了它，這是另一個「考有答案的題目」的驗證。33 對裡 8 對通過。
+Incidentally the top candidate was the textbook `MCL1`/`BCL2L1` (−0.4901) — the framework
+caught it, which is another instance of answering a question that has a known answer. Of
+33 pairs, 8 pass.
 
-**（三）治療窗的三個條件：兩個成立，一個判否。**
+**(3) The three conditions of the therapeutic window: two hold, one is rejected.**
 
-| 條件 | 結果 |
+| Condition | Result |
 |---|---|
-| 主力基因**不是**泛必需 | **成立** —— `GPX4` 有 **29.5%** 的細胞株不依賴它（我事先預測它會是泛必需，**猜錯**）|
-| 備胎在正常組織裡保有 | **成立** —— 66 個正常組織裡，`AIFM2` 的組織內百分位最低是 **77.7**。**但不利證據照報**：絕對量最低的是全血，只有 1.12（所以如果正常血液細胞本來就缺，造血系不受保護）|
-| 備胎在 B 譜系裡真的缺 | **判否** —— 見下 |
+| The main gene is **not** pan-essential | **Holds** — **29.5%** of cell lines do not depend on `GPX4` (I predicted in advance that it would be pan-essential, and **was wrong**) |
+| The spare is retained in normal tissue | **Holds** — across 66 normal tissues the lowest within-tissue percentile of `AIFM2` is **77.7**. **But the unfavourable evidence is reported too**: the lowest absolute level is whole blood at 1.12, so if normal blood cells lack it anyway, the haematopoietic lineage is unprotected |
+| The spare really is missing in the B lineage | **Rejected** — see below |
 
-**（四）判否的那一項，是這條線最值得看的一組對比。**
+**(4) The rejected one is the most instructive contrast in this line.**
 
-| 檢定方式 | 結果 |
+| Way of testing | Result |
 |---|---|
-| 常規統計（Mann-Whitney） | p = **4.7×10⁻¹⁵** |
-| 和 500 個隨機基因比 | 只排在**前 11%**，**不算特別** |
+| Routine statistics (Mann–Whitney) | p = **4.7×10⁻¹⁵** |
+| Against 500 random genes | Only in the **top 11%**, **not special** |
 
-兩個檢定測的是同一份資料、同一個差異。
-**第二個才是對的**，因為它問的是正確的問題：「這比隨便一個基因特別嗎？」
+Both tests use the same data and the same difference.
+**The second is the right one**, because it asks the right question: is this special
+compared with a gene picked at random?
 
-**（五）但條件性的形式在保留集上成立。**
+**(5) But the conditional form holds on the held-out set.**
 
-把問題從「這個譜系缺不缺」改成「**這一株細胞**的備胎量能不能預測它多依賴主力」：
+Change the question from "is it missing in this lineage" to "**for this cell line**, does
+the amount of spare predict how much it depends on the main gene":
 
-| 細胞株集合 | 株數 | 相關 | p 值 | 500 個隨機基因中的百分位 |
+| Cell-line set | Lines | Correlation | p | Percentile among 500 random genes |
 |---|---|---|---|---|
-| 宣告集：B 系 | 75 | +0.305 | 0.0039 | 99.8 |
-| **保留集 A：非造血系（從未用過）** | **961** | **+0.317** | **3.7×10⁻²⁴** | **99.4** |
-| 保留集 B：造血非 B 系 | 55 | −0.022 | 0.56 | 41.6（**判否**）|
+| Declaration set: B lineage | 75 | +0.305 | 0.0039 | 99.8 |
+| **Held-out set A: non-haematopoietic (never used)** | **961** | **+0.317** | **3.7×10⁻²⁴** | **99.4** |
+| Held-out set B: haematopoietic non-B | 55 | −0.022 | 0.56 | 41.6 (**rejected**) |
 
-宣告集和保留集的效應量**幾乎一樣**（+0.305 對 +0.317），
-而且在隨機基因中都落在**前 1%**。造血非 B 系不重現，依規則不得外推。
+The effect size of the declaration set and the held-out set is **almost identical**
+(+0.305 against +0.317), and both sit in the **top 1%** among random genes. The
+haematopoietic non-B set does not reproduce, so by the rule nothing is extrapolated to it.
 
-**（六）定位必須講清楚，否則就是把已知結果寫成新發現。**
+**(6) The positioning has to be stated plainly, or a known result becomes a new finding.**
 
-`AIFM2`／FSP1 是 `GPX4` 的平行防線，這件事 2019 年就有兩篇論文發表了。
-所以**這不是新發現**，而是我們這套框架的**第二個外部陽性對照**
-（第一個是另一個基因 `NAMPT`）。
+That `AIFM2` / FSP1 is a parallel defence line to `GPX4` was published in two papers in
+2019.
+So **this is not a new finding**; it is the **second external positive control** of our
+framework (the first was another gene, `NAMPT`).
 
-**新的部分是那個對比本身**：同一個基因、同一份資料 ——
-譜系層級判否，細胞層級在近千株上成立。
+**What is new is the contrast itself**: the same gene and the same data — rejected at the
+lineage level, holding across nearly a thousand lines at the cell level.
 
-#### 對未來可能的影響
+#### What this might mean for the future
 
-**方法上，一個可以直接拿走的規則**：
+**A rule on method that can be taken away directly**:
 
-> 要宣稱「某個基因在某類癌裡比較低」，**一定要和隨機基因比**。
-> 不然在這種資料規模下，幾乎什麼都會顯著。
+> To claim that "a gene is lower in a class of cancer", **you must compare against random
+> genes**. At this scale of data, otherwise, almost everything is significant.
 
-這不是統計學的細節。在我們的例子裡，兩種做法給出的是**相反的結論**。
+This is not a statistical nicety. In our case the two approaches give **opposite
+conclusions**.
 
-**概念上，一個改變治療思路的區別**：
+**A conceptual distinction that changes the clinical thinking**:
 
-窗是**腫瘤層級的生物標記**，不是**譜系性質**。這兩者差很多：
+The window is a **tumour-level biomarker**, not a **property of a lineage**. Those differ a
+great deal:
 
-- 如果是譜系性質 → 「B 細胞淋巴瘤病人適合這個藥」
-- 如果是腫瘤層級的指標 → 「**先量這顆腫瘤的 `AIFM2`**，再決定要不要用」
+- a lineage property → "patients with B-cell lymphoma are suited to this drug"
+- a tumour-level indicator → "**measure `AIFM2` in this tumour first**, then decide"
 
-後者才是資料支持的版本，而它對應的是完全不同的臨床流程（需要先做檢測）。
+The second is the version the data supports, and it corresponds to a completely different
+clinical workflow, one that requires a test first.
 
-**臨床上的想像，以及為什麼現在做不到**：
+**What one can imagine clinically, and why it cannot be done now**:
 
-如果將來有能打 `GPX4` 的藥，先量腫瘤的 `AIFM2` 或許能挑出會有反應的病人。
+If a drug against `GPX4` ever exists, measuring a tumour's `AIFM2` first might select the
+patients who will respond.
 
-但要驗證這件事，需要**帶用藥反應的病人層級資料** ——
-也就是一群用過那個藥的病人，知道誰有效誰無效，而且有他們腫瘤的基因活性。
-**那種資料目前公開不存在**，所以這條線在這裡卡住。
-不是方法不夠，是資料不存在。
+But validating that needs **patient-level data with treatment response** — a group of
+patients who took that drug, with who responded and who did not, plus the gene activity of
+their tumours.
+**No such data exists publicly**, so this line stops here.
+Not for lack of method; for lack of data.
 
-### 這條線的結局
+### How this line ends
 
-換對代理變數之後 4/4 全部重現，而且框架**自己找到一個比我們原本更精確的配對**，
-改進了我們自己的結論。最後的正向結果在 **961 株從未用過的細胞株**上成立。
+After the proxy was changed, 4/4 were reproduced, and the framework **found a more precise
+pair than ours**, improving our own conclusion. The final positive result holds on **961
+cell lines that had never been used**.
 
-但它**不是新發現** —— 文獻早就知道那對關係，所以它的地位是
-「我們這套方法考了一道有正確答案的題目，考對了」。
+But it is **not a new finding** — the literature already knew that relationship, so its
+standing is "our method answered a question with a known answer, and got it right".
 
-而真正有臨床意義的下一步，卡在一種**公開不存在**的資料上。
+And the next step that would actually matter clinically is blocked on a kind of data that
+**does not exist in public**.
 
 ---
 
-## 故事四：設計一個分子，難的不是黏得牢，是不要黏錯
+## Story 4: designing a molecule — the hard part is not binding tightly, it is not binding the wrong thing
 
-> **一句話**：設計一個分子去黏住目標並不難。
-> 難的是它不要同時黏到六個長得很像的親戚 ——
-> 而我們八個嘗試裡有**五個**只是把問題從一個親戚搬到另一個親戚身上。
+> **In one sentence**: designing a molecule that sticks to the target is not hard. What is
+> hard is keeping it off six close relatives at the same time — and **five** of our eight
+> attempts merely moved the problem from one relative to another.
 
-### 這條線怎麼開始的
+### How this line started
 
-這條線的起點是一個**已經做出來、而且已經通過檢定的**設計（代號 `D1_best`）。
+It starts from a design that had **already been made and had already passed its tests**
+(code name `D1_best`).
 
-它在原本的七個目標檢定盤上通過了。但把檢定盤擴充之後，
-它在其中一個親戚（`FOSL1`）上**本來就違規** —— 窄檢定盤看不到。
+It passed on the original seven-target panel. But once the panel was widened, it turned out
+to be **in violation on one of the relatives (`FOSL1`) all along** — the narrow panel could
+not see it.
 
-所以這條線其實是在修一個「原本以為已經過關」的設計。
+So this line is really about repairing a design that was thought to have passed.
 
-#### 研究背景
+#### Background
 
-**先講要對付的東西是什麼。**
+**First, what is being attacked.**
 
-細胞裡有一類蛋白質叫**轉錄因子**，它們的工作是黏到 DNA 上，
-決定某個基因要不要被讀出來 —— 可以想成基因的開關。
+Cells contain proteins called **transcription factors** whose job is to stick to DNA and
+decide whether a gene is read — think of them as switches for genes.
 
-`MafG` 就是這樣一個開關蛋白。它自己不太能單獨工作，
-必須和別的蛋白質**配對**才有功能。而在 MCL 腫瘤裡，這個開關被不正常地使用。
+`MafG` is such a switch protein. It cannot do much alone; it has to **pair** with another
+protein to work. And in MCL tumours this switch is used abnormally.
 
-**想法是**：設計一個小蛋白，去把 `MafG` 黏住、擋在那裡，讓它配不到夥伴、不能工作。
+**The idea is**: design a small protein that sticks to `MafG` and blocks it, so it cannot
+find a partner and cannot work.
 
-**現在的蛋白質設計大致是三步，全部在電腦上**：
+**Protein design today is roughly three steps, all on a computer**:
 
-1. 一個生成模型先畫出一個**骨架**的形狀（例如 RFdiffusion）
-2. 另一個模型決定這個骨架上每個位置該放哪個胺基酸（例如 ProteinMPNN）
-3. **折疊模型**把「目標蛋白 + 設計出來的蛋白」一起折一次，
-   看它們會不會貼在一起、貼得多穩（例如 AlphaFold、Boltz、Chai）
+1. a generative model draws the shape of a **backbone** (RFdiffusion, for example)
+2. another model decides which amino acid goes at each position on that backbone
+   (ProteinMPNN, for example)
+3. a **folding model** folds "the target protein plus the designed protein" together and
+   sees whether they stick, and how firmly (AlphaFold, Boltz, Chai)
 
-第 3 步給出的分數叫 **ipTM**，大致是「模型對這兩條鏈的相對位置有多確定」。
-分數越高，表示模型越認為它們會貼在一起。
+The score from step 3 is **ipTM**, roughly "how certain the model is about the relative
+position of these two chains". The higher it is, the more the model believes they stick
+together.
 
-#### 困難
+#### The difficulty
 
-**困難一：這個家族的成員長得太像。**
+**Difficulty 1: the members of this family look too much alike.**
 
-`MafG` 屬於一類叫 **bZIP** 的蛋白質。這類蛋白質的結合面都是一段
-**捲曲的螺旋互相纏繞**的構造 —— 像兩條繩子互相絞在一起。
+`MafG` belongs to a class called **bZIP**. The binding face of such a protein is a pair of
+**coiled helices winding round each other** — like two ropes twisted together.
 
-問題是：這個家族有很多成員，而它們的結合面都是同一種構造。
-所以「能黏住 `MafG`」幾乎自動意味著「也能黏住它的親戚」。
+The problem: the family has many members, and they all have the same kind of binding face.
+So "can stick to `MafG`" almost automatically means "can stick to its relatives".
 
-要避開的親戚有六個（AP-1 家族：`JUN`、`JUNB`、`JUND`、`FOS`、`FOSL1`、`FOSL2`），
-另外還有同屬小 Maf 家族的 `MafK`、`MafF` 是**希望保留**的。
+There are six relatives to avoid (the AP-1 family: `JUN`, `JUNB`, `JUND`, `FOS`, `FOSL1`,
+`FOSL2`), while `MafK` and `MafF`, also small Mafs, are ones we **want to keep**.
 
-**所以真正的規格不是「黏得牢」，而是：**
+**So the real specification is not "binds tightly" but:**
 
-> 黏 `MafG` 和 `MafK` 要牢，而且對**六個 AP-1 成員每一個**
-> 都不能比它們的天然夥伴（`NRF2`）黏得更牢。
+> bind `MafG` and `MafK` tightly, and for **every one of the six AP-1 members** bind less
+> tightly than their natural partner (`NRF2`) does.
 
-這是一個「六個都不能超過」的規格 —— 任何一個超標就不合格。
-藥物如果黏到親戚，就是副作用。
+It is a "none of the six may exceed" specification — one over the line and it fails.
+A drug that sticks to a relative is a side effect.
 
-**困難二：評分本身不可靠。**
+**Difficulty 2: the scoring itself is unreliable.**
 
-同一個設計跑兩次，分數分別是 **0.759 和 0.320**。
-這不是小波動，是「完全不同的結論」。
+The same design run twice scored **0.759 and 0.320**.
+That is not a small fluctuation; those are different conclusions.
 
-原因是折疊模型內部有隨機性（它會從隨機起點開始「擴散」出結構）。
-**所以任何建立在單次預測上的排名都是假的。**
+The reason is that the folding model is random inside (it diffuses a structure out of a
+random starting point).
+**So any ranking built on a single prediction is fake.**
 
-**困難三（我們自己發現的）：檢定盤的寬度決定了什麼東西會過關。**
+**Difficulty 3 (which we found ourselves): the width of the panel decides what passes.**
 
-原本用的是 7 個目標的檢定盤。擴充之後才發現，
-原本的設計在 `FOSL1` 上**本來就違規** —— 窄檢定盤看不到。
+The panel originally had 7 targets. After widening it, the original design turned out to be
+**in violation on `FOSL1` all along** — the narrow panel could not see it.
 
-#### 方法
+#### Method
 
-**（一）用打亂的序列當雜訊地板。**
+**(1) Use a scrambled sequence as the noise floor.**
 
-把設計出來的序列**隨機打亂**（長度和胺基酸組成完全一樣，只是順序亂掉），
-這個打亂版對每個目標的分數就是那個目標的「雜訊地板」。
+Shuffle the designed sequence at random (identical length and amino-acid composition, only
+the order destroyed); that scrambled version's score against each target is that target's
+noise floor.
 
-然後把所有分數換算成「比雜訊地板高幾個標準差」。
-這樣不同目標之間才能比較。
+Then convert every score into "how many standard deviations above the noise floor". Only
+then can different targets be compared.
 
-**（二）每個組合跑 20 次取平均。** 針對困難二。
+**(2) Run every combination 20 times and average.** This addresses difficulty 2.
 
-**（三）從預測的結構裡算出「哪些胺基酸是專門用來黏哪個親戚的」。**
+**(3) Compute from the predicted structures which amino acids exist to bind which
+relative.**
 
-這一步是整條線的轉折點。做法是：
+This step is the turning point of the whole line. The method:
 
-- 把跑出來的結構一個一個打開，看設計蛋白上的**每一個胺基酸**
-  距離目標蛋白多近（5 埃以內算接觸）
-- 算出每個胺基酸**接觸每個目標的頻率**
-- 定義**選擇性** = 接觸 `FOSL1` 的頻率 − 接觸（`MafG`、`MafK`）的最高頻率
+- open the predicted structures one by one and, for **every amino acid** of the designed
+  protein, see how close it comes to the target protein (within 5 Å counts as contact)
+- compute how often each amino acid **contacts each target**
+- define **selectivity** = frequency of contacting `FOSL1` − the highest frequency of
+  contacting `MafG` or `MafK`
 
-選擇性高的胺基酸，就是「專門黏錯的那個親戚、但不負責黏正確目標」的位置。
-**那就是該改的地方。**
+An amino acid with high selectivity is a position that exists to bind the wrong relative
+and does not help bind the right target. **That is what to change.**
 
-排序結果：`R70`（0.75）最高，接著 `E67`（0.60）、`R86`／`P89`／`L82`（0.50）、`R87`（0.45）。
-同時也算出**絕對不能動**的位置 ——
-`D8`、`L12`、`L15`、`L19`、`M22`、`E23` 的接觸頻率都是 **1.00**（每次都接觸）。
+The ranking: `R70` (0.75) highest, then `E67` (0.60), `R86` / `P89` / `L82` (0.50), `R87`
+(0.45).
+It also identifies the positions that **must not be touched** — `D8`, `L12`, `L15`, `L19`,
+`M22` and `E23` all have a contact frequency of **1.00** (contact every single time).
 
-**（四）八個突變事先固定、判定標準事先寫下。**
-不是跑一堆然後挑好的，是先寫死八個要測哪些位置、
-什麼叫通過，然後才跑。
+**(4) The eight mutations and the pass criteria were fixed in advance.**
+Not "run many and pick the good ones", but write down which eight positions to test and
+what counts as passing, and only then run.
 
-**（五）最關鍵的一道檢查：批次可比性。**
+**(5) The most important check of all: batch comparability.**
 
-> **每一批都必須讓「未突變的原始設計」在同一批裡重現它已知的缺陷。**
+> **Every batch must make the unmutated original design reproduce its known defect inside
+> that same batch.**
 
-邏輯是：如果原始設計在這一批裡**沒有**表現出那個已知的問題，
-那這一批的數字和上一批就**不能比** —— 不管突變體看起來多漂亮。
+The logic: if the original design does **not** show its known problem in this batch, then
+this batch's numbers **cannot be compared** with the last batch's — however good the
+mutants look.
 
-**（六）序列逐字驗證。**
-這一條也是因為我犯錯才加的：開跑前把 11 個目標 + 3 個參照的序列
-和既有批次**一個字元一個字元**比對，14/14 完全相同才跑。
+**(6) Verify the sequences character by character.**
+This item also exists because I made a mistake: before starting, the sequences of the 11
+targets and 3 references were compared with the existing batch **character by character**,
+and only ran when 14/14 were identical.
 
-#### 結果
+#### Results
 
-**（一）第一批 44 個組合整批作廢，而抓到它的只有第（五）道檢查。**
+**(1) The first batch of 44 combinations was voided entirely, and only check (5) caught
+it.**
 
-原因是我把目標蛋白要切哪一段寫錯了
-（原本的程式是「往前 28、往後 7」，我寫成「往前 20、往後 20」）。
-**整批量到的是另一個分子。**
+The cause was that I wrote the wrong slice of the target protein (the original program took
+"28 back, 7 forward" and I wrote "20 back, 20 forward").
+**The whole batch measured a different molecule.**
 
-而且**表面上完全看不出來**：尺度自檢通過、陽性對照通過（天然夥伴的分數
-高達 7.89 個標準差）、主要目標的分數都很漂亮。
-只有「原始設計沒有重現它已知的缺陷」這一項露出馬腳。
+And **nothing on the surface showed it**: the scale self-check passed, the positive control
+passed (the natural partner scored 7.89 standard deviations), and the main targets scored
+beautifully. Only "the original design did not reproduce its known defect" gave it away.
 
-**（二）改對重跑之後，一個意外的好消息：那個缺陷跨批次重現。**
+**(2) After fixing it and re-running, an unexpected piece of good news: the defect
+reproduces across batches.**
 
-| | 原始設計在 `FOSL1` 上超出天然夥伴 |
+| | How far the original design exceeds the natural partner on `FOSL1` |
 |---|---|
-| 第一次測（幾週前的批次） | **+0.0254** |
-| 這次（修正構造後的新批次） | **+0.0269** |
+| First measurement (a batch weeks earlier) | **+0.0254** |
+| This time (a new batch with the construct fixed) | **+0.0269** |
 
-**兩個獨立批次、不同時間，重現到 0.0015 以內。**
-所以那個缺陷是真的，不是取樣雜訊 —— 這一點本身值得記，因為當初它只有 +0.025，
-小到完全可以懷疑是雜訊。
+**Two independent batches at different times, reproducing to within 0.0015.**
+So the defect is real and not sampling noise — worth recording in itself, because at
++0.025 it was small enough to doubt.
 
-**（三）四個目標的檢定盤：8 個突變有 6 個通過。**
-兩個失敗的各自示範了一種失效模式：
+**(3) On the four-target panel, 6 of 8 mutations pass.**
+The two failures each demonstrate a mode of failure:
 
-- `M_R86A`（移除一個精胺酸）讓 `FOSL1` **反而升高**（0.5386，原本 0.5310）
-- `M_R70E`（把正電荷換成負電荷）成功壓下 `FOSL1`，
-  **卻把問題搬到 `FOS`**（0.4463，而天然夥伴是 0.3671）
+- `M_R86A` (removing an arginine) makes `FOSL1` **go up** instead (0.5386 against 0.5310)
+- `M_R70E` (swapping a positive charge for a negative one) does suppress `FOSL1`, **but
+  moves the problem to `FOS`** (0.4463, against the natural partner's 0.3671)
 
-第二個特別重要，因為那正是「沒把問題搬走」這道檢查被寫下來要抓的東西。
+The second matters especially, because it is exactly what the "did not move the problem"
+check was written to catch.
 
-**（四）完整 11 個目標的檢定盤：6 個剩 1 個。**
+**(4) On the full 11-target panel, 1 of those 6 is left.**
 
-| 突變體 | 在 `FOSL2` 上超出天然夥伴多少 |
+| Mutant | How far it exceeds the natural partner on `FOSL2` |
 |---|---|
-| 原始設計（未突變） | −0.081（**沒問題**）|
-| **`M_R70A`** | **−0.110（沒問題）** |
+| Original design (unmutated) | −0.081 (**no problem**) |
+| **`M_R70A`** | **−0.110 (no problem)** |
 | `M_RRRtoEEE` | +0.0009 |
 | `M_RRRtoAAA` | +0.006 |
 | `M_R70A_E67A` | +0.092 |
 | `M_E67A` | +0.127 |
 | `M_allArgA` | +0.168 |
 
-**五個把違規從 `FOSL1` 搬到了 `FOSL2`。**
-而原始設計在 `FOSL2` 上本來沒問題（−0.081）——
-所以**這個新的脫靶是突變造成的**。
+**Five moved the violation from `FOSL1` to `FOSL2`.**
+And the original design had no problem on `FOSL2` (−0.081), so **the new off-target is
+caused by the mutation**.
 
-**（五）唯一通過的，是只改一個胺基酸的那個。**
+**(5) The only one that passes is the one that changes a single amino acid.**
 
-`M_R70A`：把第 70 個位置的精胺酸（`R`）換成丙胺酸（`A`）。
-**和原始設計只差一個胺基酸。**
+`M_R70A`: the arginine (`R`) at position 70 becomes an alanine (`A`).
+**One amino acid away from the original design.**
 
-它通過得很乾淨：
+It passes cleanly:
 
-- 六個 AP-1 成員**全部**低於天然夥伴（`JUN` −0.196、`JUNB` −0.179、
-  `JUND` −0.234、`FOS` −0.068、`FOSL1` −0.099、`FOSL2` −0.110）
-- 要保留的也保留了：`MafG` 高出雜訊地板 5.22 個標準差、`MafK` 10.88、
-  `MafF` **5.42**（比天然夥伴的 5.28 還高）
+- **all six** AP-1 members fall below the natural partner (`JUN` −0.196, `JUNB` −0.179,
+  `JUND` −0.234, `FOS` −0.068, `FOSL1` −0.099, `FOSL2` −0.110)
+- and what should be kept is kept: `MafG` 5.22 standard deviations above the noise floor,
+  `MafK` 10.88, `MafF` **5.42** (higher than the natural partner's 5.28)
 
-**而那個位置，正是接觸頻率排序裡選擇性最高的那一個（0.75）。**
+**And that position is the one ranked most selective by contact frequency (0.75).**
 
-> **移除「最專屬於那個親戚」的接觸，就能修好脫靶而不傷到共用的結合面；
-> 移除比較通用的接觸，反而會把偏好推到別的親戚身上。**
+> **Remove the contact most specific to the relative and the off-target is fixed without
+> damaging the shared binding face; remove a more general contact and the preference moves
+> to another relative instead.**
 
-多點突變的連帶效應明顯更大：
-`M_RRRtoEEE` 的 `MafF` 分數掉到 **−0.71**（完全失去小 Maf 家族的一員），
-而 `M_allArgA` 反而**獲得**了對兩個原本不該黏的蛋白質的結合（2.45 和 2.66）。
+The knock-on effects of multiple mutations are clearly larger: `M_RRRtoEEE` drops `MafF` to
+**−0.71** (losing a small Maf family member completely), and `M_allArgA` **gains** binding
+to two proteins it should not bind at all (2.45 and 2.66).
 
-**（六）抽樣誤差這一層解決了，而且零新運算。**
+**(6) The sampling-error layer is settled, with no new computation.**
 
-最窄的那個邊際（`FOS` 的 −0.068）看起來很薄，所以我原本打算把取樣數從 20 提到 60。
+The narrowest margin (`FOS` at −0.068) looked thin, so I planned to raise the sampling from
+20 to 60.
 
-但在花那個運算之前，先用**既有資料**做自助重抽（把樣本重複抽 10,000 次）
-算信賴區間 —— 結果**六個邊際的上界全部低於零**：
+But before spending that compute, a bootstrap on the **existing** data (resampling 10,000
+times) gave confidence intervals — and **the upper bound of all six margins is below
+zero**:
 
-| AP-1 成員 | 邊際 | 95% 信賴區間 | 達 80% 檢定力所需取樣數 |
+| AP-1 member | Margin | 95% CI | Samples needed for 80% power |
 |---|---|---|---|
-| `FOS`（最窄） | −0.0675 | **[−0.0801, −0.0537]** | **2** |
+| `FOS` (narrowest) | −0.0675 | **[−0.0801, −0.0537]** | **2** |
 | `FOSL1` | −0.0993 | [−0.131, −0.068] | 4 |
-| 其餘四個 | −0.18 到 −0.23 | 全部排除零 | 1–2 |
+| The other four | −0.18 to −0.23 | all exclude zero | 1–2 |
 
-**那輪運算不必要了。** 原因是我把雜訊估錯了 ——
-`FOS` 的雜訊地板標準差只有 **0.0178**，所以 −0.068 其實將近 **4 個標準差**。
+**That round of computation was unnecessary.** The reason is that I had misjudged the
+noise: the standard deviation of the `FOS` noise floor is only **0.0178**, so −0.068 is
+nearly **4 standard deviations**.
 
-**（七）跨模型確認：做不到，而原因在工具不在候選。**
+**(7) Cross-model confirmation: not possible, and the reason is the tool, not the
+candidate.**
 
-所有證據都只來自一個折疊模型，所以我想用第二個（Boltz-2）獨立確認。
+All the evidence comes from one folding model, so I wanted a second (Boltz-2) to confirm it
+independently.
 
-| | 第二個模型 | 第一個模型 |
+| | Second model | First model |
 |---|---|---|
-| 打亂的假序列 → `MafG` | **0.622** | 0.279 |
-| 天然夥伴 → `MafG` | 0.716 | 0.599 |
-| 兩者的差距 | **+0.094** | **+0.320** |
-| 假序列的波動（標準差） | 0.107 | 0.057 |
+| Scrambled fake sequence → `MafG` | **0.622** | 0.279 |
+| Natural partner → `MafG` | 0.716 | 0.599 |
+| The gap between them | **+0.094** | **+0.320** |
+| Fluctuation of the fake sequence (s.d.) | 0.107 | 0.057 |
 
-**第二個模型給打亂的假序列 0.622 分 ——
-比第一個模型給正確答案的分數（0.599）還高。**
+**The second model gives the scrambled fake sequence 0.622 — higher than the first model
+gives the correct answer (0.599).**
 
-它在這個系統上**分不出真假**。這不是雜訊太大的問題，是**陰性對照不陰性**。
+It cannot tell true from false in this system. That is not a noise problem; **the negative
+control is not negative**.
 
-我們事先就在註冊文件裡寫了「這種情況不准換第三個模型再試」，
-因為那會變成挑一個會同意的工具。這一條遵守了。
+We had written into the registration in advance that "in this situation a third model may
+not be tried", because that becomes picking a tool that will agree. That rule was kept.
 
-#### 這個候選分子目前能幹嘛、不能幹嘛
+#### What this candidate molecule can and cannot do today
 
-**能幹嘛：目前什麼都不能。** 它是一段 90 個胺基酸的序列，
-在**一個**折疊模型的評分裡被預測成「會黏住 `MafG`／`MafK`／`MafF`，
-而且對六個 AP-1 親戚都不超過它們的天然夥伴」。
+**What it can do: nothing, at present.** It is a 90-amino-acid sequence predicted, by the
+scoring of **one** folding model, to stick to `MafG` / `MafK` / `MafF` while not exceeding
+the natural partner on any of the six AP-1 relatives.
 
-它**從來沒有被做出來過** —— 沒進過試管，沒進過細胞。
+**It has never been made** — never in a tube, never in a cell.
 
-**三個限制比「沒做實驗」更根本，必須講清楚：**
+**Three limits more fundamental than "no experiment", which have to be stated plainly:**
 
-**（一）標的本身的前提被我們自己推翻過。**
+**(1) The premise of the target itself was overturned by us.**
 
-這個設計的原始理由是：「那些讀取因子彼此冗餘，但它們**共有一個必要夥伴 `MafG`**，
-所以 `MafG` 是唯一收斂的一點。」
+The original reason for this design was: "those reader factors are redundant with each
+other, but **they share one obligate partner, `MafG`**, so `MafG` is the single point of
+convergence."
 
-步驟 234 直接檢定了這句話，**結果是否決** —— 小 Maf 家族有三個成員，
-而資料顯示 **`MafK` 能替代 `MafG`**
-（`MafF`+`MafK` 表現量與 `MafG` 依賴度呈正相關 r = +0.0776、
-相對 1,000 個隨機基因的經驗 p = 0.0190；單獨 `MafK` r = +0.0936）。
+Step 234 tested that sentence directly, and **rejected it** — the small Maf family has
+three members, and the data shows that **`MafK` can substitute for `MafG`** (the expression
+of `MafF`+`MafK` correlates positively with dependency on `MafG`, r = +0.0776, empirical
+p = 0.0190 against 1,000 random genes; `MafK` alone gives r = +0.0936).
 
-**規格因此被改過**：從「黏住 `MafG`」改成「**`MafG` 與 `MafK` 雙覆蓋**」。
-`M_R70A` 滿足這個改過的規格（`MafG` 5.22、`MafK` 10.88、`MafF` 5.42），
-所以冗餘問題是**在規格層面被處理掉的，不是被忽略**。
-但這件事本身說明：**原始的標的選擇理由不成立。**
+**The specification was therefore changed**: from "bind `MafG`" to "**cover `MafG` and
+`MafK` both**".
+`M_R70A` meets that revised specification (`MafG` 5.22, `MafK` 10.88, `MafF` 5.42), so the
+redundancy problem was **handled at the level of the specification, not ignored**.
+But the fact itself says that **the original reason for choosing the target does not
+hold**.
 
-（步驟 340 換一種合併算法重測了這個冗餘：r = **+0.0780**、
-對 500 組**依表現量配對**的隨機基因對經驗 p = **0.0360**，與上面的 +0.0776 只差 0.0004。
-所以這個相關不是算法造成的假象。但**合併兩個親戚並沒有比單獨看 `MafK` 更清楚**，
-所以冗餘只是一個站得住的相關，不是已經量化的機制。詳見故事二十二。）
+(Step 340 re-measured that redundancy with a different way of combining: r = **+0.0780**,
+empirical p = **0.0360** against 500 **expression-matched** random gene pairs, differing
+from the +0.0776 above by 0.0004. So the correlation is not an artefact of the algorithm.
+But **combining the two relatives is no clearer than looking at `MafK` alone**, so the
+redundancy is a correlation that holds, not a quantified mechanism. See story 22.)
 
-**（二）它在正常細胞裡會做同一件事。**
+**(2) It does the same thing in a normal cell.**
 
-`MafG`、`MafK` 是**正常人體的蛋白質**，有正常功能 ——
-它們和 `NRF2` 配對，負責細胞的抗氧化反應。
+`MafG` and `MafK` are **normal human proteins** with normal functions — they pair with
+`NRF2` and run the cell's antioxidant response.
 
-這個設計的作用方式就是「擋住 `MafG` 不讓它配對」。
-**腫瘤細胞和正常細胞裡的 `MafG` 是同一個蛋白質**，
-所以它在正常細胞裡會擋住同一件事。
+The way this design works is by blocking `MafG` from pairing.
+**The `MafG` in a tumour cell and in a normal cell is the same protein**, so it blocks the
+same thing in a normal cell.
 
-> **規格從來沒有要求「不要影響正常細胞」** ——
-> 它要求的是「不要黏到長得像的親戚」。這是兩件不同的事。
+> **The specification never asked for "do not affect normal cells"** — it asked for "do not
+> stick to the look-alike relatives". Those are two different things.
 
-分子層級上沒有選擇性可用（同一個蛋白質），
-所以任何選擇性都得來自別的地方（例如只送到腫瘤、或腫瘤對它的依賴更高）。
-**這一點完全沒有被處理。**
+At the molecular level there is no selectivity available (it is the same protein), so any
+selectivity has to come from somewhere else (delivering only to the tumour, or the tumour
+depending on it more).
+**None of that has been addressed at all.**
 
-（一個稍微好的消息：`M_R70A` 不會黏 `BACH1`（−0.33）和 `NRF2` 本身（0.64），
-兩個都遠低於門檻 2.0。所以它至少沒有多出這兩個脫靶。）
+(One slightly better piece of news: `M_R70A` does not bind `BACH1` (−0.33) or `NRF2` itself
+(0.64), both far below the threshold of 2.0. So at least it adds no off-target there.)
 
-**（三）它進不去。**
+**(3) It cannot get in.**
 
-`MafG` 是轉錄因子，在**細胞核裡**。
-一個 90 個胺基酸的蛋白質不會自己穿過細胞膜、更不會自己進核。
-**遞送問題完全沒有被碰過**，而那是蛋白質藥物最難的一關。
-（這一條是蛋白質藥物的常識，不是我們量出來的結果。）
+`MafG` is a transcription factor, and it is **inside the nucleus**.
+A 90-amino-acid protein does not cross a cell membrane by itself, let alone enter the
+nucleus.
+**The delivery problem has not been touched**, and it is the hardest gate for a protein
+drug.
+(That is common knowledge about protein drugs, not a result we measured.)
 
-**那它的優點是什麼？**
+**So what is good about it?**
 
-- **規格是明確可查的**：「六個親戚每一個都不超過天然夥伴」是一個數字判準，
-  不是「看起來有選擇性」這種無法收斂的描述
-- **它和母體設計只差一個胺基酸**，所以母體做得出來、它就做得出來
-- **那個位置是客觀排序選的**，可從結構重算、不是我的直覺
-- **要保留的沒有被犧牲**：`MafF` 5.42 比天然夥伴的 5.28 還高 ——
-  它不是靠「什麼都黏得很弱」來達成選擇性的
+- **The specification is explicit and checkable**: "none of the six relatives exceeds the
+  natural partner" is a numerical criterion, not an open-ended "it looks selective"
+- **It is one amino acid from the parent design**, so if the parent can be made, so can it
+- **The position was chosen by an objective ranking** that can be recomputed from the
+  structure; it is not my intuition
+- **Nothing that should be kept was sacrificed**: `MafF` at 5.42 is higher than the natural
+  partner's 5.28 — it does not achieve selectivity by binding everything weakly
 
-**而它的證據邊界**：
+**And the boundary of its evidence**:
 
-| | 狀態 |
+| | Status |
 |---|---|
-| 折疊模型的評分 | 只有**一個**模型（第二個模型在這個系統上分不出真假，見故事十一）|
-| 指標 | 只有 ipTM —— 那是**模型的信心分數，不是結合強度**，不給你一個親和力數字 |
-| 取樣 | n=20，抽樣誤差已排除（六個邊際的信賴區間上界全部 < 0）|
-| 檢定過的脫靶 | **只有 11 個 bZIP 蛋白質**。人類有約兩萬個蛋白質，其餘完全沒看 |
-| 實驗 | **零** |
+| Folding-model score | **One** model only (the second cannot tell true from false in this system; see story 11) |
+| Measure | ipTM only — **a model's confidence score, not a binding strength**; it gives no affinity number |
+| Sampling | n = 20; sampling error has been excluded (the upper bound of all six CIs is < 0) |
+| Off-targets tested | **11 bZIP proteins only**. A human has about twenty thousand proteins; the rest were never looked at |
+| Experiments | **Zero** |
 
-#### 對未來可能的影響
+#### What this might mean for the future
 
-**第一個可以帶走的發現（最實用）**：
+**The first finding to take away (the most practical)**:
 
-> 想修掉一個脫靶，要改「**最專屬於它**」的那個接觸點，
-> 不是改最多的、也不是改結合最強的。
-> **改得越多，問題越可能搬家而不是消失。**
+> To fix an off-target, change the contact **most specific to it**, not the one with the
+> most contacts and not the strongest.
+> **The more you change, the more likely the problem moves rather than disappears.**
 
-在我們的八個突變裡，這個規則的預測力遠勝我自己的物理直覺 ——
-接觸頻率排第一名的那個位點，就是唯一通過完整檢定的那個突變。
-而我事先猜「只改一個不夠」、猜「電荷反轉會破壞結合」，**兩個都錯**。
+Across our eight mutations that rule predicted far better than my own physical intuition —
+the position ranked first by contact frequency is the only mutation that passed the full
+panel.
+And I predicted in advance that "one change will not be enough" and that "reversing the
+charge will destroy binding", and **both were wrong**.
 
-**第二個發現**：
+**The second finding**:
 
-**檢定盤的寬度決定了什麼會過關。** 同一批八個突變，
-四個目標的檢定盤讓 6 個過，完整 11 個目標只剩 1 個。
-純粹是檢定盤變寬造成的。
+**The width of the panel decides what passes.** Of the same eight mutations, the
+four-target panel passed 6 and the full 11-target panel left 1. Purely because the panel
+got wider.
 
-**第三個發現（流程上的）**：
+**The third finding (about process)**:
 
-「未突變的原始設計必須在同一批重現它已知的缺陷」這道檢查，
-抓到了一個**所有其他對照都沒抓到**的構造錯誤。
-任何跨批次比較的計算流程都值得加一道這樣的檢查。
+The check that "the unmutated original design must reproduce its known defect in the same
+batch" caught a construction error **that no other control caught**.
+Any computational pipeline that compares across batches is worth giving such a check.
 
-**這個候選分子是什麼、不是什麼**：
+**What this candidate is and is not**:
 
-它**只有電腦證據**，沒有任何實驗驗證，也沒有第二個模型支持。
-所以它是「**通過了既有規格的電腦候選**」，不是一個被驗證過的藥。
+It has **computational evidence only**, no experimental validation and no support from a
+second model.
+So it is **a computational candidate that passed an existing specification**, not a
+validated drug.
 
-**如果要往下走，第一個實驗是什麼**：
-把那個 90 個胺基酸的設計蛋白和 `MafG` 實際做出來，
-量真正的結合強度，並且**對六個 AP-1 成員逐一量選擇性**。
-那一個實驗就能決定這整條線是真的還是電腦的幻覺。
+**If it were taken further, what is the first experiment**:
+actually make the 90-amino-acid designed protein and `MafG`, measure the real binding
+strength, and **measure selectivity against each of the six AP-1 members**.
+That one experiment decides whether this whole line is real or a computer's hallucination.
 
-本專案**沒有**做這件事，也沒有核准要做。
+This project has **not** done it, and has no approval to do it.
 
-### 這條線的結局
+### How this line ends
 
-八個事先固定的突變裡，只有**改一個胺基酸**的那個通過完整規格 ——
-而那個位點是**客觀排序**選出來的，不是我猜的。
+Of eight mutations fixed in advance, only the one that **changes a single amino acid**
+passes the full specification — and that position was chosen by an **objective ranking**,
+not guessed by me.
 
-抽樣誤差已經排除（而且零新運算就排除了），但**跨模型確認做不到**。
+Sampling error is excluded (and excluded with no new computation), but **cross-model
+confirmation cannot be done**.
 
-所以它是一個「通過了既有規格的電腦候選」，不是藥。
-這條線依負責人的決定**在此收尾**，寫成運算結果。
+So it is "a computational candidate that passed an existing specification", not a drug.
+By the owner's decision this line **ends here**, written up as a computational result.
 
 ---
 
-# 第二部：撞牆與犯錯的故事
+# Part two: stories of hitting walls and making mistakes
 
-下面每一個故事都是獨立的，結構一樣：
-**我當時相信什麼 → 實際發生什麼 → 為什麼會這樣 → 一句帶得走的話。**
+Each story below stands alone and has the same structure:
+**what I believed at the time → what actually happened → why → one sentence to take
+away.**
 
-只收比較 major 的 —— 完整的逐列紀錄（目前 251 條）在 `REPORT_v3.md` 第六節。
+Only the larger ones are here; the complete row-by-row record (251 rows today) is in
+section 6 of `REPORT_v3.md`.
 
 ---
 
-## 故事五：寫著「819 個細胞」的對照組，數值上是一個人
+## Story 5: a control group written up as "819 cells" is numerically one person
 
-### 我當時相信的
+### What I believed at the time
 
-要扣掉發育成分，需要一組對照細胞。我們用的那組有 **819 個細胞、2 位捐贈者**。
+Subtracting the developmental component needs a group of control cells. The group we used
+had **819 cells from 2 donors**.
 
-論文通常就是這樣報告的。兩個數字都是真的，而且看起來夠。
+That is how a paper normally reports it. Both numbers are true, and they look sufficient.
 
-### 實際發生的
+### What actually happened
 
-那 819 個細胞裡，**790 個（96.5%）來自同一位捐贈者**。
+Of those 819 cells, **790 (96.5%) come from a single donor**.
 
-我們做了一個檢查：把對照組換成「只用那一位捐贈者的細胞」，重算一遍。
-四種不同算法的結果和原本的相似度是 **0.995 到 0.999**（1.0 就是完全一樣）。
+We ran a check: replace the control group with "that one donor's cells only" and recompute.
+The results of four different methods resemble the originals at **0.995 to 0.999**
+(1.0 being identical).
 
-**那組對照在數值上等於一個人。**
+**That control group is numerically one person.**
 
-### 為什麼沒人會發現
+### Why nobody would notice
 
-因為被報告的兩個數字**都是真的**。819 是真的，2 位是真的。
-它們只是**都不足以**察覺這件事。
+Because both reported numbers **are true**. 819 is true; 2 donors is true.
+They are simply **both insufficient** to notice this.
 
-後來我們做了一個很便宜的工具：**有效捐贈者數**。
-它只需要論文附的基本資料，不需要原始數據，算的是
-「如果每位捐贈者都貢獻一樣多細胞，相當於幾個人」。
+We later built a very cheap tool: the **effective donor count**.
+It needs only the metadata a paper supplies, not the raw data, and it computes "if every
+donor contributed the same number of cells, how many people would this be equivalent to".
 
-這不只是個聽起來合理的指標，而是**校準過的預測器**：
+It is not merely a measure that sounds reasonable; it is **a calibrated predictor**:
 
-| 有效捐贈者數 | 結果被單一捐贈者重現的程度 |
+| Effective donor count | How far the result is reproduced by a single donor |
 |---|---|
-| 1.02 | 0.9986（幾乎完全是那一個人） |
-| **1.07（本專案）** | **0.9944** |
+| 1.02 | 0.9986 (essentially that one person) |
+| **1.07 (this project)** | **0.9944** |
 | 2.00 | 0.8505 |
 | 6.00 | 0.6299 |
 
-它和「結果會不會被單一捐贈者重現」的相關是 **−0.980**，
-而**論文實際報告的那個捐贈者人數只有 −0.667**。
+Its correlation with "will the result be reproduced by a single donor" is **−0.980**, while
+**the donor count papers actually report reaches only −0.667**.
 
-具體到會痛的程度：
+Concretely enough to hurt:
 
-> 「6 位捐贈者，但其中一位佔 70%」的行為，
-> 和「2 位捐贈者各佔 60/40」**幾乎一模一樣**。
+> "6 donors, but one of them holds 70%" behaves **almost exactly like** "2 donors at
+> 60/40".
 
-### 這個故事還有一個後續，而它推翻了我自己
+### This story has a sequel, and it overturns me
 
-做出工具之後，我自信地預期：這個問題在公開資料裡應該很普遍。
-我甚至**事先寫下**具體數字 —— 有效捐贈者數低於 3 的應該佔 25–50%。
+Having built the tool, I confidently expected the problem to be common in public data.
+I even **wrote the number down in advance** — datasets with an effective donor count below
+3 should be 25–50% of them.
 
-然後我們掃了 **323 個**公開人類資料集：
+Then we swept **323** public human datasets:
 
-| | 我事先寫的預測 | 實測 |
+| | What I predicted in advance | Measured |
 |---|---|---|
-| 有效捐贈者數 < 3 | 25–50% | **0.8%** |
-| 有效捐贈者數 < 1.5 | 10–25% | **4.3%** |
+| Effective donor count < 3 | 25–50% | **0.8%** |
+| Effective donor count < 1.5 | 10–25% | **4.3%** |
 
-公開資料的對照組**中位有 19 位捐贈者、有效 11.5 位**，
-最大捐贈者只佔 15.6% 的細胞。
+The control group of a public dataset has **a median of 19 donors, 11.5 effective**, and
+its largest donor holds only 15.6% of the cells.
 
-**這個領域在這件事上大致是健康的，而我們自己（有效 1.07 位）才是極端離群值。**
+**The field is broadly healthy on this, and we ourselves (1.07 effective) are the extreme
+outlier.**
 
-這條否證條件是我**事先寫在文件裡的**。它觸發了，所以主張依此降級 ——
-從「這是領域性問題」改成「一個便宜的篩檢工具，加上一份單一真實失效案例的目錄」。
+That falsification condition was **written into a document in advance**. It triggered, so
+the claim was downgraded accordingly — from "this is a problem of the field" to "a cheap
+screening tool, plus a catalogue of one real failure case".
 
-### 這個問題也不是新的（2026-11-29 補）
+### This problem is not new either (added 2026-11-29)
 
-這件事在統計上有名字叫 **pseudoreplication**（假重複）——
-把「同一個人身上的很多顆細胞」當成「很多個獨立樣本」。
+It has a name in statistics: **pseudoreplication** — treating many cells from one person as
+many independent samples.
 
-它是 2021 年一篇 *Nature Communications* 的主題，
-而那篇論文也用了類似的對照（**隨機打散樣本標籤**造出假重複），
-建議的解法是 **pseudobulk**（先把每個人的細胞加總成一筆，再比較人與人）。
+It is the subject of a 2021 *Nature Communications* paper, which used a similar control
+(**shuffling the sample labels at random** to create pseudoreplication) and recommends
+**pseudobulk** (sum each person's cells into one entry first, then compare person against
+person).
 
-所以：**問題是已知的，解法也是已知的。**
-我們的工具（有效捐贈者數）是一個**只靠論文附的基本資料就能算**的篩檢指標，
-而它底層的統計量（反 Simpson、有效樣本數）是標準工具。
+So: **the problem is known, and so is the remedy.**
+Our tool (the effective donor count) is a screening measure that can be computed **from the
+metadata a paper already supplies**, and the statistic underneath it (inverse Simpson,
+effective sample size) is standard.
 
-能說是我們做的，是**把它校準到基準真值**上（那張 1.02 → 6.00 的對照表）。
+What can be called ours is **calibrating it against ground truth** — that table from 1.02
+to 6.00.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **被報告的數字可以全部是真的，而同時全部不足以察覺問題。**
-> 而「我覺得這很普遍」這種感覺，值得先寫成一個可以被推翻的數字。
+> **Every number reported can be true, and all of them insufficient to notice the problem
+> at the same time.**
+> And a feeling that "this must be common" is worth writing down as a number that can be
+> proved wrong.
 >
-> 還有一句更難聽的：**先查文獻**。
-> 這個專案對一個**生物**結果做過文獻查證（發現完全已知，於是重新定位），
-> 卻從來沒對自己的**方法**主張做同一道查證 ——
-> 而方法比生物更容易被重複發明。
+> And a harsher one: **check the literature first.**
+> This project ran a literature check on one **biological** result (found it entirely
+> known, and repositioned accordingly) but never ran the same check on its own
+> **methodological** claims — and methods are easier to reinvent than biology.
 
 ---
 
-## 故事六：一個方法只靠對照組，就通過了自己的品質檢查
+## Story 6: a method passed its own quality check on the control group alone
 
-這是全部故事裡**最讓人不安**的一個。
+This is the **most unsettling** of all the stories.
 
-### 我當時相信的
+### What I believed at the time
 
-品質檢查（我們叫**陽性對照**）的邏輯是這樣：
+The logic of a quality check (we call it a **positive control**) runs like this:
 
-MCL 這個病有一個**定義性**的基因叫 `CCND1` —— 得這個病就是因為它出問題。
-所以任何方法只要真的看見了腫瘤訊號，就必須把 `CCND1` 排在很前面。
+MCL has a **defining** gene called `CCND1` — the disease exists because it goes wrong. So
+any method that genuinely sees the tumour signal must rank `CCND1` near the top.
 
-**它排得前面 → 這個方法看見了訊號。** 這是所有人的基本假設。
+**Ranked high → the method saw the signal.** That is everybody's basic assumption.
 
-### 實際發生的
+### What actually happened
 
-有一個方法（`ContrastiveVI`）在它自己的「腫瘤項」裡，
-把 `CCND1` 排在 4,012 個基因的**倒數 50 名**。
-換 11 個不同的隨機起始條件，**全部一樣**。
+One method (`ContrastiveVI`), on its own "tumour term", ranks `CCND1` in the **bottom 50 of
+4,012 genes**. With 11 different random starting conditions, **always**.
 
-但做完扣除之後，它把 `CCND1` 排進了**前 5 名**。
+But after the subtraction it ranks `CCND1` in the **top 5**.
 
-也就是說：它**通過了品質檢查**。
+In other words: **it passed the quality check.**
 
-### 為什麼會這樣
+### Why
 
-我們去查它的分數到底跟什麼有關：
+We checked what its score actually tracks:
 
-| 它的分數和什麼相關 | 相關係數 |
+| What its score correlates with | Correlation |
 |---|---|
-| **對照組** | **0.968**（幾乎完全一致） |
-| 它自己的腫瘤項 | **−0.012**（完全無關） |
+| **The control group** | **0.968** (essentially identical) |
+| Its own tumour term | **−0.012** (unrelated) |
 
-它通過品質檢查，靠的是**對照組**。
+It passes the quality check **on the control group**.
 
-順帶一提，同一份資料上還有一個相關現象：四種方法在扣除**之前**和**之後**，
-彼此的一致性會**反轉**（有一對從 0.823 掉到 0.340，另一對從 0.052 升到 0.409）。
-原因一樣 —— 四個方法共用同一個對照組，扣除動作把對照組的特性注入了每個結果。
+Incidentally the same data shows a related phenomenon: **before** and **after** the
+subtraction, the agreement between the four methods **reverses** (one pair falls from 0.823
+to 0.340, another rises from 0.052 to 0.409). The reason is the same — the four methods
+share one control group, and the subtraction injects that control group's character into
+every result.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **陽性對照通過，不等於那個方法看見了訊號。它可能只是看見了你的對照組。**
+> **A positive control passing does not mean the method saw the signal. It may only have
+> seen your control group.**
 
-而這件事只能用一個辦法查出來：
-**把方法的分數和「對照組」、「它自己的目標項」分別去相關**，看它到底在跟誰走。
-
----
-
-## 故事七：那個幾乎騙過我的指標
-
-### 我當時相信的
-
-那個偏移的特徵很清楚：基因活性越高，偏移越大 ——
-一條**一路遞增**的趨勢線。
-
-所以我用「這條線是不是一路遞增」當偵測指標。
-在 20 個資料集上，**13 個遞增**。看起來很強。
-
-### 實際發生的
-
-我同時跑了對照組（把同一群細胞隨機切成兩半，構造上沒有任何真實差異）。
-
-**對照組 20 個裡也有 12 個遞增。**
-
-我事先寫死的門檻是「對照遞增的不能超過 3/20」。
-12 遠超過 3，所以**整支分析依規則作廢**。
-
-### 為什麼會這樣
-
-因為高活性的基因在**任何**兩組之間差得都比較多 —— 包括隨機切的兩半。
-
-這是計數資料的基本性質（數字越大，波動的絕對值也越大）。
-所以**遞增來自資料的結構，不是來自比較**。
-
-修法不是換個指標再試，而是**把對照放進統計量的定義裡**：
-改成「真實的偏移幅度 **÷** 對照的偏移幅度」。
-這樣如果偏移是流程造的，分子分母會一起變大，比值自然接近 1。
-
-### 帶得走的一句話
-
-> **一個「看起來正好在描述那個現象」的指標，
-> 可能對那個現象完全沒有區辨力。**
-> 要知道，唯一的辦法是把對照餵進同一個算法，看它吐出什麼。
+And there is only one way to find out:
+**correlate the method's score separately against the control group and against its own
+target term**, and see which one it is following.
 
 ---
 
-## 故事八：要證明減肥法有效，我找了一群體重正常的人
+## Story 7: the measure that almost fooled me
 
-### 我當時相信的
+### What I believed at the time
 
-我要證明一個方法能找出「在 B 細胞裡比較低的基因」。
+The signature of that offset is clear: the more active the gene, the larger the offset —
+a trend line that **rises all the way**.
 
-所以我挑了兩個應該在 B 細胞很低的基因當對照：
-`ALB`（肝臟專屬）和 `KRT5`（皮膚專屬）。B 細胞不該有這兩個，所以它們應該明顯偏低。
+So I used "does this line rise all the way" as the detection measure.
+Across 20 datasets, **13 rise**. That looks strong.
 
-這個選擇看起來毫無問題。
+### What actually happened
 
-### 實際發生的
+I ran the control at the same time (split the same group of cells in half at random; no
+real difference exists by construction).
 
-四個對照只通過 2 個 → **整支分析作廢**。
+**12 of the 20 controls rise as well.**
 
-追查下去才發現：`ALB` 在比較的**另一邊**只有 0.189、`KRT5` 只有 0.651 ——
-**兩邊都幾乎是零。**
+The threshold I had fixed in advance was "no more than 3 of 20 controls may rise".
+12 far exceeds 3, so **the whole analysis was voided by the rule.**
 
-### 為什麼會這樣
+### Why
 
-我只檢查了「它在 B 細胞應該低」，**沒檢查「它在對照組裡有沒有高」**。
+Because highly active genes differ more between **any** two groups — random halves
+included.
 
-而對照組是一千多株各種癌症的細胞株，絕大多數既不是肝也不是皮膚。
-所以兩邊都是零，差異當然接近零 —— 這個對照**根本沒有訊號可降**。
+That is a basic property of count data (the bigger the number, the bigger the absolute
+fluctuation).
+So **the rise comes from the structure of the data, not from the comparison.**
 
-> 這就像要證明某種減肥法有效，卻找了一群體重本來就正常的人來測。
+The repair was not to try another measure, but **to put the control inside the definition
+of the statistic**: use "the real offset amplitude **÷** the control's offset amplitude".
+Then, if the offset is made by the pipeline, numerator and denominator grow together and
+the ratio sits near 1.
 
-**修法**：加一個**只看對照組、與答案無關**的前置條件 ——
-「這個基因在對照組裡必須真的有表現（中位數要夠高）」。
-換成上皮細胞的標記之後，四個對照 **4/4 全部通過**。
+### One sentence to take away
 
-### 帶得走的一句話
-
-> **對照要有訊號可降。**
-> 而這件事可以在看答案之前先查，**查了不算偷看** ——
-> 因為你查的是對照組的性質，不是結果。
+> **A measure that looks like a perfect description of the phenomenon may have no power to
+> discriminate it at all.**
+> The only way to know is to feed the control through the same algorithm and see what comes
+> out.
 
 ---
 
-## 故事九：一道永遠不會失敗的檢查，和一道誰都達不到的門檻
+## Story 8: to prove a diet works, I recruited people of normal weight
 
-### 我當時相信的
+### What I believed at the time
 
-我寫了一道守門：**「對照組清單裡的核糖體基因必須少於 5%」**。
+I wanted to show that a method finds genes that are lower in B cells.
 
-邏輯很合理：對照組沒有真實差異，所以它的清單不該被某一類基因佔據。
-如果對照組也滿是核糖體基因，那就說明是統計方法自己造的。
+So I picked two genes that should be low in B cells as controls: `ALB` (liver-specific) and
+`KRT5` (skin-specific). A B cell should have neither, so they should be clearly low.
 
-### 實際發生的
+The choice looks unobjectionable.
 
-15 個資料集跑完，核糖體比例**全部剛好 0.0%**。
+### What actually happened
 
-我差一點就把「核糖體 0.0% → 0.0%」當成一個發現寫出去。
+Only 2 of 4 controls passed → **the analysis was voided**.
 
-### 為什麼會這樣
+Chasing it down: `ALB` on **the other side** of the comparison is only 0.189, and `KRT5`
+only 0.651 — **both sides are essentially zero.**
 
-公開資料裡的基因名稱**不是基因名字，是 ENSG 開頭的編號**。
+### Why
 
-我的檢查是比對基因名字的開頭（`RPL`、`RPS` 之類）。
-對著一串 `ENSG00000123456` 比對，**永遠不會命中**。
+I only checked "it should be low in B cells" and **never checked whether it is high in the
+control group**.
 
-所以那個比例**結構上恆為 0%** ——
+And the control group is more than a thousand cancer cell lines of every kind, almost none
+of them liver or skin. So both sides are zero and the difference is of course near zero —
+**that control has no signal to lose.**
 
-> **這道守門永遠通過，不可能失敗。
-> 它給了我一種「已經檢查過」的錯覺，而實際上什麼都沒檢查。**
+> It is like proving a diet works by testing it on people whose weight is normal already.
 
-**怎麼抓到的**：我覺得「15 個資料集全部剛好 0.0%」太巧，才回頭查的。
+**The repair**: add a precondition that **looks only at the control group and is
+independent of the answer** — "this gene must actually be expressed in the control group
+(its median must be high enough)".
+With epithelial markers instead, **4/4 controls passed**.
 
-**而且我修好之後又犯了一次。** 在另一支腳本裡，
-守門寫「可分析基因裡至少要有 20 個核糖體基因」——
-但不符合的資料集在**更上游**就被擋掉、根本進不到那張表，所以那個條件**又是恆為真**。
+### One sentence to take away
 
-這一次是我自己建的檢查清單抓到的 ——
-它有一題就是「**這個守門有可能失敗嗎？**」。
+> **A control must have signal to lose.**
+> And that can be checked before looking at the answer, and **checking it is not peeking**
+> — because what you check is a property of the control group, not the result.
 
-### 同一個病根的另一半：不可能**達到**的門檻
+---
 
-同一份毛病我還犯過反過來的版本 —— 門檻訂得**誰都達不到**。
+## Story 9: a check that can never fail, and a threshold nobody can reach
 
-我寫的判準是「真實的點要落在預測值的 **±50%** 以內」。
-但在那個分析裡預測值常常接近零 ——
+### What I believed at the time
 
-> 預測 **+0.0062** 的時候，±50% 就等於 **±0.003**，比任何量測的精度都細。
+I wrote a gate: **"the control group's list must contain less than 5% ribosomal genes"**.
 
-> 這像是規定射飛鏡要「落在靶心到靶心的距離的 50% 以內」。
-> 靶心到自己的距離是 0，所以 50% 也是 0。
+The logic is sound: the control group has no real difference, so its list should not be
+dominated by one class of gene. If the control is full of ribosomal genes too, that shows
+the statistical method is making them.
 
-同一份判準裡還有一個自相矛盾：
-我自己的健全性檢查要求「沒有差異時偏移必須是 0」（實測 20/20 成立），
-但我的擬合卻**允許一個自由的起點**，而那個起點的大小和真正的訊號**同一個量級**。
-於是接近零的地方全被它主導 —— 有一個資料集的預測值和實測值差了 **15 倍**。
+### What actually happened
 
-### 帶得走的一句話
+Across 15 datasets the ribosomal share came out at **exactly 0.0% every time**.
 
-> **訂完任何門檻，要問兩個問題：**
-> **它在最好的情況下有可能達到嗎？它在最壞的情況下有可能失敗嗎？**
+I nearly wrote "ribosomes 0.0% → 0.0%" up as a finding.
+
+### Why
+
+In public data the gene names **are not names; they are identifiers beginning with ENSG**.
+
+My check matched the beginning of a gene name (`RPL`, `RPS` and so on). Matched against a
+string like `ENSG00000123456`, it **never hits**.
+
+So that share is **structurally always 0%** —
+
+> **The gate can never fail. It gave me the feeling of having checked while checking
+> nothing.**
+
+**How it was caught**: "all 15 datasets at exactly 0.0%" felt too neat, so I went back and
+looked.
+
+**And after fixing it I did it again.** In another script the gate read "there must be at
+least 20 ribosomal genes among the analysable genes" — but a dataset that failed that was
+already excluded **further upstream** and never reached the table, so the condition was
+**always true again**.
+
+That time my own checklist caught it — one of its questions is literally "**can this gate
+fail?**".
+
+### The other half of the same disease: a threshold that cannot be **reached**
+
+I have made the mirror-image mistake too: a threshold **nobody can reach**.
+
+The criterion I wrote was "the real point must fall within **±50%** of the prediction".
+But in that analysis the prediction is often close to zero —
+
+> when the prediction is **+0.0062**, ±50% means **±0.003**, finer than any measurement
+> precision.
+
+> It is like requiring a dart to land "within 50% of the distance from the bullseye to the
+> bullseye". That distance is 0, so 50% of it is 0 too.
+
+The same criterion also contradicted itself: my own sanity check requires that "with no
+difference the offset must be 0" (20/20 measured), yet my fit **allowed a free intercept**
+whose size is **the same order as the real signal**. So everything near zero was dominated
+by it — one dataset's prediction was **15× off** the measurement.
+
+### One sentence to take away
+
+> **After setting any threshold, ask two questions:**
+> **can it be reached in the best case? can it fail in the worst case?**
 >
-> 不可能失敗的檢查**比沒有檢查更危險** —— 它給你一種已經檢查過的錯覺。
-> 而不可能達到的門檻，會讓一個其實成立的結論被自己的規則擋掉。
+> A check that cannot fail **is more dangerous than no check** — it gives you the feeling
+> of having checked.
+> And a threshold that cannot be reached makes your own rules reject a conclusion that
+> actually holds.
 
 ---
 
-## 故事十：我寫出去的機制，在數學上不可能成立
+## Story 10: the mechanism I published is mathematically impossible
 
-### 我當時相信的
+### What I believed at the time
 
-我找到一個量，能**強力預測**那個偏移的方向：
-40 個資料集裡方向一致 **37/40**，相關 **+0.865**。
+I had found a quantity that **predicts the direction of the offset strongly**: the
+direction agrees in **37 of 40** datasets, correlation **+0.865**.
 
-證據很漂亮。於是我寫了一段機制解釋，發表出去：
+Beautiful evidence. So I wrote a mechanistic explanation and published it:
 
-> 「標準化把每顆細胞的總量強制固定，**移除了組間真實的 RNA 總量差異**；
-> 而取對數的非線性讓移除效果**隨基因活性而異**。」
+> "Normalisation forces every cell to the same total, **removing the real between-group
+> difference in total RNA**, and the non-linearity of the logarithm makes that removal
+> **depend on gene activity**."
 
-### 實際發生的
+### What actually happened
 
-後來回頭讀自己的程式碼，發現**兩件事都錯**：
+Reading my own code again later, **both halves turned out to be wrong**:
 
-**（一）那個機制在數學上不可能成立。**
-標準化就是把每顆細胞**除以它自己的總量**。
-所以原始總量的差異**被精確地刪掉了** —— 它不可能是原因。
+**(1) The mechanism is mathematically impossible.**
+Normalisation divides each cell **by its own total**.
+So a difference in raw totals **is deleted exactly** — it cannot be the cause.
 
-> 這就像你規定每個人的購物袋都要剛好 1 公斤，
-> 然後再去量「袋子重量的差異」。你量到的一定不是重量，因為重量已經被你抹平了。
-> 你量到的是別的東西，而你還叫它「重量」。
+> It is like insisting that every shopping bag weigh exactly one kilogram and then
+> measuring "the difference in bag weight". Whatever you measure, it is not weight, because
+> you flattened weight yourself. You measured something else and still called it "weight".
 
-**（二）我實際算的那個數字，不是我以為的那個東西。**
-我算的是標準化**之後**的加總 ——
-那是「這顆細胞被偵測到幾種**不同**的基因」（複雜度），不是 RNA 的量。
+**(2) The number I actually computed is not what I thought it was.**
+I computed the sum **after** normalisation — which is "how many **different** genes were
+detected in this cell" (complexity), not an amount of RNA.
 
-**（三）而且我低報了幅度。**
-我寫「差異只有 ±10–30%」，實測原始總量差到 **1.85 倍**。
+**(3) And I understated the magnitude.**
+I wrote "the difference is only ±10–30%"; the raw totals differ by as much as **1.85×**.
 
-### 現在的誠實狀態
+### The honest position now
 
-機制敘述**已撤回**。目前能說的是：
+The mechanistic account is **retracted**. What can be said today is:
 
-**有一個這一族的量能強力預測偏移，但是哪一個還沒確定。**
-三個候選（標準化後的加總、原始總量、被偵測到的基因數）彼此相關 **0.886 到 0.943**，
-高度重疊，這個設計分不出來。
+**Some quantity of this family predicts the offset strongly, but which one is not
+settled.**
+The three candidates (the sum after normalisation, the raw total, the number of genes
+detected) correlate **0.886 to 0.943** with each other, overlap heavily, and this design
+cannot separate them.
 
-**這個機制我已經猜錯三次**（讀取深度、基因活性集中度、總 RNA 量）。
-所以我不再提第四個說法。
+**I have guessed this mechanism wrong three times** (read depth, concentration of gene
+activity, total RNA). So I am not offering a fourth.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **名字是我取的，它不保證那個數字真的是那個意思。**
-> 量出來的東西要照定義重讀一遍 —— 尤其是當它剛好支持你想講的故事時。
+> **I chose the name; the name does not guarantee the number means that.**
+> Re-read what you measured against its definition — especially when it happens to support
+> the story you want to tell.
 
 ---
 
-## 故事十一：我以為不用擔心的那一關
+## Story 11: the gate I thought I did not have to worry about
 
-### 我當時相信的
+### What I believed at the time
 
-那個設計分子的所有證據都只來自**一個**電腦模型。
-所以我要用第二個模型獨立確認。
+All the evidence for that designed molecule came from **one** computational model.
+So I wanted a second model to confirm it independently.
 
-寫事先註冊的時候，我很謹慎地對「第二個模型能不能重現已知缺陷」
-**承認了五成風險** —— 因為兩個模型的一致性只有 0.626，而要重現的差距只有 0.0269。
+Writing the pre-registration, I was careful to **admit a 50% risk** on "can the second
+model reproduce the known defect" — because the two models agree only at 0.626 and the gap
+to reproduce is only 0.0269.
 
-**那是我認為的瓶頸。**
+**That was the bottleneck as I saw it.**
 
-至於更前面那一關 ——「天然的夥伴要比打亂的假對照明顯地好」——
-我寫「會過」。那看起來只是形式手續。
+As for the earlier gate — "the natural partner must clearly beat a scrambled fake" —
+I wrote "it will pass". It looked like a formality.
 
-### 實際發生的
+### What actually happened
 
-**擋下整支分析的就是那一關。**
+**That is the gate that stopped the whole analysis.**
 
-| | 第二個模型 | 第一個模型 |
+| | Second model | First model |
 |---|---|---|
-| 打亂的假序列 | **0.622** | 0.279 |
-| 天然的正確答案 | 0.716 | 0.599 |
-| 兩者的差距 | **+0.094** | **+0.320** |
-| 假序列的波動 | 0.107 | 0.057 |
+| Scrambled fake sequence | **0.622** | 0.279 |
+| The natural correct answer | 0.716 | 0.599 |
+| The gap between them | **+0.094** | **+0.320** |
+| Fluctuation of the fake | 0.107 | 0.057 |
 
-**第二個模型給「把序列隨機打亂的假對照」0.622 分 ——
-比第一個模型給正確答案的分數（0.599）還高。**
+**The second model gives the scrambled fake 0.622 — higher than the first model gives the
+correct answer (0.599).**
 
-### 為什麼會這樣
+### Why
 
-這不是雜訊太大的問題，是**陰性對照不陰性**。
+This is not a problem of too much noise; **the negative control is not negative**.
 
-那個模型在這類蛋白質上，**分不出打亂的序列和真的序列**。
-分離幅度小 3.4 倍、波動大 1.9 倍，兩頭都不利。
+On this class of protein that model **cannot tell a scrambled sequence from a real one**.
+The separation is 3.4× smaller and the fluctuation 1.9× larger — unfavourable at both ends.
 
-所以跨模型確認**做不到**。而我們事先就寫了
-「這種情況**不准換第三個模型再試**」—— 因為那會變成挑一個會同意的工具。
-這一條遵守了。
+So cross-model confirmation **cannot be done**. And we had written in advance that in this
+situation **a third model may not be tried**, because that becomes picking a tool that will
+agree. That rule was kept.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **你覺得不用擔心的那一關，不會因為你不擔心就變可靠。**
-> 把每一道檢查都寫成「有可能失敗」的樣子，包括你認為是形式手續的那些。
+> **A gate you are not worried about does not become reliable because you are not worried
+> about it.**
+> Write every check as something that can fail, including the ones you think are
+> formalities.
 
 ---
 
-## 故事十二：我看了錯的那一台車的油表
+## Story 12: I read the fuel gauge of the wrong car
 
-### 我當時相信的
+### What I believed at the time
 
-有三個運算工作被系統**強制中止**（退出碼 137，意思是被強制殺掉）。
+Three computational jobs were **killed by the system** (exit code 137, meaning forcibly
+terminated).
 
-我去查記憶體：
+I checked the memory:
 
-- 系統顯示還有 **878 GB 可用**
-- 全系統的記憶體壓力指標，在 10 秒、60 秒、300 秒三個時間窗口**全是 0.00**
+- the system showed **878 GB free**
+- the system-wide memory pressure indicator was **0.00** in all three windows (10 s, 60 s,
+  300 s)
 
-我據此寫下「**確證不是記憶體不足**，送出終止訊號的來源未確立」，
-並把這個結論**提交出去**。
+On that basis I wrote "**confirmed not to be out of memory**; the source of the
+termination signal is not established", and **committed that conclusion**.
 
-### 實際發生的
+### What actually happened
 
-**錯了。它就是記憶體不足。**
+**Wrong. It was out of memory.**
 
-那些行程實際上被關在一個 **128 GB 的配額**裡（不是整台主機的 1007 GB）。
-而那個配額自己的紀錄寫著：**已經強制中止 4 次** —— 和我遇到的次數吻合。
+Those processes were in fact confined to a **128 GB quota**, not the machine's 1007 GB.
+And that quota's own record says it had **forcibly terminated things 4 times** — matching
+the number I had hit.
 
-### 為什麼會這樣
+### Why
 
-我查的那兩個數字**都是整台主機的**，
-對一個被配額限制的行程**毫無資訊**。
+The two numbers I checked **were both about the whole machine**, and say nothing at all
+about a process confined to a quota.
 
-而真正吃掉配額的，是我自己同時排進去的 **14 個運算工作**（各約 10 GB）。
+What was actually eating the quota was the **14 jobs I had queued myself** (about 10 GB
+each).
 
-我還做了一個「決定性實驗」—— 把死掉那一刻正在處理的資料單獨跑一次，
-它**完全正常**、峰值只用 10.9 GB。我把這當成「不是記憶體」的證據。
+I even ran a "decisive experiment" — processing the exact data that was in flight when it
+died, on its own. It ran **perfectly**, peaking at 10.9 GB. I took that as evidence of "not
+memory".
 
-但那只證明**那一份資料本身不大**，
-**不能排除「同時跑的其他工作把配額吃掉了」** —— 而那正是真相。
+But that only proves **that piece of data is not large**; it **cannot rule out that the
+other jobs running at the same time ate the quota** — which is exactly what happened.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **「我查過了」要連「我查的是不是對的東西」一起查。**
+> **"I checked" has to include checking whether I checked the right thing.**
 >
-> 而且：**否認一個假設，比接受它更需要證據對得上層級。**
-> 我有三個看起來很硬的數字，三個都在錯的層級上。
+> And: **denying a hypothesis needs evidence at the right level even more than accepting
+> one does.**
+> I had three hard-looking numbers, and all three were at the wrong level.
 
 ---
 
-## 故事十三：量到的是另一個分子
+## Story 13: what was measured was a different molecule
 
-### 我當時相信的
+### What I believed at the time
 
-我重寫了一支評分腳本。
+I rewrote a scoring script.
 
-目標蛋白要從完整序列裡切出哪一段來計算，我**重新推導了一次**
-（往前取幾個、往後取幾個）。那看起來是很機械的一步。
+Which stretch of the target protein to cut out of the full sequence, I **re-derived
+myself** (how many residues back, how many forward). It looked like a mechanical step.
 
-### 實際發生的
+### What actually happened
 
-整批 **44 個組合全部作廢**。
+All **44 combinations of the batch were void**.
 
-原因是：原本的程式用的是「**往前 28、往後 7**」，
-而我寫成「**往前 20、往後 20**」。
+The reason: the original program used "**28 back, 7 forward**", and I wrote
+"**20 back, 20 forward**".
 
-**整批量到的是另一個分子。**
+**The whole batch measured a different molecule.**
 
-### 為什麼這件事可怕
+### Why this is frightening
 
-**表面上完全看不出來：**
+**Nothing on the surface showed it:**
 
-- 尺度自檢 → 通過
-- 陽性對照 → 通過，而且天然夥伴的分數高達 **7.89 個標準差**，非常漂亮
-- 主要目標的分數 → 都很好看
+- scale self-check → passed
+- positive control → passed, and the natural partner scored a beautiful **7.89 standard
+  deviations**
+- the main targets → all scored well
 
-**只有一道檢查抓到它**：
+**Only one check caught it**:
 
-> **「未突變的原始設計，必須在同一批裡重現它已知的缺陷。」**
+> **"The unmutated original design must reproduce its known defect inside the same
+> batch."**
 
-那個原始設計有一個已知的毛病（在某個親戚上黏太牢）。
-在這一批裡它**沒有**表現出那個毛病 —— 所以這一批和上一批**不能比**。
+The original design has a known fault (it sticks too tightly to one relative). In this
+batch it **did not** show that fault — so this batch **cannot be compared** with the last
+one.
 
-沒有這道檢查，我會在**錯的分子**上報出八個結論，而且數字好看到我自己也會相信。
+Without that check I would have reported eight conclusions about **the wrong molecule**,
+with numbers good enough that I would have believed them myself.
 
-### 後續（一個意外收穫）
+### A sequel (an unexpected bonus)
 
-修正之後**逐字比對** 14 條序列（11 個目標 + 3 個對照）確認完全相同才重跑。
+After the fix, the 14 sequences (11 targets and 3 controls) were compared **character by
+character** and only re-run once they were identical.
 
-而那個已知的毛病在新批次重現了：
+And the known fault reproduced in the new batch:
 
-| | 原始設計超出天然夥伴 |
+| | The original design above the natural partner |
 |---|---|
-| 幾週前的批次 | **+0.0254** |
-| 修正構造後的新批次 | **+0.0269** |
+| The batch weeks earlier | **+0.0254** |
+| The new batch after the construct was fixed | **+0.0269** |
 
-**兩個獨立批次重現到 0.0015 以內。**
-所以那個毛病是真的 —— 這一點本身值得記，因為它只有 +0.025，
-小到完全可以懷疑是雜訊。
+**Two independent batches reproducing to within 0.0015.**
+So the fault is real — worth recording in itself, because at +0.025 it was small enough to
+dismiss as noise.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **任何跨批次的比較，都要有一道「已知答案必須重現」的檢查。**
-> 因為構造錯誤會通過所有其他對照 —— 它不會讓數字變醜，它會讓數字變成另一個問題的答案。
+> **Any comparison across batches needs a check that a known answer must reproduce.**
+> A construction error passes every other control — it does not make the numbers ugly, it
+> makes them the answer to a different question.
 
 ---
 
-## 故事十四：我對「哪一個設計會成功」的直覺，和結果幾乎無關
+## Story 14: my intuition about which design would succeed was almost unrelated to the outcome
 
-### 我當時相信的
+### What I believed at the time
 
-八個突變體要跑之前，我把四個預測**寫下來存進版本紀錄**：
+Before running the eight mutants I **wrote four predictions into version control**:
 
-1. 只改**一個**胺基酸**不夠**（只移除一個接觸點，太少）
-2. 把正電荷反轉會**破壞**主目標的結合（引入負電荷會擾動整體摺疊）
-3. 完整檢定盤上，6 個裡會有 **4–6 個**通過
-4. 最可能出問題的是**電荷反轉**那個
+1. changing **one** amino acid is **not enough** (one contact removed is too little)
+2. reversing the positive charge will **destroy** binding to the main target (a negative
+   charge will perturb the overall fold)
+3. on the full panel, **4–6** of the 6 will pass
+4. the most likely to fail is the **charge reversal**
 
-每一條我當時都能講出物理上的理由。
+At the time I could give a physical reason for every one.
 
-### 實際發生的
+### What actually happened
 
-| 我事先寫的 | 實際 |
+| What I wrote in advance | What happened |
 |---|---|
-| 只改一個胺基酸不夠 | 那個是**唯一**通過完整檢定的 |
-| 電荷反轉會破壞主目標的結合 | 那兩個的主目標分數反而是**全場最高**（6.07／6.04，未突變的只有 5.86）|
-| 6 個裡會過 4–6 個 | **1 個** |
-| 電荷反轉風險最高 | 它確實失敗，但違規幅度是所有失敗者中**最小的** |
+| One amino acid is not enough | That one is **the only** one to pass the full panel |
+| Charge reversal destroys binding to the main target | Those two scored **highest of all** on the main target (6.07 / 6.04, against 5.86 unmutated) |
+| 4–6 of 6 will pass | **1** |
+| Charge reversal is the riskiest | It did fail, but by **the smallest** margin of all the failures |
 
-**四個全錯。**
+**All four wrong.**
 
-### 為什麼會這樣，以及什麼才是對的
+### Why, and what was right instead
 
-我的物理故事（「引入負電荷會擾動摺疊」）**站不住** ——
-實測電荷反轉不但沒破壞主目標，還讓它變好。
+My physical story ("a negative charge will perturb the fold") **does not hold** — measured,
+the charge reversal did not destroy the main target; it improved it.
 
-正確的讀法是：**電荷反轉改變的是「偏好哪個夥伴」，不是「摺疊得穩不穩」**。
-而偏好可以移向**任何一個未檢定的夥伴** —— 這正是五個失敗者在做的事。
+The correct reading is: **a charge reversal changes which partner is preferred, not how
+stably it folds**. And the preference can move to **any untested partner** — which is
+exactly what the five failures did.
 
-**而真正預測對了的，是一個客觀的排序。**
+**What did predict correctly was an objective ranking.**
 
-我們從預測的結構裡算出「每個胺基酸接觸每個目標的頻率」，
-再定義**選擇性** = 接觸要避開的親戚的頻率 − 接觸要保留的目標的頻率。
+From the predicted structures we computed how often each amino acid contacts each target,
+then defined **selectivity** = frequency of contacting the relative to be avoided − the
+frequency of contacting the targets to be kept.
 
-那個排序的**第一名**（選擇性 0.75），
-就是唯一通過完整檢定的那個突變。
+The **top** entry of that ranking (selectivity 0.75) is the only mutation that passed the
+full panel.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **我的物理故事錯了，資料的排序對了。**
+> **My physical story was wrong and the data's ranking was right.**
 >
-> 所以我改成每次都把預測**寫下來計分**，而不是事後說「我本來就覺得」。
-> 計分結果不好看，但那正是它有用的地方 ——
-> 它告訴我「我覺得大概會怎樣」這件事不該被信任。
+> So I now write predictions down and score them, instead of saying afterwards that I
+> thought so all along.
+> The score is bad, and that is exactly what makes it useful — it tells me that "what I
+> reckon will happen" should not be trusted.
 
 ---
 
-## 故事十五：我寫下「這件事只能請管理員」，而答案在搜尋結果第一頁
+## Story 15: I wrote "only an administrator can fix this", and the answer was on the first page of a search
 
-### 我當時相信的
+### What I believed at the time
 
-我們要用一個叫 AlphaFold3 的程式，它是目前預測蛋白質怎麼結合最準的工具之一。
-裝起來很順，但一要用顯示卡就失敗。
+We needed a program called AlphaFold3, one of the most accurate tools for predicting how
+proteins bind. It installed smoothly, but failed the moment it touched the graphics card.
 
-我很仔細地排查了：
-顯示卡的**驅動程式**（讓程式和硬體溝通的那層軟體）版本太舊；
-我換過好幾個版本的相關套件，沒用；
-我確認同一張卡上別的程式可以正常用，所以不是卡壞了；
-我也試過只用 CPU 跑，卡在另一個地方。
+I investigated carefully:
+the card's **driver** (the software layer between program and hardware) was too old;
+I tried several versions of the related packages, to no effect;
+I confirmed other programs use the same card fine, so the card is not broken;
+I tried running on CPU only, and it stopped somewhere else.
 
-於是我寫下結論：「**唯一**能解開的是請管理員把驅動升上去」——
-而那會影響這台機器上其他人。我把這句話**提交出去**，
-那個版本的標題就叫「記錄為什麼 AlphaFold3 在這台機器上跑不起來」。
+So I wrote the conclusion: "the **only** way out is to ask an administrator to upgrade the
+driver" — which would affect everybody else on this machine. I **committed** that sentence,
+under the title "record why AlphaFold3 cannot run on this machine".
 
-### 實際發生的
+### What actually happened
 
-負責人回了一句：「再試試，看有沒有其他論壇或 github 或專家有解決的方法。」
+The owner replied: "try again, see whether a forum or GitHub or an expert has a solution."
 
-**一查就有，而且是顯示卡廠商自己準備的東西。**
+**One search found it, and it is something the card's own vendor prepares.**
 
-驅動程式其實分成兩半：一半住在作業系統核心裡（換它要管理員權限），
-另一半只是普通的程式庫檔案（任何人都能放在自己的目錄裡）。
-廠商專門為「核心那一半不能動，但程式需要新版」這種情況，
-把新版的**後一半**單獨包好給人下載。
+A driver is really two halves: one lives inside the operating system kernel (changing it
+needs administrator rights) and the other is just ordinary library files (anybody can put
+them in their own directory). For exactly the case of "the kernel half cannot be touched
+but the program needs a newer version", the vendor packages the **second half** separately
+for download.
 
-我把它解開、告訴程式「優先用這一份」——設定一行環境變數，
-**三分鐘後跑出第一個結果**。不需要管理員，不動核心，其他使用者完全不受影響。
+I unpacked it, told the program to prefer that copy — one environment variable — and
+**had the first result three minutes later**. No administrator, no kernel change, no effect
+on other users.
 
-### 為什麼會這樣
+### Why
 
-**我的每一條診斷都是對的。** 版本確實太舊、換套件確實沒用、CPU 確實卡在另一個地方。
+**Every one of my diagnoses was right.** The version really was too old, swapping packages
+really did not help, the CPU really did stop elsewhere.
 
-**錯在最後一步**：我把「核心的那一半太舊」直接等於「只能去換核心的那一半」。
+**The error is the last step**: I turned "the kernel half is too old" straight into "the
+only thing that can be done is change the kernel half".
 
-而那一步和前面所有步驟**性質不同**。
-前面都是關於我們自己程式的判斷 —— 我可以讀原始碼、可以實測。
-最後那一步是關於**外部世界**的判斷：「這個世界上有沒有別的辦法」。
-那種問題只能去查，而**我沒查就寫了**。
+And that step is **different in kind** from all the others.
+The earlier ones are judgements about our own program — I can read the source and I can
+measure.
+The last one is a judgement about **the outside world**: "does another way exist out
+there?" That kind of question can only be answered by looking, and **I wrote it without
+looking**.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **「只能靠別人」「做不到」是對外部世界下的判斷，不是對自己程式下的判斷。**
+> **"Only somebody else can do this" and "it cannot be done" are judgements about the
+> outside world, not about your own code.**
 >
-> 寫下它之前要先搜一次；查不到也要寫成「我查了什麼、沒找到」，
-> 而不是寫「唯一的辦法是⋯」。
+> Search once before writing one down; and if nothing is found, write "I looked for X and
+> did not find it" rather than "the only way is…".
 
 ---
 
-## 故事十六：帳算錯了，於是機器在假裝很忙
+## Story 16: the books were wrong, so the machine pretended to be busy
 
-> 這是**故事十二的續集**。同一個 128 GB 的配額害了我兩次：
-> 第一次是我查錯了層級，第二次是我自己的帳算錯了。
+> This is **the sequel to story 12**. The same 128 GB quota hurt me twice: first I checked
+> the wrong level, then my own accounting was wrong.
 
-### 我當時相信的
+### What I believed at the time
 
-排程器（決定哪個運算工作什麼時候開始跑的那支程式）在正常工作。
+The scheduler (the program that decides which job starts when) was working normally.
 
-### 實際發生的
+### What actually happened
 
-我去看狀態：**36 個工作在排隊，只有 8 個在跑**，
-四組工人（總共四十幾個）**全部在待命**。
-而同一張狀態頁寫著：記憶體還有 **67 GB 可用**。
+I looked at the status: **36 jobs queued, only 8 running**, and four pools of workers
+(forty-odd in total) **all idle**.
+And the same status page said **67 GB of memory free**.
 
-有工作在等、有記憶體可用、有工人閒著 —— 三件事同時成立，不可能。
+Jobs waiting, memory available, workers idle — three things true at once, which is
+impossible.
 
-### 為什麼會這樣
+### Why
 
-排程器在放一個工作進去之前，要先問「它會用掉多少記憶體」。
-每個工作自己**申報**一個上限（AlphaFold3 的工作申報 12 GB）。
-剛啟動的工作還沒長到申報的大小，所以排程器會**保留**那個差額，
-免得兩個工作同時衝到峰值把機器撐爆。這個邏輯是對的。
+Before letting a job in, the scheduler asks how much memory it will use.
+Each job **declares** a ceiling (an AlphaFold3 job declares 12 GB).
+A freshly started job has not grown to its declaration yet, so the scheduler **reserves**
+the difference to stop two jobs hitting their peaks together and bursting the machine.
+That logic is correct.
 
-**錯在「它現在用了多少」量錯了。**
+**The error is in measuring how much it is using now.**
 
-排程器只看「它直接啟動的那一個程式」。
-但 AlphaFold3 的工作是「一個程式再開出另一個程式」—— 真正吃記憶體的是後者。
-前者只有 **166 MB**，後者 **10.5 GB**。
+The scheduler looked only at the one program it started directly.
+But an AlphaFold3 job is "a program that starts another program", and the one that eats
+memory is the second. The first is **166 MB**; the second is **10.5 GB**.
 
-於是排程器以為每個 AlphaFold3 工作「只用了 166 MB，還會再長 11.8 GB」，
-**而那 10.5 GB 早就被系統算進已用量裡了** —— 同一塊記憶體被扣了兩次。
-五個工作重複扣掉大約 **59 GB**，帳面從「還有 62 GB」變成「負 20 GB」。
-帳面是負的，於是**任何**工作都「申請的記憶體超過剩餘」，一個都放不進去。
+So the scheduler believed each AlphaFold3 job was "using 166 MB and still to grow by
+11.8 GB", **while those 10.5 GB were already counted as used by the system** — the same
+memory subtracted twice.
+Five jobs double-subtracted about **59 GB**, and the books went from "62 GB left" to
+"minus 20 GB".
+With negative books, **every** job "asks for more memory than remains" and not one can
+start.
 
-### 這個錯最難抓的地方
+### The hardest part of this error to catch
 
-**它沒有錯誤訊息。**
+**It has no error message.**
 
-對排程器來說，「現在資源不夠，等一下再看」是**完全正常**的狀態，
-日誌上只會寫「佇列無可執行工作」—— 那句話在機器真的很忙的時候也是這樣寫。
-所以「帳算錯了」和「現在真的滿載」在紀錄裡**長得一模一樣**。
+To the scheduler, "not enough resources right now, look again later" is a **perfectly
+normal** state, and the log only says "no runnable job in the queue" — the same sentence it
+writes when the machine really is busy.
+So "the books are wrong" and "we really are at capacity" **look identical** in the record.
 
-它不會崩潰、不會跳紅字，只會表現成「東西跑得有點慢」。
+It does not crash and it prints nothing red; it just looks like things running a bit slow.
 
-修法是把量測的單位從「那一個程式」改成「那個程式和它開出來的所有子程式」。
-改完之後帳面從 **負 20 GB 變成正 30 GB**，新的工人立刻開始取工作。
+The repair was to change the unit of measurement from "that one program" to "that program
+and every child it starts".
+After the change the books went from **minus 20 GB to plus 30 GB** and new workers
+immediately began taking jobs.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **要量一個工作用了多少資源，單位是「它和它生出來的全部」，不是「它」。**
+> **To measure what a job uses, the unit is "it and everything it spawns", not "it".**
 >
-> 而且：**每一本帳都要定期和現實對一次。**
-> 算錯的帳不會報錯 —— 它只會讓你以為自己已經在全速前進。
+> And: **every ledger has to be reconciled against reality from time to time.**
+> A wrong ledger does not raise an error — it just lets you believe you are already at full
+> speed.
 
 ---
 
-## 故事十七：我猜錯了「把通行證接在哪一端會壞」，而且剛好反過來
+## Story 17: I guessed which end the pass would break at, and got it exactly backwards
 
-### 這一關在問什麼
+### What this gate asks
 
-故事四設計出來的分子，要作用的目標在**細胞核**裡面。
-細胞核有門禁，進去要帶一小段「通行證」—— 一段只有七個胺基酸的序列。
+The molecule designed in story 4 has to act on a target **inside the nucleus**. The nucleus
+has access control, and getting in needs a small "pass" — a sequence of seven amino acids.
 
-通行證可以接在分子的**頭**，也可以接在**尾**。只能選一個，所以要先問哪一端可行。
+The pass can be attached at the **head** or the **tail** of the molecule. Only one, so the
+question is which end works.
 
-這件事不是小事：通行證帶**五個正電荷**，
-而故事四整個困難就在於「不要黏到長得像的親戚」，
-而誤黏本來就常常是正負電互相吸引造成的。
+This is not a small matter: the pass carries **five positive charges**, and the whole
+difficulty of story 4 is not sticking to the look-alike relatives, where mis-binding is
+often caused by positive and negative charges attracting each other.
 
-### 我當時相信的
+### What I believed at the time
 
-**接在尾巴會壞。** 我給七成，而且**指名會壞在哪一個親戚**。
+**The tail version will break.** I gave it 70%, and I **named the relative** it would break
+on.
 
-理由很具體：尾巴那裡原本有三個帶正電的胺基酸，
-而當初就是把它們**拿掉**，才修好對其中一個親戚（叫 `FOSL2`）的誤黏。
-現在把一張帶五個正電的通行證接在同一個位置，等於把拿掉的東西裝回去。
+The reason was specific: the tail originally had three positively charged amino acids, and
+**removing them** was what fixed the mis-binding to one relative (`FOSL2`). Attaching a
+pass with five positive charges at the same place puts back what was removed.
 
-接在頭部應該安全 —— 頭部離不能動的核心區和決定選擇性的區域都最遠。
+The head should be safe — it is furthest from both the untouchable core and the region that
+decides selectivity.
 
-### 實際發生的
+### What actually happened
 
-**反過來。**
+**The opposite.**
 
-- **尾巴版完全通過**全部十一個目標的規格。
-  而我指名會壞的那個親戚 `FOSL2`，安全邊際是 **−0.092** ——
-  比沒接通行證的原版（−0.068）**還要寬**。
-- **頭部版判否**，壞在另一個親戚 `FOS`。
+- **The tail version passes** the specification on all eleven targets. And `FOSL2`, the
+  relative I named, has a margin of **−0.092** — **wider** than the version with no pass
+  at all (−0.068).
+- **The head version is rejected**, breaking on a different relative, `FOS`.
 
-### 為什麼會這樣
+### Why
 
-那個「正電荷靠近就會重建誤黏」的推理**不成立**。
-它不只是不夠準 —— 它**連方向都說反了**。
+The reasoning that "a nearby positive charge will rebuild the mis-binding" **does not
+hold**. It is not merely imprecise — **it points in the wrong direction**.
 
-真正發生的事比較樸素：**壞掉的是原本餘裕最小的那一個。**
-六個親戚的安全邊際本來依序是
-`JUND` −0.234、`JUN` −0.196、`JUNB` −0.179、`FOSL2` −0.110、`FOSL1` −0.099、**`FOS` −0.068**
-—— `FOS` 最窄，而壞的就是 `FOS`。尾巴版的 `FOS` 也還是六個裡最窄的。
+What actually happens is plainer: **what breaks is whatever had the least margin to begin
+with.** The six relatives' margins were, in order, `JUND` −0.234, `JUN` −0.196,
+`JUNB` −0.179, `FOSL2` −0.110, `FOSL1` −0.099, **`FOS` −0.068** — `FOS` is narrowest, and
+`FOS` is what broke. In the tail version `FOS` is still the narrowest of the six.
 
-就像一條鍊子被拉緊時，斷掉的是最細的那一環，
-**而不是離你的手最近的那一環**。我一直在看「離手最近」。
+Like a chain pulled tight: what snaps is the thinnest link, **not the link nearest your
+hand**. I had been watching the one nearest my hand.
 
-### 這個事後解釋我打算怎麼處理
+### What I intend to do with that after-the-fact explanation
 
-「最窄的先壞」是我**看到結果之後**才想到的。所以它現在只是一個猜測，不是知識。
+"The narrowest breaks first" occurred to me **after seeing the result**. So for now it is a
+guess, not knowledge.
 
-我把它寫成**下一次修飾的事先預測**：下次再改這個分子（例如接上另一段功能片段），
-我預測第一個會破的還是 `FOS`，**而不是離修飾位置最近的那一個**。
-寫下來、存檔、再去跑 —— 對了才算學到東西，錯了就再記一筆。
+I have written it as **a prediction in advance for the next modification**: next time this
+molecule is changed (by attaching another functional fragment, say), I predict the first to
+break is still `FOS`, **not whichever is nearest the modification**.
+Write it, commit it, then run it — right means something was learned, wrong is another
+entry in the record.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **一個聽起來很合理的機制，可以精確地指向錯的答案。**
+> **A mechanism that sounds entirely reasonable can point precisely at the wrong answer.**
 >
-> 而事後想出來的解釋要變成知識，**必須先去賭下一次**。
+> And an explanation invented after the fact only becomes knowledge **once it has bet on
+> the next case**.
 
 ---
 
-## 故事十八：工具偷偷把名字剪短，而剪短的方向剛好讓結論變漂亮
+## Story 18: the tool quietly truncated the names, and the truncation happened to make the conclusion prettier
 
-### 我當時相信的
+### What I believed at the time
 
-蛋白質藥物最常見的失敗原因之一，是被免疫系統認出來當成外來物。
-所以我要問：**我們設計出來的分子，會不會比一條真實的人類蛋白質片段更容易被認出來？**
+One of the commonest reasons a protein drug fails is that the immune system recognises it
+as foreign. So I wanted to ask: **is our designed molecule more recognisable than a real
+fragment of a human protein?**
 
-要回答這個，我需要一組**對照**：把設計出來的序列**順序打亂、成分不變**，
-造 300 條這樣的序列。如果設計品和這些亂序版差不多，
-就說明「被認出來的程度」是由成分決定的，不是我們把順序排壞了。
+To answer that I needed a **control**: shuffle the order of the designed sequence while
+keeping its composition, and make 300 such sequences. If the design behaves like those
+shuffles, then how recognisable it is depends on composition, not on us arranging the
+order badly.
 
-我把 306 條序列（6 條真的 + 300 條對照）送進那套免疫預測工具。
+I sent 306 sequences (6 real plus 300 controls) into the immunogenicity prediction tool.
 
-### 實際發生的
+### What actually happened
 
-程式自己的**覆蓋檢查**說：應該要有 **91,800 筆**結果，**只拿到 32,400 筆**。
-缺了將近三分之二。整個分析被自己判定作廢。
+The program's own **coverage check** said there should be **91,800** results and only
+**32,400** had come back. Nearly two thirds missing. The whole analysis was voided by its
+own verdict.
 
-原因是那套工具會把每條序列的**名字剪到 15 個字**。
-我的對照序列叫 `NULL_M_R70A_Nnls_000` 一直到 `_099` ——
-剪掉後面之後，**100 條全部變成同一個名字**。
+The cause: that tool **truncates each sequence's name to 15 characters**.
+My control sequences were called `NULL_M_R70A_Nnls_000` through `_099` — after truncation,
+**all 100 became the same name**.
 
-工具沒有報錯。它只是把那 100 條**當成一條**來算。
+The tool raised no error. It simply treated those 100 **as one**.
 
-### 這個錯最可怕的地方
+### The most frightening part of this error
 
-**它的方向剛好讓結論看起來更漂亮。**
+**Its direction happens to make the conclusion look better.**
 
-我用的指標是一個**比例**（被認出來的片段數 ÷ 總片段數）。
-100 條序列被併成一條之後，比例**照樣算得出一個完全正常的數字** ——
-只是那個數字變成了 100 條的**平均**。
+The measure I used is a **ratio** (recognised fragments ÷ total fragments).
+With 100 sequences merged into one, the ratio **still computes to a perfectly normal
+number** — it has just become the **average** of 100.
 
-而平均之後，**波動會變小**。
-我判斷「設計品有沒有異常」的方法，就是拿它和這些對照的**波動**比：
-設計品離對照的平均有幾個波動那麼遠。
+And averaging **shrinks the variation**.
+My method for judging whether the design is unusual is to compare it against the
+**variation** of those controls: how many units of variation it sits from their mean.
 
-**波動變小，同樣的距離就顯得更遠、更顯著。**
+**Smaller variation makes the same distance look larger and more significant.**
 
-所以如果不是覆蓋檢查去數了筆數，我會拿到一個看起來很乾淨、
-而且比真相**更支持我的**結論。沒有任何一個數字會長得可疑。
+So without the coverage check counting the rows, I would have had a clean-looking
+conclusion that **supports me more** than the truth does. Not one number would have looked
+suspicious.
 
-（順帶一提，同一套工具還有另一個同族的毛病：
-給它太長的參數時，它會**印出錯誤訊息，然後回報「成功」**。
-我是靠「數它實際回來幾筆」才發現的，不是靠它的回報。）
+(Incidentally the same tool has a sibling fault: given an over-long argument it **prints an
+error message and then reports success**. I found that by counting what came back, not by
+trusting its report.)
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **名字被剪短造成的不是錯誤，是「合併」。而合併不會報錯。**
+> **A truncated name does not cause an error; it causes a merge. And a merge raises no
+> error.**
 >
-> 所以每一批送進外部工具的資料，回來都要數
-> **「有幾個不同的名字」**，不是只看它有沒有抱怨。
+> So for every batch sent to an external tool, count **how many distinct names came back**,
+> rather than only checking whether it complained.
 
 ---
 
-## 故事十九：我挑的那把尺量的是別的東西，而換對尺之後，它推翻了我自己的分子
+## Story 19: the ruler I chose measured something else, and with the right ruler it overturned my own molecule
 
-### 我當時相信的
+### What I believed at the time
 
-故事四設計出來的那個分子，要做的事是「抓住一個家族、不要抓住長得像的親戚」。
-它在一個折疊預測程式上**通過了完整規格**：六個親戚全部抓得比天然蛋白質更少。
-那是這個專案第一個通過的候選。
+The molecule designed in story 4 has to grip one family and not its look-alike relatives.
+On one folding-prediction program it **passed the full specification**: all six relatives
+bound less than the natural protein. It was this project's first candidate to pass.
 
-但我自己在報告裡寫過一句話：**一個模型不算驗證。**
-所以我去跑第二個意見 —— 一個在公開比賽上成績更好的程式（AlphaFold3）。
+But I had written a sentence in the report myself: **one model is not validation.**
+So I went for a second opinion — a program with better results in the public competitions
+(AlphaFold3).
 
-### 第一次失敗：我挑錯了尺
+### The first failure: I picked the wrong ruler
 
-那個程式會吐出好幾個數字。我事先挑了它**自己的總排名分數**，
-理由是「另一個比較直接的介面分數只有小數兩位，看起來會被進位吃掉」。
+That program emits several numbers. I chose, in advance, **its own overall ranking score**,
+on the grounds that "the more direct interface score only has two decimal places and will
+be eaten by rounding".
 
-跑完，檢查沒過，整支作廢。而**失敗的原因比結果有意思**：
+It ran, the check failed, the analysis was voided. And **the reason for the failure is
+more interesting than the result**:
 
-我去翻那個程式的原始碼，發現它的總排名分數裡偷偷加了一項
-「**這個結構有多鬆散**」。這在它自己的用途上很合理 —— 它要把最像樣的結構排前面。
+reading that program's source, I found its overall ranking score quietly includes a term
+for **how loose the structure is**. That is reasonable for its own purpose — it wants the
+most presentable structures at the top.
 
-問題在**我的對照組是一條打亂順序的序列**。
-打亂的序列沒有固定形狀，所以它每次預測出來的鬆散程度都不一樣，忽高忽低。
+The problem is that **my control is a shuffled sequence**.
+A shuffled sequence has no fixed shape, so how loose it comes out varies from run to run.
 
-而我判斷「有沒有訊號」的方法，是拿真實的差距除以**對照組的波動**當雜訊尺度。
-拆開來一看：那個波動有 **85% 來自「這次剛好有多鬆散」**，不是來自介面的不確定性。
+And my way of judging whether there is a signal is to divide the real gap by **the
+control's variation** as a noise scale. Decomposed: **85% of that variation comes from how
+loose it happened to be that time**, not from uncertainty about the interface.
 
-**我除的那把尺，量的是另一件事。**
+**The ruler I was dividing by measured something else.**
 
-### 第二次：換尺，但換尺本身必須有規矩
+### The second attempt: change the ruler, but changing the ruler needs its own rules
 
-「結果不好所以換個指標」正是人騙自己最常見的方式。所以這一次我先把規矩擺出來：
+"The result is bad so I will change the measure" is the commonest way people fool
+themselves. So this time I set the rules out first:
 
-1. **先問負責人**，不自己決定 —— 因為「不得因為結果不如預期而改分數」
-   是我自己三週前寫下來、提交到版本紀錄裡的規則。
-2. **先確認舊的失敗不是技術性誤差**：那個程式另外存了一份完整精度的分數，
-   用它重算，結果幾乎一模一樣（1.8155 → 1.8192），**不是進位害的**。
-3. **換尺的理由必須獨立於答案**：我當初排除那把介面尺的理由是
-   「它的變動幾乎全是進位造成的」—— 這是一句**關於工具的事實斷言**，
-   可以**只用對照組**檢定，完全不碰假說。量出來：進位只佔它變動的 **1.5%**。
-   **我寫在規則裡的那句話錯了大約 65 倍。** 所以換的不是「不喜歡的結果」，
-   是「被對照組否證的前提」。
-4. **新規則先寫成檔案提交，然後用假資料證明每一關都真的會失敗**
-   —— 造九組假資料，每一關各被打下來一次，九組全部如預期。
-5. 一個不能漏的揭露：為了診斷上一次的失敗，我**已經看過其中兩格**。
-   所以那一關在這一次**不算守門**（已知會過的關卡不是關卡），
-   我另外加了兩格**我沒看過的**當新的守門。
+1. **Ask the owner first**, do not decide alone — because "a score may not be changed
+   because the result disappoints" is a rule I wrote and committed three weeks earlier.
+2. **First confirm the old failure was not a technical artefact**: the program also saves a
+   full-precision copy of the score; recomputing with it gives almost the same answer
+   (1.8155 → 1.8192), so **rounding was not to blame**.
+3. **The reason for changing the ruler must be independent of the answer**: my reason for
+   excluding the interface ruler was "its variation is almost all rounding" — which is **a
+   factual claim about the tool** that can be tested **on the control group alone**,
+   without touching the hypothesis. Measured: rounding accounts for **1.5%** of its
+   variation.
+   **The sentence I had written into the rules was wrong by a factor of about 65.** So what
+   changed was not "a result I dislike" but "a premise the control group refuted".
+4. **Write the new rules to a file and commit, then prove with synthetic data that every
+   gate really can fail** — nine synthetic cases, each knocking down one gate, all nine as
+   expected.
+5. A disclosure that cannot be omitted: to diagnose the previous failure **I had already
+   looked at two of the cells**. So that gate **does not count as a gate this time** (a
+   gate known to pass is not a gate), and I added two cells **I had not seen** as the new
+   gate.
 
-### 實際發生的
+### What actually happened
 
-換對尺之後，那個更強的程式有解析度了（它重現了我們當初用來校準的那個缺口，
-幅度還是舊模型的 6.8 倍）。然後它給出答案：
+With the right ruler the stronger program has resolution (it reproduces the gap we had
+used for calibration, at 6.8× the magnitude of the old model). And then it gave its
+answer:
 
-**六個親戚裡，我的分子只避開了一個。另外五個都抓得比天然蛋白質更多。**
+**Of the six relatives, my molecule avoids one. The other five it grips more tightly than
+the natural protein does.**
 
-**判定：推翻。** 而且用兩種尺算都是同一個答案，所以不是尺的問題。
+**Verdict: overturned.** And both rulers give the same answer, so it is not the ruler.
 
-### 但它推翻的到底是哪一句
+### But which sentence exactly did it overturn
 
-這是這個故事最值得讀的一段。那個更強的程式**不是說「什麼都錯」**：
+This is the part of the story most worth reading. The stronger program **does not say
+everything is wrong**:
 
-- 它**同意**我們改的那一個字母真的降低了對目標親戚的黏附
-  （統計上極度確定），所以**當初指認那個位置的分析是對的**；
-- 但降的幅度只有舊模型說的**四分之一**；
-- 而且它看到問題**被推到隔壁那個親戚身上**（那裡反而升高了）；
-- 整體上，這個單一字母的改動在十一個目標上幾乎沒有差別。
+- it **agrees** that the one letter we changed really does lower binding to the target
+  relative (with extreme statistical certainty), so **the analysis that identified that
+  position was right**;
+- but the drop is only **a quarter** of what the old model said;
+- and it sees the problem **pushed onto the neighbouring relative** (which went up
+  instead);
+- overall, that single-letter change makes almost no difference across eleven targets.
 
-**所以被推翻的是「改一個字母就夠了」，不是「那個位置選錯了」。**
-用白話說：那個分子不是一支修好的鑰匙，它是一塊通用的膠帶。
+**So what is overturned is "changing one letter is enough", not "that position was the
+wrong choice".**
+In plain words: the molecule is not a repaired key, it is a general-purpose piece of tape.
 
-### 這次還有一個小押注也輸了
+### A small bet lost here too
 
-上一個故事裡我學到「先破的不是離修改處最近的那個」，
-於是我把它寫成這一次的**事先預測**：第一個會破的會是某個特定親戚。
-**又錯了** —— 破得最嚴重的，剛好就是我們當初要修的那一個。
-這是我對「哪裡最脆弱」的排序**連續第六次**猜錯。
+From the previous story I had learned that "what breaks first is not the one nearest the
+modification", so I wrote it as **this round's prediction in advance**: the first to break
+will be a particular relative.
+**Wrong again** — the worst break was precisely the one we set out to fix.
+That is the **sixth consecutive time** I have misranked where the weakest point is.
 
-### 為什麼我認為這仍然是好結果
+### Why I still think this is a good outcome
 
-- 它發生在**對外定稿之前**，而且是被我自己三週前寫下的規則抓到的 ——
-  那條規則的原文是「不論同意或不同意都算，不同意就必須降級」。
-- 兩個模型**一致同意**的那一半是真的：這個分子抓住目標家族抓得非常牢，
-  在更強的模型上甚至更牢。
-- 它把下一步指得很清楚：**關掉這種介面需要多點重新設計，不是改一個字母**，
-  而且判準從第一天就要同時掛兩個模型。
+- It happened **before anything was finalised for an outside reader**, and it was caught by
+  a rule I had written three weeks earlier — whose words were "agreement and disagreement
+  both count; disagreement forces a downgrade".
+- The half that both models **agree** on is real: this molecule grips the target family
+  very tightly, and even more tightly on the stronger model.
+- It points the next step out clearly: **closing this interface needs a multi-point
+  redesign, not one letter**, and the criterion has to carry both models from day one.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **換尺的理由必須獨立於答案。**
+> **The reason for changing a ruler must be independent of the answer.**
 >
-> 我換尺不是因為結果不好，是因為我寫在規則裡的那句**關於尺的話**
-> 被量出來是錯的 —— 而量它只用到對照組，一次都沒碰假說。
+> I did not change the ruler because the result was bad; I changed it because **a sentence
+> about the ruler** that I had written into the rules turned out, on measurement, to be
+> wrong — and measuring it used only the control group, never the hypothesis.
 >
-> 另外半句：**對照組是一條「不會成形」的序列時，
-> 任何把「成形得多好」算進去的分數都不能當雜訊尺度。**
+> And the other half: **when the control is a sequence that will not form a shape, no score
+> that counts "how well it formed" can serve as a noise scale.**
 
 ---
 
-## 故事二十：兩個程式都看得見那些改動，但它們對「哪個改動比較好」的排名毫無關係
+## Story 20: both programs can see the changes, and their rankings of which change is better are unrelated
 
-### 我當時相信的
+### What I believed at the time
 
-故事四那條設計線的做法是這樣的：我們有一條會黏住目標的分子，但它也會黏到六個長得像的親戚。
-於是我們找出介面上幾個可能的「關鍵字母」，做出**八個**改字母的版本，
-用一個折疊預測程式把它們全部評分，**挑出分數最好的那一個**。
+The design line of story 4 worked like this: we have a molecule that sticks to the target
+but also to six look-alike relatives. So we found a few candidate "key letters" on the
+interface, built **eight** letter-changed versions, scored them all with a folding
+program, and **picked the best-scoring one**.
 
-評完之後只有一個版本通過完整規格，它就成了我們的候選。整條線就是這樣選出來的。
+Only one version passed the full specification, and it became our candidate. That is how
+the whole line was selected.
 
-故事十九說了後來發生什麼：換一個更強的程式來看，那個候選**不合格**。
+Story 19 said what happened next: looked at by a stronger program, that candidate **does
+not qualify**.
 
-那還剩一個問題沒答：**其他幾個落選的版本呢？** 說不定更強的程式會喜歡其中某一個。
-所以這一批就是去把這筆帳算完 —— 把另外五個版本也在更強的程式上跑完整檢定盤。
-**零新設計**：序列全部照抄當初跑過的檔案，一個字母都沒改。
+Which leaves one question unanswered: **what about the versions that lost?** Perhaps the
+stronger program likes one of them. So this batch settles that account — run the other
+five versions through the full panel on the stronger program.
+**Zero new design**: the sequences were copied from the files already run, not one letter
+changed.
 
-### 做之前先證明「這個檢查真的會失敗」
+### Proving first that this check can fail
 
-這次多做了一件事，我認為它是整批裡最便宜也最有用的一步：
-**用全新的隨機種子把其中兩格重跑一次**。
+One extra step this time, which I think is the cheapest and most useful in the batch:
+**re-run two of the cells with brand-new random seeds**.
 
-如果更強的程式自己每次給的答案都不一樣，那它和前一個程式的分歧就只是雜訊，
-整批不用看。實測：兩格的平均值只動了 **0.005** 和 **0.001**。
-**它非常穩定。所以它和前一個程式的分歧是真的分歧，不是抖動。**
+If the stronger program gives a different answer every time, then its disagreement with
+the previous program is only noise and the batch is not worth reading. Measured: the two
+cells' means moved by **0.005** and **0.001**.
+**It is very stable. So the disagreement with the previous program is real disagreement,
+not jitter.**
 
-另外九個關卡也先各用假資料打下來一次，確認每一個都真的會判否。
+The other nine gates were each knocked down once with synthetic data first, confirming that
+every one of them really can reject.
 
-### 實際發生的
+### What actually happened
 
-**五個版本，一個都不合格。** 加上故事十九那個，加上完全沒改字母的原始版本 ——
-**當初那一輪設計的六個候選，在更強的程式上沒有一個通過。**
+**Five versions, none qualifies.** Add the one from story 19, and the original version with
+no letters changed —
+**not one of the six candidates from that round of design passes on the stronger program.**
 
-但真正讓我意外的不是這個（我事先就猜五個全不過，而且自己註明那條預測沒什麼資訊量）。
-真正的發現是**失敗的樣子**：
+But what surprised me is not that (I predicted in advance that all five would fail, and
+noted that the prediction carries little information). The real finding is **the shape of
+the failure**:
 
-- 六個親戚裡，有一個（`JUN`）在五個版本上**全部**輕鬆通過；
-- 另外四個（含當初最想修好的那一個）在五個版本上**全部**不通過；
-- 而每一次最糟的那個親戚，都是同一個。
+- of the six relatives, one (`JUN`) passes easily in **all five** versions;
+- four others (including the one we most wanted to fix) fail in **all five**;
+- and the worst relative is the same one every time.
 
-**也就是說：失敗不是「這幾個版本沒改好」，是這整條分子骨架共有的。**
-換哪幾個字母都一樣。這把下一步指得很清楚 —— 要改的不是一兩個字母，是重新設計介面。
+**That is: the failure is not "these versions were not changed well", it belongs to the
+whole molecular scaffold.** Changing which letters makes no difference. It points the next
+step out clearly — what needs changing is not one or two letters but the interface design.
 
-### 最難接受的那個數字
+### The number hardest to accept
 
-我把兩個程式對這三十個「邊際」的看法排在一起比較：
+I lined the two programs' views of these thirty margins up side by side:
 
-**相關係數 0.025。同號的只有 30%。**
+**Correlation 0.025. The signs agree 30% of the time.**
 
-不是「中度相關」，不是「方向一致但幅度不同」—— 是**毫無關係**。
+Not "moderately correlated", not "same direction, different magnitude" — **unrelated**.
 
-這句話要很小心地說：**這不代表前一個程式錯了。** 兩邊都是預測，
-沒有實驗結構可以當裁判，我不能說哪一個對。
+This has to be said carefully: **it does not mean the first program was wrong.** Both are
+predictions, there is no experimental structure to arbitrate, and I cannot say which is
+right.
 
-但它確實代表一件事：**我們當初用來挑候選的那個排名，不帶任何可轉移的資訊。**
-前一輪花了 99 格計算去選出「最好的那一個」，而在第二個程式眼中，
-違規最少的反而是**當初被判否的那一個**。
+But it does mean one thing: **the ranking we used to pick the candidate carries no
+transferable information.** The previous round spent 99 cells of computation picking "the
+best one", and in the second program's eyes the fewest violations belong to **the one that
+round rejected**.
 
-### 一個諷刺到我必須寫下來的細節
+### A detail ironic enough that I have to write it down
 
-這批之前，我從更強的程式自己的輸出裡算了一張「哪個字母碰得到哪個親戚」的地圖。
-地圖指出：整條分子上只有**一個位置**比較偏向那些親戚、不偏向目標。
-所以它應該是最該動的位置。我把這件事寫成預測，提交，然後跑。
+Before this batch I computed, from the stronger program's own output, a map of which letter
+can touch which relative. The map said that only **one position** on the whole molecule
+leans towards the relatives rather than the target. So it should be the one most worth
+changing. I wrote that as a prediction, committed it, and ran.
 
-**地圖說對了「哪裡重要」** —— 動到那個位置的兩個版本，確實是變化最大的兩個。
+**The map was right about where it matters** — the two versions that touch that position
+really are the two that changed the most.
 
-**但方向完全相反**：把那個位置改掉之後，對脫靶親戚的黏附**升高了**，不是降低
-（而且統計上極度確定，p = 2 × 10⁻²⁰）。
+**But the direction is exactly opposite**: changing that position **raised** binding to the
+off-target relatives rather than lowering it (with extreme statistical certainty,
+p = 2 × 10⁻²⁰).
 
-同一張地圖還讓我押錯另一件事：有三個位置「碰不到任何人」（接觸機率近乎零），
-所以我預測改掉它們不會有任何可偵測的效果。**錯了**，其中一個版本有三格明顯變化。
-原因不難懂：那三個位置帶電荷，移掉它們會改變整段螺旋的靜電環境，
-而「這個字母碰不碰得到對面」這個量裡**根本沒有靜電環境**這回事。
+The same map also made me bet wrong on something else: three positions "touch nobody"
+(contact probability near zero), so I predicted that changing them would have no detectable
+effect. **Wrong** — one of those versions changed noticeably in three cells.
+The reason is not hard: those three positions carry charge, and removing them changes the
+electrostatic environment of the whole helix, while the quantity "can this letter touch the
+other side" **contains no electrostatic environment at all**.
 
-### 沒有被動到的那一半
+### The half that was not touched
 
-五個版本**全部**牢牢抓住目標家族，連同時改掉四個字母的那個版本也一樣，
-而且在更強的程式上抓得比天然蛋白質還牢。
+**All five** versions grip the target family firmly, including the one with four letters
+changed at once, and on the stronger program they grip it more firmly than the natural
+protein does.
 
-**所以損失的範圍是清楚的**：被否決的是**分辨能力**，不是**結合能力**。
-下一輪不是從零開始，而是從「一條會牢牢結合、但目前分不清夥伴的骨架」開始。
+**So the scope of the loss is clear**: what is rejected is **the ability to discriminate**,
+not **the ability to bind**.
+The next round does not start from zero; it starts from "a scaffold that binds firmly but
+cannot yet tell partners apart".
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **一個排名在換掉模型之後還站得住，才叫訊號；只在一個模型裡站得住，那叫那個模型的意見。**
+> **A ranking that survives a change of model is a signal; one that holds in a single model
+> is that model's opinion.**
 >
-> 而要知道是哪一種，唯一的辦法是**真的換一個模型去跑**，
-> 不是問自己「我相信它嗎」。
+> And the only way to know which it is, is to **actually run another model**, not to ask
+> yourself whether you believe it.
 >
-> 附帶半句：**結構分析可以告訴你哪個位置重要，不能告訴你往哪個方向改。**
-> 這兩件事我這一批同時學到，而且是從同一張地圖上。
+> Half a sentence more: **structural analysis can tell you which position matters; it
+> cannot tell you which direction to change it in.**
+> I learned both of these in this batch, from the same map.
 
 ---
 
-## 故事二十一：我改了三輪的那些位置，根本不在戰場上
+## Story 21: the positions I spent three rounds changing were not on the battlefield
 
-### 我當時相信的
+### What I believed at the time
 
-故事四那條分子要做的事：**抓住一個家族，不要抓住六個長得像的親戚。**
+What the molecule of story 4 has to do: **grip one family and not six look-alike
+relatives.**
 
-怎麼知道該改哪個字母？我們做了一件看起來很合理的事：
-用折疊預測程式算出「分子上的每個字母，碰不碰得到那個親戚」，
-挑出**最專屬於親戚**的那一個字母去改掉。排名第一的那個字母，分數 0.75。
+How do you know which letter to change? We did something that looks entirely reasonable:
+use the folding program to compute, for every letter on the molecule, whether it can touch
+that relative, and change the letter **most specific to the relative**. The top-ranked
+letter scored 0.75.
 
-然後我們改了三輪。八個版本、六個版本、五個版本。
-結果故事十九、二十說了：一個都不合格。
+Then we changed things for three rounds. Eight versions, six versions, five versions.
+Stories 19 and 20 gave the result: not one qualifies.
 
-### 實際發生的
+### What actually happened
 
-這一批我換了一個問法。**不問「哪個字母最專屬」，而問「親戚到底碰到哪一段」。**
-把兩個程式各自畫的接觸圖疊起來：
+This batch asked a different question. **Not "which letter is most specific" but "which
+stretch do the relatives actually touch".** Overlay the contact maps the two programs draw:
 
-- 兩個程式**都同意**親戚碰得到的位置：**28 個**，全部集中在分子的前三分之二；
-- 兩個程式**都同意**只有目標家族碰得到的位置：3 個，在尾端；
-- **只有第一個程式說碰得到、第二個程式說碰不到**的位置：4 個。
+- positions **both programs agree** the relatives can touch: **28**, all in the first two
+  thirds of the molecule;
+- positions both agree only the target family touches: 3, at the tail;
+- positions **the first program says are touched and the second says are not**: 4.
 
-**我們三輪改的五個位置，沒有一個在「都同意」那 28 個裡面。**
-其中三個正好落在「兩個程式吵架」那一組，而第二個程式說：
-**親戚對那些位置的接觸機率是 0.02 到 0.10** —— 也就是幾乎沒有。
+**None of the five positions we changed over three rounds is among those 28.**
+Three of them fall exactly in the group where the two programs disagree, and the second
+program says **the relatives' contact probability at those positions is 0.02 to 0.10** —
+that is, essentially nothing.
 
-用白話說：**我們一直在加固一道牆，而那道牆在建築物的另一側。**
+In plain words: **we kept reinforcing a wall, and the wall is on the other side of the
+building.**
 
-這也解釋了一件先前解釋不了的事（故事二十裡那個「失敗樣式一模一樣」）：
-五個版本全部敗給同樣四個親戚，**因為那五個版本改的都是親戚碰不到的地方**，
-所以對親戚來說，它們根本是同一個分子。
+That also explains something previously unexplained (the identical failure pattern in story
+20): all five versions fail against the same four relatives **because all five changed
+places the relatives cannot touch**, so as far as the relatives are concerned they are the
+same molecule.
 
-### 然後文獻告訴我，我的尺也不該用在這件事上
+### And then the literature told me my ruler should not be used for this either
 
-我在開始新一輪設計之前照規矩先查文獻。查到一篇 2025 年的論文，
-標題就是「評估 AlphaFold 預測的 leucine zipper 構築是否有效」。它測的正是我在做的事：
+Before starting a new round of design I checked the literature, as the rules require. I
+found a 2025 paper titled, in effect, "evaluating whether AlphaFold's predicted leucine
+zipper constructs are valid". It tests exactly what I was doing:
 
-- 有一種同二聚體（同一個蛋白質自己兩兩配對）**在細胞裡不可能形成**，
-  原因是界面上的電荷互相排斥。
-  **程式給它的信心分數是 94.6 分（滿分 100）。** 真實存在的那一對是 97.7 分。
-  **幾乎分不出來。**
-- 作者更進一步：**刻意**設計一對在能量上不可能配對的胜肽（把界面全填成同性電荷），
-  程式照樣把它們組成漂亮的捲曲螺旋，信心 **96.6 分**，
-  而且與一個真實晶體結構對齊到 **0.98 埃**以內。
-- 作者的原話是：這個程式「**無法區分**哪些 leucine zipper 構築在細胞裡可能形成、
-  哪些不可能」。
+- there is a homodimer (one protein pairing with itself) that **cannot form in a cell**,
+  because the charges on the interface repel each other.
+  **The program's confidence score for it is 94.6 out of 100.** The pair that really exists
+  scores 97.7. **Almost indistinguishable.**
+- the authors go further: they **deliberately** design a pair of peptides that cannot pair
+  energetically (filling the interface with like charges), and the program still assembles
+  them into a handsome coiled coil with confidence **96.6**, aligning to a real crystal
+  structure within **0.98 Å**.
+- the authors' own words: the program "**cannot distinguish**" which leucine zipper
+  constructs can form in a cell from those that cannot.
 
-**這些分數認的是「摺疊得好不好」，不是「這兩個分子願不願意配對」。**
-而我一直拿它當後者在用。
+**These scores recognise how well something folds, not whether two molecules are willing to
+pair.** And I had been using it as the latter.
 
-### 「兩個程式都同意」為什麼不算驗證
+### Why "both programs agree" is not validation
 
-負責人剛剛決定：判準改成**兩個程式都要過**。這比只看一個嚴格，所以照做。
-但我必須把一件事寫清楚：**兩個程式都同意，不等於獨立驗證。**
+The owner has just decided the criterion becomes **both programs must pass**. That is
+stricter than one, so it is done. But one thing has to be written down: **both programs
+agreeing is not independent validation.**
 
-這兩個程式的架構相近、訓練資料相近。它們一起答錯的機率，
-遠高於兩個真正獨立的方法一起答錯的機率。**一致可能只是同一個錯誤出現兩次。**
+The two have similar architectures and similar training data. The chance of them being
+wrong together is far higher than for two genuinely independent methods.
+**Agreement may be one error counted twice.**
 
-### 所以我加了兩樣東西
+### So I added two things
 
-**一、一把不是模型給的尺。**
-1990–2000 年代有人在實驗桌上**實際量**過：捲曲螺旋核心位置上，
-哪兩個胺基酸配在一起會穩定、哪兩個會互相排斥，單位是 kcal/mol。
-我找到一篇開放取用的回顧，把那張表用工具逐格讀出來核對過
-（第一手論文在付費牆後面，所以我沒有用二手轉述的數字）。
+**One: a ruler that does not come from a model.**
+In the 1990s and 2000s people **measured on the bench** which two amino acids at the core
+positions of a coiled coil stabilise each other and which repel, in kcal/mol. I found an
+open-access review, and read that table out cell by cell with a tool to check it (the
+primary paper is behind a paywall, so I did not use second-hand numbers).
 
-那張表告訴我兩件事：①核心位置的槓桿（全距約 5.8）是我原本打算動的靜電位置
-（全距 1.9）的**三倍**；②新的最佳組合落在**兩個模型都同意的區域**裡。
-於是設計整個改掉。
+That table told me two things: (1) the leverage of the core positions (a range of about
+5.8) is **three times** that of the electrostatic positions I had been planning to change
+(range 1.9); and (2) the new best combination falls **inside the region both models agree
+on**. So the design was changed completely.
 
-**二、一個刻意做壞的對照。**
-我故意做一個版本，實測的表預測它會**破壞**目標結合（+4.6 kcal/mol，表上的上限區）。
-規則事先寫定：**如果程式連這個都看不出來，那它對那些細微的設計版本就沒有解析度**，
-它的「通過」一律記為沒有檢定力；**兩個程式都看不出來，就判整支作廢**，
-而且本專案此後不再用這類程式判斷配對選擇性。
+**Two: a deliberately broken control.**
+I made a version that the measured table predicts will **destroy** binding to the target
+(+4.6 kcal/mol, the top of the table's range). The rule was fixed in advance: **if the
+program cannot even see that, then it has no resolution for the subtle design versions**
+and its "passes" are all recorded as having no power; **if both programs cannot see it, the
+whole analysis is void**, and this project will not use such programs to judge pairing
+selectivity again.
 
-### 帶得走的一句話
+### One sentence to take away
 
-> **用一個工具之前，先拿一個你已經知道答案的東西餵它，看它答不答得出來。**
+> **Before using a tool, feed it something whose answer you already know and see whether it
+> answers.**
 >
-> 我用了三輪才去做這件事，而這批終於把它寫成了閘門。
+> It took me three rounds to do that, and this batch finally made it a gate.
 >
-> 另外半句：**「兩個工具都同意」只有在兩個工具真的獨立時才有意義。**
-> 架構相近的兩個模型一致，可能只是同一個錯誤被數了兩次。
+> And half a sentence more: **"two tools agree" only means something when the two tools are
+> genuinely independent.**
+> Two models of similar architecture agreeing may be one error counted twice.
 
 ---
 
-# 收尾
+# Closing
 
-## 故事二十二：我們防守了十個月的那個方向，實測說那裡本來就沒有敵人
+## Story 22: the direction we defended for ten months had no enemy in it
 
-### 我當時相信的
+### What I believed at the time
 
-故事四那條分子的規格裡，最難的一條是：**不要黏到 AP-1 那六個長得像的親戚。**
+The hardest line in the specification for the molecule of story 4: **do not stick to the
+six look-alike AP-1 relatives.**
 
-這條規格從步驟 150 一路管到步驟 301。
-每一個候選分子都被拿「對 AP-1 的邊際」打分。
-故事十九、二十、二十一講的三輪修改，全部是為了這一條。
+That line governed everything from step 150 to step 301.
+Every candidate molecule was scored on its margin against AP-1.
+The three rounds of modification in stories 19, 20 and 21 were all for this one line.
 
-理由聽起來很硬：那六個親戚的結合面和我們的目標**長得幾乎一樣**。
-長得一樣就會黏錯，這是常識。
+The reason sounds solid: the binding faces of those six relatives look **almost identical**
+to our target's. Looking identical means binding by mistake; that is common sense.
 
-### 實際發生的
+### What actually happened
 
-這次我們沒有再問程式，我們去查**實驗室量過的數字**。
+This time we did not ask a program; we looked up **numbers measured in a laboratory**.
 
-2013 年有一篇論文把人類的這類蛋白質兩兩配對，一組一組量真正的結合強度。
-把那張表按家族分開來看：
+A 2013 paper paired human proteins of this class with each other and measured the real
+binding strength, pair by pair. Split that table by family:
 
-| 小 Maf 家族對上 | 實測「會結合」的組數 |
+| Small Maf against | Pairs measured as binding |
 |---|---|
-| 自己家族 | **3 / 3** |
-| BACH 家族 | **4 / 4** |
-| NFE2 類夥伴 | **8 / 8** |
-| **Jun 家族** | **0 / 4** |
-| **Fos 家族** | **0 / 3** |
-| 大 Maf 家族 | **0 / 4** |
+| Its own family | **3 / 3** |
+| The BACH family | **4 / 4** |
+| NFE2-type partners | **8 / 8** |
+| **The Jun family** | **0 / 4** |
+| **The Fos family** | **0 / 3** |
+| The large Maf family | **0 / 4** |
 
-**小 Maf 和 AP-1 從來沒有配對過。** 一組都沒有。
+**Small Mafs and AP-1 have never paired.** Not one pair.
 
-所以「不要黏到 AP-1」這條規格，防守的是一個**本來就不存在的風險**。
-（後面窮舉設計的時候再確認了一次：最好的設計對 Jun 家族、Fos 家族都是**強烈排斥**。
-這條規格**不花成本**。）
+So the specification "do not stick to AP-1" was defending against **a risk that never
+existed**.
+(Confirmed again in the later exhaustive design: the best design is **strongly repulsive**
+towards both the Jun and the Fos family. That line of the specification **costs nothing**.)
 
-**那真正避不開的代價是什麼？** 是這塊面**同時連著好幾種配對**。
-小 Maf 的這塊面平常要和三種東西配對：NFE2 類的夥伴、BACH 家族、以及小 Maf 彼此。
-我們的分子佔住這塊面，就把三種**一起**拆掉。
-其中「拆掉 `MafG` 和 NRF2 的配對」正是這個藥想做的事 ——
-但另外兩種是**免費附帶的**，而且在每一種細胞裡都附帶。
-**這不是設計得更好就能避開的，它是同一件事的兩面。**
+**So what is the cost that cannot be avoided?** That this face **carries several pairings
+at once**. The small Maf's face normally pairs with three things: NFE2-type partners, the
+BACH family, and other small Mafs.
+Our molecule occupying that face takes all three apart **together**.
+One of them — breaking the `MafG`–NRF2 pairing — is what the drug is for, but the other two
+come **free with it**, in every cell type.
+**That is not something a better design avoids; it is two sides of the same thing.**
 
-### 那為什麼長得一樣卻不會黏
+### So why does something that looks identical not bind
 
-這一題有答案，而且答案很小：**一個位置。**
+That question has an answer, and the answer is small: **one position.**
 
-這類蛋白質靠兩條螺旋互相纏繞結合，纏繞的核心每隔幾個字母有一個「關鍵位」。
-把實驗量過的能量逐位算出來（正數 = 不利於結合）：
+Proteins of this class bind by two helices winding round each other, and the core of the
+winding has a key position every few letters. Computing the measured energy position by
+position (positive = unfavourable to binding):
 
-| 小 Maf 對上 | 關鍵位的能量加起來 | 誰決定的 |
+| Small Maf against | Sum over the key positions | Decided by |
 |---|---|---|
-| NFE2 類夥伴 | **−2.05**（有利） | 每一位都有利 |
-| BACH | **−2.20**（有利） | 每一位都有利 |
-| Jun 家族 | **+2.25**（不利） | **一個位置就 +3.10** |
-| Fos 家族 | **+3.95**（不利） | **一個位置就 +4.60** |
+| NFE2-type partners | **−2.05** (favourable) | every position favourable |
+| BACH | **−2.20** (favourable) | every position favourable |
+| The Jun family | **+2.25** (unfavourable) | **one position alone gives +3.10** |
+| The Fos family | **+3.95** (unfavourable) | **one position alone gives +4.60** |
 
-那個位置上，一邊是天門冬醯胺（Asn），另一邊是油性的字母。
-**Asn 只跟 Asn 合得來**，碰到油性字母就強烈排斥。
-Jun 家族在那一位帶 Asn 而小 Maf 不帶；小 Maf 在另一位帶 Asn 而 Fos 不帶。
-**一兩個位置就足以翻轉結果，其餘位置對兩邊都是有利的。**
+At that position one side has asparagine (Asn) and the other an oily letter.
+**Asn only gets along with Asn**, and strongly repels an oily letter.
+The Jun family carries Asn at that position and small Mafs do not; small Mafs carry Asn at
+another position and Fos does not.
+**One or two positions are enough to flip the outcome, and every other position is
+favourable to both.**
 
-### 這件事一次推掉三個計畫
+### This one finding knocked over three plans at once
 
-**第一，「換一把更準的尺」這條路沒有尺可換。**
-我們本來想用上面那張實驗量過的表去替候選分子打分。
-先拿它考一個已知答案：天然的夥伴和小 Maf 是強配對（實測 2.9 奈莫耳）。
-**這把尺把那一對算成「不會結合」。** 考不過已知答案的尺不能用來評分，
-所以我們沒有產生任何候選分數（故事二十一的那把尺也是這樣倒的）。
-而且這把尺**讀不到我們改過的任何位置** —— 十六個版本，零個被讀到。
+**First, "change to a more accurate ruler" has no ruler to change to.**
+We had meant to score candidate molecules with that measured table.
+First we gave it a question with a known answer: the natural partner and the small Maf are
+a strong pair (measured at 2.9 nM).
+**This ruler scores that pair as "will not bind".** A ruler that fails a known answer
+cannot be used for scoring, so we produced no candidate scores at all (the ruler in story
+21 fell the same way).
+And this ruler **cannot read any of the positions we changed** — sixteen versions, zero
+read.
 
-**第二，「改打另一塊面」這條路買不到專一性。**
-既然專一性住在那幾個關鍵位上，那改打別的面呢？
-文獻最常點名的是一塊叫 EHR 的區域。我們在晶體結構上量了它：
-面積夠（天然結合面的 0.64 倍）、夠硬（七成的字母在螺旋裡）、是一整塊。
-**但它不是小 Maf 專有的** —— 它和大 Maf 家族的相似度，
-和小 Maf 彼此之間的相似度**一模一樣**。
-打那裡會把大 Maf 一起拖進來。
+**Second, "attack a different face" cannot buy specificity.**
+If specificity lives at those key positions, what about attacking another face?
+The literature most often names a region called EHR. We measured it on the crystal
+structure: large enough (0.64× the natural binding face), rigid enough (70% of its letters
+in a helix), and contiguous.
+**But it is not unique to small Mafs** — its similarity to the large Maf family is
+**exactly the same** as the similarity among small Mafs themselves.
+Attacking there drags the large Mafs in too.
 
-**第三，「把親戚寫進目標函數」這條路可行，但它連夥伴一起趕走。**
-我們把所有可能的組合（31,250 種）全部算完，不是最佳化、是窮舉。
-最好的設計把 Jun 推開的幅度是可偵測尺度的 **4.6 倍** ——
-遠大於我們過去用折疊程式量到的任何邊際（那些只有 0.01–0.2）。
-而它**順便**也把 NRF2、BACH1 這兩個蛋白質本身推開了 ——
-那兩個**不在我們給的目標裡**，所以這是沒要求也拿到的好處
-（我們的分子直接黏上它們會是另一種脫靶）。
-代價在別的地方：它在六個關鍵位裡塞了**四個** Asn，
-而這把尺**看不到「整體夠不夠穩」**這件事，天然的拉鍊只用一個 Asn。
-把 Asn 限制成一個，幅度降到 2.6 倍，而那個順便拿到的好處就沒了。
-**這條權衡曲線本身就是結果。**
+**Third, "write the relatives into the objective function" works, but it drives the
+partners away as well.**
+We computed every possible combination (31,250 of them) exhaustively rather than
+optimising. The best design pushes Jun away by **4.6×** the detectable scale — far more
+than any margin we ever measured with a folding program (those were 0.01–0.2).
+And it **incidentally** pushes NRF2 and BACH1 themselves away too — neither of which was in
+the targets we gave it, so that is a benefit we did not ask for (our molecule sticking
+directly to them would be another off-target).
+The cost is elsewhere: it puts **four** Asn into the six key positions, and this ruler
+**cannot see whether the whole thing is stable**, while a natural zipper uses only one.
+Restrict it to one Asn and the margin falls to 2.6×, and the incidental benefit is gone.
+**That trade-off curve is itself the result.**
 
-### 那這個藥的毒性要怎麼講
+### So how should the toxicity of this drug be described
 
-既然它是家族結合劑，毒性就要按家族算。這部分也補做了：
+Since it is a family binder, toxicity has to be counted by family. That part was done too:
 
-- 細胞株層級：單獨關掉三個成員中任一個，**93.5%** 的細胞株沒事。
-  **但那不等於同時關掉三個也沒事** —— 公開資料裡沒有人同時關掉三個。
-- 有沒有「只有腫瘤才有」的窗口？**沒有。**
-  **93.25%** 的細胞株同時表現三個，三十四個組織類型全部如此。
-  所以腫瘤專一性只能靠**送藥的方式**，不能靠挑標的。
-- 小鼠層級：三個全部剔除是**胚胎致死**；
-  兩個複合剔除會有血小板低下等多重缺陷。這兩條是逐字查原文抄回來的。
-- 第三條「只剔除一個是輕症」—— **我們查不到可以逐字引用的句子，所以不寫**。
+- At the cell-line level: switching off any one of the three members leaves **93.5%** of
+  cell lines unaffected.
+  **But that does not mean switching off all three is survivable** — nobody in public data
+  has switched off all three.
+- Is there a window only tumours have? **No.**
+  **93.25%** of cell lines express all three, in all thirty-four tissue types.
+  So tumour specificity can only come from **how the drug is delivered**, not from the
+  choice of target.
+- At the mouse level: removing all three is **embryonic lethal**; two combined knockouts
+  give multiple defects including low platelets. Both of those are copied from the original
+  text word for word.
+- A third statement, "removing only one is mild" — **we could not find a sentence to quote
+  verbatim, so we do not write it.**
 
-### 帶得走的一句話
+### One sentence to take away
 
-**先去查有沒有人量過，再決定要防守哪個方向。**
-我們為一個不存在的風險改了三輪分子、寫了十個月的規格；
-而那張 2013 年的實驗表一直在那裡，一下午就能查完。
+**Check whether somebody has measured it before deciding which direction to defend.**
+We changed the molecule over three rounds and wrote ten months of specification for a risk
+that did not exist; and that 2013 table of measurements was there the whole time, an
+afternoon's work to find.
 
-## 故事二十三：我加了一項來擋掉那個壞答案，可是那個分數看不到它
+## Story 23: I added a term to block the bad answer, and the score could not see it
 
-### 我當時相信的
+### What I believed at the time
 
-故事二十二最後找到一條序列，在「不黏親戚」這條規格上分數很高。
-但它有個毛病：它在六個核心位置放了 **4 個天門冬醯胺（Asn）**，
-而天然的拉鍊**只放 1 個**。
+Story 22 ended with a sequence that scores very well on "does not stick to the relatives".
+But it has a fault: it puts **4 asparagines (Asn)** into the six core positions, where a
+natural zipper puts **only 1**.
 
-為什麼會這樣？因為那把尺量的是「誰偏好跟誰配對」，
-**沒有量「這條鏈自己撐不撐得起來」**。
-放四個 Asn 在核心，很可能根本不折疊 —— 而尺看不到這個失敗。
+Why? Because that ruler measures who prefers to pair with whom, and **does not measure
+whether the chain can hold itself up**. Four Asn in the core may well not fold at all — and
+the ruler cannot see that failure.
 
-所以我以為解法很直接：**把穩定度那一項加進分數裡，壞答案就會自己掉下去。**
+So I thought the fix was straightforward: **add stability to the score and the bad answer
+will fall out by itself.**
 
-### 實際發生的
+### What actually happened
 
-我去找了這個領域現成的預測式（叫 bCIPA），想抄它的係數。
-抄不成，而且理由值得記：原作者自己寫明「係數的大小取決於你用哪一把尺量」，
-而他們用的那張螺旋傾向表我**找不到逐字的數值**；
-另一篇 2025 年的論文印了一組不一樣的係數，
-而且**同一頁印了兩個相差 273.15 的式子**，沒說哪個對。
+I went looking for the field's existing formula for this (called bCIPA) to copy its
+coefficients.
+That failed, and the reason is worth recording: the original authors state that "the size
+of the coefficients depends on which scale you measure with", and I **could not find
+verbatim values** for the helix-propensity table they used; another 2025 paper prints a
+different set of coefficients, and **prints two formulas on the same page differing by
+273.15** without saying which is right.
 
-所以我改成：三張表都用逐字拿到的、單位一樣、方向一樣的，直接相加，
-再用實驗室量過的 Kd 考它。
+So instead: use three tables that I obtained verbatim, with the same units and the same
+sign convention, add them directly, and examine the result against laboratory-measured Kd
+values.
 
-**第一個結果：尺沒有變好，其中一項還讓它變差。**
-原本只用核心配對的區辨力是 0.807。加上靜電那一項掉到 0.770，
-加上螺旋傾向是 0.770，三項都配適權重、做交叉驗證是 0.812 ——
-而 0.812 和 0.807 的差距，重抽樣一萬次之後的區間**跨過 0**，所以算沒有改善。
+**The first result: the ruler did not improve, and one term made it worse.**
+Core pairing alone discriminates at 0.807. Adding the electrostatic term drops it to 0.770;
+adding helix propensity gives 0.770; fitting weights for all three with cross-validation
+gives 0.812 — and the interval around the 0.812-against-0.807 difference **crosses 0**
+after ten thousand resamples, so it counts as no improvement.
 
-**第二個結果才是真正的教訓，而且它不是實驗結果，是算式上的。**
+**The second result is the real lesson, and it is not experimental but algebraic.**
 
-那個設計分數是一個**差值**：「對親戚的分數」減掉「對目標的分數」。
-而「這條鏈自己穩不穩」對親戚和對目標**是同一個數**。
-同一個數，相減之後就是零。
+That design score is a **difference**: "score against the relatives" minus "score against
+the target".
+And "how stable this chain is by itself" is **the same number** for the relatives and for
+the target.
+The same number, subtracted, is zero.
 
-**我加的那一項，在相減的時候被自己消掉了。**
+**The term I added cancelled itself out in the subtraction.**
 
-我把全部 31,250 條設計都算了一遍：加項之後，每一條的分數都被平移**同一個常數**
-（偏差小到 0.000000000000005，就是電腦小數的精度極限），
-所以排序**一條都沒有動**。
+I computed all 31,250 designs: after adding the term, every score shifted by **the same
+constant** (deviation down to 0.000000000000005, the floating-point limit), so **not one
+rank moved**.
 
-為了確定這個「沒有動」是真的量出來的、不是程式裡寫了個零，
-我故意把算式弄壞（只把穩定度加到一邊），偏差立刻跳到 0.033、排序也跟著變。
-**守門是活的。**
+To be sure that "nothing moved" was really measured and not a zero written into the code, I
+deliberately broke the formula (adding stability to one side only); the deviation jumped to
+0.033 immediately and the ranking changed with it.
+**The gate is alive.**
 
-### 換一個分數，答案立刻就變了
+### Change the score and the answer changes at once
 
-既然差值會把它消掉，那就別用差值。
-改用**「對目標的絕對分數」**排序同樣那 31,250 條：
+If a difference cancels it, then do not use a difference.
+Ranking the same 31,250 by **the absolute score against the target**:
 
-| 用哪個分數排 | 4-Asn 那條的排名 | 第一名 | 第一名放幾個 Asn |
+| Ranked by | Rank of the 4-Asn design | Top-ranked | How many Asn in the top one |
 |---|---|---|---|
-| 差值（原本的） | 第 1 | 4 個 Asn 的那條 | 4 |
-| 絕對分數 | **第 3153**（共 31,250） | `IIVNLL` | **1** |
+| The difference (the original) | 1st | the 4-Asn design | 4 |
+| The absolute score | **3153rd** (of 31,250) | `IIVNLL` | **1** |
 
-**1 個，正好是天然拉鍊的數目。**
+**One, exactly the number a natural zipper uses.**
 
-### 學到的
+### What was learned
 
-1. **要用某一項擋掉某個毛病之前，先問「這一項在我的公式裡會不會被消掉」。**
-   這跟數值大小無關，是代數問題。差值型的分數對「兩邊都一樣的東西」天生是盲的。
-2. **「加了之後沒變化」有兩種完全不同的意思**：一種是這一項不重要，
-   另一種是這個公式看不到它。前者是科學結論，後者是程式問題，不能混。
-3. 我在這一步的預先註冊裡還犯了另一個錯：有一條「預測」的答案
-   **早就躺在我自己三天前的輸出檔裡**。那不是預測，是查資料。
-   所以規則要加一句：每條預測送出前，先問「這個答案是不是已經在某個檔案裡了」。
+1. **Before using a term to block a fault, ask whether that term cancels out in my
+   formula.** This has nothing to do with magnitudes; it is algebra. A difference-type
+   score is blind by construction to anything identical on both sides.
+2. **"No change after adding it" has two completely different meanings**: either the term
+   does not matter, or the formula cannot see it. The first is a scientific conclusion, the
+   second a programming problem, and they must not be confused.
+3. I made another mistake in the pre-registration of this step: one "prediction" had its
+   answer **sitting in my own output file from three days earlier**. That is not a
+   prediction, it is a lookup. So the rules gain a sentence: before submitting any
+   prediction, ask whether the answer is already in some file.
 
-（細節在 `REPORT_v3.md` 2.65 節，誠實清單第 225–230 列。）
+(Details in section 2.65 of `REPORT_v3.md`, rows 225–230 of the honest record.)
 
-## 故事二十四：前兩把尺量得很準，第三把尺連亂碼都說是好的
+## Story 24: the first two rulers measured well; the third called even gibberish good
 
-### 我當時相信的
+### What I believed at the time
 
-故事二十三那條設計留在桌上。負責人的決定是：**舊的成果照原樣留著，新的這條試試看，
-看有沒有比較好。** 所以我得先回答一個問題：**怎樣算「比較好」？**
+The design from story 23 is on the table. The owner's decision: **keep the old results as
+they are, try this new one, and see whether it is better.** So I first had to answer: what
+counts as better?
 
-我事先登記了三條，一條都不能跳 ——
-①**方向**：兩條鏈要同向並排（舊設計線在這一關 20 次全部反向）；
-②**接面**：被我改的那六個位置，要真的落在接觸面上（舊設計線是 **0%**）；
-③**撐不撐得起來**：這條鏈自己要能形成螺旋。
+I registered three criteria in advance, none skippable:
+(1) **orientation**: the two chains must sit parallel in the same direction (the old design
+line was antiparallel in all 20 runs);
+(2) **the interface**: the six positions I changed must actually fall on the contact
+surface (the old design line scored **0%**);
+(3) **can it hold itself up**: this chain must form a helix by itself.
 
-### 做法
+### Method
 
-請兩個**不同團隊寫的**結構預測程式各算 20 次，只看算出來的**形狀**，
-**完全不看程式自己給的信心分數** —— 因為先前量過，那個分數在實測資料上幾乎等於亂猜。
-而且先拿一個**真實的晶體結構**考我自己的三把尺：量得出已知答案，才有資格量未知的。
+Have two structure-prediction programs **written by different teams** compute 20 times
+each, look only at the **shape** they produce, and **ignore the confidence scores the
+programs give entirely** — because those scores have been measured before and are close to
+guessing on real data.
+And examine my own three rulers against **a real crystal structure** first: a ruler earns
+the right to measure the unknown by measuring a known answer.
 
-### 結果
+### Results
 
-**前兩條過了，而且很乾淨。** 六組設計、兩個程式、每組 20 次 ——
-**20/20 全部同向**，沒有一次反向；接面比例全部是 **1.000**，和天然的一樣。
-把序列字母打亂的對照組掉到 **0.000**。也就是說，這兩把尺會對亂碼說「不好」，
-所以它們說「好」的時候是有意義的。
+**The first two passed, and cleanly.** Six designs, two programs, 20 runs each —
+**20/20 in the same orientation**, never reversed; the interface fraction is **1.000**
+throughout, the same as the natural one. The control with its letters shuffled drops to
+**0.000**. That is, these two rulers say "bad" to gibberish, so their "good" means
+something.
 
-**第三條答不出來。** 螺旋這把尺，對**亂碼序列**也給出 0.931 與 1.000 ——
-幾乎跟天然的一樣高。這表示它不管餵什麼進去都說「是螺旋」。
-一把對亂碼也說好的尺，說我的設計好，不構成證據。
+**The third cannot answer.** The helix ruler gives **gibberish sequences** 0.931 and 1.000
+— almost as high as the natural one. That means it says "this is a helix" whatever it is
+fed. A ruler that calls gibberish good is no evidence when it calls my design good.
 
-所以依照我自己事先寫下的規則（三條缺一條就不算比較好），
-**現在還不能說新的這條線比舊的好。** 不是因為它失敗，而是因為**第三題沒有尺可以量**。
+So by the rule I wrote in advance (all three or it does not count as better),
+**it cannot yet be said that the new line is better than the old.** Not because it failed,
+but because **the third question has no ruler to measure it with**.
 
-### 學到的
+### What was learned
 
-1. **三條標準裡，最便宜的會先過，最貴的那條才是瓶頸。**
-   幾何用電腦就能量，摺疊要濕實驗（或一把還沒校準過的新尺）。
-   事先把三條都寫下來的好處是：現在卡在哪裡一目了然，而不是用兩條過關來暗示第三條。
-2. **一把尺要先證明它會對亂碼說「不好」。** 這件事比「它對正確答案說好」更重要 ——
-   後者可以靠「什麼都說好」蒙到。
-3. **同名的對照不等於同一個對照。** 我在規則裡寫了一句「方向這個讀數對亂碼是盲的」，
-   根據是三天前的量測；結果那次量的是**另一條分子**（90 個字母的那條），
-   只是兩個對照共用同一個名字。這次量到的 40 個字母亂碼，方向其實是**反的**。
-4. **「排程器說成功」跟「結果檔案在」是兩件事。** 這次的工作算了 98 分鐘，
-   最後一行寫檔時因為編碼設定崩潰，而排程器把它記成「守門擋下，屬合法結果」。
-   算出來的東西都還在，重算最後那一步 1.8 秒就補回來了 ——
-   但如果我當時只看排程器的狀態，就會以為這一步已經做完了。
+1. **Of three criteria, the cheapest passes first, and the most expensive is the
+   bottleneck.** Geometry can be measured on a computer; folding needs a wet-lab
+   experiment, or a new ruler that has not been calibrated. The benefit of writing all
+   three down in advance is that where it is stuck is now obvious, rather than two passes
+   being used to imply the third.
+2. **A ruler must first prove that it says "bad" to gibberish.** That matters more than its
+   saying "good" to the right answer — the latter can be achieved by saying good to
+   everything.
+3. **A control with the same name is not the same control.** I wrote into the rules that
+   "the orientation readout is blind to gibberish", based on a measurement three days
+   earlier; but that measurement was of **a different molecule** (the 90-letter one), and
+   the two controls merely shared a name. The 40-letter gibberish measured this time is in
+   fact **reversed**.
+4. **"The scheduler says success" and "the result file exists" are two different things.**
+   This job computed for 98 minutes and then crashed on the last line, writing the file,
+   because of an encoding setting — and the scheduler recorded it as "stopped by a gate, a
+   legitimate result". Everything computed was still there and recomputing that last step
+   took 1.8 seconds — but had I only looked at the scheduler's status, I would have
+   believed the step was done.
 
-（細節在 `REPORT_v3.md` 2.66 節，誠實清單第 231–235 列。）
+(Details in section 2.66 of `REPORT_v3.md`, rows 231–235 of the honest record.)
 
-## 第二部這二十個故事的共同點
+## What the twenty stories of part two have in common
 
-它們**全部**是被同一三件事抓到的：
+**All** of them were caught by the same three things:
 
-1. **規則先寫定** —— 寫成檔案存進版本紀錄，事後改不了。
-   這讓「我本來就覺得」變成一個**可以計分的預測**。
-2. **對照先造好** —— 尤其是「本來就沒有差異」的那一種。
-   它在這個專案裡作廢了好幾支分析，每一次都是省下來的。
-3. **門檻要能失敗** —— 不能失敗的檢查等於沒有檢查，而且更糟，
-   因為它給你一種已經檢查過的錯覺。
+1. **The rules were written first** — written to a file and committed, unchangeable
+   afterwards. That turns "I thought so all along" into **a prediction that can be
+   scored**.
+2. **The control was built first** — above all the kind that has no difference in it by
+   construction. It voided several analyses in this project, and every one of those was a
+   saving.
+3. **A threshold has to be able to fail** — a check that cannot fail is the same as no
+   check, and worse, because it gives you the feeling of having checked.
 
-沒有這三件事，上面每一個錯誤都會變成一個「看起來很漂亮的發現」。
-其中至少有四個，當時的數字**好看到我自己也會相信**，
-而故事十八那一個，錯誤的方向還剛好讓結論**比真相更支持我**。
+Without those three, every mistake above would have become a beautiful-looking finding.
+At least four of them had numbers good enough **that I would have believed them myself**,
+and in story 18 the direction of the error happened to make the conclusion **support me
+more than the truth did**.
 
-**故事十九多出另一層**：那不是別人發現的錯，也不是工具的錯 ——
-是我自己三週前寫下的規則，在對外定稿之前把我自己的分子判否了。
-一條規則只有在它真的會咬到自己時才算規則。
+**Story 19 adds another layer**: that was not somebody else's error and not a tool's error
+— it was a rule I wrote three weeks earlier rejecting my own molecule before anything went
+out. A rule is only a rule when it can bite its author.
 
-**後面四個故事（十五～十八）多出一層**：它們不是「我把科學算錯了」，
-而是「**我對工具和環境的判斷錯了**」—— 驅動程式、記憶體帳、外部工具的沉默行為。
-這一類錯誤特別難抓，因為**它們不會報錯**：沒跑起來的程式、閒置的機器、被合併的資料，在紀錄裡都和正常狀態長得一樣。
+**The four stories 15–18 add a layer of their own**: they are not "I computed the science
+wrongly" but "**I judged the tools and the environment wrongly**" — a driver, a memory
+ledger, the silent behaviour of an external tool.
+That class of error is especially hard to catch, because **it raises no error**: a program
+that never started, an idle machine, merged data — in the record they all look like a
+normal state.
 
-**還有一個跨故事的觀察**：
-我的**方向**大多猜對，**幅度**幾乎都猜錯 ——
-而且在資料那一側我總是**低估**（偏移強度猜 4–10 倍、實測 17.9；
-技術因素能解釋的比例猜 65–95%、實測 96.7%），
-在自己的設計那一側我總是**高估**（猜 4–6 個會過、實際 1 個）。
+**And one observation across the stories**:
+my **directions** were mostly right and my **magnitudes** almost always wrong — and on the
+data side I always **underestimated** (predicted 4–10× for the offset strength, measured
+17.9; predicted 65–95% explainable by technical factors, measured 96.7%), while on my own
+design side I always **overestimated** (predicted 4–6 would pass, 1 did).
 
-## 四條線放在一起
+## The four lines side by side
 
-| | 原本想問的 | 實際得到的 |
+| | What it set out to ask | What it got |
 |---|---|---|
-| 一 | 這個偏移是不是只有我們的資料有？ | 普遍存在，而且會汙染最常被引用的產出 |
-| 二 | 癌化會不會讓細胞身分變單一？ | **不會** —— 那個現象是電腦模型失效的產物 |
-| 三 | 備胎缺口能不能變成治療窗？ | 能，但是**單一腫瘤層級的指標**，不是族系性質 |
-| 四 | 能不能設計出不黏錯親戚的分子？ | **問題本身問錯了** —— 實測說那些「錯的親戚」（AP-1）本來就不會黏；真正難的是不黏它自己的夥伴（故事二十二）。改走天然骨架之後，**幾何這兩關過了，摺疊那一關沒有尺可以量**（故事二十四）|
+| 1 | Is this offset only in our data? | It is general, and it contaminates the most-quoted output |
+| 2 | Does becoming cancer narrow a cell's identity? | **No** — that phenomenon is a product of a computer model failing |
+| 3 | Can a missing spare become a therapeutic window? | Yes, but as **an indicator at the level of a single tumour**, not a property of a lineage |
+| 4 | Can a molecule be designed that does not stick to the wrong relatives? | **The question itself was wrong** — measurement says those "wrong relatives" (AP-1) never bind anyway; the hard part is not sticking to its own partners (story 22). After switching to a natural scaffold, **the two geometric criteria pass and the folding one has no ruler** (story 24) |
 
-四條裡有三條的主要貢獻是**推翻了一個看起來合理的說法**，包括我們自己先寫下的。
+Three of the four lines have as their main contribution **the overturning of a
+plausible-sounding claim**, including ones we wrote ourselves.
 
-這不是失敗。在這個領域，知道「哪個方法會騙你」往往比多一個發現有用 ——
-因為一個錯的方法會**持續**生產錯的發現，而一個已知的陷阱只會害人一次。
+That is not failure. In this field, knowing which method will fool you is often worth more
+than one more finding — because a wrong method **keeps** producing wrong findings, while a
+known trap only catches you once.
 
-## 這份文件不包含什麼
+## What this document does not contain
 
-- **沒有**證明任何一篇已發表論文的結論因此改變。那需要一篇一篇重算，本專案沒做。
-- 故事四的那個候選分子**沒有任何實驗驗證**，也沒有第二個模型支持。
-  它是「通過了既有規格的電腦候選」，不是藥。
-- 故事三的那個指標**沒有任何病人層級的驗證** ——
-  那需要帶用藥反應的病人資料，而那種資料目前公開不存在。
-- 故事二的那個診斷**不是事先猜中的**，是看過資料才想到的，
-  而且公開資料已用完，無法再用沒看過的資料確認。
+- It does **not** show that any published paper's conclusion changes because of this. That
+  needs each paper recomputed, and this project has not done it.
+- The candidate molecule of story 4 has **no experimental validation** and no support from
+  a second model. It is "a computational candidate that passed an existing specification",
+  not a drug.
+- The indicator of story 3 has **no patient-level validation** — that needs patient data
+  with treatment response, which does not exist publicly today.
+- The diagnosis of story 2 **was not predicted in advance**; it came after seeing the data,
+  and the public data is used up, so it cannot be confirmed on data not yet seen.
 
-完整的逐列紀錄（目前 251 條，其中 51 條是自己撤回或更正的結論）在
-`REPORT_v3.md` 第六節。
+The complete row-by-row record (251 rows today, of which 51 are conclusions retracted or
+corrected by the author) is in section 6 of `REPORT_v3.md`.
