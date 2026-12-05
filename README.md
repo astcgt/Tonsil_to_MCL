@@ -16,6 +16,7 @@
 
 | | |
 |---|---|
+| **Report as a PDF — opens inside GitHub, nothing to install** | **[`FINAL_REPORT.pdf`](FINAL_REPORT.pdf)** |
 | **Report (English), five A4 pages** | **https://raw.githack.com/astcgt/Tonsil_to_MCL/main/FINAL_REPORT.html** |
 | **報告（中文），五頁 A4** | **https://raw.githack.com/astcgt/Tonsil_to_MCL/main/FINAL_REPORT.zh.html** |
 | Both, with a front page / 兩份的入口頁 | https://raw.githack.com/astcgt/Tonsil_to_MCL/main/index.html |
@@ -24,14 +25,21 @@
 The links open in a browser and need nothing installed. **GitHub itself shows an `.html` file as
 source code rather than rendering it**, which is why the links above go through a service that
 serves the very same file from this repository with the right content type.
-For a paper copy or an annotated copy, open the first link and press Ctrl+P (⌘P) → *Save as PDF*:
-the report is already laid out as five A4 pages.
+The PDF is the shortest route for a reader who wants to annotate or print: GitHub shows a `.pdf`
+in the browser, so it is one click from this page. It is rendered from `FINAL_REPORT.html` by
+`scripts/114_render_check.py --keep`, the same Chromium that checks the page count, so it is the
+same five pages. The Chinese version has no PDF here, because this machine carries no CJK font and
+would render every character as an empty box; open the Chinese link and press Ctrl+P (⌘P) →
+*Save as PDF* instead, which uses the fonts on your own machine.
 Each file is self-contained — no external images, fonts or scripts — so downloading it and opening
 it offline works just as well.
 
 上面的連結用瀏覽器打開即可，不必安裝任何東西。**GitHub 會把 `.html` 當原始碼顯示、不會渲染**，
 所以這些連結改走一個會用正確 content type 送出同一個檔案的服務。
-要紙本或要批改標註，開第一個連結按 Ctrl+P（⌘P）→「另存為 PDF」：報告本來就排成五頁 A4。
+要批改標註或列印，PDF 最省事：GitHub 會直接在瀏覽器裡顯示 `.pdf`，從這一頁點一下就看得到。
+它由 `scripts/114_render_check.py --keep` 用檢查頁數的同一個 Chromium 從 `FINAL_REPORT.html` 轉出，
+所以就是同樣那五頁。**中文版這裡沒有 PDF**：這台機器沒有安裝任何中日韓字型，轉出來每個字都是空框；
+中文要 PDF 請開中文連結按 Ctrl+P（⌘P）→「另存為 PDF」，用你自己電腦上的字型。
 每個檔案都是單一自足檔案（不依賴外部圖檔、字型或腳本），下載後離線開也一樣。
 
 **Submission / 繳交** — the submitted report is **[`FINAL_REPORT.html`](FINAL_REPORT.html)**;

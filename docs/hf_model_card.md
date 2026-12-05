@@ -15,6 +15,11 @@ pretty_name: "Tonsil to MCL — rewiring tables, structure predictions and targe
 
 # Tonsil → MCL: data and structure predictions
 
+<!-- This file is bilingual in one document, unlike the other files in docs/, which are
+     split into NAME.md (English) and NAME.zh.md (Chinese). It is kept as one file on
+     purpose: Hugging Face renders a repository's card from a single README, so the file
+     here has to match what is published there. English first, 中文說明 further down. -->
+
 Companion artifact repository for a study of **differentiation-matched regulatory rewiring in
 mantle cell lymphoma (MCL)** and protein-level drug design against the circuit it opens.
 
