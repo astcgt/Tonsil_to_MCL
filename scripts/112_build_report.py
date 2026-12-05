@@ -290,10 +290,13 @@ def spell(n):
 # 2026-11-28 實測踩到：誠實清單第 109 列引用了工作規則的檔名，
 # 而那個檔名本身就是痕跡 —— 手動 grep 當時掃到了，但我已經提交出去。
 # 所以改成建置閘門，讓它不可能再被提交。
-TRACE_FILES = ["REPORT_v3.md", "README.md", "docs/hf_model_card.md",
-               "docs/CONTROL_IS_THE_EXPERIMENT.md",
-               "docs/PLAIN_LANGUAGE.md", "docs/FOR_STUDENTS.md",
-               "docs/MAIN_LINE.md"]
+# 2026-12-05：這份清單原本只有 7 個檔，而 docs/ 已經是 10 份 × 2 種語言。
+# 實際掃過才發現 TOOLING_NOTES 與 DELIVERY_ROUTE 兩邊都帶著痕跡（引用工作規則的
+# 檔名、以及「Claude 工作階段」），而它們不在清單裡所以從來沒被掃過。改成掃
+# docs/ 下的每一份 markdown，不再逐檔列舉。
+TRACE_FILES = (["REPORT_v3.md", "README.md"]
+               + sorted("docs/" + f for f in os.listdir(os.path.join(BASE, "docs"))
+                        if f.endswith(".md")))
 TRACE_PATTERNS = [
     r"CLAUDE\.md",
     r"[Cc]o-[Aa]uthored-[Bb]y",

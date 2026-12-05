@@ -623,7 +623,8 @@ prefix also catches jobs from days ago. What happened: the two stages of step 30
 `rd1_` and `rd2_`, and step 269 had used `rd_` / `rd2_*_g1..g3` / `rd2_score` on 11-28.
 Asking "how many of my jobs have reported" put 13 names on the screen that I had never
 submitted — **which looks exactly like another session running things in the same
-repository** (section 5 of CLAUDE.md requires that to be reported immediately).
+repository** (section 5 of the project's working rules requires that to be reported
+immediately).
 
 **How it was resolved**: print the timestamp and `cmd` of every row, not just the name.
 Those 13 rows were from 11-28 with the command `269_redesign.py`, so the false report was
@@ -679,7 +680,7 @@ idle culler stops the whole `jupyter-alz.ee09.service`**, and that unit has
 VSCode tunnel, which had already left the terminal.
 **`setsid` cannot block that kind of shutdown.**
 
-**So**: adding `setsid` does no harm (and may block the signals a Claude session sends at its
+**So**: adding `setsid` does no harm (and may block the signals a working session sends at its
 own teardown), but **do not assume it makes anything safe** — a long batch will still be cut
 off as a group when the culler fires.
 The real answer is: (1) every runner script must skip cells that are already done (every one

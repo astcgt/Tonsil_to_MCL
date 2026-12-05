@@ -249,4 +249,4 @@ report.
   documents for the original product.**
 - **Still not possible**: whether secondary structure at the 5′ end blocks translation
   initiation — ViennaRNA is not installed on this machine, and installing third-party tools
-  needs agreement first under section 6 of `CLAUDE.md`.
+  needs agreement first under section 6 of the project's working rules.
