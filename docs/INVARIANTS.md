@@ -1,212 +1,261 @@
-# 本專案統計設計的不變量：正式敘述、證明，與反例
+> **繁體中文版：[INVARIANTS.zh.md](INVARIANTS.zh.md)**
 
-建立於 2026-12-04。對象是下一個要改這些關卡或估計量的人（包含未來的自己）。
+# Invariants of the statistical design: formal statements, proofs and counter-examples
 
-**為什麼要有這一份。** 這套管線裡有一批「大家默默假設成立」的性質。
-有些真的成立（而且可以證明，於是可以當成設計保證來用）；
-有些**不成立**，而每一條不成立的，都已經實際造成過一個錯誤結論或一個失效的關卡。
-把它們寫成可檢驗的敘述，並在 `scripts/350_property_tests.py` 裡各綁一個屬性測試
-（目前 26 個屬性，全過）。
+Written 2026-12-04. It is addressed to the next person who changes one of these gates or
+estimators, future me included.
 
-記號：
-- 集合 `S`，大小 `m`；權重向量 `w`（本專案 `m = 43`，其中 5 個為 −1）。
-- 計數 `c_{g,s}`，樣本 `s ∈ {T, N}`；文庫大小（尺寸因子）`L_T, L_N`；偽計數 `κ`。
-- `lfc_g = log2((c_{g,T} + κ)/(c_{g,N} + κ)) − log2(L_T/L_N)`。
-- 集合統計量 `stat_S = (1/m) Σ_{g∈S} w_g · lfc_g`。
-- 百分位：`pct(S) = 100 × #{虛無集 S' : stat_{S'} < stat_S} / #虛無集`。
+**Why this file exists.** This pipeline carries a set of properties that everyone quietly
+assumes to hold. Some really do hold — they can be proved, so they can be used as a design
+guarantee. Others **do not hold**, and every one of those has already produced either a
+wrong conclusion or a gate that could not fail.
+They are written here as checkable statements, and each is tied to a property test in
+`scripts/350_property_tests.py` (26 properties today, all passing).
+
+Notation:
+- A set `S` of size `m`; a weight vector `w` (in this project `m = 43`, of which 5 are −1).
+- Counts `c_{g,s}` for sample `s ∈ {T, N}`; library sizes (size factors) `L_T, L_N`;
+  pseudocount `κ`.
+- `lfc_g = log2((c_{g,T} + κ)/(c_{g,N} + κ)) − log2(L_T/L_N)`.
+- Set statistic `stat_S = (1/m) Σ_{g∈S} w_g · lfc_g`.
+- Percentile: `pct(S) = 100 × #{null sets S' : stat_{S'} < stat_S} / #null sets`.
 
 ---
 
-## 成立的（定理）
+## The ones that hold (theorems)
 
-### T1 尺寸因子不變性
+### T1 Invariance to the size factors
 
-**敘述。** 把 `(L_T, L_N)` 換成任何一組正數 `(L'_T, L'_N)`，若**每個集合的 `w̄ = (1/m)Σ_{g∈S} w_g` 都相同**，
-則所有集合的 `stat` 同加一個常數，**百分位不變**。
+**Statement.** Replace `(L_T, L_N)` with any other pair of positive numbers
+`(L'_T, L'_N)`. If **every set has the same `w̄ = (1/m)Σ_{g∈S} w_g`**, then every set's
+`stat` shifts by the same constant and **the percentile does not change**.
 
-**證明。** `lfc'_g = lfc_g + c`，其中 `c = log2(L_T/L_N) − log2(L'_T/L'_N)` 與 `g` 無關。
-於是 `stat'_S = stat_S + c·w̄`。`c·w̄` 與 `S` 無關，故所有 `stat` 平移同一個量，序關係不變。∎
+**Proof.** `lfc'_g = lfc_g + c` with `c = log2(L_T/L_N) − log2(L'_T/L'_N)` independent of
+`g`. Hence `stat'_S = stat_S + c·w̄`. Since `c·w̄` does not depend on `S`, all statistics
+shift by the same amount and the ordering is unchanged. ∎
 
-**推論（本專案實際用到的那一句）。**
-這個檢定對**任何「每樣本一個尺寸因子」型的深度混淆**在構造上免疫，
-這是可證明的，不是實證宣稱。它**不**處理固定深度下的偵測率差異
-（步驟 242 已證實那一類存在），也不處理組間的細胞狀態差異。
+**Corollary (the sentence this project actually uses).**
+This test is immune by construction to **any depth confounder of the "one size factor per
+sample" kind**, and that is provable rather than an empirical claim. It does **not** handle
+differences in detection rate at fixed depth (step 242 showed that kind exists), and it
+does not handle differences in cell state between the groups.
 
-**數值驗證。** 步驟 351／352：不除文庫、中位數比值、文庫 offset 三種算法的百分位
-逐位元相同（A 0.8/0.8/0.8、B 18.7/18.7/18.7），而原始統計量差很大
-（A 的「不除文庫」是 +6.3566，「中位數比值」是 −0.3976）。
+**Numerical check.** Steps 351 and 352: the percentiles from the three variants — no
+library division, median-ratio, and library offset — are bit-for-bit identical
+(A 0.8/0.8/0.8, B 18.7/18.7/18.7) while the raw statistics differ widely (for A, "no
+library division" gives +6.3566 and "median ratio" gives −0.3976).
 
-**浮點數上的保留。** 嚴格地說，`stat` 的浮點加總不是精確可分配的，
-所以保證的是「序關係不變，除非兩個集合的統計量相差小於浮點誤差」。
-實測沒有發生。
+**A reservation about floating point.** Strictly, a floating-point sum of `stat` is not
+exactly distributive, so what is guaranteed is "the ordering is unchanged unless two sets'
+statistics differ by less than the floating-point error". It has not happened in practice.
 
-**屬性測試。** `set_mean_percentile_is_invariant_to_size_factors`。
+**Property test.** `set_mean_percentile_is_invariant_to_size_factors`.
 
-### T2 Leave-one-out 校準比例是排名恆等式
+### T2 The leave-one-out calibration fraction is a rank identity
 
-**敘述。** `n` 個互異值中，第 `r` 小的那個在其餘 `n−1` 個裡的百分位恰為 `(r−1)/(n−1)×100`。
-因此「LOO 百分位落在 `[q, 100−q]` 之外的比例」**只是 `n` 與 `q` 的函數，與資料分布完全無關**。
+**Statement.** Among `n` distinct values, the `r`-th smallest sits at percentile exactly
+`(r−1)/(n−1)×100` among the other `n−1`. Therefore "the fraction of LOO percentiles that
+fall outside `[q, 100−q]`" **is a function of `n` and `q` alone and is completely
+independent of the data distribution**.
 
-**證明。** 第 `r` 小的值大於其餘值中的 `r−1` 個，故百分位 `= (r−1)/(n−1)×100`。
-小於 `q` 的 `r` 的個數、大於 `100−q` 的個數，都只由 `n` 與 `q` 決定。∎
-（`n = 1000`、`q = 5`：前 50 名與後 50 名，合計 `100/1000 = 0.1000`。）
+**Proof.** The `r`-th smallest value exceeds `r−1` of the others, so its percentile is
+`(r−1)/(n−1)×100`. How many `r` give a percentile below `q`, and how many above `100−q`, is
+fixed by `n` and `q`. ∎
+(For `n = 1000` and `q = 5`: the first 50 and the last 50, so `100/1000 = 0.1000`.)
 
-**後果。** 任何以這個量當關卡的設計**不可能失敗**，也不含任何關於校準的資訊。
-349 的 G2「校準恰在名目 0.1/0.1」因此**不是證據**，已撤回。
-實測：常態、指數、雙峰、等差數列、柯西，`n ∈ {50, 100, 200, 1000}`，全部回同一個值。
+**Consequence.** Any design that uses this quantity as a gate **cannot fail** and carries
+no information about calibration whatsoever.
+G2 of step 349, "calibration lands exactly on the nominal 0.1/0.1", is therefore **not
+evidence** and has been retracted.
+Measured: normal, exponential, bimodal, an arithmetic sequence and Cauchy, with
+`n ∈ {50, 100, 200, 1000}`, all return the same value.
 
-**屬性測試。** `loo_calibration_fraction_is_a_rank_identity`。
+**Property test.** `loo_calibration_fraction_is_a_rank_identity`.
 
-### T3 偽計數的位置決定 T1 成不成立
+### T3 Where the pseudocount is added decides whether T1 holds
 
-**敘述。** `κ` 加在**計數**上，T1 精確成立；`p` 加在**已除文庫**的值上
-（`log2((c_T/L_T + p)/(c_N/L_N + p))`），T1 **不成立**。
+**Statement.** With `κ` added to the **counts**, T1 holds exactly. With `p` added to the
+**already divided** values (`log2((c_T/L_T + p)/(c_N/L_N + p))`), T1 **fails**.
 
-**證明。** 前者 `lfc` 可寫成「與 `L` 無關的項」減去 `log2(L_T/L_N)`，見 T1。
-後者 `L_T` 出現在對數內部且與 `p` 相加，縮放 `L_T` 不再只是平移。∎
+**Proof.** In the first form `lfc` can be written as a term independent of `L` minus
+`log2(L_T/L_N)`; see T1. In the second, `L_T` appears inside the logarithm added to `p`, so
+scaling `L_T` is no longer a shift. ∎
 
-**本專案的另一個理由。** A 的非腫瘤 pseudobulk 只有 102,533 個計數，
-一個計數相當於 **9.75 CPM**，而舊式的 `p = 1e-6`（在「比例」尺度上）只有那個量子的**十分之一**，
-於是低表現基因的 `lfc` 由量化噪音決定。現用 `κ = 0.5`（加在計數上）。
+**A second reason, specific to this project.** The non-tumour pseudobulk of patient A has
+only 102,533 counts, so one count is worth **9.75 CPM**, while the old `p = 1e-6` (on the
+*fraction* scale) is one tenth of that quantum; the `lfc` of a low-expressed gene was then
+decided by quantisation noise. The current value is `κ = 0.5`, added to the counts.
 
-**屬性測試。** `pseudocount_on_fractions_breaks_invariance`。
+**Property test.** `pseudocount_on_fractions_breaks_invariance`.
 
-### T4 兩組都是零的基因，`lfc` 不是中性值
+### T4 For a gene that is zero in both groups, `lfc` is not a neutral value
 
-**敘述。** `c_{g,T} = c_{g,N} = 0` 時 `lfc_g = −log2(L_T/L_N)`。
-這**不是** 0，而且不是「沒有資訊」的值。
+**Statement.** When `c_{g,T} = c_{g,N} = 0`, `lfc_g = −log2(L_T/L_N)`.
+That is **not** 0, and it is not a value that carries no information.
 
-**數值。** A：`−log2(499.16) = −8.963`；B：`−log2(10.06) = −3.331`。
-單一成員對 `stat` 的槓桿上限是 `|w_g|·|lfc_g|/m = 8.963/43 = 0.2084`（A）。
+**Numbers.** A: `−log2(499.16) = −8.963`; B: `−log2(10.06) = −3.331`.
+The leverage of a single member on `stat` is at most `|w_g|·|lfc_g|/m = 8.963/43 = 0.2084`
+(for A).
 
-**為什麼這一條還是可以用。** 槓桿大不等於偏誤：
-表現量配對虛無把退化程度也配對掉了。實測（352）：
-真集在四組的零計數是 1/11/0/3，五分位虛無的中位數是 1/11/1/2。
-而 A 的 `stat = −0.5223` 當中，**零分母的 11 個基因只貢獻 −0.0796，非零部分貢獻 −0.4427**。
+**Why this can still be used.** Large leverage is not the same as bias: an
+expression-matched null matches the degree of degeneracy as well. Measured (step 352): the
+real set has 1/11/0/3 zero counts in the four groups, against a median of 1/11/1/2 for the
+quintile null.
+And of A's `stat = −0.5223`, **the 11 genes with a zero denominator contribute only
+−0.0796; the non-zero part contributes −0.4427**.
 
-**教訓。** 「分母退化」要**量**，不要用「有沒有」來論斷方向。
+**Lesson.** A degenerate denominator has to be **measured**, not argued about from whether
+one exists.
 
-### T5 假對比統計量的代數
+### T5 The algebra of the false-contrast statistic
 
-**敘述。** 設 `P ⊂ T`，`|P| = k`，`|T| = n_T`，假對比的統計量
-`d^(f) = mean(T∖P) − mean(P)`。則
+**Statement.** Let `P ⊂ T` with `|P| = k` and `|T| = n_T`, and let the false-contrast
+statistic be `d^(f) = mean(T∖P) − mean(P)`. Then
 
 ```
 d^(f) = n_T/(n_T − k) · (mean_T − mean_P)
 d − d^(f) = (mean_P − mean_N) + k/(n_T − k) · (mean_P − mean_T)
 ```
 
-**證明。** `mean(T∖P) = (n_T·mean_T − k·mean_P)/(n_T − k)`，代入化簡即得第一式；
-第二式把 `d = mean_T − mean_N` 代入展開。∎
+**Proof.** `mean(T∖P) = (n_T·mean_T − k·mean_P)/(n_T − k)`; substituting and simplifying
+gives the first line, and substituting `d = mean_T − mean_N` and expanding gives the
+second. ∎
 
-**本專案的數值。** `k/(n_T − k)`：A `29/9972 = 0.0029`、B `790/9184 = 0.0860`。
+**The numbers here.** `k/(n_T − k)`: A `29/9972 = 0.0029`, B `790/9184 = 0.0860`.
 
-**後果（用詞必須照這個寫）。** `d − d^(f)` 本質上是
-**「深度配對的腫瘤細胞 − 病人自己的非腫瘤細胞」**，不是「扣掉深度效應之後的真效應」。
-它把深度效應從**腫瘤內部**借過來，而腫瘤內部的深度**同時也跟細胞狀態相關**。
-所以雙重對照的 z **不能**宣稱排除了深度混淆；步驟 353 為此另設「只用非腫瘤細胞做深度切分」的對照。
+**Consequence (the wording has to follow this).** `d − d^(f)` is in essence
+**"depth-matched tumour cells minus the patient's own non-tumour cells"**, not "the true
+effect after the depth effect is removed". It borrows the depth effect from **inside the
+tumour**, and depth inside the tumour **is itself correlated with cell state**.
+So the z of the double control **cannot** claim to have removed the depth confounder; step
+353 adds a separate control that splits on depth **using non-tumour cells only**.
 
-**另一個後果。** `MAD_f` 是**對照組抽樣的離散度**，不是虛無 sd。
-所以 z 只能用**排名**，不可讀成「幾個虛無 sd」。
+**A second consequence.** `MAD_f` is **the dispersion of the control resampling**, not a
+null s.d. So the z may only be read as a **rank**, never as "so many null s.d.".
 
-### T6 門檻可達性與單一探針
+### T6 Threshold reachability, and the single probe
 
-**敘述（可達性）。** 虛無近似常態、位移 `s` 個虛無 sd，從**中位數**起點出發，
-植入後的百分位約為 `Φ(−s)×100`。要求落到第 `q` 百分位，必須 `s ≥ |z_q|`
-（`q = 1 → 2.326`、`q = 5 → 1.645`）。否則該門檻對半數以上的探針**不可達**。
+**Statement (reachability).** For an approximately normal null and a shift of `s` null
+s.d., starting from the **median**, the percentile after implantation is about
+`Φ(−s)×100`. To land at the `q`-th percentile one needs `s ≥ |z_q|`
+(`q = 1 → 2.326`, `q = 5 → 1.645`). Otherwise the threshold is **unreachable** for more
+than half of the probes.
 
-**敘述（單一探針）。** 偵測到或沒偵測到，取決於探針的**起點百分位**加上位移。
-因此**單一集合的結果不是檢定力**，檢定力必須在許多集合上平均。
+**Statement (single probe).** Whether an effect is detected depends on the probe's
+**starting percentile** plus the shift. So **the result of a single set is not power**;
+power has to be averaged over many sets.
 
-**本專案的實例。** 351 的 G3 用 NULL0000 當唯一探針，而它未植入時就在第 **98.9** 百分位；
-`δ = 0.7` 的位移是 2.1 個虛無 sd，從 +2.4 sd 的起點只能移到第 60.4 百分位 → 整步作廢。
-改成植進全部 1000 組之後：δ=0.7 的偵測率 A **0.410**、B **0.639**
-（事先用上面的算術預測 0.42 / 0.67）。達 0.8 所需最小 δ：A 0.5、B 0.6。
+**The instance in this project.** G3 of step 351 used NULL0000 as its only probe, and
+before implantation that set already sat at the **98.9th** percentile; a `δ = 0.7` shift is
+2.1 null s.d., which from a start of +2.4 s.d. only reaches the 60.4th percentile, so the
+whole step was void.
+After implanting into all 1000 sets instead: detection rate at δ = 0.7 is **0.410** for A
+and **0.639** for B (predicted beforehand as 0.42 / 0.67 with the arithmetic above). The
+smallest δ that reaches 0.8 is 0.5 for A and 0.6 for B.
 
-**屬性測試。** `detection_threshold_must_be_reachable_from_median_start`、
-`single_set_probe_cannot_measure_power`。
+**Property tests.** `detection_threshold_must_be_reachable_from_median_start`,
+`single_set_probe_cannot_measure_power`.
 
-### T7 `shape()` 的仿射不變性
+### T7 `shape()` is affine invariant
 
-**敘述。** `shape(a·v + b)` 對 `a > 0` 的判定與 `shape(v)` 相同
-（最大間隔與主群 sd 同倍縮放，比值不變）。
+**Statement.** For `a > 0`, `shape(a·v + b)` gives the same verdict as `shape(v)` (the
+largest gap and the main-cluster s.d. scale together, so the ratio does not change).
 
-**屬性測試。** `shape_is_affine_invariant`。
+**Property test.** `shape_is_affine_invariant`.
 
 ---
 
-## 不成立的（反例）
+## The ones that do not hold (counter-examples)
 
-### F1 T1 的前提不是裝飾
+### F1 The precondition of T1 is not decoration
 
-若各集合的 `w̄` **不**相同，T1 失效：平移量 `c·w̄` 隨集合而異，排名會變。
-`scripts/350_property_tests.py` 的 `invariance_precondition_is_necessary` 用隨機輸入實際造出反例。
-**所以不可以讓虛無集用與真集不同的權重向量。**
+If the sets do not all share the same `w̄`, T1 fails: the shift `c·w̄` differs per set and
+the ranking changes.
+`invariance_precondition_is_necessary` in `scripts/350_property_tests.py` builds an actual
+counter-example from random input.
+**So a null set must never use a weight vector different from the real set's.**
 
-### F2 「植入一組只影響那一組」
+### F2 "Implanting into one set only affects that set"
 
-**不成立。** 虛無集之間會共用基因：本專案平均有 **150.6 組**（滿分 999）
-與某一組共用至少一個基因。所以把一組的基因打下去，其他含有同一基因的集合的**統計量也會變**。
-「只改這一組 ＋ 一個全域常數」的捷徑在數學上錯，實測與暴力法差到 **0.60 個百分位點**。
-檢定力一律用暴力法算。
+**False.** Null sets share genes: on average **150.6 sets** (out of 999) share at least one
+gene with any given set. So pushing the genes of one set up or down **also changes the
+statistic** of every other set that contains the same gene.
+The shortcut of "change this one set plus a global constant" is mathematically wrong, and
+in practice it differs from brute force by **0.60 percentile points**. Power is always
+computed by brute force.
 
-**但反過來不成立。** 共用基因**不保證百分位會變**：百分位是排名比較，
-小擾動可能不翻任何排名。所以斷言要下在**統計量**層，不是百分位層。
-（這一條屬性我自己第一版就寫錯，以百分位斷言而被反例推翻。）
+**The converse is false too.** Sharing a gene **does not guarantee the percentile moves**:
+a percentile is a comparison of ranks, and a small perturbation may flip none of them. So
+the assertion has to be made at the level of the **statistic**, not the percentile.
+(I wrote this property wrongly in my own first version, asserting it on percentiles, and a
+counter-example overturned it.)
 
-### F3 「校準關卡一定會發現自己壞掉」
+### F3 "A calibration gate will notice when it is broken"
 
-**不成立**，見 T2。**判準**：任何關卡在排進去之前，要拿
-(i) 合成的「刻意失準」輸入、(ii) 合成的「刻意無效」輸入，各餵一次，確認它真的判否。
-`scripts/352_gate_selftest.py` 是這條規則的實作（8 項，全過）。
+**False**; see T2. **The rule**: before any gate is put into the pipeline, feed it (i) a
+synthetic input that is deliberately miscalibrated and (ii) a synthetic input that is
+deliberately void, and confirm that it really rejects each.
+`scripts/352_gate_selftest.py` implements this rule (8 items, all passing).
 
-### F4 「同一個對比換個尺度，結論應該差不多」
+### F4 "The same contrast on another scale should give about the same answer"
 
-**不成立。** 同一份資料、同一個 43 基因集合：
-349 的 ULM 殘差尺度給百分位 0.0（兩位病人），
-計數層的等權重 log 比值給 A 0.8/0.0、B **18.7/6.2**。
-而步驟 352 的橋接臂證明**配對解析度不是原因**（細配對下 ULM 仍 0.0/0.0）、
-**圖譜扣除也不是原因**（只用 observed 仍 0.0 / 0.2–0.3）。
-所以差別來自尺度本身，加上計數層的深度校準失敗。
+**False.** Same data, same 43-gene set:
+the ULM residual scale in step 349 gives percentile 0.0 for both patients, while an
+equal-weight log ratio at the count level gives A 0.8/0.0 and B **18.7/6.2**.
+The bridging arm of step 352 shows that **matching resolution is not the cause** (ULM still
+gives 0.0/0.0 under fine matching) and that **atlas subtraction is not the cause either**
+(observed only still gives 0.0 / 0.2–0.3).
+So the difference comes from the scale itself, plus a failure of depth calibration at the
+count level.
 
-**教訓（這一條是方法學的，不是數學的）。** 一次只改一件事。
-351 同時改了三件（圖譜扣除、尺度、配對解析度），於是「B 塌掉」**無法歸因**，
-必須另開一步把三件事拆開才救得回來。
+**Lesson (this one is methodological, not mathematical).** Change one thing at a time.
+Step 351 changed three at once (atlas subtraction, scale, matching resolution), so
+"B collapses" **could not be attributed**, and a separate step had to be opened to pull the
+three apart before it could be rescued.
 
-### F5 「表現量配對虛無就等於校準正確」
+### F5 "An expression-matched null means the calibration is right"
 
-**不成立。** 352 的假對比校準（沒有真效應）顯示真集百分位的**中位數**不是 50，
-而且偏移方向**跟著每細胞深度差的符號走**：
+**False.** The false-contrast calibration of step 352 (which has no true effect) shows that
+the **median** percentile of the real set is not 50, and that the direction of the offset
+**follows the sign of the per-cell depth difference**:
 
-| 病人 | 腫瘤/非腫瘤 每細胞深度比 | 五分位臂 | 近鄰 50 臂 |
+| Patient | Tumour/non-tumour depth per cell | Quintile arm | Nearest-50 arm |
 |---|---|---|---|
-| A | 1.322（腫瘤較深） | 17.3 | **2.15** |
-| B | 0.832（腫瘤較淺） | 86.2 | **69.4** |
+| A | 1.322 (tumour deeper) | 17.3 | **2.15** |
+| B | 0.832 (tumour shallower) | 86.2 | **69.4** |
 
-這是**位置偏移**，不是厚尾（A 的 `frac_gt_95 = 0`）。
-所以在計數層，A 的「百分位 0.0」大致就是深度本身給的值，
-而 B 的「18.7」其實**遠低於它自己的無效應中心**。
-**兩者都不可在未做深度校正前解讀。**
+This is a **shift in location**, not a heavy tail (A has `frac_gt_95 = 0`).
+So at the count level A's "percentile 0.0" is roughly what depth alone gives, and B's
+"18.7" is in fact **far below its own no-effect centre**.
+**Neither may be interpreted before depth is corrected for.**
 
-**偏誤的方向不能一般化成「跟著深度差走」。** 353 把同一個關卡裝在 ULM 尺度上，
-四條臂的無效應中位數是 A 近鄰 **14.8**、A 五分位 **33.2**、B 近鄰 **91.1**、B 五分位 **20.75**。
-**B 的五分位臂（20.75）方向與深度差的符號相反**，而計數層的 B 五分位臂是 86.2。
-所以偏誤同時取決於**配對方式**與**尺度**，不只取決於深度差。
-正確的說法是：**每一條臂都要自己量校準，不能從另一條臂推論。**
+**The direction of the bias cannot be generalised to "it follows the depth difference".**
+Step 353 put the same gate on the ULM scale, and the no-effect medians of the four arms are
+A nearest **14.8**, A quintile **33.2**, B nearest **91.1**, B quintile **20.75**.
+**B's quintile arm (20.75) runs against the sign of the depth difference**, while the same
+arm at the count level is 86.2.
+So the bias depends on **the matching method and the scale together**, not on the depth
+difference alone.
+The correct statement is: **every arm has to have its own calibration measured; it cannot
+be inferred from another arm.**
 
-### F6 「二項帶寬可以直接套在重抽樣的假對比上」
+### F6 "A binomial interval can be applied directly to resampled false contrasts"
 
-**不成立。** 假對比之間不是獨立試驗：352 用「每顆非腫瘤細胞取最近 20 顆」組池，
-A 的池最多只有 **580** 顆不同的腫瘤細胞，卻當成 300 次獨立試驗套
-`[0.0123, 0.0877]`。因此 352 的「B 近鄰臂過（0.0167）」與
-「B 五分位臂不過（0.0033）」**其實分不開**；唯一站得住的是 A 近鄰臂的 **0.70**。
-353 改成深度密度加權（池子＝全部腫瘤細胞）並用**區塊法與 bootstrap 兩種區間取較寬者**。
+**False.** False contrasts are not independent trials: step 352 built its pool by taking
+the nearest 20 tumour cells for each non-tumour cell, and A's pool contains at most **580**
+distinct tumour cells, yet `[0.0123, 0.0877]` was applied as if there were 300 independent
+trials. So step 352's "B nearest arm passes (0.0167)" and "B quintile arm fails (0.0033)"
+**cannot actually be separated**; the only thing that stands is A's nearest arm at
+**0.70**.
+Step 353 switched to depth-density weighting (the pool being all tumour cells) and takes
+**the wider of a block interval and a bootstrap interval**.
 
 ---
 
-## 用法
+## How to use this file
 
-1. 改任何關卡或估計量之前，先看這一份有沒有相關條目。
-2. 新增關卡時，照 F3 的判準先做合成輸入測試。
-3. 新找到的不變量：寫進這裡，並在 `scripts/350_property_tests.py` 綁一個屬性。
-4. `env/tonsilmcl/bin/python -I scripts/350_property_tests.py` 必須全過。
+1. Before changing any gate or estimator, check whether there is an entry here about it.
+2. When adding a gate, run the synthetic-input test of F3 first.
+3. A newly found invariant: write it here, and tie a property to it in
+   `scripts/350_property_tests.py`.
+4. `env/tonsilmcl/bin/python -I scripts/350_property_tests.py` must pass completely.

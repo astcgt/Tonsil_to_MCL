@@ -1,233 +1,304 @@
-# 主線：站得住的那些結果
+> **繁體中文版：[MAIN_LINE.zh.md](MAIN_LINE.zh.md)**
 
-這一份只收**正向、而且目前站得住**的結果。
-每一條都附數字與出處檔。
-被我們自己推翻的部分不在這裡，在 `REPORT_v3.md` 第六節（251 列逐列判定）。
+# The main line: the results that hold
 
-全部是從公開資料在電腦上算出來的。
-**沒有任何結果經過濕實驗。**
+This file collects only the results that are **positive and that currently hold**.
+Every one of them carries its numbers and the file they come from.
+The parts we overturned ourselves are not here; they are in section 6 of `REPORT_v3.md`
+(251 rows, one verdict each).
 
----
-
-## 一句話
-
-套細胞淋巴瘤被釘在單一正常 B 細胞狀態。
-扣掉那個狀態之後，剩下的差異集中在一段七個字母的 DNA。
-它打開一套抗鐵死亡的程式。
-讀取那段 DNA 的蛋白質彼此冗餘，但全部必須跟 **MafG** 配對。
-所以 MafG 是整組蛋白唯一收斂的那一點。
+Everything was computed from public data on a computer.
+**No result here has been through a wet-lab experiment.**
 
 ---
 
-## 一、那一刀：跟同階段的正常細胞比
+## In one sentence
 
-幾乎所有 MCL 研究都是拿腫瘤跟整體正常 B 細胞比。
-MCL 長得像還沒長大的 B 細胞。
-所以那種比較量到的一半是「發育」，不是「癌症」。
-
-本專案改問：**同一個發育階段的正常 B 細胞，跟腫瘤差在哪裡？**
-
-做法四步。
-建立正常 B 細胞發育的參考座標（46,216 個扁桃體 B 細胞、48 個註釋狀態中對上 46 個、RNA 與染色質同一個細胞核）。
-給每顆腫瘤細胞一個「落在哪些狀態上」的軟性位置。
-模型據此預測「同位置的正常細胞會表現什麼」。
-把預測從實測裡減掉，剩下的就是發育解釋不了的部分。
-
-出處：`results/110_revisit_fig7.json`、`results/120_summary.json`。
-
-## 二、腫瘤被釘在單一狀態
-
-**兩種方法、兩個分子層，都得到同一個答案：腫瘤落在非類別轉換記憶 B 細胞（ncsMBC）。**
-
-- 逐細胞相關對位：**90.0%**。
-- 照原文的方式（每位病人分群、用圖譜標記做群層級註釋）：**99.8%**。
-- 這個方法在 6 位保留捐贈者的正常細胞上，把 naive 側誤判成記憶的比例只有 **6.3%**。
-- 同一個細胞核的染色質也站在同一邊（ATAC 位置 0.965／0.892；0 = 像 naive、1 = 像 ncsMBC）。
-
-原論文說這些細胞「未被凍結在特定成熟階段」，標記落在「活化 naive 到 GC 承諾」的區間。
-原文的做法是分群後**人工判讀**標記 dotplot，沒有把細胞投影到圖譜上。
-我們用固定規則讀原文 Fig 7H 自己的標記組，幾乎每一群最高的都是 GC 組。
-所以原文的讀法無法從它自己的標記組重現。
-
-**要照實說的三條限制。**
-- 舊版拿「有效狀態數 2.89 對 3.32」當證據。那量的是每顆細胞對位得多明確，不是腫瘤散得多廣。已撤回（誠實清單第 243 列）。
-- MCL 檢體的細胞整批比圖譜偏向記憶（未預先註冊的探索）。用 462 顆記憶組估，位移約 0.09，扣掉後兩層仍在記憶側；用只有 29 顆的 naive 側組估，位移 0.27（染色質）／0.42（RNA），扣掉後兩層都落到「中間」。所以「兩層一致」在每個情境都站得住，「絕對位置在記憶」不一定。
-- 文獻用 DNA 甲基化判定傳統型 MCL 是 naive 樣（Queirós 2016、Nadeu 2020）。甲基化是另一個量，本專案不推翻它。
-
-**它是不是相減的前提？不是。**
-相減用的是軟性權重，腫瘤就算分散也做得下去。
-換成原文區間當對應狀態重做，殘差排名仍與原法一致（Spearman 0.879），`SLC7A11` 窗口仍在。
-所以「被釘住」是一個觀察，不是相減的必要條件。
-
-順帶重現了原論文的兩項：
-chrY 缺失亞克隆兩位病人皆雙峰（ΔBIC 1,839 與 5,815、Cohen's d 2.20 與 2.75）。
-inferCNV 可分腫瘤與正常（以 5,298 個扁桃體正常 B 細胞為參考，100%／70.8% 的腫瘤細胞超過第 99 百分位，同檢體正常 B 細胞 0%）。
-
-出處：`results/110_revisit_fig7.json` 的 `top_states`、`chrY`、`infercnv`；
-`results/345_paper_method.json`（原文式方法與保留驗證）、`results/345_residual_compare.json`（換對應狀態的殘差）、
-`results/346_modality_position.json`（同一核的染色質）、`results/346b_batch_shift.json`（批次位移）。
-
-## 三、剩下的差異集中在七個字母：TGACTCA
-
-把 ATAC 重新量到圖譜自己的 **215,204** 個 peak 座標上。
-腫瘤與正常用完全相同的區間。
-在 **217,705** 條 gene–peak 配對裡，腫瘤多開了 **2,572** 條連結、關掉 **3,845** 條。
-
-新開的那些裡特別常出現 **TGACTCA** —— AP-1 與 small Maf 家族的落點。
-
-**這一條要照實說清楚。**
-校正後有 54 個 TF 富集，併成獨立群之後是 **49 群**。
-AP-1／MARE 是**最大的一致區塊**（11 群，平均富集 1.33×）。
-GC-box 那一塊更大（20 群，41%），但平均只有 1.15×。
-而**最強的兩群其實是干擾素**（STAT1::STAT2 1.56×、IRF1 1.52×）。
-**所以這張表本身不單獨指認 AP-1**，指認它的是下面三條各自獨立的證據。
-
-反方向：B 細胞身分因子退讓（POU2F3 0.70×、POU5F1 0.83×）。
-
-**換正常對照重做（步驟 345）**：用原文區間、只用 ncsMBC、甚至故意選錯的生發中心狀態當對照，
-AP-1／MARE 的富集**每一臂都在**（原 9 狀態 1.25×、原文區間 1.14×、生發中心 1.17×），干擾素也在。
-所以它不是挑錯對照造成的。
-但這也表示：**換對照這個設計分不出 AP-1 是不是一般 B 細胞活化的成分**。
-另外更正：步驟 52 的正常對照實際上是 9 個狀態（含 csMBC 與兩個 DZ 狀態），不是只有腫瘤對到的 4 個。
-出處：`results/345_rewiring_arms.json`。
-
-**拿外部活化 B 細胞來分（步驟 347b，D-031）：分不開。**
-用週邊血 B 細胞的 BCR 刺激資料（Calderon 2019）把位點分成「活化會開」與「活化不開」。
-兩套 peak 只對得上 38%，「活化不開」那層的 AP-1 條目不夠（177 個，註冊下限 300），判無檢定力。
-順帶發現：扁桃體的「NBC early activation」在這條活化軸上和 NBC 一樣，所以它不能當「活化」的對照。
-出處：`results/347b_activation_control.json`（誠實清單第 244、245 列）。
-
-出處：`results/81_eregulon_gc_adjusted.csv`、`results/336_motif_groups.json`、
-`results/26_peak_annotated.csv`（列數）、`results/52_rewiring_annotated.csv.gz`（列數與旗標）。
-
-## 四、它打開的是「防止細胞鏽掉」的程式
-
-鐵死亡是細胞膜油脂被鐵催化氧化而死，可以想成**細胞鏽蝕**。
-細胞會做抗氧化的「防鏽劑」來擋它。
-腫瘤把那條生產線整套打開了。
-
-最清楚的是 `SLC7A11`（把原料運進細胞）。
-配對正常狀態的期望表現量 **0.001**（等於不表現）。
-腫瘤實測 **0.206**。
-約 **200 倍**的窗口。
-
-**要照實說：這個窗口幾乎全來自一位病人。**
-M102 的腫瘤 117 CPM，M413 的腫瘤只有 0.81 CPM —— 比 M413 檢體裡的正常 B 細胞（3.46 CPM）還低。
-加上外部 5 位病人 0/5（第 49 列），目前 7 位裡只有 1 位看得到。
-所以這是「一位病人的腫瘤特異把手」，不是 MCL 的普遍性質（誠實清單第 246 列）。
-
-而且這條線上連續五個成員在 DepMap 上都是選擇性依賴（z −2.89、−2.74、−2.60、−2.18、−1.65）。
-
-**要照實說的一條**：那個選擇性屬於 **B 淋巴系**，不是 MCL 專屬。
-所以 `SLC7A11` 的**表現量**是目前唯一的腫瘤特異把手。
-
-出處：`results/121_window.json`、`results/347c_slc7a11_by_patient.json`（按病人拆開）、`results/09_depmap_mcl_dependency.csv`、
-`results/figure_data_v4.json` 的 `depmap`。
-
-## 五、這不是突變造成的（而這是好消息）
-
-新開 peak 上的體細胞突變密度 **72.1/Mb**，背景 **65.3/Mb**。
-只有 **1.10 倍**，等於沒有差別。
-21 個軸線基因有 **0 個**造成胺基酸改變的突變。
-同一套流程在已知癌症驅動基因上檢出 **50 個**。
-
-突變改不回來，而「哪些位置被打開」可以用藥改。
-純表觀的依賴也**沒有既存的抗藥突變庫**。
-
-出處：`REPORT_v3.md` 2.5 節、`results/figure_data_v2.json` 的 `mut_density`。
-
-## 六、一個沒見過我們樣本的模型，確認了同一個樞紐
-
-AlphaGenome 2 只在正常組織上訓練，從未見過這兩位病人。
-
-**破壞 `MAFG` 啟動子上的 MARE（−769 bp）**，預測表現量位移是鄰近鹼基的 **3.1–3.2 倍**
-（Bonferroni p = 1.3 與 3.1 × 10⁻⁴）。
-陽性對照成立（`HMOX1` 2.18×）**而且有選擇性** —— 它三個 TGACTCA 複本只有一個得分。
-
-更乾淨的是另一項。
-**同一段 DNA、只換細胞狀態**。
-五個 `SLC7A11` 元件在類腫瘤狀態下開啟 **1.97×** 與 **2.14×**。
-同窗口內未重接線的 peak 只有 **1.27×** 與 **1.19×**（p = 1.9 × 10⁻⁵、7.9 × 10⁻⁴）。
-序列完全相同，所以長度與組成的影響精確抵消。
-
-**三項檢定裡有一項失敗並已撤回**（基線可及性是 peak 寬度造成的假象，配對寬度後反轉為 0.55×、p = 0.57）。
-三項全部報告。
-
-出處：`REPORT_v3.md` 2.6 節、`results/figure_data_v4.json` 的 `alphagenome`／`ag_ism`／`cellcond`。
-
-## 七、蛋白質層：兩種彼此獨立的證據指向同一組殘基
-
-一個**結構全盲**的語言模型（ESM-2；7 個蛋白質、超過 60,000 個變異）只從序列測演化約束。
-共結晶 `7X5E` 只從座標測介面。
-兩者互不知道對方。
-
-語言模型把共結晶算出的 **15 個 DNA 結合殘基中的 14 個**放進它的前 20 名（p = 8.3 × 10⁻¹¹）。
-MafG 的 34 個介面殘基，約束度中位百分位 **17.3**，其餘位置 **59.6**。
-FSP1 是 26.5 對 56.3（p = 2.1 × 10⁻¹¹）。
-
-而且那些位置**不利於抗藥**：MafG 介面只容忍 **10.5%** 的取代，全蛋白質是 **42.4%**。
-
-**要照實說**：兩種證據指向同一組位置，但對「哪個取代更嚴重」並不一致（Spearman −0.10）。
-
-出處：`REPORT_v3.md` 3.1–3.3 節。
-
-## 八、為什麼標的是 MafG
-
-那段七字母 DNA 本身不能當藥物標的。
-能當標的的是讀取它的蛋白質。
-但 AP-1 與 BACH1 家族成員彼此冗餘 —— 拿掉一個，另一個會補上。
-
-它們有一個共同點。
-要在 MARE 上工作，**都必須**跟 **MafG** 配對。
-插頭有好幾種，插座只有一個。
-
-所以 MafG 是整組蛋白唯一收斂的那一點，也是這條軸線可被接近的原因。
-
-出處：`REPORT_v3.md` 2.2、2.3 節。
+Mantle cell lymphoma is pinned to a single normal B-cell state.
+Once that state is subtracted, what remains collects on a seven-letter piece of DNA.
+It opens a programme that defends the cell against ferroptosis.
+The proteins that read that DNA are redundant with each other, but all of them must pair
+with **MafG**.
+So MafG is the one point where the whole protein set converges.
 
 ---
 
-## 設計線的位置：會結合，還不會挑
+## 1. The cut: compare with a normal cell at the same stage
 
-這一段**不是主線**，放在這裡只為交代它的真實狀態。
+Almost every MCL study compares the tumour with normal B cells as a whole.
+MCL looks like a B cell that has not grown up yet.
+So half of what that comparison measures is development, not cancer.
 
-**站得住的部分。**
-設計出一條 90 個胺基酸的小蛋白質。
-兩個獨立的結構模型都說它牢牢抓住小 MAF 家族（AF3 的 z：MafG 21.63、MafK 25.08、MafF 22.86）。
-兩個都說它比天然夥伴抓得更牢（天然 NRF2 是 12.43／2.05／9.77）。
-把序列字母打亂，分數掉到接近零 —— 所以量到的是形狀，不是「隨便一條蛋白質都有分」。
-機制也直接測了：它把 MafG 對 DNA 的接觸從打亂對照的 0.1419 降到 0.1283／0.1265（約三分之一），
-而它自己幾乎不碰 DNA（0.022，天然 NRF2 是 0.128），所以沒有造出新的 DNA 結合二聚體。
-另外 MafG 的 10 個離胺酸有 8 個保留 ≥50% 的側鏈可及性 —— 那是 2025 文獻指出的降解效率關鍵必要條件。
+This project asks instead: **how does the tumour differ from the normal B cell at the same
+stage of development?**
 
-**不站得住的部分（已降級，不要引用舊說法）。**
-它**分不清對象**。
-AF3 重新計分，六個 AP-1 脫靶邊際只過一個。
-設計比五個脫靶因子**自己的天然夥伴**更會結合它們（+0.043 至 +0.154）。
-所以正確的描述是：**一條會牢牢結合、但目前分不清夥伴的骨架。**
-它是下一輪重設計的起點，不是候選藥物。
+Four steps.
+Build a reference of normal B-cell development (46,216 tonsil B cells, 46 of the 48
+annotated states matched, RNA and chromatin from the same nucleus).
+Give each tumour cell a soft position over those states.
+Let the model predict what a normal cell at that position would express.
+Subtract the prediction from the measurement; what remains is the part development cannot
+explain.
 
-**還有一個量不到的軸。**
-設計用核心 Asn 買選擇性。
-那筆帳在**摺疊穩定度**上是多少，三次嘗試都量不出來，因為那個軸沒有實測真值可校準。
-公開的實測穩定度資料集也找過了，沒有合用的。
-詳見 `REPORT_v3.md` 2.65–2.68 節與 `management/decision-log.md` 的 D-030。
+Source: `results/110_revisit_fig7.json`, `results/120_summary.json`.
+
+## 2. The tumour is pinned to a single state
+
+**Two methods and two molecular layers give the same answer: the tumour sits at the
+non-class-switched memory B cell (ncsMBC).**
+
+- Per-cell correlation matching: **90.0%**.
+- The original paper's method (cluster each patient, annotate at cluster level with atlas
+  markers): **99.8%**.
+- On normal cells from 6 held-out donors that method mislabels the naive side as memory
+  only **6.3%** of the time.
+- The chromatin of the same nucleus agrees (ATAC position 0.965 / 0.892; 0 = naive-like,
+  1 = ncsMBC-like).
+
+The original paper says these cells are "not frozen at a particular stage of maturation"
+and places the markers between activated naive and germinal-centre commitment.
+That paper read a marker dotplot **by eye** after clustering; it did not project the cells
+onto an atlas.
+Reading the marker set of its own Fig. 7H with a fixed rule, almost every cluster scores
+highest for the germinal-centre set.
+So the paper's reading cannot be reproduced from its own marker set.
+
+**Three limits, stated plainly.**
+- An earlier version used "effective number of states, 2.89 against 3.32" as evidence.
+  That measures how sharply each cell is matched, not how widely the tumour is spread. It
+  is retracted (row 243 of the honest record).
+- The cells of the MCL specimens sit closer to memory than the atlas as a batch (an
+  exploration that was not pre-registered). Estimated from the 462-cell memory group the
+  shift is about 0.09, and both layers stay on the memory side after it is removed;
+  estimated from the naive-side group, which has only 29 cells, the shift is 0.27
+  (chromatin) and 0.42 (RNA), and both layers then fall in the middle. So "the two layers
+  agree" holds in every scenario; "the absolute position is memory" does not.
+- The literature calls conventional MCL naive-like from DNA methylation (Queirós 2016,
+  Nadeu 2020). Methylation is a different quantity, and this project does not overturn it.
+
+**Is being pinned a precondition for the subtraction? No.**
+The subtraction uses soft weights, so it works even if the tumour is spread out.
+Redone with the paper's interval as the matched state, the residual ranking still agrees
+with the original method (Spearman 0.879) and the `SLC7A11` window is still there.
+So "pinned" is an observation, not a requirement of the subtraction.
+
+Two results of the original paper were reproduced along the way:
+the chrY-loss subclone is bimodal in both patients (ΔBIC 1,839 and 5,815; Cohen's d 2.20
+and 2.75), and inferCNV separates tumour from normal (against 5,298 normal tonsil B cells
+as reference, 100% / 70.8% of tumour cells exceed the 99th percentile, against 0% of the
+normal B cells in the same specimen).
+
+Source: `top_states`, `chrY` and `infercnv` in `results/110_revisit_fig7.json`;
+`results/345_paper_method.json` (the paper's method and the held-out validation),
+`results/345_residual_compare.json` (residuals with the matched state swapped),
+`results/346_modality_position.json` (chromatin of the same nucleus),
+`results/346b_batch_shift.json` (batch shift).
+
+## 3. What remains collects on seven letters: TGACTCA
+
+The ATAC data were re-measured on the atlas's own **215,204** peak coordinates.
+Tumour and normal use exactly the same intervals.
+Across **217,705** gene–peak pairs the tumour opens **2,572** links and closes **3,845**.
+
+**TGACTCA** — the landing site of the AP-1 and small Maf families — is unusually common
+among the newly opened ones.
+
+**This one needs to be stated carefully.**
+After correction 54 transcription factors are enriched, which collapse into **49**
+independent groups.
+AP-1 / MARE is the **largest consistent block** (11 groups, mean enrichment 1.33×).
+The GC-box block is larger still (20 groups, 41%) but averages only 1.15×.
+And **the two strongest groups are in fact interferon** (STAT1::STAT2 1.56×, IRF1 1.52×).
+**So this table on its own does not name AP-1.** What names it is the three independent
+pieces of evidence below.
+
+In the other direction, B-cell identity factors retreat (POU2F3 0.70×, POU5F1 0.83×).
+
+**Redone with other normal controls (step 345)**: with the paper's interval, with ncsMBC
+only, and even with a deliberately wrong germinal-centre state as the control, the
+AP-1 / MARE enrichment **is present on every arm** (1.25× for the original 9 states, 1.14×
+for the paper's interval, 1.17× for germinal centre), and so is interferon.
+So it is not an artefact of picking the wrong control.
+But it also means **swapping the control cannot tell whether AP-1 is a component of
+ordinary B-cell activation**.
+A correction as well: the normal control of step 52 is in fact 9 states (including csMBC
+and two DZ states), not only the 4 the tumour matches to.
+Source: `results/345_rewiring_arms.json`.
+
+**Separating it with external activated B cells (step 347b, D-031): cannot be done.**
+BCR-stimulation data from peripheral blood B cells (Calderon 2019) were used to split the
+sites into "opens on activation" and "does not open on activation".
+The two peak sets overlap only 38%, and the "does not open" layer has too few AP-1 entries
+(177, against a registered minimum of 300), so the test has no power.
+A by-product: tonsil "NBC early activation" behaves like NBC on this activation axis, so it
+cannot serve as the activation control.
+Source: `results/347b_activation_control.json` (rows 244 and 245 of the honest record).
+
+Source: `results/81_eregulon_gc_adjusted.csv`, `results/336_motif_groups.json`,
+`results/26_peak_annotated.csv` (row count), `results/52_rewiring_annotated.csv.gz` (row
+count and flags).
+
+## 4. What it opens is the programme that stops the cell rusting
+
+Ferroptosis is death by iron-catalysed oxidation of the lipids in the cell membrane; think
+of it as **the cell rusting**.
+Cells make antioxidant "rust-proofing" to hold it off.
+The tumour switches that production line on as a whole.
+
+The clearest case is `SLC7A11`, which imports the raw material.
+Expected expression at the matched normal state is **0.001**, that is, not expressed.
+Measured in the tumour it is **0.206**.
+A window of about **200×**.
+
+**Stated plainly: that window comes almost entirely from one patient.**
+The tumour of M102 reads 117 CPM, the tumour of M413 only 0.81 CPM — lower than the normal
+B cells in M413's own specimen (3.46 CPM).
+With 0 of 5 in the external patients as well (row 49), 1 of 7 patients shows it today.
+So this is **one patient's tumour-specific handle**, not a general property of MCL (row 246
+of the honest record).
+
+Five consecutive members of this line are also selective dependencies in DepMap
+(z −2.89, −2.74, −2.60, −2.18, −1.65).
+
+**One thing to state plainly**: that selectivity belongs to the **B-lymphoid lineage**, not
+to MCL alone.
+So the **expression** of `SLC7A11` is the only tumour-specific handle there is today.
+
+Source: `results/121_window.json`, `results/347c_slc7a11_by_patient.json` (split by
+patient), `results/09_depmap_mcl_dependency.csv`, `depmap` in
+`results/figure_data_v4.json`.
+
+## 5. Mutation did not cause this (and that is good news)
+
+The density of somatic mutations on the newly opened peaks is **72.1/Mb**, against a
+background of **65.3/Mb**.
+That is **1.10×**, which is no difference at all.
+The 21 genes of the axis carry **0** mutations that change an amino acid.
+The same pipeline finds **50** in known cancer driver genes.
+
+A mutation cannot be undone, whereas which positions are open can be changed with a drug.
+A purely epigenetic dependency also has **no existing library of resistance mutations**.
+
+Source: section 2.5 of `REPORT_v3.md`, `mut_density` in `results/figure_data_v2.json`.
+
+## 6. A model that has never seen our samples points at the same hub
+
+AlphaGenome 2 was trained on normal tissue only and has never seen these two patients.
+
+**Breaking the MARE in the `MAFG` promoter (−769 bp)** shifts predicted expression
+**3.1–3.2×** more than the neighbouring bases do
+(Bonferroni p = 1.3 and 3.1 × 10⁻⁴).
+The positive control works (`HMOX1` 2.18×) **and is selective** — only one of its three
+TGACTCA copies scores.
+
+The other test is cleaner still.
+**The same stretch of DNA, only the cell state changes.**
+The five `SLC7A11` elements open **1.97×** and **2.14×** under the tumour-like state.
+Peaks in the same window that were not rewired open only **1.27×** and **1.19×**
+(p = 1.9 × 10⁻⁵ and 7.9 × 10⁻⁴).
+The sequence is identical, so the effects of length and composition cancel exactly.
+
+**One of the three tests failed and has been retracted** (baseline accessibility was an
+artefact of peak width; with width matched it reverses to 0.55×, p = 0.57).
+All three are reported.
+
+Source: section 2.6 of `REPORT_v3.md`, `alphagenome` / `ag_ism` / `cellcond` in
+`results/figure_data_v4.json`.
+
+## 7. The protein layer: two independent kinds of evidence point at the same residues
+
+A **structure-blind** language model (ESM-2; 7 proteins, more than 60,000 variants) measures
+evolutionary constraint from sequence alone.
+The co-crystal `7X5E` measures the interface from coordinates alone.
+Neither knows about the other.
+
+The language model puts **14 of the 15 DNA-binding residues** derived from the co-crystal
+in its top 20 (p = 8.3 × 10⁻¹¹).
+For the 34 interface residues of MafG the median constraint percentile is **17.3**, against
+**59.6** for the rest of the protein.
+For FSP1 it is 26.5 against 56.3 (p = 2.1 × 10⁻¹¹).
+
+Those positions are also **hostile to resistance**: the MafG interface tolerates **10.5%**
+of substitutions, the whole protein **42.4%**.
+
+**Stated plainly**: the two kinds of evidence point at the same positions, but they do not
+agree on which substitution is worse (Spearman −0.10).
+
+Source: sections 3.1–3.3 of `REPORT_v3.md`.
+
+## 8. Why the target is MafG
+
+The seven letters of DNA cannot themselves be a drug target.
+What can be a target is the protein that reads them.
+But the members of the AP-1 and BACH1 families are redundant — remove one and another takes
+its place.
+
+They have one thing in common.
+To work on a MARE, **all of them must** pair with **MafG**.
+There are several plugs and only one socket.
+
+So MafG is the one point where the whole protein set converges, and the reason this axis can
+be approached at all.
+
+Source: sections 2.2 and 2.3 of `REPORT_v3.md`.
 
 ---
 
-## 不能宣稱
+## Where the design line stands: it binds, it cannot choose yet
 
-**完全沒有濕實驗。** 所有結果都是從公開資料算出來的。
-**只有兩位病人**的癌細胞樣本，公開資料裡沒有第三例。
-那套防鏽程式被打開是事實，但「關掉它就能治病」仍是推論。
-依賴屬 B 淋巴系，所以 B 細胞耗竭是要面對的副作用。
-設計分子沒有任何人在試管裡測過，而且它目前分不清家族成員。
+This section is **not part of the main line**. It is here only to state where the design
+work actually stands.
+
+**What holds.**
+A 90-amino-acid mini-protein was designed.
+Two independent structure models both say it grips the small MAF family tightly (AF3 z:
+MafG 21.63, MafK 25.08, MafF 22.86).
+Both say it grips more tightly than the natural partner does (native NRF2: 12.43 / 2.05 /
+9.77).
+Scrambling the letters of the sequence drops the score to near zero, so what is being
+measured is shape, not "any protein scores".
+The mechanism was measured directly as well: it lowers MafG's contact with DNA from 0.1419
+in the scrambled control to 0.1283 / 0.1265 (about one third), while it barely touches the
+DNA itself (0.022, against 0.128 for native NRF2), so no new DNA-binding dimer is created.
+And 8 of the 10 lysines of MafG keep ≥50% side-chain accessibility, which the 2025
+literature names as a necessary condition for degradation efficiency.
+
+**What does not hold (downgraded; do not quote the old wording).**
+It **cannot tell its targets apart**.
+Re-scored with AF3, only one of six AP-1 off-targets is marginally cleared.
+The design binds five off-target factors better than **their own natural partners** do
+(+0.043 to +0.154).
+So the correct description is: **a scaffold that binds tightly but cannot yet distinguish
+partners.**
+It is the starting point for another round of redesign, not a drug candidate.
+
+**And one axis that cannot be measured.**
+The design buys selectivity with a core asparagine.
+What that costs in **folding stability** could not be measured in three attempts, because
+that axis has no measured ground truth to calibrate against.
+Public measured-stability datasets were searched as well; none fits.
+See sections 2.65–2.68 of `REPORT_v3.md` and D-030 in `management/decision-log.md`.
 
 ---
 
-## 這份報告怎麼被查核
+## What cannot be claimed
 
-誠實清單逐列記 **251** 項檢定，其中 **51** 項是我們自己推翻或更正的結論。
-上面每個數字都要指得出來源檔，由 `scripts/115_claim_provenance.py` 在建置時強制。
-來源若後來被推翻而文件沒跟著改，報告就建不出來。
-全部查證用 `env/protdes/bin/python -I scripts/337_full_check.py` 一次跑完（14 項）。
+**There is no wet-lab work at all.** Every result was computed from public data.
+**Only two patients** contributed tumour samples; no third case exists in public data.
+That the rust-proofing programme is switched on is a fact, but "switching it off would
+treat the disease" remains an inference.
+The dependency belongs to the B-lymphoid lineage, so B-cell depletion is a side effect that
+would have to be faced.
+Nobody has tested the designed molecule in a tube, and it currently cannot tell family
+members apart.
+
+## How this report is checked
+
+The honest record lists **251** tests row by row, of which **51** are conclusions we
+overturned or corrected ourselves.
+Every number above must point at a source file, which `scripts/115_claim_provenance.py`
+enforces at build time.
+If a source is later overturned and the document does not follow, the report cannot be
+built.
+All checks run in one go with
+`env/protdes/bin/python -I scripts/337_full_check.py` (14 items).

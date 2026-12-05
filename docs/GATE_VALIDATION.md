@@ -1,114 +1,143 @@
-# 尺規驗證：把門檻寫進預先註冊之前要先過的七關
+> **繁體中文版：[GATE_VALIDATION.zh.md](GATE_VALIDATION.zh.md)**
 
-建立於 2026-11-30，起因是同一類錯誤犯到第五次（負責人指示「設計一個系統性方法避免再犯」）。
+# Ruler validation: the seven steps a threshold must pass before it is written into a pre-registration
 
-## 這一類錯誤是什麼
+Written 2026-11-30, after the same class of error had happened for the fifth time (the
+project owner's instruction: "design a systematic way to stop this happening again").
 
-表面上長得不一樣，其實是同一件事：
-**器材量的那個量、拿來當真值的那個量、以及寫下的門檻，三者並不互相成立。**
+## What this class of error is
 
-| 誠實清單 | 當時的錯 | 哪一關會抓到 | 自動？ |
+They look different on the surface and are the same thing underneath:
+**the quantity the instrument measures, the quantity taken as the truth, and the threshold
+that was written down do not hold together.**
+
+| Honest record | The error at the time | Which step catches it | Automatic? |
 |---|---|---|---|
-| 134 | `ranking_score` 的雜訊尺度有 72–85% 來自失序項，不是界面 | **V6** 複合分數變異來源 | 是 |
-| 144 | 融合體多了 71 個不接觸的殘基，ipTM 不可比 | **V5** 可比性 | 否（宣告） |
-| 149 | ipSAE 對打亂序列恰好是 0、變異也是 0 → 「1 個虛無 sd」未定義 | **V2** 虛無非退化 | 是 |
-| 150 | Chai-1 的虛無在 10/11 個標的上多峰，sd 不是有意義的尺度 | **V3** 虛無形狀 | 是 |
-| 151 | 用熱力學的相對耦合能去考一個幾何信心分數 | **V1** 量綱 ＋ **V7** 尺度 | 否／是 |
+| 134 | 72–85% of the noise scale of `ranking_score` comes from the disorder term, not from the interface | **V6** variance source of a composite score | Yes |
+| 144 | The fusion carries 71 extra residues that make no contact, so ipTM is not comparable | **V5** comparability | No (declaration) |
+| 149 | ipSAE is exactly 0 for scrambled sequences and its variance is 0 too → "one null s.d." is undefined | **V2** the null is not degenerate | Yes |
+| 150 | The Chai-1 null is multimodal for 10 of 11 targets, so its s.d. is not a meaningful scale | **V3** shape of the null | Yes |
+| 151 | A thermodynamic relative coupling energy used to test a geometric confidence score | **V1** dimension and **V7** scale | No / yes |
 
-## 七關
+## The seven steps
 
-### V1 量綱（書面宣告，程式抓不到）
-一句話寫下器材**聲稱量的量**，一句話寫下**拿來當真值的量**。
-**不是同一種物理量就不能當門檻**，只能當相關性問題。
-> 反例（第 151 列）：`iptm` 量的是「若形成複合體，我對這個幾何有多確定」；
-> Vinson 的耦合能量的是自由能。兩者不同，所以「iptm 要掉多少」不是一個合法的門檻。
+### V1 Dimension (written declaration; no program can catch this)
+Write one sentence for the quantity the instrument **claims to measure** and one sentence
+for the quantity **taken as the truth**. **If they are not the same kind of physical
+quantity they cannot carry a threshold**, only a question about correlation.
+> Counter-example (row 151): `iptm` measures "if a complex forms, how certain am I of this
+> geometry"; Vinson's coupling energy measures a free energy. They are different, so "how
+> far iptm must fall" is not a legitimate threshold.
 
-### V2 虛無非退化（自動）
-用**真實的對照組資料**算虛無的 sd。要求 `sd > 0`，且若指標有量化階 `q`，
-要求 `sd > 3 × q/√12`。退化就換一個不以虛無 sd 為分母的尺。
+### V2 The null is not degenerate (automatic)
+Compute the s.d. of the null from **real control data**. Require `sd > 0`, and if the
+measure has a quantisation step `q`, require `sd > 3 × q/√12`. If it is degenerate, use a
+ruler that does not divide by the null s.d.
 
-### V3 虛無形狀（自動）
+### V3 Shape of the null (automatic)
 
-統計量是 **最大相鄰間隔 ÷ 主群 sd**（主群 = 以最大間隔把排序後的樣本切開之後，
-較大的那一半），臨界值由模擬按 **n** 給出（95 百分位：n=10 約 3.2、n=20 約 1.98、
-n=40 約 1.56、n=100 約 1.30）。超過臨界值視為疑似多峰：**sd 不是有意義的尺度**。
-不一定要擋，但**偏誤方向必須寫進註冊**
-（分母偏大 → 門檻偏寬鬆 → 失敗結論更強、通過結論更弱）。
+The statistic is **largest adjacent gap ÷ main-cluster s.d.** (the main cluster is the
+larger half after the sorted sample is cut at its largest gap), and the critical value
+comes from simulation for each **n** (95th percentile: about 3.2 at n = 10, 1.98 at n = 20,
+1.56 at n = 40, 1.30 at n = 100). Above the critical value the null is treated as probably
+multimodal: **the s.d. is not a meaningful scale**. This does not have to stop the work,
+but **the direction of the bias must be written into the registration** (an inflated
+denominator makes the threshold too lenient, which makes a negative conclusion stronger and
+a positive one weaker).
 
-> **修正（2026-11-30，誠實清單第 158 列）**：這一關原本寫的是
-> 「最大相鄰間隔 > **整體 sd** 即視為多峰」，而那條規則有兩個毛病，
-> 第二個比第一個嚴重：
-> 1. **沒按 n 校正** —— 10 萬次模擬實測，**單峰常態**在 n=20 時就有 **25%**
->    的樣本滿足它，n=10 是 **43%**、n=100 是 11%。
-> 2. **就算校正了也幾乎沒有檢定力** —— 以 95 百分位當臨界值後誤判降到 4.8%，
->    但對相距 6 個單位的真雙峰，檢定力只有 **0.2%**。
->    原因是兩群分離本身會把**整體 sd** 撐大，分子分母一起長。
+> **Correction (2026-11-30, row 158 of the honest record)**: this step used to read
+> "largest adjacent gap > **overall s.d.** counts as multimodal". That rule had two
+> faults, and the second is worse than the first:
+> 1. **It was not corrected for n.** In 100,000 simulations, a **unimodal normal** sample
+>    satisfies it **25%** of the time at n = 20, **43%** at n = 10 and 11% at n = 100.
+> 2. **Even corrected it has almost no power.** With the 95th percentile as the critical
+>    value the false-positive rate falls to 4.8%, but for a true bimodal null with the two
+>    clusters 6 units apart the power is only **0.2%**. The reason is that the separation
+>    itself inflates the **overall s.d.**, so numerator and denominator grow together.
 >
-> 換成主群 sd 之後：誤判 **5.3%**、相距 6 個單位的檢定力 **84%**、相距 10 個 **100%**。
-> **已知的檢定力界限（明說）**：兩群相距 3 個單位時，n=20 下檢定力只有 3.8%，
-> 與誤判率同級 —— 這種程度的雙峰本檢定看不到，不可因為「V3 過了」就說虛無是單峰。
-> 歷史結論重查過：第 134 列（sd 膨脹 3.8 倍）與第 150 列（14.2 倍）
-> 用新統計量**仍然被擋下**。
+> With the main-cluster s.d. instead: false positives **5.3%**, power **84%** at a
+> separation of 6 units and **100%** at 10 units.
+> **The known limit of its power, stated plainly**: at a separation of 3 units and n = 20
+> the power is only 3.8%, the same order as the false-positive rate. This test cannot see
+> bimodality that mild, so "V3 passed" must never be read as "the null is unimodal".
+> The historical conclusions were re-checked: row 134 (s.d. inflated 3.8×) and row 150
+> (14.2×) are **still stopped** by the new statistic.
 >
-> **另一個教訓**：n 太小時不要硬判形狀。`gap_crit()` 在 **n < 6 時回 NaN**，
-> 這時 V3 的答案是「不適用」，不是「單峰」。步驟 314 的接觸機率指標有效 n = 4
-> （`contact_probs` 是 per-seed，第 157 列），所以那一步不對形狀下判定。
+> **A second lesson**: do not force a shape verdict when n is small. `gap_crit()` returns
+> **NaN for n < 6**, and then the answer to V3 is "not applicable", not "unimodal". The
+> contact-probability measure in step 314 has an effective n of 4 (`contact_probs` is
+> per-seed, row 157), so that step gives no shape verdict.
 
-### V4 可達性（自動，但要小心循環）
-門檻必須被資料裡**某個已知陽性**達到。
-**那個陽性不能是閘門要判定的量本身** —— 否則是用結果證明門檻可達，循環論證。
-要用獨立的已知對比（例如真實序列 vs 打亂序列）。
+### V4 Reachability (automatic, but watch for circularity)
+The threshold must be reached by **some known positive** in the data.
+**That positive cannot be the very quantity the gate is to judge** — otherwise the result
+is used to prove that the threshold is reachable, which is circular. Use an independent
+known contrast, for example real sequence against scrambled sequence.
 
-### V5 可比性（書面宣告）
-被比較的兩個構築在**長度、鏈數、組成**上可比嗎？
-不可比就要證明指標對那個差異不敏感，或換一個不變量。
+### V5 Comparability (written declaration)
+Are the two constructs being compared comparable in **length, chain count and
+composition**? If not, show that the measure is insensitive to that difference, or use an
+invariant instead.
 
-### V6 複合分數的變異來源（自動）
-指標若是成分之和，逐成分算它在**虛無**裡佔多少變異。
-與假說無關的成分佔超過 50% → 這個分數在對照組裡主要在量別的東西。
+### V6 Variance source of a composite score (automatic)
+If the measure is a sum of components, compute how much of the variance **in the null**
+each component carries. A component unrelated to the hypothesis carrying more than 50%
+means the score is mostly measuring something else in the control group.
 
-### V7 尺度對比（自動）
-把預期效應寫成「同一批資料裡**已知可偵測效應**的百分之幾」。
-低於 10% → **閘門從設計上就沒有檢定力**，要在註冊裡明寫，或改設計。
-> 第 151 列：預期效應是已知可偵測效應（真實 vs 打亂）的 **0.6%**。
+### V7 Scale contrast (automatic)
+Write the expected effect as a percentage of an **effect known to be detectable in the same
+batch of data**. Below 10% means **the gate has no power by design**, which must be stated
+in the registration, or the design must change.
+> Row 151: the expected effect was **0.6%** of the known detectable effect (real against
+> scrambled).
 
-## 怎麼執行
+## How it is carried out
 
-1. **寫註冊時**：加一節標題「尺規驗證」，逐項回答 V1–V7。
-2. **自動部分**：用 `scripts/306_gate_validator.py` 的 `validate_gate()`
-   餵對照組的真實資料，把輸出貼進註冊。
-3. **強制**：`scripts/277_preflight.py` 的 **C10** 會檢查
-   「有門檻的註冊是否含尺規驗證節、七關是否逐項回答」。
-   2026-11-30 之前的既有註冊**不追溯**（名單寫在程式裡以便審計），
-   之後的新註冊**缺任一關即 FAIL，有 FAIL 就不排程**。
-4. **證明這套東西有用**：`306_gate_validator.py --selftest`
-   拿上面四次歷史錯誤的**真實資料**跑一遍，**4/4 全部被擋下**
-   （輸出在 `results/306_gate_validator_selftest.json`）。
+1. **When writing the registration**: add a section headed "ruler validation" and answer
+   V1–V7 one by one.
+2. **The automatic part**: feed real control data to `validate_gate()` in
+   `scripts/306_gate_validator.py` and paste the output into the registration.
+3. **Enforcement**: **C10** of `scripts/277_preflight.py` checks whether a registration
+   that carries a threshold has a ruler-validation section and whether all seven steps are
+   answered. Registrations that existed before 2026-11-30 are **not treated
+   retrospectively** (the list is in the program so it can be audited); for a new
+   registration **a missing step is a FAIL, and nothing is queued with a FAIL**.
+4. **Proof that this is worth anything**: `306_gate_validator.py --selftest` runs the
+   **real data** of the four historical errors above through it, and **4/4 are stopped**
+   (output in `results/306_gate_validator_selftest.json`).
 
-## 這套系統抓不到什麼（要誠實寫）
+## What this system cannot catch (and says so)
 
-- **V1 與 V5 靠書面宣告**：如果我在註冊裡宣告「是同一種物理量」而其實不是，
-  程式不會知道。它能保證的只是**這個問題被問過一次**。
-- **V7 需要一個「已知可偵測效應」**。若手上沒有這種對比，V7 無法評估，
-  而那本身就是警訊：**連一個已知答案的對比都沒有，就不該下門檻。**
-- 它不檢查生物學是否合理，也不檢查假說是否值得做。
+- **V1 and V5 rest on a written declaration**: if the registration says "same kind of
+  physical quantity" and it is not, the program will not know. All it guarantees is that
+  **the question was asked once**.
+- **V7 needs a known detectable effect.** Without such a contrast V7 cannot be evaluated,
+  and that is itself a warning: **if there is not one contrast with a known answer, no
+  threshold should be set.**
+- It does not check whether the biology makes sense, or whether the hypothesis is worth
+  testing.
 
-## 補充（2026-11-30）：虛無只能靠跑實驗才量得到時，要把對照排成前置階段
+## Addition (2026-11-30): when the null can only be measured by running the experiment, run the controls as a separate first stage
 
-**漏洞**：V2（虛無非退化）、V3（虛無形狀）、V4（可達性）都需要虛無的**實際數值**。
-若那個虛無只能靠跑這個實驗才量得到，註冊裡就只能寫「判定時自動檢查」——
-**那等於事前沒有把關**。步驟 312 就這樣被咬到：
-單體對照 `C1` 原本假設會明顯低於天然三元，實際只差 1.3%，
-於是 V7 的分母退化成 0.0018，H1 的通過百分比（588%）變成不可引用的數字
-（誠實清單第 155 列）。
+**The hole**: V2 (null not degenerate), V3 (shape of the null) and V4 (reachability) all
+need the **actual values** of the null. If that null can only be measured by running this
+very experiment, the registration can only say "checked automatically at verdict time",
+and **that is no gate at all**. Step 312 was bitten by exactly this: the monomer control
+`C1` was assumed to fall well below the native ternary complex, the real difference was
+1.3%, so the V7 denominator degenerated to 0.0018 and the pass percentage of H1 (588%)
+became a number that cannot be quoted (row 155 of the honest record).
 
-**做法**：把對照格排成**獨立的前置階段**：
-1. 先只跑對照（已知陽性 ＋ 各個虛無），**不跑假說格**；
-2. 用實際數值跑一次 `validate_gate()`，確認 V2／V3／V4／V7 成立，
-   特別是**動態範圍**（已知陽性與虛無的差距）足以支撐門檻；
-3. 把那些數值寫進註冊的尺規驗證節，**然後才固定假說門檻**；
-4. 最後才跑假說格。
+**What to do instead**: arrange the control cells as a **separate first stage**:
+1. Run only the controls first (the known positive and each null), **not the hypothesis
+   cells**;
+2. Run `validate_gate()` once on the real values and confirm that V2, V3, V4 and V7 hold,
+   above all that the **dynamic range** (the gap between the known positive and the null)
+   is wide enough to carry a threshold;
+3. Write those values into the ruler-validation section of the registration, **and only
+   then fix the threshold of the hypothesis**;
+4. Run the hypothesis cells last.
 
-**順帶一個好習慣**：把同一批的小格**串成一個排程工作**
-（握住 GPU、避免被搶走）時，**把對照串排在假說串之前** ——
-步驟 312 湊巧是這個順序，才讓問題在判定前就暴露出來。
+**A habit worth keeping as well**: when the small cells of one batch are **chained into a
+single scheduled job** (to hold the GPU and stop it being taken), **put the control chain
+before the hypothesis chain**. Step 312 happened to be in that order, which is why the
+problem surfaced before the verdict.

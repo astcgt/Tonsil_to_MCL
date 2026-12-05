@@ -1,100 +1,118 @@
-# 結論稽核：分析跑完、結論說出口之前的強制檢查
+> **繁體中文版：[CONCLUSION_AUDIT.zh.md](CONCLUSION_AUDIT.zh.md)**
 
-> 建立於 2026-11-30，依負責人指示：
-> 「所有跑之前都要檢查，所有分析後都要檢查，所有結論檢查和方法、背景、邏輯是否相符」。
-> 檢查器：`scripts/313_conclusion_audit.py`。
+# The conclusion audit: the compulsory check between a finished run and a stated result
+
+> Written 2026-11-30, on the project owner's instruction:
+> "check before every run, check after every analysis, and check that every conclusion
+> agrees with the method, the background and the logic."
+> The checker is `scripts/313_conclusion_audit.py`.
 
 ---
 
-## 1. 為什麼需要這一層
+## 1. Why this layer is necessary
 
-本專案原有的關卡**全部集中在「跑之前」**：
+Every gate the project had **sat before the run**:
 
-| 時點 | 既有關卡 |
+| When | The gate that existed |
 |---|---|
-| 寫腳本之後、排程之前 | `scripts/277_preflight.py`（C1–C12） |
-| 寫門檻之前 | 七關尺規驗證 V1–V7（`docs/GATE_VALIDATION.md`、`scripts/306_gate_validator.py`） |
-| 建置交件報告時 | `scripts/112_build_report.py`（判定數目、頁數、無 AI 痕跡） |
+| After a script is written, before it is queued | `scripts/277_preflight.py` (C1–C12) |
+| Before a threshold is written | The seven-step ruler validation V1–V7 (`docs/GATE_VALIDATION.md`, `scripts/306_gate_validator.py`) |
+| When the submitted report is built | `scripts/112_build_report.py` (verdict counts, page count, no AI traces) |
 
-**跑完之後到把結論寫進報告之間，一個關卡都沒有。** 而實際犯過的錯幾乎都落在這一段：
+**Between the end of a run and the sentence that goes into the report there was no gate at
+all.** Almost every mistake this project has actually made falls in that gap:
 
-- 誠實清單**第 151 列**：拿熱力學的相對耦合能去考一個幾何信心分數
-  （`iptm` 量的是「若形成複合體，幾何有多確定」，不是自由能）。
-  同一列還把單樣本 sd 當成平均的標準誤，於是報出「效應比雜訊還小、
-  再多取樣也救不了」——負責人一句「不合邏輯吧」就問破了。
-- **第 149 列**：ipSAE 對打亂序列恰好是 0、變異也是 0，
-  「掉幾個打亂 sd」的分母是零。
-- **第 155 列**：`max(A3, C1)` 取到失效的單體對照，已知差距只剩 0.0018，
-  於是印出「達成已知差距的 588%」。
+- **Row 151** of the honest record: a thermodynamic relative coupling energy was tested
+  against a geometric confidence score (`iptm` measures how certain the geometry is *if* a
+  complex forms; it is not a free energy). The same row also treated a single-sample s.d.
+  as the standard error of a mean, and so reported that the effect was smaller than the
+  noise and that no amount of extra sampling could rescue it. The project owner broke it
+  with one sentence: "that is not logical, is it."
+- **Row 149**: ipSAE is exactly 0 for scrambled sequences, and its variance is 0 too, so
+  the denominator of "how many scrambled s.d. it falls by" was zero.
+- **Row 155**: `max(A3, C1)` picked a failed monomer control whose known gap was only
+  0.0018, so the output read "588% of the known gap".
 
-這三件事的共同點：**程式沒有錯，跑也跑完了，錯在「數字到句子」那一步。**
+What these three share: **the code was not wrong and the run finished. The error is in the
+step from a number to a sentence.**
 
 ---
 
-## 2. 一份稽核紀錄要回答什麼
+## 2. What an audit record has to answer
 
-每一個會產生新結論的步驟，跑完後寫 `results/NNN_CONCLUSION_AUDIT.md`。
-範本用 `python3 -I scripts/313_conclusion_audit.py --template NNN` 產生。
+Every step that produces a new conclusion gets a `results/NNN_CONCLUSION_AUDIT.md` once it
+has run. Generate the template with
+`python3 -I scripts/313_conclusion_audit.py --template NNN`.
 
-| 段落 | 要回答的事 | 自動檢查 |
+| Section | What it must answer | Automatic check |
 |---|---|---|
-| **結論句** | 就是要寫進報告的那幾句話 | A10：句子裡的數字必須在引用檔裡找得到 |
-| **一、方法** | 器材量的是什麼物理量、真值是什麼物理量、**是不是同一種**；不是的話合法的統計量是什麼 | A4：量綱不符卻宣稱可用門檻 → 直接判否 |
-| **二、資料** | n、覆蓋度、分母／虛無的分布形狀、退化檢查（sd、最大相鄰間隔、主群 sd），以及**多峰判定那一行** | A5：`sd = 0` 判否；缺「多峰判定：是／否／不適用」判否；判多峰卻沒交代尺度怎麼處理判否。**形狀判定本身由 `scripts/306_gate_validator.py` 的 `shape()` 算**（最大間隔 ÷ 主群 sd，臨界值按 n 模擬），這裡只要求把結果寫下來 |
-| **三、背景** | 這個結論必須與哪些既有結果／文獻相容，逐項判「相容／矛盾」 | A6：沒有任何比對條目 → 判否；判「矛盾」而沒寫處理方式 → 判否 |
-| **四、邏輯** | 推論逐步寫出，每一步指得出證據檔 | A7：不足兩步判否；引用的證據檔不存在判否 |
-| **五、尺度** | 本效應 ÷ 同批資料裡已知可偵測的效應 | A8：比值 **< 0.10** 判否（V7，先天無檢定力）；比值 **> 5** 也判否 —— 效應比「已知看得見的最大差距」大好幾倍，通常是**參照退化了**（第 155 列就是這樣），要寫「**參照已驗證**：…」才放行；真的沒有可比效應就寫 `**尺度例外**` 並說明 |
-| **六、不能宣稱** | 這個結論的邊界 | A9：空的判否 |
+| **Conclusion sentence** | The exact sentences that will go into the report | A10: every number in the sentence must be findable in the cited file |
+| **1. Method** | Which physical quantity the instrument measures, which physical quantity the truth is, and **whether they are the same kind**; if not, which statistic is legitimate | A4: a dimension mismatch together with a claim that the threshold applies → rejected outright |
+| **2. Data** | *n*, coverage, the shape of the denominator and of the null, the degeneracy checks (s.d., largest adjacent gap, main-cluster s.d.), and **the multimodality line** | A5: `sd = 0` is rejected; a missing "multimodal: yes / no / not applicable" is rejected; a multimodal verdict without saying how the scale was handled is rejected. **The shape verdict itself is computed by `shape()` in `scripts/306_gate_validator.py`** (largest gap ÷ main-cluster s.d., critical value simulated per *n*); this section only requires that the result be written down |
+| **3. Background** | Which existing results and which literature the conclusion has to be compatible with, each marked "compatible / contradictory" | A6: no comparison entries at all → rejected; a "contradictory" entry with no statement of how it was handled → rejected |
+| **4. Logic** | The inference written out step by step, every step pointing at an evidence file | A7: fewer than two steps is rejected; a cited evidence file that does not exist is rejected |
+| **5. Scale** | This effect ÷ an effect known to be detectable in the same batch of data | A8: a ratio **< 0.10** is rejected (V7: no power by construction); a ratio **> 5** is rejected as well — an effect several times larger than the largest gap known to be visible usually means **the reference has degenerated** (row 155 was exactly that), and it passes only with an explicit "**reference verified**: …"; if no comparable effect truly exists, write `**scale exception**` and say why |
+| **6. What cannot be claimed** | The boundary of this conclusion | A9: empty is rejected |
 
-另有 A1（七段齊全）、A2（沒有「（待填）」之類的佔位符）、A3（判定必須是第六節那五類之一）。
-
----
-
-## 3. 怎麼被強制
-
-三個地方互相咬住，**任何一個都足以擋下來**：
-
-1. **跑之前**：`277_preflight.py` 的 **C12** 要求預先註冊裡有「背景一致性」節，
-   並逐項寫「〈出處〉：相容／矛盾／待定」。制度上線前已提交的註冊只給 WARN
-   （事後改寫已提交的註冊等於破壞「規則先寫定」本身），
-   名單寫死在 `PREREG_BEFORE_C12`，可供審計。
-2. **跑之後**：`313_conclusion_audit.py --check results/NNN_CONCLUSION_AUDIT.md`
-   要全過。這一條也印在 277 的手動清單第 6 項。
-3. **建置報告時**：`112_build_report.py` 呼叫 `313 --pairing`。
-   2026-11-30 15:00 之後新加入的每一份預先註冊，都必須有一份**通過的**稽核，
-   否則**交件報告建不出來**。承諾放在人身上會忘，所以綁在建置上。
+There are three more: A1 (all seven sections present), A2 (no placeholders such as
+"(to fill in)"), and A3 (the verdict must be one of the five classes used in section 6 of
+the report).
 
 ---
 
-## 4. 自我檢定（這個制度本身有沒有用）
+## 3. How it is enforced
 
-`python3 -I scripts/313_conclusion_audit.py --selftest`
-把誠實清單裡**四個真實錯誤**重組成稽核紀錄餵進去，加一個乾淨對照：
+Three places bite on each other, and **any one of them is enough to stop the work**:
 
-| 案例 | 來源 | 預期被哪一關擋下 | 結果 |
+1. **Before the run**: **C12** of `277_preflight.py` requires a "background consistency"
+   section in the pre-registration, with one line per source reading
+   "⟨source⟩: compatible / contradictory / undecided". Registrations committed before this
+   rule went live only get a WARN (rewriting a committed registration afterwards would
+   destroy the very thing it is for, which is that the rule was fixed first). That list is
+   hard-coded in `PREREG_BEFORE_C12` so it can be audited.
+2. **After the run**: `313_conclusion_audit.py --check results/NNN_CONCLUSION_AUDIT.md`
+   must pass completely. This is also item 6 of the manual checklist in 277.
+3. **When the report is built**: `112_build_report.py` calls `313 --pairing`. Every
+   pre-registration added after 2026-11-30 15:00 must have a **passing** audit, or
+   **the submitted report cannot be built**. A promise kept by a person is forgotten, so it
+   is tied to the build instead.
+
+---
+
+## 4. Self-test: does the system itself work
+
+`python3 -I scripts/313_conclusion_audit.py --selftest` rebuilds **four real errors** from
+the honest record as audit records, feeds them in, and adds one clean control:
+
+| Case | Source | Expected to be stopped by | Result |
 |---|---|---|---|
-| T1 拿熱力學耦合能當幾何分數的門檻 | 第 151 列 | A4 | 擋下 |
-| T2 虛無的 sd = 0 | 第 149 列 | A5 | 擋下 |
-| T3 已知可偵測效應來自失效的對照（比值 7.5 倍） | 第 155 列 | A8 | 擋下 |
-| T3b 判定多峰卻沒交代尺度怎麼處理 | 第 155 列 | A5 | 擋下 |
-| T4 效應不到已知可偵測效應的十分之一 | 第 151 列 | A8 | 擋下 |
-| T5 乾淨對照 | — | 應全過 | 全過 |
+| T1 A thermodynamic coupling energy used as the threshold for a geometric score | Row 151 | A4 | Stopped |
+| T2 The null has s.d. = 0 | Row 149 | A5 | Stopped |
+| T3 The known detectable effect comes from a failed control (ratio 7.5×) | Row 155 | A8 | Stopped |
+| T3b A multimodal verdict with no statement of how the scale was handled | Row 155 | A5 | Stopped |
+| T4 The effect is below one tenth of the known detectable effect | Row 151 | A8 | Stopped |
+| T5 Clean control | — | Should pass everything | Passed |
 
-**4 個歷史錯誤 ＋ 1 個制度缺口全部被擋下（5/5），對照不誤殺（共 6/6）。**
+**Four historical errors and one gap in the system were all stopped (5/5), and the control
+was not killed by mistake (6/6 in total).**
 
-配對閘門也實測過「有可能失敗」：把分界暫時提前到 11-20，
-39 項立刻判否（`results/297`–`312` 全部缺稽核）——
-這是本專案的硬規則之一，**不會失敗的閘門比沒有閘門更糟**。
+The pairing gate was also tested for its ability to fail: moving the cut-off date back to
+11-20 for a moment rejected 39 items at once (`results/297`–`312` all lack an audit). This
+is one of the project's hard rules — **a gate that cannot fail is worse than no gate**.
 
 ---
 
-## 5. 這個制度保證不了什麼
+## 5. What this system cannot guarantee
 
-- **A4 與 A6 的內容靠人寫。** 程式只能確認「這個問題被問過一次」，
-  不能確認答案是對的。寫「同一種物理量嗎：是」而實際不是，程式抓不到。
-- **退化檢查的數字也靠人填。** 填錯或填成別的欄位的 sd，程式抓不到；
-  所以 A5 要求同時給 sd 與最大相鄰間隔，兩個互相矛盾比較容易被看出來。
-- **第 155 列暴露的那個漏洞仍在**：虛無只能靠跑實驗才量得到時，
-  事前無法把關。對策寫在 `docs/GATE_VALIDATION.md`：
-  **對照格排成獨立的前置階段，先量出動態範圍，才固定假說門檻。**
-- 它**不替代**負責人的質疑。前述三個錯誤裡有兩個是負責人問出來的。
+- **The content of A4 and A6 is written by a person.** The program can only confirm that
+  the question was asked once. It cannot confirm that the answer is right. Writing "same
+  kind of physical quantity: yes" when it is not will not be caught.
+- **The degeneracy numbers are filled in by a person too.** A wrong number, or the s.d. of
+  a different column, will not be caught; this is why A5 asks for the s.d. *and* the
+  largest adjacent gap, because two numbers that contradict each other are easier to spot.
+- **The hole that row 155 exposed is still open**: when the null can only be measured by
+  running the experiment, there is nothing to check beforehand. The answer is in
+  `docs/GATE_VALIDATION.md`: **run the control cells as a separate first stage, measure the
+  dynamic range, and only then fix the threshold of the hypothesis.**
+- It is **not a substitute** for the project owner's scepticism. Two of the three errors
+  above were found by a question from the owner.

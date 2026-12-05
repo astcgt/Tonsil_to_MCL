@@ -1,183 +1,217 @@
-# 給國中生看的版本
+> **繁體中文版：[FOR_STUDENTS.zh.md](FOR_STUDENTS.zh.md)**
 
-這份研究在做什麼、發現了什麼、哪些地方我們自己推翻過。
-不需要生物或統計背景，遇到的新名詞都會在出現的地方解釋一次。
+# The version for a 14-year-old
 
-長版在 `REPORT_v3.md`，五頁的正式版在 `FINAL_REPORT.html`（英文）與 `FINAL_REPORT.zh.html`（中文）。
-這一份只負責把事情講清楚，所有數字都跟那兩份一致。
+What this study does, what it found, and which parts we overturned ourselves.
+No biology or statistics is assumed; every new term is explained where it first appears.
 
----
-
-## 一、要解決的問題：怎麼分辨「癌症」和「本來就長這樣」
-
-**套細胞淋巴瘤**（mantle cell lymphoma，簡稱 MCL）是一種血液的癌症。
-它由一種叫 **B 細胞**的免疫細胞變來的 —— B 細胞是身體裡負責製造抗體的細胞。
-
-麻煩的地方在這裡：B 細胞一輩子會經過好幾個「成長階段」，
-而這種癌細胞長得很像**還沒長大的** B 細胞。
-
-所以如果你把癌細胞拿去跟「所有正常 B 細胞的平均」比較，
-你量到的差異裡會混進一大堆**只是因為階段不同**的差異，
-而不是「因為它是癌症」的差異。
-
-打個比方：你想知道一個國二生有沒有營養不良。
-如果你拿他的身高去跟「全校平均」比（裡面有國三生也有國一生），
-你會分不出「他比平均矮」是因為營養不良，還是因為他只是年紀比較小。
-**正確的做法是拿他去跟同年級的人比。**
-
-這份研究做的第一件事，就是幫每一顆癌細胞找到「同年級的對照」。
+The long version is `REPORT_v3.md`, and the formal five-page version is
+`FINAL_REPORT.html` (English) and `FINAL_REPORT.zh.html` (Chinese).
+This file only has to make things clear; every number in it agrees with those two.
 
 ---
 
-## 二、第一個發現：這種癌細胞被「卡」在同一個階段
+## 1. The problem: telling "cancer" apart from "it was always like that"
 
-我們用的是別人已經公開的資料：一份含**超過 55 萬顆**人類扁桃體細胞的地圖，
-以及兩位病人的癌細胞樣本。我們自己沒有做任何實驗，全部是在電腦上重算。
+**Mantle cell lymphoma** (MCL) is a cancer of the blood.
+It comes from a **B cell**, the immune cell that makes antibodies.
 
-結果：**90.0%** 的癌細胞對應到同一個正常階段
-（叫做「非類別轉換記憶 B 細胞」，可以理解成「已經見過敵人、但還沒改裝完成的 B 細胞」）。
+Here is the awkward part. A B cell goes through several stages of growing up during its
+life, and this cancer cell looks very much like a B cell that **has not grown up yet**.
 
-這件事重要，是因為原本那篇論文的說法是
-「這些癌細胞**沒有**被凍結在某個特定階段」。我們重算之後發現剛好相反。
-而且正因為它們這麼集中在一個階段，我們才找得到「同年級的對照」——
-如果它們散在各個階段，後面的分析就做不下去。
+So if you compare the cancer cell with "the average of all normal B cells", a large part of
+the difference you measure is there **only because the stages are different**, not because
+it is cancer.
 
----
+An analogy: you want to know whether a 14-year-old is undernourished.
+If you compare his height with the average of the whole school, which includes both older
+and younger children, you cannot tell whether "shorter than average" means undernourished
+or simply younger.
+**The right thing to do is to compare him with his own year group.**
 
-## 三、第二個發現：一個七個字母的開關，被打開了很多次
-
-細胞的 DNA 可以想成一本有三十億個字母的說明書。
-細胞不會同時讀全部，而是**只把需要的那幾頁打開**。
-我們可以量出「哪些頁是打開的」—— 一共量了 **215,204 個**位置。
-
-扣掉「階段不同」造成的差異之後，剩下的差異集中在一個地方：
-一段只有**七個字母**的 DNA 序列 —— **TGACTCA**。
-
-你可以把它當成一個「密碼」。癌細胞多開了 **2,572 個**新的連結、關掉 **3,845 個**，
-而新開的那些裡面，特別常出現這個密碼。
-
-> **要誠實說的地方**：這個「密碼」不是唯一被多開的。
-> 我們把顯著的結果整理成 49 組彼此獨立的群之後，
-> TGACTCA 這一家是**最大的一群**（11 群，平均富集 1.33 倍），
-> 但最強的兩群其實是另一類（跟病毒防禦有關的訊號，1.56 倍與 1.52 倍）。
-> 所以「這張表單獨證明了 TGACTCA」是不對的，
-> 真正指向它的是另外三條各自獨立的證據。
-> 這一段我們在 2026-12-02 自己改過 —— 原本的寫法太強了。
+The first thing this study does is find the right year group for every single cancer cell.
 
 ---
 
-## 四、第三個發現：它打開的是「防止細胞鏽掉」的系統
+## 2. First finding: this cancer is stuck at one stage
 
-那個密碼打開之後，連帶打開的基因有一個共同主題：**鐵死亡**（ferroptosis）。
+We used data other people had already published: a map of more than **550,000** human
+tonsil cells, and cancer samples from two patients. We did no experiments ourselves;
+everything was recomputed on a computer.
 
-鐵死亡是一種細胞死法：細胞膜上的油脂被鐵催化而「氧化」，
-你可以想成**細胞被鏽蝕而死**。細胞平常會製造一種抗氧化的「防鏽劑」來擋它。
+The result: **90.0%** of the cancer cells match the same normal stage (the
+"non-class-switched memory B cell", which you can read as a B cell that has met an enemy
+but has not finished refitting itself).
 
-癌細胞把製造防鏽劑的整套生產線都打開了。最清楚的是一個叫 **SLC7A11** 的基因
-（它負責把原料運進細胞）：在「同年級的正常細胞」裡它的期望表現量是 **0.001**
-（等於幾乎不表現），而癌細胞實測是 **0.206** —— 差了兩百倍。
-
-這對治療是好消息的原因是：如果癌細胞必須靠防鏽劑才能活，
-那把防鏽劑關掉，它就會自己鏽掉，而正常細胞不太需要這條線。
-
-我們也檢查了「這些改變會不會只是 DNA 突變造成的」。
-答案是**不是**：那些新開的位置上，突變密度是 72.1（每百萬字母），
-背景是 65.3，只有 **1.10 倍**，等於沒有差別。
-這也是好消息 —— 因為突變改不回來，而「哪幾頁打開」是可以用藥改的。
+This matters because the original paper said these cancer cells were **not** frozen at any
+particular stage. Our recomputation says the opposite.
+And it is exactly because they cluster at one stage that the right year group can be found
+at all — if they were spread across every stage, the rest of the analysis could not be
+done.
 
 ---
 
-## 五、第四步：找一個可以下手的蛋白質，並試著設計一個分子
+## 3. Second finding: a seven-letter switch, opened many times over
 
-那個七字母密碼本身不能當藥物標的（它只是一段 DNA）。
-能當標的的是**讀取它的蛋白質**。但這類蛋白質有好幾個、功能互相重疊，
-拿掉一個，另一個會補上 —— 這種情況叫**冗餘**，很難下手。
+Think of the DNA in a cell as an instruction book with three billion letters.
+A cell does not read all of it at once; it **opens only the pages it needs**.
+We can measure which pages are open — **215,204** positions in total.
 
-不過它們有一個共同點：要在這個密碼上工作，都**必須**跟一個叫 **MafG** 的蛋白質配對。
-所以 MafG 是這一整組蛋白質**唯一收斂的那個點**。
-用插頭比喻：插頭有好幾種，但它們都得插進同一個插座 —— 那就把插座堵住。
+After the differences caused by the stage are subtracted, what remains collects in one
+place: a stretch of DNA only **seven letters** long — **TGACTCA**.
 
-我們用三個公開的人工智慧模型設計了一個 90 個胺基酸長的小蛋白質，
-目標是黏在 MafG 的介面上。電腦評分的結果：
+Think of it as a password. The cancer cells open **2,572** new links and close **3,845**,
+and that password is unusually common among the newly opened ones.
 
-| 比的對象 | 介面信心分數 | 通過幾道門檻 |
+> **The honest part**: that password is not the only thing opened more often.
+> After the significant results are collapsed into 49 groups that are independent of each
+> other, the TGACTCA family is **the largest group** (11 groups, 1.33× enrichment on
+> average), but the two strongest groups are in fact something else (signals to do with
+> defence against viruses, 1.56× and 1.52×).
+> So "this table on its own proves TGACTCA" would be wrong.
+> What points at it is three other pieces of evidence, each independent of the others.
+> We corrected this passage ourselves on 2026-12-02 — the earlier wording was too strong.
+
+---
+
+## 4. Third finding: what it opens is the system that stops the cell rusting
+
+The genes that open along with that password share one theme: **ferroptosis**.
+
+Ferroptosis is a way for a cell to die: the fats in the cell membrane are oxidised with the
+help of iron, which you can picture as **the cell rusting to death**. A cell normally makes
+an antioxidant "rust-proofer" to hold this off.
+
+The cancer cells switch on the whole production line for that rust-proofer. The clearest
+case is a gene called **SLC7A11**, which brings the raw material into the cell: in the
+normal cell of the same year group its expected expression is **0.001**, which is
+essentially not expressed, while the cancer cell measures **0.206** — about two hundred
+times more.
+
+This is good news for treatment, because if the cancer cell needs the rust-proofer to stay
+alive, switching the rust-proofer off makes it rust by itself, while normal cells have
+little need for that line.
+
+We also checked whether these changes could simply be caused by DNA mutations.
+They are **not**: on the newly opened positions the mutation density is 72.1 per million
+letters against a background of 65.3, which is **1.10×**, so no difference at all.
+This is also good news, because a mutation cannot be undone, while which pages are open can
+be changed with a drug.
+
+---
+
+## 5. Fourth step: find a protein to act on, and try to design a molecule
+
+The seven-letter password cannot be a drug target itself; it is only a piece of DNA.
+What can be a target is the **protein that reads it**. But there are several such proteins
+and their jobs overlap, so removing one lets another take over. This is called
+**redundancy**, and it makes a target hard to attack.
+
+They do have one thing in common: to work on this password, all of them **must** pair with
+a protein called **MafG**.
+So MafG is the **one point where the whole set converges**.
+In the language of plugs: there are several plugs, but they all have to go into the same
+socket — so block the socket.
+
+We used three public artificial-intelligence models to design a small protein 90 amino
+acids long, meant to stick to the interface of MafG. The computed scores:
+
+| What is compared | Interface confidence | Filters passed |
 |---|---|---|
-| 我們設計的分子 | **0.611** | **4 / 4** |
-| MafG 真正的天然夥伴（當正對照） | 0.519 | 3 / 4 |
-| 把序列打亂（當負對照） | 0.003–0.020 | 0 / 4 |
+| Our designed molecule | **0.611** | **4 / 4** |
+| MafG's real natural partner (positive control) | 0.519 | 3 / 4 |
+| The same sequence, letters scrambled (negative control) | 0.003–0.020 | 0 / 4 |
 
-**對照是這張表的重點。** 把同一條序列的字母打亂之後分數掉到接近 0，
-說明這個分數量到的是「形狀合不合」，不是「只要是個蛋白質就會得高分」。
+**The controls are the point of this table.** Scrambling the letters of the same sequence
+drops the score to near zero, which shows the score is measuring whether the shapes fit,
+not handing out high marks to anything that is a protein.
 
-> **這裡有一個我們自己推翻掉的結論。**
-> 這個分數曾經是全報告最漂亮的數字，我們也曾經寫成「最有前景」。
-> 後來換**另一個**模型（AlphaFold 3）重算同一件事，
-> 檢查它會不會誤黏到不該黏的蛋白質：六項裡只過了一項。
-> 也就是說，第二個模型**不支持**那個結論，我們就把它降級了。
-> 一個只在電腦上成立、而且第二個程式不同意的結果，**不能叫做成功**。
-
----
-
-## 六、這份研究最特別的地方：我們記錄自己的錯
-
-報告的第六節是一張表，**逐列記下 251 項檢定**，每一項都標明結果。
-其中 **51 項是我們自己先寫出來、後來又推翻或更正的結論**。
-
-為什麼要把自己的錯寫進報告？因為科學不是「第一次就講對」，
-而是**有能力抓到自己講錯**。一份只有成功結果的報告，
-你沒辦法判斷它是真的都對，還是失敗的部分被刪掉了。
-
-三個具體例子，都發生在最近幾天：
-
-1. **方法段寫了一句不實的話。** 我們寫「本研究未使用 AlphaFold 3」，
-   但其實用了。這句話沒有人質疑過，是我們自己逐句核對方法段時抓到的。
-2. **最漂亮的數字早就被自己推翻了，但五頁版沒有跟著改。** 就是上一節那件事。
-   長版已經降級，而給外人看的五頁版還留著舊說法 —— 整整留了一天。
-3. **把一個統計上不顯著的結果列成顯著的第一名。** 我們列出六個「校正後顯著」的
-   密碼變體，其中第一個的統計值是 0.2795 —— 按我們自己在同一段用的標準，
-   它根本不合格。同一段卻用那個標準把另外七個結果降級成「只是趨勢」。
-   **同一套標準用在自己喜歡的數字上就放鬆，這是最容易犯、也最難自己發現的錯。**
-
-這三件事被抓到之後，我們做了一件事：**把檢查寫成程式**。
-現在五頁版裡每一個數字都必須指得出它的來源檔案，
-而且來源如果後來被推翻了、報告沒跟著改，**報告就建不出來**。
-人會忘記，程式不會。
+> **Here is a conclusion we overturned ourselves.**
+> This score was once the prettiest number in the whole report, and we once wrote it up as
+> "the most promising" result.
+> Then we recomputed the same thing with **another** model (AlphaFold 3) and checked
+> whether the design sticks to proteins it should not: only one of six tests passed.
+> In other words the second model **does not support** that conclusion, so we downgraded
+> it.
+> A result that only holds on a computer, and that a second program disagrees with,
+> **cannot be called a success.**
 
 ---
 
-## 七、不能宣稱的事（這一節和前面一樣重要）
+## 6. The most unusual thing about this study: we write down our own mistakes
 
-- **完全沒有做濕實驗。** 所有結果都是在電腦上從公開資料算出來的。
-  設計出來的分子沒有任何人在試管裡測試過。
-- **只有兩位病人的癌細胞樣本。** 公開資料裡沒有第三例可以驗證。
-- **「電腦說會黏」不等於藥。** 一個真正的藥還要過毒性、吸收、代謝、臨床試驗，
-  這份研究連第一關都還沒開始。
-- **那個防鏽系統被打開是事實，但「關掉它就能治病」還只是推論。**
-- **我們防守錯了方向，而且防守了很久。** 設計分子的時候，我們最怕它黏到六個
-  「長得像的親戚」（叫 AP-1）。後來去查**實驗室量過的數字**才發現：
-  我們的目標和那六個親戚**從來就不會黏在一起**（量過的組合裡一組都沒有）。
-  所以那個風險本來就不存在。
-  而真正避不開的代價在別的地方：我們要擋住的那塊面，**同時連著好幾種配對** ——
-  擋住它就一起擋掉，其中只有一種是我們想擋的。
-  教訓很短：**先查有沒有人量過，再決定要防哪一邊。**
-- **這個分子是「家族結合劑」，不是只針對一個蛋白質。** 它要抓的那一家有三個成員，
-  而且幾乎每一種細胞都有（九成三的細胞株同時有三個）。
-  所以**沒有「只有腫瘤才有」的窗口**，想只打腫瘤只能靠「怎麼把藥送進去」。
-  在小鼠身上，三個全部拿掉會造成胚胎死亡。
+Section 6 of the report is a table that lists **251 tests row by row**, each with its
+outcome. **51 of them are conclusions we wrote ourselves and later overturned or
+corrected.**
+
+Why put your own mistakes into the report? Because science is not about being right the
+first time; it is about **being able to catch yourself being wrong**. From a report that
+contains only successes you cannot tell whether everything really worked or whether the
+failures were deleted.
+
+Three concrete examples, all from the last few days:
+
+1. **The methods section contained a sentence that was not true.** We wrote "this study did
+   not use AlphaFold 3" when in fact it did. Nobody challenged that sentence; we found it
+   ourselves while checking the methods section line by line.
+2. **The prettiest number had already been overturned, and the five-page version did not
+   follow.** That is the item in the previous section. The long version had been
+   downgraded while the five-page version that outsiders read still carried the old
+   wording — for a whole day.
+3. **A statistically non-significant result was listed as the significant top hit.** We
+   listed six "significant after correction" variants of the password; the statistic of the
+   first one was 0.2795, which by the standard we ourselves used in the same paragraph does
+   not qualify. The same paragraph used that standard to downgrade seven other results to
+   "a trend only".
+   **Relaxing your own standard for the number you like is the easiest mistake to make and
+   the hardest to catch yourself.**
+
+After these three were caught we did one thing: **we wrote the checks as programs.**
+Now every number in the five-page version has to point at the file it comes from, and if a
+source is later overturned and the report does not follow, **the report cannot be built**.
+People forget; programs do not.
 
 ---
 
-## 八、名詞小辭典
+## 7. What cannot be claimed (this section matters as much as the rest)
 
-| 名詞 | 一句話解釋 |
+- **There is no wet-lab work at all.** Every result was computed on a computer from public
+  data. Nobody has tested the designed molecule in a tube.
+- **Cancer samples from two patients only.** No third case exists in public data to check
+  against.
+- **"The computer says it sticks" is not a drug.** A real drug still has to pass toxicity,
+  absorption, metabolism and clinical trials; this study has not started the first of them.
+- **That the rust-proofing system is switched on is a fact, but "switching it off would
+  treat the disease" is still an inference.**
+- **We defended the wrong side, and did so for a long time.** While designing the molecule
+  we were most afraid it would stick to six "look-alike relatives" (called AP-1). When we
+  finally checked **numbers measured in a laboratory**, it turned out that our target and
+  those six relatives **never bind each other at all** (not one such pair in the measured
+  set). So that risk never existed.
+  The cost that cannot be avoided is somewhere else: the face we have to block **carries
+  several pairings at once**, so blocking it blocks all of them, and only one of them is
+  the one we meant to block.
+  The lesson is short: **check whether somebody has measured it before deciding which side
+  to defend.**
+- **This molecule is a family binder, not a binder for one protein.** The family it grips
+  has three members, and nearly every cell type has them (93% of cell lines carry all
+  three). So **there is no window that only tumours have**, and hitting the tumour alone
+  would depend entirely on how the drug is delivered.
+  In mice, removing all three causes embryonic death.
+
+---
+
+## 8. A small glossary
+
+| Term | One sentence |
 |---|---|
-| B 細胞 | 免疫系統裡負責製造抗體的細胞，一生會經過好幾個成長階段 |
-| 套細胞淋巴瘤（MCL） | 由 B 細胞變來的一種血液癌症，長得很像還沒長大的 B 細胞 |
-| 分化配對 | 拿癌細胞跟「同一個成長階段」的正常細胞比，而不是跟全體平均比 |
-| 染色質可及性 | 說明書的哪幾頁是打開的、可以被讀取 |
-| TGACTCA | 一段七個字母的 DNA 序列，像一個被重複使用的密碼 |
-| 鐵死亡 | 細胞被鐵催化的氧化反應「鏽蝕」而死 |
-| SLC7A11 | 把製造防鏽劑的原料運進細胞的基因 |
-| MafG | 讀取那個密碼的蛋白質都必須配對的對象，像共用的插座 |
-| 正對照／負對照 | 已知「應該得高分」和已知「應該得低分」的樣本，用來確認量尺真的在量東西 |
-| 統計校正 | 一次檢定很多項目時，調整判定標準，免得純靠運氣的結果被當成發現 |
+| B cell | The immune cell that makes antibodies; it goes through several stages of growing up |
+| Mantle cell lymphoma (MCL) | A blood cancer that comes from a B cell and looks like a B cell that has not grown up |
+| Differentiation matching | Comparing a cancer cell with a normal cell at the same stage of growth, instead of with the overall average |
+| Chromatin accessibility | Which pages of the instruction book are open and can be read |
+| TGACTCA | A seven-letter stretch of DNA that works like a password used over and over |
+| Ferroptosis | Death by iron-catalysed oxidation, that is, the cell rusting |
+| SLC7A11 | The gene that brings the raw material for the rust-proofer into the cell |
+| MafG | The protein that every reader of the password must pair with, like a shared socket |
+| Positive / negative control | A sample known to score high and one known to score low, used to confirm that the ruler is measuring anything at all |
+| Statistical correction | When many things are tested at once, the standard is adjusted so that results produced by luck alone are not taken for discoveries |
