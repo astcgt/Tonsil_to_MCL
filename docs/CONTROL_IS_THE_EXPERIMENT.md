@@ -1,315 +1,374 @@
-# 對照組就是實驗
-### 單細胞差異分析裡，比較組如何安靜地決定答案 —— 以及兩個任何人都能跑的診斷
+> **繁體中文版：[CONTROL_IS_THE_EXPERIMENT.zh.md](CONTROL_IS_THE_EXPERIMENT.zh.md)**
 
-> 這份文件是**研究故事線**，不是論文草稿。它的用途是把已經做完、
-> 已經驗證、已經記錄在 `REPORT_v3.md` 第六節（81 → 84 條判定）裡的結果，
-> 組織成一條可以被檢驗、也可以被否證的論證。
-> 每個數字都指向一個可重跑的腳本。**缺的部分明寫為缺**。
+# The control is the experiment
+### How the comparison group quietly decides the answer in single-cell differential analysis — and two diagnostics anyone can run
+
+> This document is a **research story line**, not a paper draft. Its purpose is to organise
+> results that are already finished, already validated and already recorded in section 6 of
+> `REPORT_v3.md` (81 → 84 verdicts) into an argument that can be checked and can be
+> falsified.
+> Every number points at a script that can be re-run. **What is missing is written as
+> missing.**
 
 ---
 
-## 0. 一句話（2026-11-28 第二次修訂）
+## 0. In one sentence (second revision, 2026-11-28)
 
-**兩群細胞之間一個組層級的純量差異，經由 CP10K + log1p，
-就會在每一個基因的差值上造出一個隨表現量傾斜的系統性偏移 ——
-中位比抽樣雜訊大 17.9 倍，方向可由那個純量以 92% 準確率預測（r = +0.865）；
-而最自然會想用來偵測它的統計量，分不出它與雜訊。**
+**A single group-level scalar difference between two sets of cells, passed through
+CP10K + log1p, creates a systematic offset in the difference of every gene that tilts with
+expression level — the median is 17.9× larger than sampling noise, and its direction is
+predicted by that scalar with 92% accuracy (r = +0.865); while the statistic one would most
+naturally reach for to detect it cannot tell it from noise.**
 
-> **2026-11-28 10:40 更正**：我原本把那個純量寫成「每細胞總表現」，**那是錯的**。
-> 我實際算的是 CP10K + log1p **之後**的 row-sum，也就是一個**轉錄體複雜度**的量。
-> 而 CP10K 把每顆細胞除以自己的總量，所以**原始總量差異被精確移除、不可能是驅動者** ——
-> 我提的機制在數學上就不成立。實測三個量（6 個資料集）彼此高度共線
-> （log-sum vs 原始總量 Spearman **+0.886**、vs 偵測基因數 **+0.943**），
-> 所以**因果變數尚未識別**。另外幅度我**低報**了：原始 RNA 總量實測差到 **1.85 倍**，
-> 不是我寫的 ±30%。**實證結果不受影響，受影響的是機制敘述。**
-> 這是我對這個現象錯的第三個機制（深度、組成性集中、總 RNA 含量），
-> 所以我**不提第四個** —— 誠實狀態是「純量能預測，但是哪一個純量還沒確定」。
+> **Correction, 2026-11-28 10:40**: I originally called that scalar "total expression per
+> cell", and **that was wrong**. What I actually computed is the row-sum **after**
+> CP10K + log1p, which is a measure of **transcriptome complexity**. And since CP10K
+> divides every cell by its own total, **a difference in raw total is removed exactly and
+> cannot be the driver** — the mechanism I proposed is impossible on mathematical grounds.
+> Measured across three quantities and six datasets they are strongly collinear (log-sum
+> against raw total: Spearman **+0.886**; against number of genes detected: **+0.943**), so
+> **the causal variable is not identified**. I also **understated** the magnitude: the raw
+> RNA total differs by as much as **1.85×**, not the ±30% I wrote.
+> **The empirical results are unaffected; what is affected is the mechanistic account.**
+> This is the third mechanism I have been wrong about for this phenomenon (depth,
+> compositional concentration, total RNA content), so **I am not offering a fourth** — the
+> honest position is "a scalar predicts it, but which scalar is not yet settled".
 
-事先註冊、宣告集／保留集分離、40 個公開資料集、40 種疾病、八種以上組織。
+Pre-registered, with a declaration set separated from a held-out set, over 40 public
+datasets, 40 diseases and more than eight tissues.
 
-### 修訂的歷程（保留，因為它就是這條線的可信度來源）
+### The history of the revisions, kept because it is where this line's credibility comes from
 
-| 版本 | 主張 | 下場 |
+| Version | Claim | Outcome |
 |---|---|---|
-| 第一版 | 「差異分析報告它的比較組，至少和報告它的研究對象一樣多」 | **判否**。323 個公開資料集的對照組有效捐贈者中位 11.54、ECN<1.5 僅 4.3% —— **本專案才是離群值**（ECN 1.073）。觸發了第 5 節事先寫好的否證條件 |
-| 第二版 | 降級為「一個便宜的篩檢工具 + 一份單一案例的失效目錄」 | 仍然成立，但規模小 |
-| **第三版（本版）** | **CP10K 的表現量傾斜是通性，而且是正規化假象** | **保留集驗證成立**（17/20、R 中位 17.9），且方向由全域純量預測（37/40、r = +0.865） |
+| First | "A differential analysis reports its comparison group at least as fully as it reports its subject" | **Rejected.** Across 323 public datasets the median effective donor count of the control group is 11.54 and only 4.3% have ECN < 1.5 — **this project is the outlier** (ECN 1.073). It triggered the falsification condition written in advance in section 5 |
+| Second | Downgraded to "a cheap screening tool plus a catalogue of failures from a single case" | Still stands, but small |
+| **Third (this one)** | **The expression tilt of CP10K is general, and it is a normalisation artefact** | **Validated on the held-out set** (17/20, median R 17.9), with the direction predicted by a global scalar (37/40, r = +0.865) |
 
-**比較組那條線沒有消失，它變成第二順位**：它仍然是這整件事的來源，
-也仍然有兩個校準過的診斷（ECN、RD），但它不是一般性的問題。
+**The comparison-group line has not disappeared; it has become second in order**: it is
+still where all of this came from and it still carries two calibrated diagnostics (ECN,
+RD), but it is not a general problem of the field.
 
-## 1. 這為什麼是一篇論文，而不是一段限制聲明
+## 1. Why this is a paper rather than a limitations paragraph
 
-這不是「樣本數要夠大」的老話。本專案遇到的每一個失效都有三個共同點：
+This is not the old advice about having a large enough sample. Every failure this project
+hit shares three features:
 
-1. **它改變結論的方向或名次**，不只是放寬信賴區間；
-2. **既有的品質管控看不到它** —— 細胞數、QC 門檻、批次校正、甚至陽性對照都照過；
-3. **它可以用一個便宜的診斷抓出來**，而那個診斷沒人在跑。
+1. **It changes the direction or the ranking of a conclusion**, not just the width of a
+   confidence interval;
+2. **Existing quality control does not see it** — cell counts, QC thresholds, batch
+   correction and even the positive control all pass;
+3. **It can be caught with a cheap diagnostic**, and nobody is running that diagnostic.
 
-第三點是這條故事線的全部重量所在。若只有 1 和 2，這是一篇抱怨文；
-加上 3，它變成一個可操作的提案。
+The third point carries all the weight of this story line. With 1 and 2 alone this is a
+complaint; with 3 it becomes a workable proposal.
 
-**但基準結果限定了提案的規模。** 原本的構想是「領域性問題 + 解法」，
-而基準顯示問題只出現在少數情況。所以正確的定位是
-**「一個便宜的篩檢工具，加上一份在一個真實失效案例上做到底的失效目錄」** ——
-這是方法學貢獻，**不是** Nature 等級的一般性發現。這個區別必須自己講，
-而不是等審稿人講。
+**But the benchmark limits the size of the proposal.** The original idea was "a problem of
+the field, plus a solution", and the benchmark shows the problem appears in a small
+minority of cases. So the correct position is **"a cheap screening tool, plus a failure
+catalogue worked through to the end on one real failure case"** — a methodological
+contribution, and **not** a general finding at the level of a Nature paper. That
+distinction has to be stated by us rather than left to a reviewer.
 
 ---
 
-## 2. 論證的五步
+## 2. The argument in five steps
 
-### 第一步：一個被寫成「819 個細胞」的比較組，數值上是一個人
+### Step 1: a comparison group written up as "819 cells" is numerically one person
 
-`tumour_specific = mean_tumour − mean_nontumour`，而那 819 個非腫瘤細胞裡
-**790 個（96.5%）來自單一捐贈者**。把比較組換成「只用那位捐贈者」，
-四個方法的基因排名 Spearman ρ = **0.995–0.999**（步驟 223）。
+`tumour_specific = mean_tumour − mean_nontumour`, and of those 819 non-tumour cells,
+**790 (96.5%) come from a single donor**. Replace the comparison group with "that donor
+only" and the gene rankings of four methods have Spearman ρ = **0.995–0.999** (step 223).
 
-論文會報「819 個細胞、2 位捐贈者」。這兩個數字都是真的，而且都不足以察覺這件事。
+A paper would report "819 cells, 2 donors". Both numbers are true, and neither is enough to
+notice this.
 
-### 第二步：比較組決定了「哪些方法彼此同意」
+### Step 2: the comparison group decides which methods agree with each other
 
-同一份資料、四種獨立的「扣掉分化」做法。相減**之前**與**之後**，
-方法之間的配對一致性會**反轉**：
+The same data, four independent ways of "subtracting differentiation". **Before** and
+**after** the subtraction, the pairwise agreement between methods **reverses**:
 
-| 方法對 | 相減前 ρ | 相減後 ρ |
+| Method pair | ρ before | ρ after |
 |---|---|---|
 | B–D | 0.823 | **0.340** |
 | A–C | 0.052 | **0.409** |
 
-所以「四個方法彼此不同意，因此結論不穩」這個常見批評，
-在這裡**是比較組製造出來的**，不是訊號的性質（步驟 220）。
-而方法效應是全域的：**76.6%／82.0% 的基因**方法效應 q < 0.05。
+So the familiar criticism that "the four methods disagree, therefore the conclusion is
+unstable" is here **manufactured by the comparison group**, not a property of the signal
+(step 220). And the method effect is global: **76.6% / 82.0% of genes** have a method
+effect with q < 0.05.
 
-### 第三步：一個方法可以**只靠比較組**通過自己的陽性對照
+### Step 3: a method can pass its own positive control **on the comparison group alone**
 
-`ContrastiveVI` 在**自己的腫瘤項**上，把 `CCND1`（t(11;14) 的定義性事件）
-排在 4,012 個基因的**倒數 50 名**，11 個種子全部如此；
-相減之後它排進**前 5**。它的分數與比較組的相關是 **0.968**，
-與自己的腫瘤項是 **−0.012**（步驟 221、保留集確認）。
+`ContrastiveVI`, on **its own tumour term**, ranks `CCND1` — the defining event of
+t(11;14) — in the **bottom 50 of 4,012 genes**, for all 11 seeds; after the subtraction it
+ranks in the **top 5**. Its score correlates with the comparison group at **0.968** and
+with its own tumour term at **−0.012** (step 221, confirmed on the held-out set).
 
-> **陽性對照通過，不等於那個方法看見了訊號。**
+> **Passing a positive control does not mean the method saw the signal.**
 
-### 第四步：比較組的**定義方式**會偷偷選到別的東西，而且修不掉
+### Step 4: how the comparison group is **defined** quietly selects something else, and it cannot be patched
 
-把對照組定義為「標記陰性的細胞」（`CCND1 == 0`）是標準做法。
-後果是：19 個外部樣本裡，**十個應該不變的參考基因全部偏高**
-（+0.014 到 +0.555，10/0 同向）。
+Defining the control group as "marker-negative cells" (`CCND1 == 0`) is standard practice.
+The consequence: across 19 external samples, **all ten reference genes that should not
+change are shifted upwards** (+0.014 to +0.555, 10/0 in the same direction).
 
-三次修復，三次失敗：
+Three repairs, three failures:
 
-| 修法 | 結果 |
+| Repair | Result |
 |---|---|
-| 降抽樣到**完全相同**的 800 UMI | 偏移幾乎沒動（剩餘比 0.86–1.11） |
-| 「惡性細胞轉錄體更集中」的組成性解釋 | 方向相反（熵差 +0.0276，只有 4/19 為負） |
-| 逐細胞高表現基因錨點正規化 | 保留驗證集**正負號分裂**（`EEF1A1` +0.133 對 `HPRT1` −0.151，後者 0/19 正） |
+| Downsample to **exactly** 800 UMI | The offset barely moves (residual ratio 0.86–1.11) |
+| The compositional explanation, "malignant transcriptomes are more concentrated" | The direction is opposite (entropy difference +0.0276, only 4/19 negative) |
+| Per-cell anchor normalisation on highly expressed genes | The held-out validation **splits in sign** (`EEF1A1` +0.133 against `HPRT1` −0.151, the latter 0/19 positive) |
 
-機制是**隨表現量單調傾斜**：10,466 個基因按表現量分十分位，
-delta 從 **+0.0058 單調升到 +0.0851（14.7 倍，10/10 單調）**，
-而「同一組細胞隨機半切」的虛無對照在同一張表上是平的
-（+0.0002～+0.0015，整體 r = +0.010, p = 0.32）（步驟 242／243／248）。
+The mechanism is a **monotone tilt with expression level**: binning 10,466 genes into
+expression deciles, the delta rises monotonically from **+0.0058 to +0.0851 (14.7×, 10/10
+monotone)**, while the null control of "randomly splitting the same cells in half" is flat
+on the same table (+0.0002 to +0.0015; overall r = +0.010, p = 0.32) (steps 242 / 243 /
+248).
 
-因為它不是單一尺度因子，**任何以全域縮放為前提的正規化都修不掉**。
+Because it is not a single scale factor, **no normalisation that assumes global scaling can
+remove it**.
 
-### 第五步：兩個便宜的診斷可以抓出前四步
+### Step 5: two cheap diagnostics catch the first four steps
 
-**診斷一：有效比較組捐贈者數（ECN）** = 1 / Σpᵢ²（細胞數佔比的反 Simpson）。
-**只需要 metadata**，不需要表現矩陣。
+**Diagnostic 1: effective comparison-group donor count (ECN)** = 1 / Σpᵢ² (the inverse
+Simpson index of each donor's share of cells).
+**It needs only the metadata**, not the expression matrix.
 
-這不是一個「看起來合理的指標」，而是**校準過的預測器**（步驟 253）：
-用扁桃腺圖譜的 6 位捐贈者造出不均衡梯度，對照基準真值
-（結果被單一捐贈者重現的程度 ρ）：
+This is not a measure that merely looks reasonable; it is a **calibrated predictor**
+(step 253): a gradient of imbalance was built from the 6 donors of the tonsil atlas and
+compared against ground truth (ρ, the degree to which the result is reproduced by a single
+donor):
 
 | ECN | ρ |
 |---|---|
 | 1.02 | 0.9986 |
-| **1.07**（本專案） | **0.9944** |
+| **1.07** (this project) | **0.9944** |
 | 1.47 | 0.9575 |
 | 2.00 | 0.8505 |
 | 6.00 | 0.6299 |
 
-Spearman(ECN, ρ) = **−0.980**（n = 280, p = 7×10⁻¹⁹⁸）。
+Spearman(ECN, ρ) = **−0.980** (n = 280, p = 7×10⁻¹⁹⁸).
 
-**而名目捐贈者數只有 −0.667** —— 那正是論文報告的數字。
-具體到會痛的程度：**「6 位捐贈者 70/10/5/5/5/5」（ECN 1.96, ρ 0.929）
-的行為和「2 位捐贈者 60/40」（ECN 1.92, ρ 0.891）幾乎一樣。**
+**The nominal donor count only reaches −0.667** — and that is the number papers report.
+Concretely enough to hurt: **"6 donors at 70/10/5/5/5/5" (ECN 1.96, ρ 0.929) behaves almost
+exactly like "2 donors at 60/40" (ECN 1.92, ρ 0.891).**
 
-一個誠實的附註：**最大捐贈者細胞佔比**是更好的預測器（+0.990），
-比 ECN 的 −0.980 略勝。兩者都遠勝名目捐贈者數。
+One honest footnote: **the largest donor's share of cells** is a better predictor (+0.990)
+than ECN's −0.980. Both are far better than the nominal donor count.
 
-**診斷二：參照不一致度（RD）** = 一組**應該不變**的參考基因的 delta 離散度，
-搭配「同一組細胞隨機半切」當虛無。
-校驗：虛無的 RD_maxabs = **0.0227**，真實對比 **0.5550** → **24.5 倍**（步驟 247）。
+**Diagnostic 2: reference discordance (RD)** = the dispersion of the deltas of a set of
+reference genes that **should not change**, with "randomly splitting the same cells in
+half" as the null.
+Calibration: the null gives RD_maxabs = **0.0227** and the real contrast **0.5550** →
+**24.5×** (step 247).
 
 ---
 
-## 3. 圖
+## 3. Figures
 
-| 圖 | 內容 | 來源 |
+| Figure | Content | Source |
 |---|---|---|
-| **1** | **主結論**：幅度比 R 的分布、全域純量預測傾斜方向、單調性無區辨力 | `results/figs/tilt.svg`（`scripts/257_*`） |
-| **2** | 基準：已發表資料的有效 vs 名目捐贈者數（**領域大致健康，本專案是離群值**） | `results/figs/benchmark.svg`（`scripts/254_*`） |
-| **3** | 機制：參考基因、三種正規化都失敗 | `results/figs/control.svg`（`scripts/251_*`） |
-| **4** | 案例：訊號來自腫瘤還是對照組、對照組的變異佔比、保留集逐種子 | `results/figs/casestudy.svg`（`scripts/252_*`） |
+| **1** | **The main result**: the distribution of the magnitude ratio R, the global scalar predicting the direction of the tilt, monotonicity having no discriminating power | `results/figs/tilt.svg` (`scripts/257_*`) |
+| **2** | The benchmark: effective against nominal donor count in published data (**the field is broadly healthy; this project is the outlier**) | `results/figs/benchmark.svg` (`scripts/254_*`) |
+| **3** | The mechanism: reference genes, and three normalisations that all fail | `results/figs/control.svg` (`scripts/251_*`) |
+| **4** | The case: whether the signal comes from the tumour or the control, the control's share of the variance, the held-out set seed by seed | `results/figs/casestudy.svg` (`scripts/252_*`) |
 
-每張圖都有 `.light.svg` 與 `.dark.svg` 兩個壓平版本，配色為 Okabe-Ito（色盲安全）。
+Each figure has a flattened `.light.svg` and `.dark.svg`, in the colour-blind-safe
+Okabe-Ito palette.
 
 ---
 
-## 4. 基準的結果：主要的一般性假設**判否**
+## 4. The benchmark result: the main general hypothesis is **rejected**
 
-`scripts/250_ecn_benchmark.py` 對 **323 個**公開人類資料集
-（`disease` 同時含 `normal` 與疾病者）算 ECN，只讀 `obs`、不下載表現矩陣，
-**零失敗**，共 965 個群組。規則預先註冊於 `results/250_PREREGISTRATION.md`（commit 2cc0fd4）。
+`scripts/250_ecn_benchmark.py` computes ECN for **323** public human datasets (those whose
+`disease` field contains both `normal` and a disease), reading only `obs` and downloading
+no expression matrix, with **zero failures**, over 965 groups. The rules were
+pre-registered in `results/250_PREREGISTRATION.md` (commit 2cc0fd4).
 
-兩道實作守門都過（ECN ∈ [1, D] 無違反；87 個單一捐贈者群組的 ECN 恰為 1）。
+Both implementation guards pass (no violation of ECN ∈ [1, D]; the 87 single-donor groups
+have ECN exactly 1).
 
-| 假設 | 預測 | 實測 | 判定 |
+| Hypothesis | Prediction | Measured | Verdict |
 |---|---|---|---|
-| H1 對照組 ECN/D 中位數 | 0.6–0.8 | **0.764** | **成立** |
-| H2 D≥5 者中 ECN<3 的比例 | 25–50% | **0.8%**（n=263） | **判否** |
-| H3 對照組 ECN<1.5 的比例 | 10–25% | **4.3%**（14/323） | **判否** |
-| H4 Spearman(細胞數, ECN) | \|r\| < 0.3 | **+0.542**（p = 4×10⁻²⁶） | **判否** |
+| H1 median ECN/D of the control group | 0.6–0.8 | **0.764** | **Holds** |
+| H2 fraction with ECN < 3 among those with D ≥ 5 | 25–50% | **0.8%** (n = 263) | **Rejected** |
+| H3 fraction of control groups with ECN < 1.5 | 10–25% | **4.3%** (14/323) | **Rejected** |
+| H4 Spearman(cell count, ECN) | \|r\| < 0.3 | **+0.542** (p = 4×10⁻²⁶) | **Rejected** |
 
-**四個裡判否三個，而且包含最核心的那兩個。** 具體後果：
+**Three of four rejected, including the two that matter most.** The consequences:
 
-- **H2／H3 判否** → 比較組集中不是領域常態。對照組中位有 19 位捐贈者、
-  有效 11.54 位、最大捐贈者只佔 15.6% 的細胞。
-- **H4 判否，而且推翻了我一個修辭論點**。我先前寫過「論文報細胞數，
-  而細胞數對捐贈者代表性毫無資訊」。**那是錯的**：細胞數與 ECN 的
-  Spearman 是 **+0.542** —— 大型研究確實招募更多捐贈者，所以細胞數是個
-  **部分有效**的代理。這句話已撤回。
-- **H1 成立**但效應溫和：系統性損失約 24%（0.764），真實但不致命。
+- **H2 and H3 rejected** → a concentrated comparison group is not the norm in the field.
+  The median control group has 19 donors, 11.54 effective, and its largest donor holds only
+  15.6% of the cells.
+- **H4 rejected, and it overturns a rhetorical point of mine.** I had written that "papers
+  report cell counts, and a cell count says nothing about donor representativeness".
+  **That is wrong**: the Spearman correlation between cell count and ECN is **+0.542** —
+  large studies really do recruit more donors, so cell count is a **partially valid**
+  proxy. That sentence is retracted.
+- **H1 holds** but the effect is mild: a systematic loss of about 24% (0.764), real but not
+  fatal.
 
-**仍然成立的少數情況**：14 個資料集（4.3%）的對照組有效捐贈者數 < 1.5，
-7.1% < 2。那不是零，但也不是一個領域性問題。
+**The minority of cases where it still holds**: 14 datasets (4.3%) have a control group
+with an effective donor count below 1.5, and 7.1% below 2. That is not zero, but it is not
+a problem of the field.
 
-**本專案的位置**：ECN 1.073、最大捐贈者佔比 0.965，
-對照基準中位的 11.54 與 0.156 —— 我們在極端尾端。
-這解釋了為什麼這些失效在我們身上全部發生：**不是因為它們普遍，
-而是因為我們的比較組剛好是最壞的那一類。**
+**Where this project sits**: ECN 1.073 and a largest-donor share of 0.965, against a
+benchmark median of 11.54 and 0.156 — we are at the extreme tail.
+This explains why every one of these failures happened to us: **not because they are
+common, but because our comparison group happens to be the worst kind.**
 
-## 4b. 還缺什麼（明寫為缺）
+## 4b. What is still missing (written as missing)
 
-1. **RD 的外部應用**：RD 需要表現資料，無法像 ECN 一樣只靠 metadata 掃全庫。
-   目前只在一個外部世代（19 個樣本）上跑過。
-2. ~~**表現量傾斜的一般性**：尚未檢定。~~ **已檢定，成立** —— 見第 4c 節。
-   這一項現在是整條故事線的主結論。
-3. **`ContrastiveVI` 的可複製性（第二個未檢定項）**：步驟 221 顯示它的分數與比較組
-   相關 0.968、與自己的腫瘤項 −0.012，並在自己的腫瘤項上把 `CCND1` 排在倒數 50 名。
-   這是對一個被廣泛使用的工具的具體指控。**只在一個資料集上測過。**
-4. **正面示範**：我們**沒有**做到「修好比較組之後，一個已發表結論改變了」。
-5. **ECN 的理論界**：ECN→ρ 的關係是經驗的，沒有解析式。
-   另外**最大捐贈者佔比是更好的預測器**（+0.990 對 ECN 的 −0.980），
-   略勝我偏好的統計量，照實記錄。
+1. **Applying RD externally**: RD needs expression data, so it cannot sweep a whole archive
+   from metadata the way ECN can. It has been run on one external cohort (19 samples) only.
+2. ~~**The generality of the expression tilt**: not yet tested.~~ **Tested, and it holds** —
+   see section 4c. This item is now the main result of the whole story line.
+3. **The reproducibility of the `ContrastiveVI` finding (the second untested item)**: step
+   221 shows its score correlates 0.968 with the comparison group and −0.012 with its own
+   tumour term, and that it ranks `CCND1` in the bottom 50 on its own tumour term. This is a
+   specific charge against a widely used tool. **It has been tested on one dataset only.**
+4. **A positive demonstration**: we have **not** shown that fixing a comparison group
+   changes a published conclusion.
+5. **A theoretical bound for ECN**: the ECN → ρ relation is empirical, with no closed form.
+   And **the largest donor's share is the better predictor** (+0.990 against ECN's −0.980),
+   slightly beating the statistic I prefer; recorded as measured.
 
-## 4c. 表現量傾斜：事先註冊、保留集驗證、而且是假象
+## 4c. The expression tilt: pre-registered, validated on a held-out set, and an artefact
 
-### 第一次檢定依自己的守門作廢
+### The first test was voided by its own guard
 
-步驟 255 在 20 個公開資料集上測「十分位單調性」，**虛無守門失敗**：
-隨機半切的虛無也有 12/20 的 |Spearman| > 0.8（真實 13/20；中位 0.824 對 0.964）。
+Step 255 tested "decile monotonicity" across 20 public datasets, and the **null guard
+failed**: the random-half null also gave 12/20 with |Spearman| > 0.8 (against 13/20 for the
+real contrast; medians 0.824 against 0.964).
 
-原因：count 資料的均值–變異關係讓高表現基因在**任何**兩組之間差得更多，
-包含隨機兩半。**單調性來自變異結構，不是來自對比。**
-這是我第二次把門檻放在錯的統計量上（步驟 248 放逐基因相關），
-同一病根：挑了像在描述現象的量，卻沒先問虛無在那個量上長什麼樣。
+The reason: the mean–variance relation of count data makes highly expressed genes differ
+more between **any** two groups, random halves included. **Monotonicity comes from the
+variance structure, not from the contrast.**
+This is the second time I put a threshold on the wrong statistic (step 248 did it with
+gene-wise correlation), and the root cause is the same: I picked a quantity that looks like
+a description of the phenomenon without first asking what the null looks like on it.
 
-### 修正後：把虛無放進統計量的定義裡
+### After the correction: put the null inside the definition of the statistic
 
-**R = |真實十分位幅度| ÷ |虛無十分位幅度|**，門檻由宣告集訂、保留集檢定
-（`results/256_PREREGISTRATION.md`，commit f9b0b05）。
+**R = |real decile amplitude| ÷ |null decile amplitude|**, with thresholds set on the
+declaration set and tested on the held-out set (`results/256_PREREGISTRATION.md`, commit
+f9b0b05).
 
-| 假設 | 門檻 | 我的預測 | 保留集 | 判定 |
+| Hypothesis | Threshold | My prediction | Held-out | Verdict |
 |---|---|---|---|---|
-| C0 虛無健全性 | 幅度中位比 > 2 | — | **15.8** | 過 |
-| H1 R > 5 的資料集 | ≥ 12/20 | 12–16 | **17/20** | 成立（我低估） |
-| H2 R 中位 | > 5 | 4–10 | **17.9** | 成立（我低估） |
-| H3 虛無單調性仍無區辨力 | 虛無 \|r\| 中位 > 0.5 | 會過 | **0.842** | 成立 |
+| C0 null sanity | median amplitude ratio > 2 | — | **15.8** | Pass |
+| H1 datasets with R > 5 | ≥ 12/20 | 12–16 | **17/20** | Holds (I underestimated) |
+| H2 median R | > 5 | 4–10 | **17.9** | Holds (I underestimated) |
+| H3 null monotonicity still has no discriminating power | median null \|r\| > 0.5 | will pass | **0.842** | Holds |
 
-R 最高 248.9（牙周病）、最低 0.6（主動脈瘤、克隆氏症）→ **多數但非全部**。
+R is highest at 248.9 (periodontal disease) and lowest at 0.6 (aortic aneurysm, Crohn's
+disease) → **most, but not all**.
 
-### 而它是假象，不是生物學 —— 這一步才是結論
+### And it is an artefact, not biology — this step is the conclusion
 
-用兩組的**每細胞平均總表現比值**預測傾斜方向（40 個資料集）：
+Using the ratio of the two groups' **mean total expression per cell** to predict the
+direction of the tilt (40 datasets):
 
-- **方向一致 37/40（92%）**，二項檢定 p = 1×10⁻⁵
-- **log(總表現比值) vs 傾斜方向 Spearman = +0.865**（p < 10⁻¹⁰）
-- 而該比值的範圍只有 **0.786–1.384**
+- **The direction agrees in 37/40 (92%)**, binomial p = 1×10⁻⁵
+- **Spearman between log(total expression ratio) and the direction of the tilt = +0.865**
+  (p < 10⁻¹⁰)
+- And the ratio only ranges over **0.786–1.384**
 
-> 一個**單一全域純量**能預測整個基因組的差值結構 ——
-> 這是組成性／正規化假象的特徵，不是基因特異的生物學。
+> A **single global scalar** predicting the difference structure of a whole genome is the
+> signature of a compositional or normalisation artefact, not of gene-specific biology.
 
-**機制：撤回，而且它在數學上就不可能成立**（`REPORT_v3.md` 第六節第 92 列）。
-我原本寫「CP10K 移除組間真實的總 RNA 差異，而 `log1p` 讓移除效果隨表現量而異」——
-但 CP10K 把每顆細胞除以**自己**的總量，所以原始總量差異**被精確移除**，
-它不可能是驅動者；而我實際算的那個量是 `X` 在 **CP10K + log1p 之後**的 row-sum，
-那是**轉錄體複雜度**，不是 RNA 含量。
+**The mechanism: retracted, and impossible on mathematical grounds** (row 92 of section 6
+of `REPORT_v3.md`).
+I had written that "CP10K removes a real between-group difference in total RNA, and
+`log1p` makes the removal depend on expression level" — but CP10K divides every cell by
+**its own** total, so a difference in raw totals **is removed exactly** and cannot be the
+driver; and the quantity I actually computed is the row-sum of `X` **after CP10K + log1p**,
+which is **transcriptome complexity**, not RNA content.
 
-**目前誠實的狀態**：一個**這一族的組層級純量**能強力預測傾斜，
-但**是哪一個還沒確定** —— log-sum、原始總量、偵測基因數三者高度共線
-（Spearman +0.886／+0.943，n=6），本設計分不出。
-機制我已經錯過三次（深度、組成性集中、總 RNA 含量），**不再提第四個說法**。
+**The honest position today**: a **group-level scalar of this family** predicts the tilt
+strongly, but **which one is not settled** — log-sum, raw total and number of genes
+detected are strongly collinear (Spearman +0.886 / +0.943, n = 6) and this design cannot
+separate them.
+I have been wrong about the mechanism three times (depth, compositional concentration,
+total RNA content), and **I am not offering a fourth account**.
 
-**量級這一層幾乎不需要生物學**（步驟 267，保留集 20 個資料集）：
-一條完全沒有生物差異的複雜度曲線解釋了典型傾斜幅度的 **96.7%**
-（|殘差中位| 0.0015 ÷ |觀測中位| 0.0458），殘差無系統性偏移（符號檢定 p = 0.824）。
-**但逐資料集預測不準**（Spearman +0.474，未達 0.5 門檻），
-而那個殘差是生物、雜訊還是其他技術變數，本設計分不出。
+**At the level of magnitude, almost no biology is needed** (step 267, held-out set of 20
+datasets): a complexity curve with no biological difference at all explains **96.7%** of
+the typical tilt amplitude (|median residual| 0.0015 ÷ |median observed| 0.0458), and the
+residual has no systematic offset (sign test p = 0.824).
+**But it does not predict dataset by dataset** (Spearman +0.474, below the 0.5 threshold),
+and whether that residual is biology, noise or another technical variable is something this
+design cannot separate.
 
-### 4d. 它改寫了什麼實際產出：一個主張撤回、一個主張在保留集上成立
+### 4d. What it rewrote in practice: one claim retracted, one claim holding on the held-out set
 
-**撤回的那個**：我寫過「z 校正會改寫標記基因清單」——
-宣告集上 Jaccard 0.034（97% 換人）。在 **19 個保留集資料集**上用**配對虛無對照**
-檢定之後撤回：虛無的清單也被改寫到幾乎同樣的程度
-（Jaccard 中位 **0.223** vs 真實 **0.176**；宣告集是 0.860 vs 0.034）。
-所以那個數字在一般情況下**大部分是 z 統計量在重排雜訊**。
-三個盲測預測全錯（`REPORT_v3.md` 第 110 列）。
+**The retracted one**: I had written that "a z correction rewrites the marker gene list" —
+Jaccard 0.034 on the declaration set, which is 97% replaced. It was retracted after testing
+on **19 held-out datasets** with a **matched null control**: the null's list is rewritten to
+almost the same degree (median Jaccard **0.223** against **0.176** for the real contrast;
+on the declaration set it was 0.860 against 0.034).
+So in the general case that number is **mostly the z statistic reshuffling noise**.
+All three blind predictions were wrong (row 110 of `REPORT_v3.md`).
 
-**成立的那個（換成清單的「性格」而不是「身分」）**：
-在 **26 個資料集層級完全沒用過**的公開資料集上（12 個連疾病名稱都沒用過），
-常規標記清單的**核糖體／轉譯機器基因佔比**可由豐度校正移除：
+**The one that holds (about the "character" of the list rather than its identity)**: across
+**26 public datasets never used at the dataset level** (12 of which had not even had their
+disease name used), the **share of ribosomal and translation-machinery genes** in a routine
+marker list can be removed by an abundance correction:
 
-| 項目 | 結果 |
+| Item | Result |
 |---|---|
-| 富核糖體子集（未校正 ≥10%） | **8/26**（門檻 ≥8，剛好過） |
-| **區辨守門**：真實 vs **虛無**的未校正佔比中位 | **0.210 vs 0.030**，單側 p = **0.0039** |
-| 校正後 < 5% 的資料集 | **7/8（87.5%）** |
-| 配對幅度中位 | **0.210 → 0.005** |
+| Ribosome-rich subset (≥10% before correction) | **8/26** (threshold ≥8, just passes) |
+| **Discrimination guard**: median uncorrected share, real against **null** | **0.210 against 0.030**, one-sided p = **0.0039** |
+| Datasets below 5% after correction | **7/8 (87.5%)** |
+| Median paired magnitude | **0.210 → 0.005** |
 
-區辨守門問的正是打掉前一個主張的那件事（虛無是不是一樣富核糖體），
-答案是**不是** —— 所以這個性格來自真實對比，不是統計量。
-兩個例外照實記：`blastoma` 校正無效（0.290 → 0.245）、
-`colon adenocarcinoma` 方向相反（真實 0.000、虛無 **0.255**）。
+The discrimination guard asks exactly the question that killed the previous claim (is the
+null just as ribosome-rich?), and the answer is **no** — so this character comes from the
+real contrast, not from the statistic.
+Two exceptions, recorded as measured: `blastoma` is not corrected (0.290 → 0.245), and
+`colon adenocarcinoma` runs the other way (real 0.000, null **0.255**).
 
-### 這條結論**不**包含什麼（必須同時寫）
+### What this conclusion does **not** include (which has to be written alongside it)
 
-我們**沒有**證明任何一篇已發表論文的結論因此改變。
-從「偏移存在、可預測、且是假象」到「某個具體結論是錯的」還差一步，
-而那一步需要逐篇重算。本專案沒做，也不在沒做的情況下暗示。
+We have **not** shown that the conclusion of any published paper changes because of this.
+Going from "the offset exists, is predictable and is an artefact" to "this particular
+conclusion is wrong" is one more step, and that step needs each paper recomputed. This
+project has not done it, and does not imply it while not having done it.
 
-## 5. 什麼會推翻這條故事線
+## 5. What would overturn this story line
 
-- ~~基準顯示公開資料的 ECN 普遍很高 → 那麼本專案是特例，這條線降級為一個方法學註記。~~
-  **這一條已經發生了**（見第 4 節）。中位 ECN 11.54、ECN<1.5 僅 4.3%。
-  主張已依此降級，**不是事後重新詮釋，而是事先寫好的否證條件被觸發。**
-- RD 在隨機半切上也很大 → 診斷二無效。**已檢定，沒有發生**（24.5 倍）。
-- ~~表現量傾斜在其他資料集不存在 → 第四步只適用於這一個對比。~~
-  **已在 40 個公開資料集上檢定，沒有發生**（保留集 17/20、R 中位 17.9）。
-- **仍然可以推翻主結論的**：那個預測傾斜的純量**身分未定**
-  （log-sum／原始總量／偵測基因數三者共線，見 4c）。
-  若有人證明它背後是真實生物學（例如疾病細胞確實每顆有更多 RNA 或更高複雜度），
-  那麼傾斜就是**真實訊號被 CP10K 搬移**，而不是憑空造出的假象。
-  本專案**無法分辨**這兩者 —— 兩者都意味著 CP10K 空間裡的逐基因差值
-  不可直接解讀，但科學含意不同。**這是最大的未解點。**
+- ~~The benchmark shows that ECN in public data is generally high → then this project is a
+  special case and the line is downgraded to a methodological note.~~
+  **This has happened** (see section 4). Median ECN 11.54; only 4.3% below 1.5.
+  The claim was downgraded accordingly — **not a reinterpretation after the fact, but a
+  falsification condition written in advance and then triggered.**
+- RD is large on random halves too → diagnostic 2 is void. **Tested; did not happen**
+  (24.5×).
+- ~~The expression tilt does not exist in other datasets → step 4 applies only to this one
+  contrast.~~ **Tested on 40 public datasets; did not happen** (17/20 held out, median R
+  17.9).
+- **What can still overturn the main result**: the identity of the scalar that predicts the
+  tilt is **undetermined** (log-sum, raw total and number of genes detected are collinear;
+  see 4c).
+  If somebody shows that real biology lies behind it (for example that diseased cells truly
+  carry more RNA per cell, or a higher complexity), then the tilt is **a real signal moved
+  around by CP10K** rather than an artefact created out of nothing.
+  This project **cannot tell those two apart** — both mean that per-gene differences in
+  CP10K space cannot be read directly, but their scientific meaning differs.
+  **This is the largest open point.**
 
 ---
 
-## 6. 這條故事線的來源，以及為什麼它可信
+## 6. Where this story line comes from, and why it is credible
 
-它**不是**設計出來的。它是一個藥物標的專案在被自己的對照組反覆打臉之後的殘留物：
-`REPORT_v3.md` 第六節有 251 條逐列判定（撤回 51、否決 68、陷阱 69、維持 50、無檢定力 13），
-其中**絕大多數是作者自己的假設或已發表結論被自己的檢定推翻**。
+It was **not** designed. It is what is left of a drug-target project after its own control
+group hit it in the face over and over:
+section 6 of `REPORT_v3.md` holds 251 row-by-row verdicts (51 retracted, 68 rejected,
+69 traps, 50 upheld, 13 without power), and **the great majority are the author's own
+hypotheses, or published conclusions, overturned by the author's own tests**.
 
-那份清單是這條故事線最強的背書，也是它唯一的來源：
-**我們不是在批評別人的對照組，我們是在報告自己的對照組騙了我們多少次。**
+That list is this story line's strongest endorsement and its only source:
+**we are not criticising other people's control groups; we are reporting how many times our
+own control group fooled us.**

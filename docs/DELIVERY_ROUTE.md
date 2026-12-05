@@ -1,203 +1,252 @@
-# 遞送路徑：把一個 90 殘基的設計蛋白質送進 MCL 細胞的細胞核
+> **繁體中文版：[DELIVERY_ROUTE.zh.md](DELIVERY_ROUTE.zh.md)**
 
-> 寫成 2026-11-30，依負責人指示「遞送路徑：文獻＋決策文件，不需運算，可直接開工」。
-> **這是決策文件，不是科學結論**，所以沒有預先註冊；但每一條敘述都標了證據等級，
-> 並且**與文獻矛盾的直覺有單獨一節**（第 5 節）。
-> 本專案沒有任何結果經過實驗驗證，本文件也不例外。
+# Delivery route: getting a 90-residue designed protein into the nucleus of an MCL cell
 
-**證據等級**：`[文獻]` 已發表、可查；`[本專案實測]` 本倉庫有輸出檔可指；
-`[推論]` 由前兩者推出但未檢定；`[未知]` 查不到，明說。
+> Written 2026-11-30 on the project owner's instruction: "delivery route: literature plus a
+> decision document, no computation needed, start whenever."
+> **This is a decision document, not a scientific conclusion**, so it has no
+> pre-registration; but every statement carries an evidence level, and **an intuition that
+> the literature contradicts has a section of its own** (section 5).
+> No result in this project has been validated by experiment, and this document is no
+> exception.
 
----
-
-## 1. 結論（先講）
-
-**建議主路線：重組蛋白質 ＋ 脂質介導的細胞內遞送**，理由是它是**唯一有核內標的
-前例**的路線 `[文獻]`。
-**建議備案：mRNA–LNP**，因為臨床成熟度最高，而本專案的步驟 315／318 正在把它的
-前置（密碼子使用表、UTR）做出來。
-
-**三個必須先解決的問題，其中兩個是本專案自己造出來的**：
-
-1. **自泛素化會把劑量吃掉** `[文獻]`。而我們的黏合劑賴胺酸含量 **10.0%**
-   （9/90），是人類蛋白質平均 5.8% 的 **1.7 倍** `[本專案實測]`；
-   接上 NLS（`PKKKRKV`，7 個殘基裡 4 個賴胺酸）之後整個構築是 8.1–8.6%。
-   文獻的對策是把容易被自我泛素化的賴胺酸改成精胺酸（K→R）`[文獻]`，
-   但 **NLS 的賴胺酸就是它之所以是 NLS 的原因**，改掉就不入核 —— 這是一個真實的衝突，
-   見第 4 節。
-2. **內體逃脫是第一道關卡** `[文獻]`，而它與分子大小、電荷有關；
-   我們把分子從 90 殘基加到 322–347 殘基（接上 E3 模組後）`[本專案實測]`，
-   方向是變差的 `[推論]`。
-3. **沒有任何 B 細胞導向配體是現成可用的** `[文獻]`，見第 5 節。
+**Evidence levels**: `[literature]` published and checkable; `[measured here]` this
+repository holds the output file; `[inference]` follows from the first two but has not been
+tested; `[unknown]` could not be found, and says so.
 
 ---
 
-## 2. 四條候選路線
+## 1. The conclusion, first
 
-| 路線 | 最接近的前例 | 對我們的適配度 | 主要風險 |
+**Recommended main route: recombinant protein with lipid-mediated intracellular delivery**,
+because it is the **only route with a precedent for a target inside the nucleus**
+`[literature]`.
+**Recommended fallback: mRNA–LNP**, because it is the most clinically mature, and steps 315
+and 318 of this project are already building its prerequisites (codon usage table, UTRs).
+
+**Three problems have to be solved first, and two of them are of our own making**:
+
+1. **Self-ubiquitination eats the dose** `[literature]`. Our binder is **10.0%** lysine
+   (9/90), **1.7×** the human protein average of 5.8% `[measured here]`; with an NLS
+   attached (`PKKKRKV`, 4 lysines in 7 residues) the whole construct is 8.1–8.6%.
+   The answer in the literature is to change the lysines that are easily self-ubiquitinated
+   into arginines (K→R) `[literature]`, but **the lysines of the NLS are the reason it is
+   an NLS**, and changing them stops it entering the nucleus. That is a real conflict; see
+   section 4.
+2. **Endosomal escape is the first gate** `[literature]`, and it depends on size and
+   charge; we grew the molecule from 90 residues to 322–347 residues once the E3 module was
+   attached `[measured here]`, which is the wrong direction `[inference]`.
+3. **No B-cell targeting ligand is available off the shelf** `[literature]`; see section 5.
+
+---
+
+## 2. Four candidate routes
+
+| Route | Closest precedent | Fit for us | Main risk |
 |---|---|---|---|
-| **A 重組蛋白質 ＋ 脂質遞送** | 重組 bioPROTAC 以脂質配方送入 HeLa，降解**核內**標的（MIS12、TRF1）`[文獻]` | **最高** —— 同一個模態、同一個區室，而且該研究明確說這個格式可在粒線體、**細胞核**、細胞質、膜上作用 | 內體逃脫；自泛素化限制體內累積到治療劑量（原作者自己提出）`[文獻]` |
-| **B mRNA–LNP** | LNP–mRNA 已是臨床模態；CD19 相關的 mRNA–LNP 工作多為「mRNA 編碼抗 CD19 抗體」或「做 CAR」，不是「以 CD19 當導向把藥送進 B 細胞」`[文獻]` | 高（成熟度），但多了轉錄→轉譯→摺疊三步才開始作用 `[文獻]` | 被動分布以肝為主；B 細胞導向無現成解（第 5 節）；表現量不可控 |
-| **C 細胞穿透肽（CPP）接合** | CPP 把降解 **BCL11A**（一個轉錄因子）的 bioPROTAC 送進細胞 `[文獻]` | **生物學上最像我們** —— 標的也是轉錄因子 | CPP 的細胞選擇性差；內體逃脫效率低 |
-| **D 病毒載體／離體改造** | 抗 CD19 CAR mRNA–LNP 做 CAR-NK，是**離體**細胞改造 `[文獻]` | 低 | B 細胞不是 AAV 的好宿主 `[未知：未查到定量資料]`；離體路線不解決「送進病人的 B 細胞」這個問題 |
+| **A Recombinant protein with lipid delivery** | A recombinant bioPROTAC delivered into HeLa in a lipid formulation degrades targets **inside the nucleus** (MIS12, TRF1) `[literature]` | **Highest** — same modality, same compartment, and that study states explicitly that the format works in mitochondria, **the nucleus**, the cytosol and at membranes | Endosomal escape; self-ubiquitination limits accumulation in vivo to below a therapeutic dose (raised by the authors themselves) `[literature]` |
+| **B mRNA–LNP** | LNP–mRNA is already a clinical modality; CD19-related mRNA–LNP work is mostly "mRNA encoding an anti-CD19 antibody" or "making a CAR", not "using CD19 to steer a drug into B cells" `[literature]` | High on maturity, but it adds transcription → translation → folding before anything acts `[literature]` | Passive distribution goes mostly to the liver; no off-the-shelf B-cell targeting (section 5); expression level cannot be controlled |
+| **C Cell-penetrating peptide (CPP) conjugate** | A CPP delivers a bioPROTAC that degrades **BCL11A**, a transcription factor `[literature]` | **Biologically the closest to us** — that target is a transcription factor too | CPPs have poor cell selectivity; endosomal escape is inefficient |
+| **D Viral vector / ex vivo engineering** | Anti-CD19 CAR mRNA–LNP making CAR-NK cells is **ex vivo** cell engineering `[literature]` | Low | B cells are not a good host for AAV `[unknown: no quantitative data found]`; an ex vivo route does not solve "get it into the patient's B cells" |
 
-**電穿孔與顯微注射可以跳過內體逃脫，但低產出、有細胞毒性、不適合臨床轉譯** `[文獻]`。
-所以它們只能當體外機制驗證的工具，不能當路線。
-
----
-
-## 3. 本專案的三個特有約束
-
-**(a) 依賴屬 B 淋巴系，不屬 MCL**（2.3 節：18 個依賴 `SLC7A11` 的細胞株裡 12 個淋巴系、
-全為 B 細胞腫瘤，OR 26.6，經驗 p = 0.021）`[本專案實測]`。
-這對遞送**同時是壞消息和好消息**：
-壞消息是正常 B 細胞也會受影響，所以路線必須能做到腫瘤／正常的區分，
-或者接受 B 細胞耗竭這個已被臨床接受的副作用（抗 CD20 療法就是這樣）`[推論]`；
-好消息是標的細胞類型明確，不必指望腫瘤特異的受體。
-
-**（2026-12-03 追加，步驟 340）這條約束現在更硬了：標的層面確定沒有腫瘤專一的窗口。**
-三個小 MAF 在 **93.25%** 的 DepMap 細胞株裡同時表現，**34 個譜系全部**如此
-（`results/340_family_positioning.json`）`[本專案實測]`。
-所以 D-020（偏好腫瘤專一性）**不能在標的層面滿足**，它整件事落到遞送層面 ——
-要嘛做到腫瘤／正常的區分，要嘛接受 B 細胞耗竭。
-同一步驟也把毒性範圍改成家族層級：按實測配對，被牽動的是三個小 MAF
-自己、BACH 家族與 NFE2 類夥伴；Jun／Fos／大 MAF 本來就不配對（2.62 節）`[本專案實測]`。
-小鼠層級，三個小 MAF 全部剔除為胚胎致死（PMID 22158967）`[文獻]`。
-
-**(b) 設計分子是反平行貼合的**（2.43 節，並由步驟 316 用共結晶校正過尺）
-`[本專案實測]`。這與遞送無關，但與**融合構築的幾何**有關：
-接上 213–238 殘基的 E3 模組之後方向是否改變，目前未測（步驟 314 不量方向）`[未知]`。
-
-**(c) 核內作用是必要的，不是加分**。標的 MafG 在細胞核裡讀 MARE 元件。
-所以 NLS 不是可選配件 —— 2.35 節已實測 NLS 必須接在 **C 端**，接 N 端會破壞結合
-`[本專案實測]`。而這就把我們推進第 4 節那個衝突。
+**Electroporation and microinjection skip endosomal escape, but their yield is low, they
+are cytotoxic, and they do not translate to the clinic** `[literature]`.
+So they can be tools for mechanism work in vitro, not a route.
 
 ---
 
-## 4. 一個真實的設計衝突：NLS 的賴胺酸 vs 自泛素化
+## 3. Three constraints specific to this project
 
-| 事實 | 來源 |
+**(a) The dependency belongs to the B-lymphoid lineage, not to MCL** (section 2.3: of the
+18 cell lines that depend on `SLC7A11`, 12 are lymphoid and all are B-cell tumours;
+OR 26.6, empirical p = 0.021) `[measured here]`.
+For delivery this is **bad news and good news at once**:
+bad, because normal B cells are affected too, so the route must be able to separate tumour
+from normal, or accept B-cell depletion as a side effect that the clinic already accepts
+(anti-CD20 therapy works this way) `[inference]`;
+good, because the target cell type is unambiguous and no tumour-specific receptor is
+needed.
+
+**(Added 2026-12-03, step 340) This constraint is now harder: at the target level there is
+definitively no tumour-specific window.**
+The three small MAFs are co-expressed in **93.25%** of DepMap cell lines, and in **all 34
+lineages** (`results/340_family_positioning.json`) `[measured here]`.
+So D-020 (prefer tumour specificity) **cannot be satisfied at the target level**; the whole
+question falls to the delivery layer — either separate tumour from normal, or accept B-cell
+depletion.
+The same step also moved the toxicity scope to the family level: by measured pairings, what
+is affected is the three small MAFs themselves, the BACH family and the NFE2-type partners;
+Jun, Fos and the large MAFs do not pair with them in the first place (section 2.62)
+`[measured here]`.
+In mice, knocking out all three small MAFs is embryonic lethal (PMID 22158967)
+`[literature]`.
+
+**(b) The designed molecule binds antiparallel** (section 2.43, with the ruler calibrated
+against the co-crystal in step 316) `[measured here]`. This has nothing to do with
+delivery, but it has everything to do with **the geometry of the fusion construct**:
+whether the orientation changes once a 213–238-residue E3 module is attached has not been
+measured (step 314 does not measure orientation) `[unknown]`.
+
+**(c) Acting inside the nucleus is necessary, not a bonus.** The target MafG reads MARE
+elements in the nucleus. So an NLS is not an optional extra — section 2.35 measured that
+the NLS must be attached at the **C terminus**, because at the N terminus it destroys
+binding `[measured here]`. And that pushes us into the conflict in section 4.
+
+---
+
+## 4. A real design conflict: the lysines of the NLS against self-ubiquitination
+
+| Fact | Source |
 |---|---|
-| bioPROTAC 在細胞質裡會自我泛素化、自我銷毀，原作者認為這會限制體內累積到治療劑量 | `[文獻]` |
-| 對策是找出容易被自我泛素化的賴胺酸，改成精胺酸（K→R）；也有研究直接把 monobody 上的若干賴胺酸移除 | `[文獻]` |
-| 催化死突變（C337A）可完全消除自我標靶 —— 證明自我泛素化確實來自自己的 E3 活性 | `[文獻]` |
-| 但也有研究發現結構穩定度與自我降解**沒有**明顯相關，認為 E2 的互動與泛素化機制更關鍵 | `[文獻]` |
-| 我們的黏合劑賴胺酸 10.0%（位置 11、17、18、28、38、42、45、55、62），是人類平均的 1.7 倍 | `[本專案實測]` |
-| 經典 NLS `PKKKRKV` 的 7 個殘基裡有 4 個賴胺酸 —— 這些賴胺酸正是它被 importin 辨識的原因 | `[文獻]` |
+| A bioPROTAC self-ubiquitinates and destroys itself in the cytosol, which the authors believe limits accumulation in vivo to below a therapeutic dose | `[literature]` |
+| The answer is to find the lysines that are easily self-ubiquitinated and change them to arginine (K→R); other work simply removes several lysines from a monobody | `[literature]` |
+| A catalytically dead mutant (C337A) abolishes self-targeting completely, which proves the self-ubiquitination really comes from its own E3 activity | `[literature]` |
+| But other work finds **no** clear correlation between structural stability and self-degradation, and argues that the E2 interaction and the ubiquitination mechanism matter more | `[literature]` |
+| Our binder is 10.0% lysine (positions 11, 17, 18, 28, 38, 42, 45, 55, 62), 1.7× the human average | `[measured here]` |
+| The classic NLS `PKKKRKV` has 4 lysines in 7 residues — and those lysines are exactly why importin recognises it | `[literature]` |
 
-**衝突**：K→R 編輯與 NLS 的功能要求直接相撞。三個可能的出路，**都還沒檢定**：
+**The conflict**: K→R editing runs straight into what the NLS needs to work. Three possible
+ways out, **none of them tested**:
 
-1. **只改黏合劑與 E3 模組上的賴胺酸，保留 NLS 不動** `[推論]`。
-   需要先知道哪些賴胺酸是表面暴露且非結構性的 —— 我們有 AF3 模型，
-   可以算溶劑可及性來選，零新運算。**這是我建議的下一步。**
-2. **換一個不依賴賴胺酸的 NLS**。PY-NLS（如 hnRNP A1 的 M9 序列）走的是
-   importin-β2 路徑，序列特徵不是鹼性叢集 `[文獻：未在本次查證中確認，標為待查]`。
-   若成立，這條路同時解掉衝突。**但要先查證，不可當成已知。**
-3. **接受較低的體內累積**，改以提高遞送劑量或延長給藥補償 `[推論]`。
-   這是最弱的選項，因為原作者的擔憂正是「累積不到治療劑量」。
-
----
-
-## 5. 一個被文獻否決的直覺（記下來，免得後面又拿它當設計理由）
-
-**我的直覺**：既然依賴屬 B 淋巴系，就用抗 CD19 當 LNP 的導向配體，
-把「全 B 細胞」這個負債變成一個明確的靶向優勢。
-
-**文獻說不行，至少不是現成的**：2025 年一個抗體捕獲式 LNP 系統在人類 PBMC 上
-測出 **CD19⁺ B 細胞對未修飾與靶向 LNP 都既不結合也不表現**，原因是表面缺乏受體；
-該研究的靶向路線並不是 CD19 `[文獻]`。
-已發表的「CD19 ＋ mRNA–LNP」工作，CD19 幾乎都是**酬載編碼的對象**
-（mRNA 編碼抗 CD19 抗體）或**離體細胞改造的標的**，不是把藥物導向 B 細胞的配體
-`[文獻]`。
-
-**替代候選**：B 細胞上被列為可能靶點的還有 **CD79a/b、BAFF-R、BCMA**，
-以及 B 細胞透過 BCR 攝取抗原這條天然路徑 `[文獻]`。
-但我**查不到任何一篇把某個受體確立為「B 淋巴細胞 LNP 攝取的標準路線」的 2025 年回顧**
-`[未知]`。所以現況是：**B 細胞導向是這條路線上的開放問題，不是可以引用的既有解。**
-
-這一節存在的理由與 2.16 節的教訓相同：**把未檢定的機制當設計理由，是本專案犯過的錯。**
+1. **Edit only the lysines of the binder and the E3 module, and leave the NLS alone**
+   `[inference]`. This needs to know which lysines are surface-exposed and
+   non-structural — we have an AF3 model and can pick them from solvent accessibility, with
+   no new computation. **This is the next step I recommend.**
+2. **Use an NLS that does not depend on lysine.** A PY-NLS (such as the M9 sequence of
+   hnRNP A1) goes through the importin-β2 pathway, and its sequence signature is not a
+   basic cluster `[literature: not confirmed in this round of checking, marked as to be
+   checked]`. If it holds it would resolve the conflict at the same time. **But it must be
+   checked first and must not be treated as known.**
+3. **Accept lower accumulation in vivo** and compensate with a higher delivered dose or a
+   longer schedule `[inference]`. This is the weakest option, because the authors' concern
+   is precisely that accumulation does not reach a therapeutic dose.
 
 ---
 
-## 6. 需要負責人決定的事
+## 5. An intuition the literature rejects (written down so it is not used as a design reason again)
 
-1. **主路線選 A（重組蛋白質＋脂質）還是 B（mRNA–LNP）？**
-   工程端建議 **A 為主、B 為備**，理由是 A 有核內標的前例而 B 沒有；
-   但若優先考量臨床成熟度與既有前置工作（315／318 已在做），B 也合理。
-2. **B 細胞耗竭這個副作用可不可以接受？**（抗 CD20 療法已被臨床接受）
-   這決定要不要繼續找腫瘤特異的區分方式。
-3. **要不要花零運算的工夫做「表面賴胺酸盤點」**（用既有 AF3 模型算溶劑可及性，
-   挑出可以 K→R 的位置）？工程端建議做 —— 它是第 4 節衝突唯一不需新資料的出路。
-4. **PY-NLS 這條線要不要查證？** 需要查文獻確認 M9/PY-NLS 的序列需求，
-   目前標為「待查」，不可當成已知。
+**My intuition**: since the dependency is B-lymphoid, use anti-CD19 as the targeting ligand
+of the LNP and turn "all B cells" from a liability into a clear targeting advantage.
+
+**The literature says no, or at least not off the shelf**: a 2025 antibody-capture LNP
+system measured in human PBMCs that **CD19⁺ B cells neither bind nor express either the
+unmodified or the targeted LNP**, because the surface lacks the receptor; the targeting
+route of that study is not CD19 `[literature]`.
+In published "CD19 + mRNA–LNP" work, CD19 is almost always **what the payload encodes**
+(mRNA encoding an anti-CD19 antibody) or **the target of ex vivo cell engineering**, not a
+ligand that steers a drug to B cells `[literature]`.
+
+**Alternative candidates**: other proposed targets on B cells include **CD79a/b, BAFF-R and
+BCMA**, as well as the natural route by which a B cell takes up antigen through its BCR
+`[literature]`.
+But I **could not find a single 2025 review that establishes any receptor as the standard
+route for LNP uptake by B lymphocytes** `[unknown]`. So the position today is: **B-cell
+targeting is an open problem on this route, not an existing solution that can be cited.**
+
+This section exists for the same reason as the lesson in section 2.16: **treating an
+untested mechanism as a design reason is a mistake this project has already made.**
 
 ---
 
-## 7. 出處
+## 6. Decisions the project owner has to make
 
-- 脂質介導的重組 bioPROTAC 遞送、核內標的、自泛素化限制劑量、催化死突變消除自我標靶：
+1. **Main route A (recombinant protein with lipid) or B (mRNA–LNP)?**
+   Engineering recommends **A as the main route and B as the fallback**, because A has a
+   precedent for a nuclear target and B does not; but if clinical maturity and the existing
+   preparatory work (315 and 318 are already running) weigh more, B is reasonable too.
+2. **Is B-cell depletion an acceptable side effect?** (Anti-CD20 therapy is accepted in the
+   clinic.) This decides whether to keep looking for a tumour-specific separation.
+3. **Should we spend the zero-computation effort on a surface-lysine inventory** (use the
+   existing AF3 model to compute solvent accessibility and pick the positions that can take
+   K→R)? Engineering recommends it — it is the only way out of the section 4 conflict that
+   needs no new data.
+4. **Should the PY-NLS line be checked?** It needs a literature check of the sequence
+   requirements of M9 / PY-NLS; it is marked "to be checked" today and must not be treated
+   as known.
+
+---
+
+## 7. Sources
+
+- Lipid-mediated delivery of a recombinant bioPROTAC, nuclear targets, self-ubiquitination
+  limiting the dose, catalytically dead mutant abolishing self-targeting:
   [Nature Communications 2024](https://www.nature.com/articles/s41467-024-50235-x)
-  （[PMC 版本](https://pmc.ncbi.nlm.nih.gov/articles/PMC11237011/)）
-- 細胞內蛋白質遞送的門檻、電穿孔與顯微注射的限制：
-  [BME Frontiers 綜述](https://spj.science.org/doi/10.34133/bmef.0035)
-- bioPROTAC 作為細胞內標的的調節工具（含 PCNA）、NLS/NES 為設計選項：
-  [PNAS](https://www.pnas.org/doi/pdf/10.1073/pnas.1920251117)
-- 生物製劑型降解劑綜述（含移除 monobody 賴胺酸以避免自我泛素化）：
-  [PMC9742328](https://pmc.ncbi.nlm.nih.gov/articles/PMC9742328/)
-- K→R 策略（抗 RAS bioPROTAC 的穩定度最佳化）：
-  [Drexel 論文](https://researchdiscovery.drexel.edu/esploro/outputs/graduate/Optimizing-stability-of-engineered-anti-RAS-bioPROTAC/991022058734404721)
-- 結構穩定度與自我降解無明顯相關（CHIP 型 bioPROTAC）：
+  ([PMC version](https://pmc.ncbi.nlm.nih.gov/articles/PMC11237011/))
+- The barriers to intracellular protein delivery, and the limits of electroporation and
+  microinjection: [BME Frontiers review](https://spj.science.org/doi/10.34133/bmef.0035)
+- bioPROTACs as tools to modulate intracellular targets (including PCNA), with NLS/NES as
+  design options: [PNAS](https://www.pnas.org/doi/pdf/10.1073/pnas.1920251117)
+- Review of biologic degraders (including removing monobody lysines to avoid
+  self-ubiquitination): [PMC9742328](https://pmc.ncbi.nlm.nih.gov/articles/PMC9742328/)
+- The K→R strategy (stability optimisation of an anti-RAS bioPROTAC):
+  [Drexel thesis](https://researchdiscovery.drexel.edu/esploro/outputs/graduate/Optimizing-stability-of-engineered-anti-RAS-bioPROTAC/991022058734404721)
+- No clear correlation between structural stability and self-degradation (CHIP-type
+  bioPROTAC):
   [Plückthun lab](https://plueckthun.bioc.uzh.ch/wp-content/uploads/Publications/APpub0549.pdf)
-- 嵌合 E2 泛素結合酶做標的降解（結合域選擇影響自我清除）：
+- A chimeric E2 ubiquitin-conjugating enzyme for targeted degradation (the choice of
+  binding domain affects self-clearance):
   [Communications Biology 2024](https://www.nature.com/articles/s42003-024-06803-4)
-- 抗體捕獲式 LNP 的體內遞送，含 CD19⁺ B 細胞不結合不表現的觀察：
+- In vivo delivery with antibody-capture LNPs, including the observation that CD19⁺ B cells
+  neither bind nor express:
   [Nature Nanotechnology 2025](https://www.nature.com/articles/s41565-025-01954-9)
-- CD19 導向 mRNA–LNP 在自體免疫模型（mRNA 編碼抗體，非導向配體）：
+- CD19-directed mRNA–LNP in an autoimmune model (mRNA encodes the antibody; CD19 is not the
+  targeting ligand):
   [Advanced Science 2025](https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202501628)
-- 抗 CD19 CAR mRNA–LNP 做 CAR-NK（離體）：
+- Anti-CD19 CAR mRNA–LNP making CAR-NK cells (ex vivo):
   [PubMed 41422708](https://pubmed.ncbi.nlm.nih.gov/41422708/)
-- 靶向 LNP 的配體與受體選擇（器官與細胞層級）：
-  [Nanoscale Horizons 2025](https://pubs.rsc.org/en/content/articlehtml/2025/nh/d5nh00351b)、
-  [Journal of Controlled Release 2024（白血球靶向）](https://dan-peer.tau.ac.il/wp-content/uploads/2024/10/Dana-JCR-2024.pdf)
-- B 細胞靶點清單（CD79、BAFF-R、BCMA、BCR 攝取途徑）：
+- Ligand and receptor choice for targeted LNPs (organ and cell level):
+  [Nanoscale Horizons 2025](https://pubs.rsc.org/en/content/articlehtml/2025/nh/d5nh00351b),
+  [Journal of Controlled Release 2024 (leukocyte targeting)](https://dan-peer.tau.ac.il/wp-content/uploads/2024/10/Dana-JCR-2024.pdf)
+- List of B-cell targets (CD79, BAFF-R, BCMA, BCR uptake route):
   [PMC8678319](https://pmc.ncbi.nlm.nih.gov/articles/PMC8678319)
 
 ---
 
-## 8. 追加（2026-11-30 23:4x）：負責人裁示後的三件查證結果
+## 8. Addendum (2026-11-30, late): three checks after the owner's ruling
 
-### 8.1 D-022 已查證：PY-NLS 不是出路，理由不是賴胺酸而是穿梭
+### 8.1 D-022 checked: PY-NLS is not the way out, and the reason is shuttling rather than lysine
 
-| 查到的事 | 等級 |
+| What was found | Level |
 |---|---|
-| PY-NLS 共識 `R/K/H-X(2–5)-P-Y`，鹼性位置**接受 R 或 H，不必是 K** | `[文獻]` |
-| hnRNP A1 的 M9（UniProt P09651 的 320–357）共識位置用的就是精胺酸（`R-SSG-PY`），另一必要模體 `SNF`／`FGPM` 是疏水的 | `[文獻]` ＋ `[本專案實測]` |
-| M9 賴胺酸 2/38 = 5.3%（人類平均 5.8%），對比 `PKKKRKV` 的 4/7 = 57.1%；兩個 K 都不在必要模體上 | `[本專案實測]` |
-| **M9 是雙向穿梭訊號**，文獻標題即稱 "nucleocytoplasmic shuttling sequence"，且有研究明說無法分開它的入核與出核活性 | `[文獻]` |
-| 有文獻示範「無賴胺酸的 PY-NLS 可用」嗎 | `[未知]` 查不到 |
+| The PY-NLS consensus is `R/K/H-X(2–5)-P-Y`; the basic position **accepts R or H and need not be K** | `[literature]` |
+| The M9 of hnRNP A1 (residues 320–357 of UniProt P09651) uses arginine at the consensus position (`R-SSG-PY`), and the other required motif, `SNF` / `FGPM`, is hydrophobic | `[literature]` + `[measured here]` |
+| M9 is 2/38 = 5.3% lysine (human average 5.8%) against 4/7 = 57.1% for `PKKKRKV`, and neither of its two lysines lies in a required motif | `[measured here]` |
+| **M9 is a bidirectional shuttling signal**: the literature titles it a "nucleocytoplasmic shuttling sequence", and one study states plainly that its import and export activities cannot be separated | `[literature]` |
+| Is there a published demonstration of a lysine-free PY-NLS in use? | `[unknown]`, none found |
 
-**結論：不採用為主要方案。** 我們要把黏合劑**留在**細胞核，而出核活性有害。
-另外 M9 是 38 殘基對 7 殘基，會讓構築再大 31 個殘基，而內體逃脫是 A 路線的第一關。
-**第 4 節第 2 條出路因此收窄為「有紀錄的備案，含穿梭風險」。**
+**Conclusion: not adopted as the main option.** We need the binder to **stay in** the
+nucleus, and export activity is harmful.
+M9 is also 38 residues against 7, which would add another 31 residues to the construct,
+while endosomal escape is the first gate of route A.
+**Way out 2 of section 4 therefore narrows to "a documented fallback that carries a
+shuttling risk".**
 
-### 8.2 D-021 已完成：八個 K→R 位置，兩個骨架給出同一組
+### 8.2 D-021 done: eight K→R positions, and two scaffolds give the same set
 
-`K11`／`K17`／`K28`／`K38`／`K42`／`K45`／`K55`／`K62`（步驟 320，報告 2.49 節）。
-`K18` 兩邊都被擋下（落在 MAFG 界面上）。**所以第 4 節第 1 條出路已經有具體清單。**
-一併查到的限制：`S1_SPOP` 的 SPOP 模組平均 pLDDT 只有 38.4，
-所以**模組側給不出答案**（RNF4 版有 3 個）；詳見報告第 167 列。
+`K11` / `K17` / `K28` / `K38` / `K42` / `K45` / `K55` / `K62` (step 320, section 2.49 of the
+report).
+`K18` is rejected by both, because it lies on the MAFG interface. **So way out 1 of
+section 4 now has a concrete list.**
+A limit found along the way: the SPOP module of `S1_SPOP` has a mean pLDDT of only 38.4, so
+**the module side cannot give an answer** (the RNF4 version has 3); see row 167 of the
+report.
 
-### 8.3 B 路線的 UTR：5′ 端已收窄，3′ 端仍未解決
+### 8.3 The UTRs of route B: the 5′ end is narrowed down, the 3′ end is still open
 
-- **5′UTR 是對的來源序列** `[本專案實測]`：α-globin 的 5′UTR 是 37 nt，
-  而由 GENCODE 取出的 **HBA1 與 HBA2 兩段逐字相同**（已比對），與文獻一致。
-  臨床產品的 `hAg-Kozak` 元件跨 53 nt，即這 37 nt 再加約 16 nt 的 Kozak 脈絡。
-  **缺的只是那段延伸。**
-- **3′UTR 仍未取得，而且二手來源互相矛盾** `[文獻]`：
-  綜述給 AES 片段 136 nt ＋ mtRNR1 片段 139 nt（合計 275 nt，AES 段另有兩個 C→U 修飾），
-  但一份法規文件把合併元件寫成 295 nt，且那份文件是**另一個產品**（BA.4/BA.5 變異版）。
-  被引為質體參考的 GenBank `OR134577.1`，其特徵表**沒有標註這些 UTR 元件**
-  （已實際抓取確認）。
-  **要真實邊界需要原始構築的序列表，或 EMA／FDA 對原始產品的文件。**
-- **仍然做不了的**：5′ 端二級結構會不會擋住轉譯起始 —— 本機沒有 ViennaRNA，
-  而安裝第三方工具依 `CLAUDE.md` 第 6 節要先取得同意。
+- **The 5′UTR source sequence is settled** `[measured here]`: the α-globin 5′UTR is 37 nt,
+  and the two sequences pulled from GENCODE for **HBA1 and HBA2 are identical word for
+  word** (compared directly), which agrees with the literature.
+  The `hAg-Kozak` element of the clinical product spans 53 nt, that is, these 37 nt plus
+  about 16 nt of Kozak context. **Only that extension is missing.**
+- **The 3′UTR has not been obtained, and the secondary sources contradict each other**
+  `[literature]`: a review gives an AES fragment of 136 nt plus an mtRNR1 fragment of
+  139 nt (275 nt together, with two C→U modifications in the AES part), while a regulatory
+  document writes the combined element as 295 nt — and that document is for **a different
+  product** (the BA.4/BA.5 variant version).
+  The GenBank entry cited as the plasmid reference, `OR134577.1`, **does not annotate these
+  UTR elements** in its feature table (fetched and confirmed).
+  **The real boundaries need the sequence table of the original construct, or EMA / FDA
+  documents for the original product.**
+- **Still not possible**: whether secondary structure at the 5′ end blocks translation
+  initiation — ViennaRNA is not installed on this machine, and installing third-party tools
+  needs agreement first under section 6 of `CLAUDE.md`.
