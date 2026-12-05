@@ -21,6 +21,8 @@
 | **報告（中文），五頁 A4** | **https://raw.githack.com/astcgt/Tonsil_to_MCL/main/FINAL_REPORT.zh.html** |
 | Both, with a front page / 兩份的入口頁 | https://raw.githack.com/astcgt/Tonsil_to_MCL/main/index.html |
 | All 25 figures, interactive / 25 張互動圖表 | https://raw.githack.com/astcgt/Tonsil_to_MCL/main/results/showcase.html |
+| **The notebook that compiles the results and the figures** / **編譯結果與圖表的 notebook** | **[`notebooks/compile_report.ipynb`](notebooks/compile_report.ipynb)** |
+| **The script that downloads the data** / **下載資料的腳本** | **[`scripts/00_download.sh`](scripts/00_download.sh)** |
 
 The links open in a browser and need nothing installed. **GitHub itself shows an `.html` file as
 source code rather than rendering it**, which is why the links above go through a service that
