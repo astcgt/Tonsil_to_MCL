@@ -12,18 +12,33 @@
   <a href="#ethics--data-use--倫理與資料使用">Ethics / 倫理</a>
 </p>
 
-> **Submission / 繳交** — the report is **[`FINAL_REPORT.html`](FINAL_REPORT.html)** (English, five A4
-> pages; open it in a browser, or print to PDF). The Chinese version is
-> [`FINAL_REPORT.zh.html`](FINAL_REPORT.zh.html). Each is a single self-contained file: no external
-> images, fonts or scripts, so it renders offline. **GitHub displays `.html` as source rather than
-> rendering it, so download the file and open it locally.** This repository is the other half of the
-> submission — every number in the report resolves to a result file here, and the build refuses to
-> run if one does not.
->
-> 繳交的報告是 **[`FINAL_REPORT.html`](FINAL_REPORT.html)**（英文，五頁 A4，用瀏覽器開，或列印成 PDF），
-> 中文版是 [`FINAL_REPORT.zh.html`](FINAL_REPORT.zh.html)。兩份都是單一自足檔案，不依賴任何外部圖檔、
-> 字型或腳本，離線也能看。**GitHub 上點開 `.html` 只會看到原始碼、不會渲染，請下載後用瀏覽器開。**
-> 倉庫是繳交的另一半：報告裡每一個數字都指得到這裡的結果檔，指不到就建不出報告。
+## Read the report — one click / 一鍵閱讀
+
+| | |
+|---|---|
+| **Report (English), five A4 pages** | **https://raw.githack.com/astcgt/Tonsil_to_MCL/main/FINAL_REPORT.html** |
+| **報告（中文），五頁 A4** | **https://raw.githack.com/astcgt/Tonsil_to_MCL/main/FINAL_REPORT.zh.html** |
+| Both, with a front page / 兩份的入口頁 | https://raw.githack.com/astcgt/Tonsil_to_MCL/main/index.html |
+| All 25 figures, interactive / 25 張互動圖表 | https://raw.githack.com/astcgt/Tonsil_to_MCL/main/results/showcase.html |
+
+The links open in a browser and need nothing installed. **GitHub itself shows an `.html` file as
+source code rather than rendering it**, which is why the links above go through a service that
+serves the very same file from this repository with the right content type.
+For a paper copy or an annotated copy, open the first link and press Ctrl+P (⌘P) → *Save as PDF*:
+the report is already laid out as five A4 pages.
+Each file is self-contained — no external images, fonts or scripts — so downloading it and opening
+it offline works just as well.
+
+上面的連結用瀏覽器打開即可，不必安裝任何東西。**GitHub 會把 `.html` 當原始碼顯示、不會渲染**，
+所以這些連結改走一個會用正確 content type 送出同一個檔案的服務。
+要紙本或要批改標註，開第一個連結按 Ctrl+P（⌘P）→「另存為 PDF」：報告本來就排成五頁 A4。
+每個檔案都是單一自足檔案（不依賴外部圖檔、字型或腳本），下載後離線開也一樣。
+
+**Submission / 繳交** — the submitted report is **[`FINAL_REPORT.html`](FINAL_REPORT.html)**;
+the repository is the other half of it, because every number in the report resolves to a result
+file here and the build refuses to run if one does not.
+繳交的報告是 **[`FINAL_REPORT.html`](FINAL_REPORT.html)**，倉庫是繳交的另一半：
+報告裡每一個數字都指得到這裡的結果檔，指不到就建不出報告。
 
 <p align="center">
   <img src="results/figs/mafg_rotation.gif" width="240"
