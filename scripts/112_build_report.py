@@ -50,27 +50,44 @@ QUOTED = [
     # 故事線文件也引用了判定計數。2026-11-29 發現它停在舊的 84 條
     # （撤回 24…），與報告的 117 條矛盾 —— 因為它不在這個閘門裡。
     # 逐類都閘住，不只總數。
-    ("docs/CONTROL_IS_THE_EXPERIMENT.md", r"第六節有 (\d+) 條逐列判定", "total"),
-    ("docs/CONTROL_IS_THE_EXPERIMENT.md", r"逐列判定（撤回 (\d+)", "撤回"),
-    ("docs/CONTROL_IS_THE_EXPERIMENT.md", r"逐列判定（撤回 \d+、否決 (\d+)", "否決"),
-    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+    # 2026-12-05：docs 改成「原名＝英文、.zh.md＝中文」之後，中文句子搬到 .zh.md，
+    # 而英文版是新寫的句子。兩種語言都要閘住，否則只改一邊就會脫節。
+    ("docs/CONTROL_IS_THE_EXPERIMENT.zh.md", r"第六節有 (\d+) 條逐列判定", "total"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.zh.md", r"逐列判定（撤回 (\d+)", "撤回"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.zh.md", r"逐列判定（撤回 \d+、否決 (\d+)", "否決"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.zh.md",
      r"逐列判定（撤回 \d+、否決 \d+、陷阱 (\d+)", "陷阱"),
-    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+    ("docs/CONTROL_IS_THE_EXPERIMENT.zh.md",
      r"逐列判定（撤回 \d+、否決 \d+、陷阱 \d+、維持 (\d+)", "維持"),
-    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+    ("docs/CONTROL_IS_THE_EXPERIMENT.zh.md",
      r"逐列判定（撤回 \d+、否決 \d+、陷阱 \d+、維持 \d+、無檢定力 (\d+)", "無檢定力"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md", r"holds (\d+) row-by-row verdicts", "total"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md", r"row-by-row verdicts \((\d+) retracted", "撤回"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+     r"verdicts \(\d+ retracted, (\d+) rejected", "否決"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+     r"verdicts \(\d+ retracted, \d+ rejected,\s*(\d+) traps", "陷阱"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+     r"verdicts \(\d+ retracted, \d+ rejected,\s*\d+ traps, (\d+) upheld", "維持"),
+    ("docs/CONTROL_IS_THE_EXPERIMENT.md",
+     r"traps, \d+ upheld, (\d+) without power", "無檢定力"),
     # 白話版也引用了計數，一樣閘住（新增 2026-11-29）
     ("docs/PLAIN_LANGUAGE.md", r"目前 (\d+) 條", "total"),
     ("docs/PLAIN_LANGUAGE.md", r"其中 (\d+) 條是自己撤回", "撤回"),
     # 國中生版也引用了計數（新增 2026-12-02）。它是最可能被單獨讀到的一份，
     # 所以反而最不能脫節。
-    ("docs/FOR_STUDENTS.md", r"逐列記下 (\d+) 項檢定", "total"),
-    ("docs/FOR_STUDENTS.md", r"其中 \*\*(\d+) 項是我們自己", "撤回"),
+    ("docs/FOR_STUDENTS.zh.md", r"逐列記下 (\d+) 項檢定", "total"),
+    ("docs/FOR_STUDENTS.zh.md", r"其中 \*\*(\d+) 項是我們自己", "撤回"),
+    ("docs/FOR_STUDENTS.md", r"lists \*\*(\d+) tests row by row\*\*", "total"),
+    ("docs/FOR_STUDENTS.md", r"\*\*(\d+) of them are conclusions we wrote ourselves", "撤回"),
     # 主線彙總也引用了計數（新增 2026-12-03）。它是「只收站得住的結果」的那一份，
     # 所以它與第六節脫節的後果最直接。
-    ("docs/MAIN_LINE.md", r"第六節（(\d+) 列逐列判定）", "total"),
-    ("docs/MAIN_LINE.md", r"誠實清單逐列記 \*\*(\d+)\*\* 項檢定", "total"),
-    ("docs/MAIN_LINE.md", r"其中 \*\*(\d+)\*\* 項是我們自己", "撤回"),
+    ("docs/MAIN_LINE.zh.md", r"第六節（(\d+) 列逐列判定）", "total"),
+    ("docs/MAIN_LINE.zh.md", r"誠實清單逐列記 \*\*(\d+)\*\* 項檢定", "total"),
+    ("docs/MAIN_LINE.zh.md", r"其中 \*\*(\d+)\*\* 項是我們自己", "撤回"),
+    ("docs/MAIN_LINE.md", r"\((\d+) rows, one verdict each\)", "total"),
+    ("docs/MAIN_LINE.md", r"honest record lists \*\*(\d+)\*\* tests row by row", "total"),
+    ("docs/MAIN_LINE.md", r"of which \*\*(\d+)\*\* are conclusions we", "撤回"),
 ]
 
 ONES = ("zero one two three four five six seven eight nine ten eleven twelve "
