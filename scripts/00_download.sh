@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # 下載 Tonsil Atlas + MCL 公開資料 (Zenodo)
 set -u
-OUT=/raid/jupyter-alz.ee09/Tonsil_to_MCL/data/raw_zenodo
+# Repo-relative by default, so this runs on any machine (the assignment asks for
+# the download script to be in the repository). Override with TONSIL_DATA=...
+OUT="${TONSIL_DATA:-$(cd "$(dirname "$0")/.." && pwd)/data/raw_zenodo}"
+mkdir -p "$OUT"
 cd "$OUT"
 dl () { # $1=record  $2=filename
   if [ -s "$2" ]; then echo "[skip] $2 已存在"; return; fi
